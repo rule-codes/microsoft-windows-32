@@ -1,0 +1,56 @@
+#if os(Windows)
+    import WinSDK
+    import Testing
+
+    @testable import Windows_32_Kernel
+    import Error
+    import Path
+    import Clock
+    import Random
+    import CPU
+    import Memory
+
+    extension Windows.`32`.Kernel.Pipe {
+        enum Test {
+            @Suite struct Unit {}
+            @Suite struct EdgeCase {}
+            @Suite struct Integration {}
+            @Suite(.serialized) struct Performance {}
+        }
+    }
+
+    extension Windows.`32`.Kernel.Pipe.Test.Unit {
+        @Test
+        func `Pipe namespace exists`() {
+            _ = Windows.`32`.Kernel.Pipe.self
+        }
+
+        @Test
+        func `Pipe.Descriptors type exists`() {
+            _ = Windows.`32`.Kernel.Pipe.Descriptors.self
+        }
+    }
+
+    extension Windows.`32`.Kernel.Pipe.Test.Unit {
+        @Test
+        func `pipe() returns valid Descriptors`() throws {
+            let descriptors = try Windows.`32`.Kernel.Pipe.pipe()
+
+            let readIsValid = descriptors.read.isValid
+            #expect(readIsValid)
+            let writeIsValid = descriptors.write.isValid
+            #expect(writeIsValid)
+        }
+    }
+
+    extension Windows.`32`.Kernel.Pipe.Test.EdgeCase {
+        @Test
+        func `create and close many pipes`() throws {
+            for _ in 0..<100 {
+                _ = try Windows.`32`.Kernel.Pipe.pipe()
+
+            }
+        }
+    }
+
+#endif
