@@ -2,9 +2,9 @@ public import Space
 
 extension Windows.`32`.Kernel.File {
 
-    public typealias Offset = Space::Coordinate.X<Space>.Value<Int64>
+    public typealias Offset = Space::Space.Coordinate.X<Space>.Value<Int64>
 
-    public typealias Delta = Space::Displacement.X<Space>.Value<Int64>
+    public typealias Delta = Space::Space.Displacement.X<Space>.Value<Int64>
 }
 
 extension Windows.`32`.Kernel.File.Offset {

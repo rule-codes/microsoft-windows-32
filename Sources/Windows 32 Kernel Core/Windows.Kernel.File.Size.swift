@@ -3,7 +3,7 @@ public import Space
 
 extension Windows.`32`.Kernel.File {
 
-    public typealias Size = Space::Magnitude<Space>.Value<Int64>
+    public typealias Size = Space::Space.Magnitude<Space>.Value<Int64>
 }
 
 extension Windows.`32`.Kernel.File.Size {
