@@ -12,6 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
+        .library(name: "Microsoft Windows 32", targets: ["Microsoft Windows 32"]),
 
         .library(
             name: "Windows 32 Kernel",
@@ -181,7 +182,7 @@ let package = Package(
     targets: [
 
         .target(
-            name: "Windows 32 Core",
+            name: "Microsoft Windows 32",
             dependencies: []
         ),
         .target(
@@ -192,7 +193,7 @@ let package = Package(
         .target(
             name: "Windows 32 Kernel Core",
             dependencies: [
-                .target(name: "Windows 32 Core"),
+                .target(name: "Microsoft Windows 32"),
                 .product(name: "Error", package: "error"),
                 .product(name: "Memory", package: "memory"),
                 .product(name: "Path", package: "path"),
@@ -364,21 +365,21 @@ let package = Package(
         .target(
             name: "Windows 32 Identity",
             dependencies: [
-                .target(name: "Windows 32 Core")
+                .target(name: "Microsoft Windows 32")
             ]
         ),
 
         .target(
             name: "Windows 32 Interop",
             dependencies: [
-                .target(name: "Windows 32 Core")
+                .target(name: "Microsoft Windows 32")
             ]
         ),
 
         .target(
             name: "Windows 32 Loader",
             dependencies: [
-                .target(name: "Windows 32 Core"),
+                .target(name: "Microsoft Windows 32"),
                 .product(name: "Loader Vocabulary", package: "loader-vocabulary"),
             ]
         ),
@@ -386,7 +387,7 @@ let package = Package(
         .target(
             name: "Windows 32 Memory",
             dependencies: [
-                .target(name: "Windows 32 Core"),
+                .target(name: "Microsoft Windows 32"),
                 .target(name: "Windows Memory Shims", condition: .when(platforms: [.windows])),
             ]
         ),

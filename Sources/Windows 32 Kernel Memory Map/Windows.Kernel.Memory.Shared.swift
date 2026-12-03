@@ -112,7 +112,7 @@
                         unsafeName: UnsafeRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
                             to: WCHAR.self
                         ),
-                        access: DWORD(access.rawValue)
+                        access: access.fileMapAccess
                     )
                 } catch {
                     openError = error
@@ -163,53 +163,18 @@
         }
     }
 
-    extension Memory.Shared {
-
-        public struct Access: OptionSet, Sendable {
-            public let rawValue: UInt32
-
-            public init(rawValue: UInt32) {
-                self.rawValue = rawValue
-            }
-        }
-    }
-
     extension Memory.Shared.Access {
 
-        @inlinable
-        public var read: Bool {
-            contains(.read)
-        }
-
-        @inlinable
-        public var write: Bool {
-            contains(.write)
-        }
-
-        @inlinable
-        public init(read: Bool, write: Bool) {
-            self.init(
-                rawValue: (read ? UInt32(FILE_MAP_READ) : 0)
-                    | (write ? UInt32(FILE_MAP_WRITE) : 0)
-            )
+        /// The `FILE_MAP_*` access a view of the object is opened with.
+        @usableFromInline
+        internal var fileMapAccess: DWORD {
+            (read ? DWORD(FILE_MAP_READ) : 0) | (write ? DWORD(FILE_MAP_WRITE) : 0)
         }
 
         @usableFromInline
         internal var protection: Memory.Map.Protection {
-            contains(.write) ? .readWrite : .read
+            write ? .readWrite : .read
         }
-
-        public static let read = Self(rawValue: UInt32(FILE_MAP_READ))
-
-        public static let write = Self(rawValue: UInt32(FILE_MAP_WRITE))
-
-        public static let readWrite: Self = [.read, .write]
-
-        public static let all = Self(rawValue: 0xF001F)
-
-        public static let copy = Self(rawValue: UInt32(FILE_MAP_COPY))
-
-        public static let execute = Self(rawValue: UInt32(FILE_MAP_EXECUTE))
     }
 
 #endif

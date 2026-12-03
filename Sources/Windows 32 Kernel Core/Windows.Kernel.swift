@@ -1,9 +1,9 @@
-import Windows_32_Core
+import Microsoft_Windows_32
 
 #if os(Windows)
     public import WinSDK
 
-    extension Windows_32_Core::Windows.`32`.Kernel.Descriptor {
+    extension Microsoft_Windows_32::Windows.`32`.Kernel.Descriptor {
 
         public static func owning(handle: HANDLE) -> Self {
             Self(_rawValue: UInt(bitPattern: handle))

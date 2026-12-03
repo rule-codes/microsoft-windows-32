@@ -1,4 +1,4 @@
-public import Windows_32_Core
+public import Microsoft_Windows_32
 
 #if os(Windows)
     import Windows_Memory_Shims

@@ -22,12 +22,6 @@
         }
     }
 
-    extension Path {
-
-        /// One component of a path: on Windows, a ``Windows/32/Filename``.
-        public typealias Component = Windows.`32`.Filename
-    }
-
     extension Windows.`32`.Filename {
 
         /// The primary separator, `\`.

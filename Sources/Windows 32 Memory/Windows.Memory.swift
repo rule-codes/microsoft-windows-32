@@ -1,4 +1,4 @@
-public import Windows_32_Core
+public import Microsoft_Windows_32
 
 extension Windows {
 

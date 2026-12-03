@@ -1,13 +1,13 @@
 #if os(Windows)
     public import WinSDK
-    public import Windows_32_Core
+    public import Microsoft_Windows_32
 
-    extension Windows_32_Core::Windows {
+    extension Microsoft_Windows_32::Windows {
 
         public enum Interop {}
     }
 
-    extension Windows_32_Core::Windows.Interop {
+    extension Microsoft_Windows_32::Windows.Interop {
 
         @inline(always)
         package static func dword(_ value: UInt32) -> DWORD { value }
@@ -16,7 +16,7 @@
         package static func dword(_ value: Int32) -> DWORD { DWORD(bitPattern: value) }
     }
 
-    extension Windows_32_Core::Windows.Interop {
+    extension Microsoft_Windows_32::Windows.Interop {
 
         @inline(always)
         package static func mask(_ value: UInt32) -> DWORD { value }
@@ -25,7 +25,7 @@
         package static func mask(_ value: Int32) -> DWORD { DWORD(bitPattern: value) }
     }
 
-    extension Windows_32_Core::Windows.Interop {
+    extension Microsoft_Windows_32::Windows.Interop {
 
         @inline(always)
         public static func ok(_ value: Bool) -> Bool { value }

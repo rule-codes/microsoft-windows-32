@@ -98,17 +98,17 @@
 
         /// The last component, or `nil` when the path has none.
         @inlinable
-        public var lastComponent: Path.Component? {
+        public var lastComponent: Windows.`32`.Filename? {
             let end = _lastNonSeparator(before: view.count)
             guard end > 0 else { return nil }
             let start = _lastSeparator(before: end).map { $0 + 1 } ?? 0
             let span = unsafe Swift::Span<Path.Char>(_unsafeStart: view.pointer + start, count: end - start)
-            return Path.Component(unchecked: span)
+            return Windows.`32`.Filename(unchecked: span)
         }
 
         /// The path with `component` after it, joined by one separator.
         @inlinable
-        public borrowing func appending(_ component: Path.Component) -> Self {
+        public borrowing func appending(_ component: Windows.`32`.Filename) -> Self {
             Self.joining(
                 view,
                 separator: endsWithSeparator ? nil : Windows.`32`.Filename.separator,
@@ -118,8 +118,8 @@
 
         /// The path with the component that `string` spells after it.
         @inlinable
-        public borrowing func appending(_ string: Swift::String) throws(Path.Component.Error) -> Self {
-            appending(try Path.Component(string))
+        public borrowing func appending(_ string: Swift::String) throws(Windows.`32`.Filename.Error) -> Self {
+            appending(try Windows.`32`.Filename(string))
         }
 
         /// `other` resolved against this path: `other` itself when it is absolute, otherwise both
@@ -186,7 +186,7 @@
 
         /// `lhs` with `rhs` after it.
         @inlinable
-        public static func / (lhs: Self, rhs: Path.Component) -> Self {
+        public static func / (lhs: Self, rhs: Windows.`32`.Filename) -> Self {
             lhs.appending(rhs)
         }
 
@@ -257,24 +257,9 @@
         }
     }
 
-    extension Path {
+    extension Path.Components: @retroactive Swift.BidirectionalCollection {
 
-        /// A path's components, in order, without separators.
-        public struct Components: BidirectionalCollection, Sendable {
-
-            @usableFromInline
-            package let path: Path
-
-            @inlinable
-            package init(_ path: Path) {
-                self.path = path
-            }
-        }
-    }
-
-    extension Path.Components {
-
-        public typealias Element = Path.Component
+        public typealias Element = Windows.`32`.Filename
 
         public typealias Index = Int
 
@@ -285,9 +270,9 @@
         public var endIndex: Int { path.count }
 
         @inlinable
-        public subscript(position: Int) -> Path.Component {
+        public subscript(position: Int) -> Windows.`32`.Filename {
             let end = path._firstSeparator(from: position) ?? endIndex
-            return Path.Component(unchecked: path.content.extracting(position..<end))
+            return Windows.`32`.Filename(unchecked: path.content.extracting(position..<end))
         }
 
         @inlinable

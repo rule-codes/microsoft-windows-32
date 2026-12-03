@@ -1,8 +1,8 @@
 #if os(Windows)
     internal import WinSDK
-    public import Windows_32_Core
+    public import Microsoft_Windows_32
 
-    extension Windows_32_Core::Windows {
+    extension Microsoft_Windows_32::Windows {
 
         public enum Identity {}
     }
