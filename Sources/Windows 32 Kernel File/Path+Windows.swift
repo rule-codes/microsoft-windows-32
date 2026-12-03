@@ -259,10 +259,6 @@
 
     extension Path.Components: @retroactive Swift.BidirectionalCollection {
 
-        public typealias Element = Windows.`32`.Filename
-
-        public typealias Index = Int
-
         @inlinable
         public var startIndex: Int { path._firstNonSeparator(from: 0) }
 
