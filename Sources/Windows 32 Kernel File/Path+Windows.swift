@@ -77,7 +77,8 @@
         /// Whether the last code unit is a separator.
         @inlinable
         public var endsWithSeparator: Bool {
-            view.count > 0 && _isSeparator(at: view.count - 1)
+            guard let last = view.span.indices.last else { return false }
+            return _isSeparator(at: last)
         }
     }
 

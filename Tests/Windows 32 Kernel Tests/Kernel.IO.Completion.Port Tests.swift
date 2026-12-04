@@ -90,7 +90,7 @@
         func `post multiple completions and dequeue in order`() throws {
             let port = try Kernel.IO.Completion.Port.create()
 
-            for i: DWORD in 0..<5 {
+            try (0..<DWORD(5)).forEach { i in
                 try Kernel.IO.Completion.Port.post(
                     port,
                     bytes: i * 10,
@@ -98,7 +98,7 @@
                 )
             }
 
-            for i: DWORD in 0..<5 {
+            try (0..<DWORD(5)).forEach { i in
                 let result = try Kernel.IO.Completion.Port.Dequeue.single(port, timeout: 1000)
                 #expect(result.bytes == i * 10)
                 #expect(result.key.rawValue == ULONG_PTR(i))
@@ -118,7 +118,7 @@
         func `dequeue timeout throws correct error`() throws {
             let port = try Kernel.IO.Completion.Port.create()
 
-            do {
+            do throws(Kernel.IO.Completion.Port.Error) {
                 _ = try Kernel.IO.Completion.Port.Dequeue.single(port, timeout: 10)
                 Issue.record("Expected timeout error")
             } catch {

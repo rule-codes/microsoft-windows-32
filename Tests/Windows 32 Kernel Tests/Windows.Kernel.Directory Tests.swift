@@ -104,15 +104,17 @@
             currentDirectory.append(0)
 
             try currentDirectory.withUnsafeBufferPointer { buffer in
+                // swift-linter:disable:next count minus one
+                // REASON: the test appends the C NUL terminator to the path; the view is the path without it.
                 let path = unsafe Path.Borrowed(buffer.baseAddress!, count: buffer.count - 1)
                 let stream = try Kernel.Directory.open(at: path)
                 stream.close()
 
-                do {
+                do throws(Windows.`32`.Kernel.Directory.Error) {
                     _ = try stream.next()
                     Issue.record("Expected .closed")
                 } catch {
-                    if case Windows.`32`.Kernel.Directory.Error.closed = error {
+                    if case .closed = error {
 
                     } else {
                         Issue.record("Expected .closed, got \(error)")

@@ -15,6 +15,10 @@
             case .handle(let handle):
                 procAddress = name.withCString { namePtr in
                     unsafe GetProcAddress(
+                        // swift-linter:disable:next raw value access
+                        // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
+                        // swift-linter:disable:next chained rawvalue access
+                        // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
                         handle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
                         namePtr
                     )
@@ -22,16 +26,21 @@
 
             case .default:
 
-                if let mainHandle = Windows.Loader.Library.getHandle(moduleName: nil) {
-                    procAddress = name.withCString { namePtr in
-                        unsafe GetProcAddress(
-                            mainHandle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
-                            namePtr
-                        )
+                procAddress =
+                    if let mainHandle = Windows.Loader.Library.getHandle(moduleName: nil) {
+                        name.withCString { namePtr in
+                            unsafe GetProcAddress(
+                                // swift-linter:disable:next raw value access
+                                // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
+                                // swift-linter:disable:next chained rawvalue access
+                                // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
+                                mainHandle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
+                                namePtr
+                            )
+                        }
+                    } else {
+                        nil
                     }
-                } else {
-                    procAddress = nil
-                }
 
             case .next:
 
@@ -55,6 +64,10 @@
 
             let namePtr = UnsafePointer<CChar>(bitPattern: UInt(ordinal))
             let procAddress = unsafe GetProcAddress(
+                // swift-linter:disable:next raw value access
+                // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
+                // swift-linter:disable:next chained rawvalue access
+                // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
                 handle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
                 namePtr
             )

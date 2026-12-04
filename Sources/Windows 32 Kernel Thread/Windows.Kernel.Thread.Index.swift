@@ -4,8 +4,10 @@
 
     extension Windows.`32`.Kernel.Thread {
 
+        // swift-linter:disable:next unchecked sendable without reason
+        // REASON: immutable after init: the TLS index is set once and freed in deinit, and TlsGetValue and TlsSetValue act only on the calling thread's slot.
         public final class Index: @unchecked Sendable {
-            private var index: DWORD
+            private let index: DWORD
 
             public init() throws(Windows.`32`.Kernel.Thread.Error) {
                 let index = TlsAlloc()

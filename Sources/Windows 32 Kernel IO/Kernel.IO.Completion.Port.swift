@@ -36,6 +36,8 @@
             let result = CreateIoCompletionPort(
                 Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 Windows.`32`.Kernel.Descriptor.handle(from: port),
+                // swift-linter:disable:next raw value access
+                // REASON: the completion key as the ULONG_PTR that CreateIoCompletionPort takes; this literal layer mirrors that call.
                 key.rawValue,
                 0
             )
@@ -55,6 +57,8 @@
             let result = unsafe PostQueuedCompletionStatus(
                 Windows.`32`.Kernel.Descriptor.handle(from: port),
                 bytes,
+                // swift-linter:disable:next raw value access
+                // REASON: the completion key as the ULONG_PTR that PostQueuedCompletionStatus takes; this literal layer mirrors that call.
                 key.rawValue,
                 overlapped
             )

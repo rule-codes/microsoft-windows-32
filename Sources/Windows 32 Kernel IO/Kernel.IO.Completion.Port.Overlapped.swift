@@ -5,6 +5,8 @@
     extension Windows.`32`.Kernel.IO.Completion.Port {
 
         @safe
+        // swift-linter:disable:next unchecked sendable without reason
+        // REASON: a value copy of the C OVERLAPPED; its pointer and handle fields are values for the kernel, not storage that copies of this type share.
         public struct Overlapped: @unchecked Sendable {
 
             @usableFromInline

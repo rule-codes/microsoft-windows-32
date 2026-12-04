@@ -54,7 +54,8 @@ extension Path.Canonical {
     }
 
     private static func isPortable(_ component: Swift.Span<UInt16>) -> Bool {
-        let last = component[component.count - 1]
+        guard let lastIndex = component.indices.last else { return false }
+        let last = component[lastIndex]
         guard last != 0x2E, last != 0x20 else { return false }
         var base: [UInt16] = []
         for index in component.indices {

@@ -116,7 +116,11 @@
                     let wlink = UnsafeRawPointer(linkPtr.baseAddress!).assumingMemoryBound(
                         to: Path.Char.self
                     )
-                    try? Windows.`32`.Kernel.File.Delete.delete(unsafePath: wlink)
+                    do throws(Windows.`32`.Kernel.File.Delete.Error) {
+                        try Windows.`32`.Kernel.File.Delete.delete(unsafePath: wlink)
+                    } catch {
+                        // The link may already be gone; the test only cleans up.
+                    }
                 }
             } catch is Kernel.Link.Symbolic.Error {
 

@@ -64,7 +64,7 @@
 
             func run(captures: Int) {
                 for _ in 0..<captures {
-                    guard (try? Inheritance.capture()) == true else { return }
+                    guard Inheritance.capture() else { return }
                     completed += 1
                 }
             }
@@ -72,22 +72,27 @@
 
         struct NoResult: Swift.Error {}
 
-        static func capture() throws -> Bool {
-            var actions = try Windows.`32`.Kernel.Process.Spawn.Actions()
-            let pipe = try Windows.`32`.Kernel.Pipe.pipe()
-            try actions.markHandleInheritable(pipe.write)
-            actions.setStdout(pipe.write)
+        /// Whether one child spawned with an inherited pipe wrote `x` to it; a failure to spawn is `false`.
+        static func capture() -> Bool {
+            do {
+                var actions = try Windows.`32`.Kernel.Process.Spawn.Actions()
+                let pipe = try Windows.`32`.Kernel.Pipe.pipe()
+                try actions.markHandleInheritable(pipe.write)
+                actions.setStdout(pipe.write)
 
-            let child = try spawn("cmd.exe /C echo x", actions: actions)
-            let pair = consume pipe.underlying
-            let read = pair.first
-            let write = pair.second
-            _ = consume write
+                let child = try spawn("cmd.exe /C echo x", actions: actions)
+                let pair = consume pipe.underlying
+                let read = pair.first
+                let write = pair.second
+                _ = consume write
 
-            let bytes = drain(read._rawValue)
-            _ = consume read
-            terminate(child)
-            return bytes.first == UInt8(ascii: "x")
+                let bytes = drain(read._rawValue)
+                _ = consume read
+                terminate(child)
+                return bytes.first == UInt8(ascii: "x")
+            } catch {
+                return false
+            }
         }
 
         static func spawn(

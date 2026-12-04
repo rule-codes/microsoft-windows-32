@@ -29,22 +29,6 @@
                 self.rawValue = rawValue
             }
         }
-
-        public struct SocketType: RawRepresentable, Sendable, Equatable {
-            public let rawValue: Int32
-
-            public init(rawValue: Int32) {
-                self.rawValue = rawValue
-            }
-        }
-
-        public struct `Protocol`: RawRepresentable, Sendable, Equatable {
-            public let rawValue: Int32
-
-            public init(rawValue: Int32) {
-                self.rawValue = rawValue
-            }
-        }
     }
 
     extension Windows.`32`.Kernel.Socket.Family {
@@ -58,31 +42,21 @@
         public static let unspec = Self(rawValue: AF_UNSPEC)
     }
 
-    extension Windows.`32`.Kernel.Socket.SocketType {
+    extension Windows.`32`.Kernel.Socket {
 
-        public static let stream = Self(rawValue: SOCK_STREAM)
-
-        public static let datagram = Self(rawValue: SOCK_DGRAM)
-
-        public static let raw = Self(rawValue: SOCK_RAW)
-    }
-
-    extension Windows.`32`.Kernel.Socket.`Protocol` {
-
-        public static let tcp = Self(rawValue: IPPROTO_TCP.rawValue)
-
-        public static let udp = Self(rawValue: IPPROTO_UDP.rawValue)
-
-        public static let `default` = Self(rawValue: 0)
+        @available(*, deprecated, renamed: "Kind")
+        public typealias SocketType = Kind
     }
 
     extension Windows.`32`.Kernel.Socket {
 
         public static func create(
             family: Family,
-            type: SocketType,
+            type: Kind,
             protocol: `Protocol` = .default
         ) throws(Error) -> Windows.`32`.Kernel.Socket.Descriptor {
+            // swift-linter:disable:next raw value access
+            // REASON: the AF_*, SOCK_* and IPPROTO_* values as the C ints that socket takes; this literal layer mirrors that call.
             let sock = socket(family.rawValue, type.rawValue, `protocol`.rawValue)
             guard sock != INVALID_SOCKET else {
                 throw .platform(Error::Error(code: captureLastSocketError()))

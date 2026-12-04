@@ -9,6 +9,8 @@
 
     extension Windows.`32`.Kernel.File.Find {
 
+        // swift-linter:disable:next unchecked sendable without reason
+        // REASON: a non-copyable owner of one FindFirstFileW handle, so one owner at a time uses it; a find handle is not bound to the thread that opened it.
         public struct Handle: ~Copyable, @unchecked Sendable {
             package var _raw: UnsafeMutableRawPointer
 
@@ -18,68 +20,6 @@
 
             deinit {
                 _ = unsafe FindClose(_raw)
-            }
-        }
-    }
-
-    extension Windows.`32`.Kernel.File.Find {
-
-        public struct Entry: Sendable {
-
-            public let name: Swift.String
-
-            internal let attributes: DWORD
-        }
-    }
-
-    extension Windows.`32`.Kernel.File.Find.Entry {
-
-        public var isDirectory: Bool {
-            (attributes & DWORD(FILE_ATTRIBUTE_DIRECTORY)) != 0
-        }
-
-        public var isReparsePoint: Bool {
-            (attributes & DWORD(FILE_ATTRIBUTE_REPARSE_POINT)) != 0
-        }
-    }
-
-    extension Windows.`32`.Kernel.File.Find {
-
-        public enum Error: Swift.Error, Sendable, Hashable {
-
-            case accessDenied
-
-            case notFound
-
-            case notDirectory
-
-            case tooManyOpenFiles
-
-            case nameTooLong
-
-            case io
-
-            internal init(lastError: DWORD) {
-                switch lastError {
-                case DWORD(ERROR_ACCESS_DENIED), DWORD(ERROR_SHARING_VIOLATION):
-                    self = .accessDenied
-
-                case DWORD(ERROR_FILE_NOT_FOUND), DWORD(ERROR_PATH_NOT_FOUND),
-                    DWORD(ERROR_INVALID_NAME):
-                    self = .notFound
-
-                case DWORD(ERROR_DIRECTORY):
-                    self = .notDirectory
-
-                case DWORD(ERROR_TOO_MANY_OPEN_FILES):
-                    self = .tooManyOpenFiles
-
-                case DWORD(ERROR_FILENAME_EXCED_RANGE):
-                    self = .nameTooLong
-
-                default:
-                    self = .io
-                }
             }
         }
     }

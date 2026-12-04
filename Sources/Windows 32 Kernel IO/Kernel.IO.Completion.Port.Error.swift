@@ -62,42 +62,4 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Error {
-
-        public enum Code {}
-    }
-
-    extension Windows.`32`.Kernel.IO.Completion.Port.Error.Code {
-
-        public enum IO {}
-
-        public enum Operation {}
-
-        public enum Lookup {}
-
-        public enum Wait {}
-    }
-
-    extension Windows.`32`.Kernel.IO.Completion.Port.Error.Code.IO {
-
-        public static let pending: UInt32 = UInt32(ERROR_IO_PENDING)
-    }
-
-    extension Windows.`32`.Kernel.IO.Completion.Port.Error.Code.Operation {
-
-        public static let aborted: UInt32 = UInt32(ERROR_OPERATION_ABORTED)
-    }
-
-    extension Windows.`32`.Kernel.IO.Completion.Port.Error.Code.Lookup {
-
-        public static let notFound: UInt32 = UInt32(ERROR_NOT_FOUND)
-    }
-
-    extension Windows.`32`.Kernel.IO.Completion.Port.Error.Code.Wait {
-
-        public static let timeout: UInt32 = UInt32(bitPattern: WAIT_TIMEOUT)
-
-        public static let infinite: UInt32 = INFINITE
-    }
-
 #endif
