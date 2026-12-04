@@ -17,6 +17,7 @@
             switch self {
             case .create(let error):
                 return "thread create failed: \(error)"
+
             case .index(let error):
                 return "thread index allocation failed: \(error)"
             }

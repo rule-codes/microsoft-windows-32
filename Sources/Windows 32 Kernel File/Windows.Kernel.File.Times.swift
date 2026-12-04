@@ -74,6 +74,7 @@
             switch self {
             case .none:
                 return body(nil)
+
             case .some(let value):
                 return withUnsafePointer(to: value) { body($0) }
             }

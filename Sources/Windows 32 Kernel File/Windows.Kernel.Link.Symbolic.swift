@@ -104,8 +104,10 @@
             switch reparse.load(as: UInt32.self) {
             case symbolicTag:
                 pathBuffer = 20
+
             case junctionTag:
                 pathBuffer = 16
+
             default:
                 throw .notSymbolicLink
             }

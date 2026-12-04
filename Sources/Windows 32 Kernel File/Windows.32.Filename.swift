@@ -85,6 +85,7 @@
                 case "\0": throw .containsInteriorNUL
                 case "\\", "/": throw .containsPathSeparator
                 case ":", "*", "?", "\"", "<", ">", "|": throw .containsReservedCharacter
+
                 default:
                     if scalar.value < 0x20 || scalar.value == 0x7F { throw .containsControlCharacters }
                 }
