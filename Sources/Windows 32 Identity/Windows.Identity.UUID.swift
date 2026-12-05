@@ -16,11 +16,11 @@
 
         public static func parse(_ string: String) -> Bytes? {
             var winUUID = WinSDK.UUID()
-            let status = string.withCString { cString in
+            let status = unsafe string.withCString { cString in
 
-                cString.withMemoryRebound(to: UInt8.self, capacity: string.utf8.count + 1) {
+                unsafe cString.withMemoryRebound(to: UInt8.self, capacity: string.utf8.count + 1) {
                     rebound in
-                    UuidFromStringA(RPC_CSTR(mutating: rebound), &winUUID)
+                    unsafe UuidFromStringA(RPC_CSTR(mutating: rebound), &winUUID)
                 }
             }
             guard status == RPC_S_OK else { return nil }
