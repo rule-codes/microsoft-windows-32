@@ -133,7 +133,7 @@ extension Windows.`32`.Kernel.Lock.Token {
         #endif
     }
 
-    private static func sleep(_ duration: Duration) {
+    private static func sleep(_ duration: Swift.Duration) {
         #if os(Windows)
             let (seconds, attoseconds) = duration.components
             let milliseconds = UInt64(seconds) * 1000 + UInt64(attoseconds) / 1_000_000_000_000_000

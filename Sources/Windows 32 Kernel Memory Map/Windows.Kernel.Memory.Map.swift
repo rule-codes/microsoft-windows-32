@@ -86,7 +86,7 @@
 
             let allocationType = DWORD(MEM_COMMIT | MEM_RESERVE)
             let result = unsafe VirtualAlloc(
-                addr?.mutablePointer,
+                addr.map { UnsafeMutableRawPointer($0) },
                 SIZE_T(length.underlying.rawValue),
                 allocationType,
                 protection.windowsVirtualProtect
@@ -107,7 +107,7 @@
             let success: Bool
             success =
                 if isAnonymous {
-                    unsafe VirtualFree(addr.mutablePointer, 0, DWORD(MEM_RELEASE))
+                    unsafe VirtualFree(UnsafeMutableRawPointer(addr), 0, DWORD(MEM_RELEASE))
                 } else {
                     unsafe UnmapViewOfFile(addr.pointer)
                 }
@@ -134,7 +134,7 @@
             var oldProtect: DWORD = 0
             guard
                 unsafe VirtualProtect(
-                    addr.mutablePointer,
+                    UnsafeMutableRawPointer(addr),
                     SIZE_T(length.underlying.rawValue),
                     protection.windowsVirtualProtect,
                     &oldProtect
