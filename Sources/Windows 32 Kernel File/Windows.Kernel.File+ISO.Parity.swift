@@ -311,6 +311,8 @@
                 unsafe raw[0] == 0x5C, unsafe raw[1] == 0x5C,
                 unsafe raw[2] == 0x3F, unsafe raw[3] == 0x5C
             {
+                // SAFETY: the four units checked above are inside the buffer, so `start` stays
+                // within the `length` units that readTarget wrote.
                 start = unsafe raw.advanced(by: 4)
                 count = length - 4
             }

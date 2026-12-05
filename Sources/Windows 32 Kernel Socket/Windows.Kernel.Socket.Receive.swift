@@ -46,6 +46,8 @@
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
                 Int32(length),
+                // swift-linter:disable:next raw value access
+                // REASON: the MSG_* bits as the C int that recv takes; this literal layer mirrors that call.
                 flags.rawValue
             )
             guard result != SOCKET_ERROR else {
@@ -95,6 +97,8 @@
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
                 Int32(length),
+                // swift-linter:disable:next raw value access
+                // REASON: the MSG_* bits as the C int that recvfrom takes; this literal layer mirrors that call.
                 flags.rawValue,
                 srcAddr,
                 srcAddrLength

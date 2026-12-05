@@ -15,6 +15,8 @@
             _ socket: UInt,
             backlog: Windows.`32`.Kernel.Socket.Backlog
         ) throws(Error) {
+            // swift-linter:disable:next raw value access
+            // REASON: the backlog as the C int that listen takes; this literal layer mirrors that call.
             let result = WinSDK.listen(SOCKET(socket), backlog.rawValue)
             guard result == 0 else {
                 throw .platform(Error::Error(code: captureLastSocketError()))

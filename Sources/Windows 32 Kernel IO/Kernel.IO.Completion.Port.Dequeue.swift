@@ -4,52 +4,7 @@
 
     extension Windows.`32`.Kernel.IO.Completion.Port {
 
-        public enum Dequeue {
-
-        }
-    }
-
-    extension Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
-
-        @frozen
-        public enum Status: Sendable, Equatable {
-
-            case ok
-
-            case platform(Error::Error)
-        }
-    }
-
-    extension Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
-
-        @safe
-        @frozen
-        public struct Item: @unchecked Sendable {
-
-            public let bytes: UInt32
-
-            public let key: Windows.`32`.Kernel.IO.Completion.Port.Key
-
-            public let overlapped: UnsafeMutablePointer<Windows.`32`.Kernel.IO.Completion.Port.Overlapped>?
-
-            public let status: Status
-
-            @unsafe
-            @inlinable
-            public init(
-                bytes: UInt32,
-                key: Windows.`32`.Kernel.IO.Completion.Port.Key,
-                overlapped: UnsafeMutablePointer<
-                    Windows.`32`.Kernel.IO.Completion.Port.Overlapped
-                >?,
-                status: Status
-            ) {
-                self.bytes = bytes
-                self.key = key
-                self.overlapped = unsafe overlapped
-                self.status = status
-            }
-        }
+        public enum Dequeue {}
     }
 
     extension Windows.`32`.Kernel.IO.Completion.Port.Dequeue {

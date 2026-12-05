@@ -142,7 +142,7 @@
 
     extension Windows.`32`.Kernel.File {
 
-        public enum FileType: DWORD, Sendable {
+        public enum Kind: DWORD, Sendable {
 
             case unknown = 0x0000
 
@@ -153,17 +153,20 @@
             case pipe = 0x0003
         }
 
+        @available(*, deprecated, renamed: "Kind")
+        public typealias FileType = Kind
+
         @inlinable
         package static func getType(
             _ handle: UInt
-        ) -> FileType {
+        ) -> Kind {
             let type = GetFileType(Windows.`32`.Kernel.Descriptor.handle(from: handle))
-            return FileType(rawValue: type) ?? .unknown
+            return Kind(rawValue: type) ?? .unknown
         }
 
         public static func getType(
             _ descriptor: borrowing Windows.`32`.Kernel.Descriptor
-        ) -> FileType {
+        ) -> Kind {
             getType(descriptor._rawValue)
         }
     }

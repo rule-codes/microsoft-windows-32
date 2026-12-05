@@ -37,41 +37,6 @@
             "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
             "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
         ]
-
-        public enum Error: Swift::Error, Sendable, Equatable {
-
-            case empty
-
-            case containsPathSeparator
-
-            case containsControlCharacters
-
-            case containsInteriorNUL
-
-            case containsReservedCharacter
-
-            case reservedName
-
-            case trailingDotOrSpace
-
-            case invalidUTF8
-        }
-    }
-
-    extension Windows.`32`.Filename.Error: CustomStringConvertible {
-
-        public var description: Swift::String {
-            switch self {
-            case .empty: return "Component is empty"
-            case .containsPathSeparator: return "Component contains path separator"
-            case .containsControlCharacters: return "Component contains control characters"
-            case .containsInteriorNUL: return "Component contains interior NUL byte"
-            case .containsReservedCharacter: return "Component contains a character Windows reserves"
-            case .reservedName: return "Component names a device Windows reserves"
-            case .trailingDotOrSpace: return "Component ends in a dot or a space"
-            case .invalidUTF8: return "Component contains invalid UTF-16"
-            }
-        }
     }
 
     extension Windows.`32`.Filename {
@@ -80,14 +45,18 @@
         @inlinable
         public init(_ string: Swift::String) throws(Error) {
             guard !string.isEmpty else { throw .empty }
-            for scalar in string.unicodeScalars {
-                switch scalar {
-                case "\0": throw .containsInteriorNUL
-                case "\\", "/": throw .containsPathSeparator
-                case ":", "*", "?", "\"", "<", ">", "|": throw .containsReservedCharacter
+            for byte in string.utf8 {
+                switch byte {
+                case 0x00: throw .containsInteriorNUL
+
+                case UInt8(ascii: "\\"), UInt8(ascii: "/"): throw .containsPathSeparator
+
+                case UInt8(ascii: ":"), UInt8(ascii: "*"), UInt8(ascii: "?"), UInt8(ascii: "\""),
+                    UInt8(ascii: "<"), UInt8(ascii: ">"), UInt8(ascii: "|"):
+                    throw .containsReservedCharacter
 
                 default:
-                    if scalar.value < 0x20 || scalar.value == 0x7F { throw .containsControlCharacters }
+                    if byte < 0x20 || byte == 0x7F { throw .containsControlCharacters }
                 }
             }
             if string != ".", string != "..", let last = string.last, last == "." || last == " " {
@@ -169,7 +138,7 @@
 
         @inlinable
         public init(stringLiteral value: Swift::String) {
-            do {
+            do throws(Error) {
                 try self.init(value)
             } catch {
                 fatalError("Invalid path component literal: \(value) (\(error))")

@@ -40,10 +40,11 @@
                 let u16 = UnsafeBufferPointer(start: buffer, count: Swift.Int(length))
                 var message = Swift.String(decoding: u16, as: UTF16.self)
 
-                while let last = message.unicodeScalars.last,
-                    last == "\r" || last == "\n" || last == " " || last == "\t"
+                while let last = message.utf8.last,
+                    last == UInt8(ascii: "\r") || last == UInt8(ascii: "\n")
+                        || last == UInt8(ascii: " ") || last == UInt8(ascii: "\t")
                 {
-                    message.unicodeScalars.removeLast()
+                    message.removeLast()
                 }
                 return message
             }

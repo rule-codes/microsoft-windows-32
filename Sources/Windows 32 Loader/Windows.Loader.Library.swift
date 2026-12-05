@@ -38,6 +38,10 @@
         @unsafe
         public static func close(_ handle: Loader.Library.Handle) throws(Loader.Error) {
             let success = unsafe FreeLibrary(
+                // swift-linter:disable:next raw value access
+                // REASON: the module handle as the HMODULE that FreeLibrary takes; this literal layer mirrors that call.
+                // swift-linter:disable:next chained rawvalue access
+                // REASON: the module handle as the HMODULE that FreeLibrary takes; this literal layer mirrors that call.
                 handle.rawValue.assumingMemoryBound(to: HINSTANCE__.self)
             )
             guard success else {
@@ -47,15 +51,14 @@
 
         @unsafe
         public static func getHandle(moduleName: String?) -> Loader.Library.Handle? {
-            let handle: HMODULE?
-
-            if let moduleName {
-                handle = moduleName.withCString(encodedAs: UTF16.self) { namePtr in
-                    GetModuleHandleW(namePtr)
+            let handle: HMODULE? =
+                if let moduleName {
+                    moduleName.withCString(encodedAs: UTF16.self) { namePtr in
+                        GetModuleHandleW(namePtr)
+                    }
+                } else {
+                    GetModuleHandleW(nil)
                 }
-            } else {
-                handle = GetModuleHandleW(nil)
-            }
 
             guard let handle else {
                 return nil
@@ -67,7 +70,7 @@
 
     extension Windows.Loader.Library {
 
-        public struct Flags: OptionSet, Sendable {
+        public struct Options: OptionSet, Sendable {
             public let rawValue: UInt32
 
             public init(rawValue: UInt32) {
@@ -76,7 +79,13 @@
         }
     }
 
-    extension Windows.Loader.Library.Flags {
+    extension Windows.Loader.Library {
+
+        @available(*, deprecated, renamed: "Options")
+        public typealias Flags = Options
+    }
+
+    extension Windows.Loader.Library.Options {
 
         public static let dontResolveDllReferences = Self(
             rawValue: UInt32(DONT_RESOLVE_DLL_REFERENCES)

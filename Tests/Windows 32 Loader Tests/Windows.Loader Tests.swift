@@ -155,20 +155,20 @@
 
     extension Windows.Loader.Test.Unit {
         @Test
-        func `Flags.dontResolveDllReferences exists`() {
-            let flags = Windows.Loader.Library.Flags.dontResolveDllReferences
+        func `Options.dontResolveDllReferences exists`() {
+            let flags = Windows.Loader.Library.Options.dontResolveDllReferences
             #expect(flags.rawValue == DWORD(DONT_RESOLVE_DLL_REFERENCES))
         }
 
         @Test
-        func `Flags.loadLibraryAsDatafile exists`() {
-            let flags = Windows.Loader.Library.Flags.loadLibraryAsDatafile
+        func `Options.loadLibraryAsDatafile exists`() {
+            let flags = Windows.Loader.Library.Options.loadLibraryAsDatafile
             #expect(flags.rawValue == DWORD(LOAD_LIBRARY_AS_DATAFILE))
         }
 
         @Test
-        func `Flags.loadWithAlteredSearchPath exists`() {
-            let flags = Windows.Loader.Library.Flags.loadWithAlteredSearchPath
+        func `Options.loadWithAlteredSearchPath exists`() {
+            let flags = Windows.Loader.Library.Options.loadWithAlteredSearchPath
             #expect(flags.rawValue == DWORD(LOAD_WITH_ALTERED_SEARCH_PATH))
         }
     }

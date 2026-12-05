@@ -10,63 +10,6 @@
 
     extension Windows.`32`.Kernel.Pipe.Named {
 
-        public struct OpenMode: OptionSet, Sendable {
-            public let rawValue: DWORD
-
-            public init(rawValue: DWORD) {
-                self.rawValue = rawValue
-            }
-        }
-
-        public struct PipeMode: OptionSet, Sendable {
-            public let rawValue: DWORD
-
-            public init(rawValue: DWORD) {
-                self.rawValue = rawValue
-            }
-        }
-    }
-
-    extension Windows.`32`.Kernel.Pipe.Named.OpenMode {
-
-        public static let accessDuplex = Self(rawValue: DWORD(PIPE_ACCESS_DUPLEX))
-
-        public static let accessInbound = Self(rawValue: DWORD(PIPE_ACCESS_INBOUND))
-
-        public static let accessOutbound = Self(rawValue: DWORD(PIPE_ACCESS_OUTBOUND))
-
-        public static let overlapped = Self(rawValue: DWORD(FILE_FLAG_OVERLAPPED))
-
-        public static let writeThrough = Self(rawValue: DWORD(FILE_FLAG_WRITE_THROUGH))
-
-        public static let firstPipeInstance = Self(rawValue: DWORD(FILE_FLAG_FIRST_PIPE_INSTANCE))
-    }
-
-    extension Windows.`32`.Kernel.Pipe.Named.PipeMode {
-
-        public static let typeByte = Self(rawValue: DWORD(PIPE_TYPE_BYTE))
-
-        public static let typeMessage = Self(rawValue: DWORD(PIPE_TYPE_MESSAGE))
-
-        public static let readModeByte = Self(rawValue: DWORD(PIPE_READMODE_BYTE))
-
-        public static let readModeMessage = Self(rawValue: DWORD(PIPE_READMODE_MESSAGE))
-
-        public static let wait = Self(rawValue: DWORD(PIPE_WAIT))
-
-        public static let noWait = Self(rawValue: DWORD(PIPE_NOWAIT))
-
-        public static let acceptRemoteClients = Self(rawValue: DWORD(PIPE_ACCEPT_REMOTE_CLIENTS))
-
-        public static let rejectRemoteClients = Self(rawValue: DWORD(PIPE_REJECT_REMOTE_CLIENTS))
-
-        public static let defaultByte: Self = [.typeByte, .readModeByte, .wait]
-
-        public static let defaultMessage: Self = [.typeMessage, .readModeMessage, .wait]
-    }
-
-    extension Windows.`32`.Kernel.Pipe.Named {
-
         public static func create(
             name: UnsafePointer<WCHAR>,
             openMode: OpenMode = .accessDuplex,
@@ -78,7 +21,11 @@
         ) throws(Windows.`32`.Kernel.Pipe.Error) -> Windows.`32`.Kernel.Descriptor {
             let handle = CreateNamedPipeW(
                 name,
+                // swift-linter:disable:next raw value access
+                // REASON: the PIPE_ACCESS_* bits, handed to CreateNamedPipeW, the Win32 call this literal layer mirrors.
                 openMode.rawValue,
+                // swift-linter:disable:next raw value access
+                // REASON: the PIPE_TYPE_* and PIPE_WAIT bits, handed to CreateNamedPipeW, the Win32 call this literal layer mirrors.
                 pipeMode.rawValue,
                 maxInstances,
                 outBufferSize,

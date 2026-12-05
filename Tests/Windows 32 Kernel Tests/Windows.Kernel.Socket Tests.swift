@@ -122,20 +122,20 @@
 
     extension Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
-        func `SocketType.stream exists`() {
-            let type = Windows.`32`.Kernel.Socket.SocketType.stream
+        func `Kind.stream exists`() {
+            let type = Windows.`32`.Kernel.Socket.Kind.stream
             #expect(type.rawValue == SOCK_STREAM)
         }
 
         @Test
-        func `SocketType.datagram exists`() {
-            let type = Windows.`32`.Kernel.Socket.SocketType.datagram
+        func `Kind.datagram exists`() {
+            let type = Windows.`32`.Kernel.Socket.Kind.datagram
             #expect(type.rawValue == SOCK_DGRAM)
         }
 
         @Test
-        func `SocketType.raw exists`() {
-            let type = Windows.`32`.Kernel.Socket.SocketType.raw
+        func `Kind.raw exists`() {
+            let type = Windows.`32`.Kernel.Socket.Kind.raw
             #expect(type.rawValue == SOCK_RAW)
         }
     }

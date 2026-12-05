@@ -51,12 +51,13 @@ import CPU
             var processors = Set<CPU.Logical.ID>()
             var remaining = mask
 
-            for bit in 0..<UInt(64) {
+            var bit: UInt = 0
+            while remaining != 0 {
                 if remaining & 1 != 0 {
                     processors.insert(CPU.Logical.ID(_unchecked: Ordinal(group * 64 + bit)))
                 }
                 remaining >>= 1
-                if remaining == 0 { break }
+                bit += 1
             }
 
             return processors
