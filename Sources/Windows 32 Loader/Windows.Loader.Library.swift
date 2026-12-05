@@ -37,11 +37,7 @@
 
         @unsafe
         public static func close(_ handle: Loader.Library.Handle) throws(Loader.Error) {
-            let success = unsafe FreeLibrary(
-                // swift-linter:disable:next raw value access
-                // REASON: the module handle as the HMODULE that FreeLibrary takes; this literal layer mirrors that call.
-                // swift-linter:disable:next chained rawvalue access
-                // REASON: the module handle as the HMODULE that FreeLibrary takes; this literal layer mirrors that call.
+            let success = unsafe WinSDK.FreeLibrary(
                 handle.rawValue.assumingMemoryBound(to: HINSTANCE__.self)
             )
             guard success else {

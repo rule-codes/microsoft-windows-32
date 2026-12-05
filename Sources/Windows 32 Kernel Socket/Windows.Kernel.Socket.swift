@@ -55,9 +55,7 @@
             type: Kind,
             protocol: `Protocol` = .default
         ) throws(Error) -> Windows.`32`.Kernel.Socket.Descriptor {
-            // swift-linter:disable:next raw value access
-            // REASON: the AF_*, SOCK_* and IPPROTO_* values as the C ints that socket takes; this literal layer mirrors that call.
-            let sock = socket(family.rawValue, type.rawValue, `protocol`.rawValue)
+            let sock = WinSDK.socket(family.rawValue, type.rawValue, `protocol`.rawValue)
             guard sock != INVALID_SOCKET else {
                 throw .platform(Error::Error(code: captureLastSocketError()))
             }

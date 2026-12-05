@@ -19,13 +19,9 @@
             inBufferSize: DWORD = 4096,
             defaultTimeout: DWORD = 0
         ) throws(Windows.`32`.Kernel.Pipe.Error) -> Windows.`32`.Kernel.Descriptor {
-            let handle = CreateNamedPipeW(
+            let handle = WinSDK.CreateNamedPipeW(
                 name,
-                // swift-linter:disable:next raw value access
-                // REASON: the PIPE_ACCESS_* bits, handed to CreateNamedPipeW, the Win32 call this literal layer mirrors.
                 openMode.rawValue,
-                // swift-linter:disable:next raw value access
-                // REASON: the PIPE_TYPE_* and PIPE_WAIT bits, handed to CreateNamedPipeW, the Win32 call this literal layer mirrors.
                 pipeMode.rawValue,
                 maxInstances,
                 outBufferSize,

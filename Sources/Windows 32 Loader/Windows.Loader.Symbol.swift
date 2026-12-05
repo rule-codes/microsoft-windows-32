@@ -14,11 +14,7 @@
             switch unsafe scope {
             case .handle(let handle):
                 procAddress = name.withCString { namePtr in
-                    unsafe GetProcAddress(
-                        // swift-linter:disable:next raw value access
-                        // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
-                        // swift-linter:disable:next chained rawvalue access
-                        // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
+                    unsafe WinSDK.GetProcAddress(
                         handle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
                         namePtr
                     )
@@ -29,11 +25,7 @@
                 procAddress =
                     if let mainHandle = Windows.Loader.Library.getHandle(moduleName: nil) {
                         name.withCString { namePtr in
-                            unsafe GetProcAddress(
-                                // swift-linter:disable:next raw value access
-                                // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
-                                // swift-linter:disable:next chained rawvalue access
-                                // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
+                            unsafe WinSDK.GetProcAddress(
                                 mainHandle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
                                 namePtr
                             )
@@ -63,11 +55,7 @@
         ) throws(Loader.Error) -> UnsafeRawPointer {
 
             let namePtr = UnsafePointer<CChar>(bitPattern: UInt(ordinal))
-            let procAddress = unsafe GetProcAddress(
-                // swift-linter:disable:next raw value access
-                // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
-                // swift-linter:disable:next chained rawvalue access
-                // REASON: the module handle as the HMODULE that GetProcAddress takes; this literal layer mirrors that call.
+            let procAddress = unsafe WinSDK.GetProcAddress(
                 handle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
                 namePtr
             )

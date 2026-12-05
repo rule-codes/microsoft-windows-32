@@ -15,7 +15,7 @@
         public static func create(
             threads: UInt32 = 0
         ) throws(Error) -> Windows.`32`.Kernel.Descriptor {
-            let handle = CreateIoCompletionPort(
+            let handle = WinSDK.CreateIoCompletionPort(
                 INVALID_HANDLE_VALUE,
                 nil,
                 0,
@@ -33,11 +33,9 @@
             handle: UInt,
             key: Key
         ) throws(Error) {
-            let result = CreateIoCompletionPort(
+            let result = WinSDK.CreateIoCompletionPort(
                 Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 Windows.`32`.Kernel.Descriptor.handle(from: port),
-                // swift-linter:disable:next raw value access
-                // REASON: the completion key as the ULONG_PTR that CreateIoCompletionPort takes; this literal layer mirrors that call.
                 key.rawValue,
                 0
             )
@@ -54,11 +52,9 @@
             key: Key = .zero,
             overlapped: LPOVERLAPPED? = nil
         ) throws(Error) {
-            let result = unsafe PostQueuedCompletionStatus(
+            let result = unsafe WinSDK.PostQueuedCompletionStatus(
                 Windows.`32`.Kernel.Descriptor.handle(from: port),
                 bytes,
-                // swift-linter:disable:next raw value access
-                // REASON: the completion key as the ULONG_PTR that PostQueuedCompletionStatus takes; this literal layer mirrors that call.
                 key.rawValue,
                 overlapped
             )

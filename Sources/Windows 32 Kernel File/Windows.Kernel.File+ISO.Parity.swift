@@ -148,7 +148,7 @@
                 } else {
                     updated &= ~DWORD(FILE_ATTRIBUTE_READONLY)
                 }
-                guard updated == current || SetFileAttributesW(wpath, updated) else {
+                guard updated == current || WinSDK.SetFileAttributesW(wpath, updated) else {
                     throw .platform(
                         Error::Error(code: Error::Error.captureLastError())
                     )

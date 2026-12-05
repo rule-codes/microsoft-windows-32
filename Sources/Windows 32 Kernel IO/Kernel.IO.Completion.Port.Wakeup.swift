@@ -10,7 +10,7 @@
         ) -> @Sendable () -> Void {
             let rawPort = port._rawValue
             return {
-                _ = unsafe PostQueuedCompletionStatus(
+                _ = unsafe WinSDK.PostQueuedCompletionStatus(
                     Windows.`32`.Kernel.Descriptor.handle(from: rawPort),
                     0,
                     0,

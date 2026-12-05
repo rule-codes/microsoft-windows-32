@@ -69,9 +69,7 @@
             let wOldPath = UnsafeRawPointer(oldPath).assumingMemoryBound(to: WCHAR.self)
             let wNewPath = UnsafeRawPointer(newPath).assumingMemoryBound(to: WCHAR.self)
 
-            // swift-linter:disable:next raw value access
-            // REASON: the MOVEFILE_* bits, handed to MoveFileExW, the Win32 call this literal layer mirrors.
-            guard MoveFileExW(wOldPath, wNewPath, options.rawValue) else {
+            guard WinSDK.MoveFileExW(wOldPath, wNewPath, options.rawValue) else {
                 throw .current()
             }
         }

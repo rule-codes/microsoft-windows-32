@@ -45,9 +45,7 @@
         @inlinable
         @discardableResult
         package static func setInputMode(_ handle: HANDLE, mode: InputMode) -> Bool {
-            // swift-linter:disable:next raw value access
-            // REASON: the console mode's C bits, handed to SetConsoleMode, the Win32 call this literal layer mirrors.
-            SetConsoleMode(handle, DWORD(mode.rawValue))
+            WinSDK.SetConsoleMode(handle, DWORD(mode.rawValue))
         }
 
         @inlinable
@@ -60,9 +58,7 @@
         @inlinable
         @discardableResult
         package static func setOutputMode(_ handle: HANDLE, mode: OutputMode) -> Bool {
-            // swift-linter:disable:next raw value access
-            // REASON: the console mode's C bits, handed to SetConsoleMode, the Win32 call this literal layer mirrors.
-            SetConsoleMode(handle, DWORD(mode.rawValue))
+            WinSDK.SetConsoleMode(handle, DWORD(mode.rawValue))
         }
     }
 

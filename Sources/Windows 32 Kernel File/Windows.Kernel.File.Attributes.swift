@@ -53,18 +53,14 @@
             path: UnsafePointer<WCHAR>,
             attributes: Attributes
         ) -> Bool {
-            // swift-linter:disable:next raw value access
-            // REASON: the FILE_ATTRIBUTE_* bits, handed to SetFileAttributesW, the Win32 call this literal layer mirrors.
-            SetFileAttributesW(path, attributes.rawValue)
+            WinSDK.SetFileAttributesW(path, attributes.rawValue)
         }
 
         public static func setAttributes(
             path: UnsafePointer<WCHAR>,
             to attributes: Attributes
         ) throws(Windows.`32`.Kernel.File.Attributes.Error) {
-            // swift-linter:disable:next raw value access
-            // REASON: the FILE_ATTRIBUTE_* bits, handed to SetFileAttributesW, the Win32 call this literal layer mirrors.
-            guard SetFileAttributesW(path, attributes.rawValue) else {
+            guard WinSDK.SetFileAttributesW(path, attributes.rawValue) else {
                 throw .platform(
                     Error::Error(code: Error::Error.captureLastError())
                 )
@@ -87,7 +83,7 @@
                 newAttributes &= ~DWORD(FILE_ATTRIBUTE_READONLY)
             }
 
-            return SetFileAttributesW(path, newAttributes)
+            return WinSDK.SetFileAttributesW(path, newAttributes)
         }
 
         public static func setHidden(
@@ -106,7 +102,7 @@
                 newAttributes &= ~DWORD(FILE_ATTRIBUTE_HIDDEN)
             }
 
-            return SetFileAttributesW(path, newAttributes)
+            return WinSDK.SetFileAttributesW(path, newAttributes)
         }
     }
 

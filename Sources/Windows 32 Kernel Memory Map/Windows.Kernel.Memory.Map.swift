@@ -25,7 +25,7 @@
                 isPrivate
                 ? protection.windowsFileMapProtectCopyOnWrite
                 : protection.windowsFileMapProtect
-            let mappingHandle = CreateFileMappingW(
+            let mappingHandle = WinSDK.CreateFileMappingW(
                 Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 nil,
                 fileMappingProtect,
@@ -46,13 +46,11 @@
                 isPrivate
                 ? protection.windowsMapViewAccessCopyOnWrite
                 : protection.windowsMapViewAccess
-            let baseAddress = MapViewOfFile(
+            let baseAddress = WinSDK.MapViewOfFile(
                 mappingHandle,
                 desiredAccess,
                 DWORD(offset.underlying >> 32),
                 DWORD(offset.underlying & 0xFFFF_FFFF),
-                // swift-linter:disable:next raw value access
-                // REASON: the byte count as the SIZE_T that MapViewOfFile takes; this literal layer mirrors that call.
                 SIZE_T(length.underlying.rawValue)
             )
 
@@ -95,10 +93,8 @@
             }
 
             let allocationType = DWORD(MEM_COMMIT | MEM_RESERVE)
-            let result = unsafe VirtualAlloc(
+            let result = unsafe WinSDK.VirtualAlloc(
                 addr.map { UnsafeMutableRawPointer($0) },
-                // swift-linter:disable:next raw value access
-                // REASON: the byte count as the SIZE_T that VirtualAlloc takes; this literal layer mirrors that call.
                 SIZE_T(length.underlying.rawValue),
                 allocationType,
                 protection.windowsVirtualProtect
@@ -119,9 +115,9 @@
             let success: Bool
             success =
                 if isAnonymous {
-                    unsafe VirtualFree(UnsafeMutableRawPointer(addr), 0, DWORD(MEM_RELEASE))
+                    unsafe WinSDK.VirtualFree(UnsafeMutableRawPointer(addr), 0, DWORD(MEM_RELEASE))
                 } else {
-                    unsafe UnmapViewOfFile(addr.pointer)
+                    unsafe WinSDK.UnmapViewOfFile(addr.pointer)
                 }
 
             guard success else {
@@ -133,9 +129,7 @@
             addr: Memory.Address,
             length: Memory.Address.Count
         ) throws(Memory.Map.Error) {
-            // swift-linter:disable:next raw value access
-            // REASON: the byte count as the SIZE_T that FlushViewOfFile takes; this literal layer mirrors that call.
-            guard unsafe FlushViewOfFile(addr.pointer, SIZE_T(length.underlying.rawValue)) else {
+            guard unsafe WinSDK.FlushViewOfFile(addr.pointer, SIZE_T(length.underlying.rawValue)) else {
                 throw .sync(Error::Error.captureLastError())
             }
         }
@@ -147,10 +141,8 @@
         ) throws(Memory.Map.Error) {
             var oldProtect: DWORD = 0
             guard
-                unsafe VirtualProtect(
+                unsafe WinSDK.VirtualProtect(
                     UnsafeMutableRawPointer(addr),
-                    // swift-linter:disable:next raw value access
-                    // REASON: the byte count as the SIZE_T that VirtualProtect takes; this literal layer mirrors that call.
                     SIZE_T(length.underlying.rawValue),
                     protection.windowsVirtualProtect,
                     &oldProtect

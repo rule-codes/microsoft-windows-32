@@ -42,12 +42,10 @@
             length: Int,
             flags: ReceiveOptions = .none
         ) throws(Error) -> Int {
-            let result = recv(
+            let result = WinSDK.recv(
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
                 Int32(length),
-                // swift-linter:disable:next raw value access
-                // REASON: the MSG_* bits as the C int that recv takes; this literal layer mirrors that call.
                 flags.rawValue
             )
             guard result != SOCKET_ERROR else {
@@ -93,12 +91,10 @@
             srcAddr: UnsafeMutablePointer<sockaddr>,
             srcAddrLength: UnsafeMutablePointer<Int32>
         ) throws(Error) -> Int {
-            let result = recvfrom(
+            let result = WinSDK.recvfrom(
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
                 Int32(length),
-                // swift-linter:disable:next raw value access
-                // REASON: the MSG_* bits as the C int that recvfrom takes; this literal layer mirrors that call.
                 flags.rawValue,
                 srcAddr,
                 srcAddrLength

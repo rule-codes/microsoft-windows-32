@@ -43,13 +43,9 @@
             value: UnsafeMutableRawPointer,
             length: UnsafeMutablePointer<Int32>
         ) throws(Error) {
-            let result = getsockopt(
+            let result = WinSDK.getsockopt(
                 SOCKET(socket),
-                // swift-linter:disable:next raw value access
-                // REASON: the SOL_* level as the C int that getsockopt takes; this literal layer mirrors that call.
                 level.rawValue,
-                // swift-linter:disable:next raw value access
-                // REASON: the SO_* name as the C int that getsockopt takes; this literal layer mirrors that call.
                 name.rawValue,
                 value.assumingMemoryBound(to: CChar.self),
                 length
@@ -76,13 +72,9 @@
             value: UnsafeRawPointer,
             length: Int32
         ) throws(Error) {
-            let result = setsockopt(
+            let result = WinSDK.setsockopt(
                 SOCKET(socket),
-                // swift-linter:disable:next raw value access
-                // REASON: the SOL_* level as the C int that setsockopt takes; this literal layer mirrors that call.
                 level.rawValue,
-                // swift-linter:disable:next raw value access
-                // REASON: the SO_* name as the C int that setsockopt takes; this literal layer mirrors that call.
                 name.rawValue,
                 value.assumingMemoryBound(to: CChar.self),
                 length
