@@ -7,9 +7,9 @@
 
         public static func sync(
             _ address: Memory.Address,
-            size: Int
+            length: Memory.Address.Count
         ) throws(Memory.Map.Error) {
-            guard unsafe FlushViewOfFile(address.pointer, SIZE_T(size)) else {
+            guard unsafe FlushViewOfFile(address.pointer, SIZE_T(Int(clamping: length.underlying))) else {
                 throw .sync(Error::Error.captureLastError())
             }
         }

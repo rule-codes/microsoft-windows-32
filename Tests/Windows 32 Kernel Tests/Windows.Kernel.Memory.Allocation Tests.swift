@@ -68,7 +68,7 @@
         func `allocate with zero size throws invalid length`() {
             #expect(throws: Memory.Map.Error.self) {
                 _ = try Memory.Allocation.allocate(
-                    size: 0,
+                    size: Memory.Address.Count(UInt(0)),
                     protection: .readWrite
                 )
             }
@@ -78,7 +78,7 @@
         func `allocate with valid size succeeds`() throws {
             let pageSize = Int(Memory.Allocation.systemPageSize())
             let addr = try Memory.Allocation.allocate(
-                size: pageSize,
+                size: Memory.Address.Count(UInt(pageSize)),
                 protection: .readWrite
             )
 
@@ -91,7 +91,7 @@
 
             for _ in 0..<10 {
                 let addr = try Memory.Allocation.allocate(
-                    size: pageSize,
+                    size: Memory.Address.Count(UInt(pageSize)),
                     protection: .readWrite
                 )
                 try Memory.Allocation.free(addr: addr)
@@ -113,7 +113,7 @@
 
             let size = 1024 * 1024
             let addr = try Memory.Allocation.allocate(
-                size: size,
+                size: Memory.Address.Count(UInt(size)),
                 protection: .readWrite
             )
 
@@ -131,23 +131,12 @@
 
             for _ in 0..<32 {
                 let address = try Memory.Allocation.allocateAligned(
-                    size: size,
-                    alignment: alignment,
+                    size: Memory.Address.Count(UInt(size)),
+                    alignment: try Memory.Alignment(Cardinal(UInt(alignment))),
                     protection: .readWrite
                 )
                 #expect(Int(bitPattern: address.pointer) % alignment == 0)
                 try Memory.Allocation.free(addr: address)
-            }
-        }
-
-        @Test
-        func `allocateAligned rejects an alignment that is not a power of two`() {
-            #expect(throws: Memory.Map.Error.self) {
-                _ = try Memory.Allocation.allocateAligned(
-                    size: 4096,
-                    alignment: 3 * 65536,
-                    protection: .readWrite
-                )
             }
         }
     }

@@ -20,7 +20,7 @@
             Self(kind: .cores(Set(cores)))
         }
 
-        public static func numaNode(_ id: Int) -> Self {
+        package static func numaNode(_ id: Int) -> Self {
             Self(kind: .numaNode(id))
         }
     }

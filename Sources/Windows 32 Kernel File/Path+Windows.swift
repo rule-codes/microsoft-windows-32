@@ -26,23 +26,6 @@
         }
     }
 
-    extension Path: @retroactive ExpressibleByStringLiteral {
-
-        @inlinable
-        public init(stringLiteral value: Swift::String) {
-            do throws(Path.Error) {
-                try self.init(value)
-            } catch {
-                // swift-linter:disable:next fatal error outside tests
-                // REASON: a path literal is source text, and an invalid one is a programming error that ExpressibleByStringLiteral gives no way to throw.
-                fatalError("Invalid path literal: \(value) (\(error))")
-            }
-        }
-    }
-
-    /// Interpolated text is a path by the same rule as a plain literal.
-    extension Path: @retroactive ExpressibleByStringInterpolation {}
-
     extension Path.`Protocol` where Self: ~Copyable {
 
         /// Whether the path names its volume: `C:\…` or `\\…`.
@@ -257,33 +240,6 @@
                 index -= 1
             }
             return 0
-        }
-    }
-
-    extension Path.Components: @retroactive Swift.BidirectionalCollection {
-
-        @inlinable
-        public var startIndex: Int { path._firstNonSeparator(from: 0) }
-
-        @inlinable
-        public var endIndex: Int { path.count }
-
-        @inlinable
-        public subscript(position: Int) -> Microsoft.Windows.`32`.Filename {
-            let end = path._firstSeparator(from: position) ?? endIndex
-            return Microsoft.Windows.`32`.Filename(unchecked: path.content.extracting(position..<end))
-        }
-
-        @inlinable
-        public func index(after index: Int) -> Int {
-            let end = path._firstSeparator(from: index) ?? endIndex
-            return path._firstNonSeparator(from: end)
-        }
-
-        @inlinable
-        public func index(before index: Int) -> Int {
-            let end = path._lastNonSeparator(before: index)
-            return path._lastSeparator(before: end).map { $0 + 1 } ?? 0
         }
     }
 

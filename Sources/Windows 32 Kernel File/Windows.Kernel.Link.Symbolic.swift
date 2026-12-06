@@ -42,14 +42,22 @@
         public static func readTarget(
             path: borrowing Path,
             into buffer: UnsafeMutableBufferPointer<UInt16>
-        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> Int {
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> Cardinal {
             try unsafe path.view.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
                 try readTarget(unsafePath: ptr, into: buffer)
             }
         }
 
+        /// Writes the link's target into `buffer` and returns the number of UTF-16 units written.
         public static func readTarget(
+            unsafePath: UnsafePointer<Path.Char>,
+            into buffer: UnsafeMutableBufferPointer<UInt16>
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> Cardinal {
+            Cardinal(UInt(try unsafe _readTarget(unsafePath: unsafePath, into: buffer)))
+        }
+
+        package static func _readTarget(
             unsafePath: UnsafePointer<Path.Char>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
         ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> Int {

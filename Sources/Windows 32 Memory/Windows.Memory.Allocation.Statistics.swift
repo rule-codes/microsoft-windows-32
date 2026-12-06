@@ -14,7 +14,7 @@ extension Microsoft.Windows.`32`.Memory.Allocation {
 
         public let bytesAllocated: Int
 
-        public init(allocations: Int = 0, deallocations: Int = 0, bytesAllocated: Int = 0) {
+        package init(allocations: Int = 0, deallocations: Int = 0, bytesAllocated: Int = 0) {
             self.allocations = allocations
             self.deallocations = deallocations
             self.bytesAllocated = bytesAllocated

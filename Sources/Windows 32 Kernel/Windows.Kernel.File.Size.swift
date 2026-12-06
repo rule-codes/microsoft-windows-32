@@ -1,5 +1,6 @@
 #if Kernel
     public import Memory
+    public import Cardinal
     public import Space
 
     extension Microsoft.Windows.`32`.Kernel.File {
@@ -24,12 +25,12 @@
     extension Microsoft.Windows.`32`.Kernel.File.Size {
 
         @inlinable
-        public init(pages: Int, pageSize: UInt) {
-            self.init(Int64(pages) * Int64(pageSize))
+        public init(pages: Cardinal, pageSize: UInt) {
+            self.init(Int64(Int(clamping: pages)) * Int64(pageSize))
         }
 
         @inlinable
-        public init(_ value: Int) {
+        public init(_ value: some BinaryInteger) {
             self.init(Int64(value))
         }
 

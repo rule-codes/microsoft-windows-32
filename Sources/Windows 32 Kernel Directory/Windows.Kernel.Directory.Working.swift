@@ -5,7 +5,7 @@
 
         public static func get(
             into buffer: UnsafeMutableBufferPointer<UInt16>
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> Int {
+        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> Cardinal {
             let wbuffer = UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
                 to: WCHAR.self
             )
@@ -21,7 +21,7 @@
                 )
             }
 
-            return Int(result)
+            return Cardinal(UInt(result))
         }
 
         public static func get() throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> [UInt16] {

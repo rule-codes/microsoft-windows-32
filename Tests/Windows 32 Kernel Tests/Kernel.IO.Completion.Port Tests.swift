@@ -151,9 +151,11 @@
             let port = try Kernel.IO.Completion.Port.create()
 
             var entries = [Kernel.IO.Completion.Port.Entry](repeating: .init(), count: 10)
-            let count = try entries.withUnsafeMutableBufferPointer { buffer in
-                try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 10)
-            }
+            let count = Int(
+                clamping: try entries.withUnsafeMutableBufferPointer { buffer in
+                    try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 10)
+                }
+            )
 
             #expect(count == 0)
         }
@@ -173,9 +175,11 @@
             }
 
             var entries = [Kernel.IO.Completion.Port.Entry](repeating: .init(), count: 10)
-            let count = try entries.withUnsafeMutableBufferPointer { buffer in
-                try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 1000)
-            }
+            let count = Int(
+                clamping: try entries.withUnsafeMutableBufferPointer { buffer in
+                    try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 1000)
+                }
+            )
 
             #expect(count == postCount)
 
@@ -198,9 +202,11 @@
             }
 
             var entries = [Kernel.IO.Completion.Port.Entry](repeating: .init(), count: 3)
-            let count = try entries.withUnsafeMutableBufferPointer { buffer in
-                try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 1000)
-            }
+            let count = Int(
+                clamping: try entries.withUnsafeMutableBufferPointer { buffer in
+                    try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 1000)
+                }
+            )
 
             #expect(count <= 3)
             #expect(count >= 1)

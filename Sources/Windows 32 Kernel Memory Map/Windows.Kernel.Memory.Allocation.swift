@@ -7,6 +7,14 @@
 
         public static func allocate(
             addr: Memory.Address? = nil,
+            size: Memory.Address.Count,
+            protection: Memory.Map.Protection
+        ) throws(Memory.Map.Error) -> Memory.Address {
+            try _allocate(addr: addr, size: Int(clamping: size.underlying), protection: protection)
+        }
+
+        package static func _allocate(
+            addr: Memory.Address? = nil,
             size: Int,
             protection: Memory.Map.Protection
         ) throws(Memory.Map.Error) -> Memory.Address {
@@ -37,6 +45,18 @@
         }
 
         public static func allocateAligned(
+            size: Memory.Address.Count,
+            alignment: Memory.Alignment,
+            protection: Memory.Map.Protection
+        ) throws(Memory.Map.Error) -> Memory.Address {
+            try _allocateAligned(
+                size: Int(clamping: size.underlying),
+                alignment: alignment.magnitude(as: Int.self),
+                protection: protection
+            )
+        }
+
+        package static func _allocateAligned(
             size: Int,
             alignment: Int,
             protection: Memory.Map.Protection
@@ -53,7 +73,7 @@
             GetSystemInfo(&info)
 
             if alignment <= Int(info.dwAllocationGranularity) {
-                return try allocate(size: size, protection: protection)
+                return try _allocate(size: size, protection: protection)
             }
 
             let (span, overflow) = size.addingReportingOverflow(alignment)

@@ -114,8 +114,8 @@
             _ port: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             entries: UnsafeMutableBufferPointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Entry>,
             timeout: UInt32
-        ) throws(Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error) -> Int {
-            try unsafe batch(port._rawValue, entries: entries, timeout: timeout)
+        ) throws(Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error) -> Cardinal {
+            Cardinal(UInt(try unsafe batch(port._rawValue, entries: entries, timeout: timeout)))
         }
     }
 

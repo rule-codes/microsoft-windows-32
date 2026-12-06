@@ -303,7 +303,7 @@
             let buf = unsafe UnsafeMutableBufferPointer(start: raw, count: capacity)
             let length = try unsafe path.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
-                try unsafe readTarget(unsafePath: ptr, into: buf)
+                try unsafe _readTarget(unsafePath: ptr, into: buf)
             }
 
             var start = raw
