@@ -91,22 +91,22 @@
         public static func read(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer
-        ) throws(Error) -> Int {
+        ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return try read(descriptor._rawValue, into: buffer)
+            return Cardinal(UInt(try read(descriptor._rawValue, into: buffer)))
         }
 
         public static func pread(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer,
             at offset: Microsoft.Windows.`32`.Kernel.File.Offset
-        ) throws(Error) -> Int {
+        ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return try pread(descriptor._rawValue, into: buffer, at: offset)
+            return Cardinal(UInt(try pread(descriptor._rawValue, into: buffer, at: offset)))
         }
     }
 
@@ -115,8 +115,8 @@
         public static func read(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into output: inout Span<Byte>.Output
-        ) throws(Error) -> Int {
-            try unsafe output.withUnsafeMutableBufferPointer {
+        ) throws(Error) -> Cardinal {
+            let count = try unsafe output.withUnsafeMutableBufferPointer {
                 buffer,
                 initializedCount throws(Error) -> Int in
                 guard initializedCount < buffer.count else { return 0 }
@@ -126,19 +126,20 @@
                 let free = unsafe UnsafeMutableRawBufferPointer(
                     rebasing: bytes[offset..<bytes.count]
                 )
-                let read = try unsafe read(descriptor, into: free)
+                let read = Int(clamping: try unsafe read(descriptor, into: free))
                 initializedCount += read
                 return read
             }
+            return Cardinal(UInt(count))
         }
 
         @inlinable
         public static func read(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into span: inout Span<UInt8>.Mutable
-        ) throws(Error) -> Int {
+        ) throws(Error) -> Cardinal {
             try span.withUnsafeMutableBytes {
-                (buffer: UnsafeMutableRawBufferPointer) throws(Error) -> Int in
+                (buffer: UnsafeMutableRawBufferPointer) throws(Error) -> Cardinal in
                 try read(descriptor, into: buffer)
             }
         }
@@ -148,9 +149,9 @@
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into span: inout Span<UInt8>.Mutable,
             at offset: Microsoft.Windows.`32`.Kernel.File.Offset
-        ) throws(Error) -> Int {
+        ) throws(Error) -> Cardinal {
             try span.withUnsafeMutableBytes {
-                (buffer: UnsafeMutableRawBufferPointer) throws(Error) -> Int in
+                (buffer: UnsafeMutableRawBufferPointer) throws(Error) -> Cardinal in
                 try pread(descriptor, into: buffer, at: offset)
             }
         }

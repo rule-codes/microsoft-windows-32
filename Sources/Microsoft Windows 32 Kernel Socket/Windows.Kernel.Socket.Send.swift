@@ -110,8 +110,8 @@
             from span: Swift.Span<UInt8>,
             to address: Microsoft.Windows.`32`.Kernel.Socket.Address.Storage,
             flags: SendOptions = .none
-        ) throws(Error) -> Int {
-            try unsafe span.withUnsafeBytes { buffer throws(Error) in
+        ) throws(Error) -> Cardinal {
+            let sent = try unsafe span.withUnsafeBytes { buffer throws(Error) in
                 var zero: UInt8 = 0
                 return try unsafe Swift.withUnsafePointer(to: &zero) { fallback throws(Error) in
                     try address.withUnsafeAddress { pointer, length throws(Error) in
@@ -126,6 +126,7 @@
                     }
                 }
             }
+            return Cardinal(UInt(sent))
         }
     }
 

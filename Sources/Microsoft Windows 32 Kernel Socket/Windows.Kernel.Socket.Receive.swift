@@ -112,7 +112,7 @@
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             into span: inout Span<UInt8>.Mutable,
             flags: ReceiveOptions = .none
-        ) throws(Error) -> (count: Int, address: Microsoft.Windows.`32`.Kernel.Socket.Address.Storage) {
+        ) throws(Error) -> (count: Cardinal, address: Microsoft.Windows.`32`.Kernel.Socket.Address.Storage) {
             try unsafe span.withUnsafeMutableBytes { buffer throws(Error) in
                 var address = Microsoft.Windows.`32`.Kernel.Socket.Address.Storage()
                 var zero: UInt8 = 0
@@ -129,7 +129,7 @@
                         )
                     }
                 }
-                return (count: count, address: address)
+                return (count: Cardinal(UInt(count)), address: address)
             }
         }
     }

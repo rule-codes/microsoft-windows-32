@@ -81,22 +81,22 @@
         public static func write(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer
-        ) throws(Error) -> Int {
+        ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return try write(descriptor._rawValue, from: buffer)
+            return Cardinal(UInt(try write(descriptor._rawValue, from: buffer)))
         }
 
         public static func pwrite(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer,
             at offset: Microsoft.Windows.`32`.Kernel.File.Offset
-        ) throws(Error) -> Int {
+        ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return try pwrite(descriptor._rawValue, from: buffer, at: offset)
+            return Cardinal(UInt(try pwrite(descriptor._rawValue, from: buffer, at: offset)))
         }
     }
 
@@ -105,9 +105,9 @@
         public static func write(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from span: borrowing Swift.Span<Byte>
-        ) throws(Error) -> Int {
+        ) throws(Error) -> Cardinal {
             try unsafe span.withUnsafeBytes {
-                (buffer: UnsafeRawBufferPointer) throws(Error) -> Int in
+                (buffer: UnsafeRawBufferPointer) throws(Error) -> Cardinal in
                 try unsafe write(descriptor, from: buffer)
             }
         }
@@ -116,8 +116,8 @@
         public static func write(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from span: Swift.Span<UInt8>
-        ) throws(Error) -> Int {
-            try span.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) throws(Error) -> Int in
+        ) throws(Error) -> Cardinal {
+            try span.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) throws(Error) -> Cardinal in
                 try write(descriptor, from: buffer)
             }
         }
@@ -127,8 +127,8 @@
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from span: Swift.Span<UInt8>,
             at offset: Microsoft.Windows.`32`.Kernel.File.Offset
-        ) throws(Error) -> Int {
-            try span.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) throws(Error) -> Int in
+        ) throws(Error) -> Cardinal {
+            try span.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) throws(Error) -> Cardinal in
                 try pwrite(descriptor, from: buffer, at: offset)
             }
         }

@@ -7,7 +7,7 @@
         public static func write(
             _ stream: Terminal.Stream,
             from buffer: UnsafeRawBufferPointer
-        ) throws(Error) -> Int {
+        ) throws(Error) -> Cardinal {
             guard buffer.baseAddress != nil else {
                 return 0
             }
@@ -22,7 +22,7 @@
             else {
                 throw .handle(.invalid)
             }
-            return try Self.write(UInt(bitPattern: stdHandle), from: buffer)
+            return Cardinal(UInt(try Self.write(UInt(bitPattern: stdHandle), from: buffer)))
         }
     }
 

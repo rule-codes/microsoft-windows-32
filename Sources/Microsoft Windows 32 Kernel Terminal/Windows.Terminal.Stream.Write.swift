@@ -6,15 +6,16 @@
         @discardableResult
         public func callAsFunction(
             _ bytes: some Swift.Sequence<UInt8>
-        ) throws(Microsoft.Windows.`32`.Kernel.IO.Write.Error) -> Int {
+        ) throws(Microsoft.Windows.`32`.Kernel.IO.Write.Error) -> Cardinal {
             let array = ContiguousArray<UInt8>(bytes)
-            return try unsafe array.withUnsafeBufferPointer {
+            let written = try unsafe array.withUnsafeBufferPointer {
                 (
                     buffer: UnsafeBufferPointer<UInt8>
                 ) throws(Microsoft.Windows.`32`.Kernel.IO.Write.Error) -> Int in
                 let raw = UnsafeRawBufferPointer(buffer)
                 return try unsafe write(raw)
             }
+            return Cardinal(UInt(written))
         }
 
         private func write(
@@ -24,7 +25,7 @@
             while written < raw.count {
                 let remaining = unsafe UnsafeRawBufferPointer(rebasing: raw[written..<raw.count])
                 let n = try unsafe Microsoft.Windows.`32`.Kernel.IO.Write.write(stream, from: remaining)
-                written += n
+                written += Int(clamping: n)
             }
             return written
         }
