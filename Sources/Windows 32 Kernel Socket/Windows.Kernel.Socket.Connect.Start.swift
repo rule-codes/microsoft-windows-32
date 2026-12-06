@@ -1,4 +1,4 @@
-#if os(Windows)
+#if StandardLibraryExtensions && os(Windows)
     extension Windows.`32`.Kernel.Socket.Connect {
 
         public enum Start: Sendable, Equatable {

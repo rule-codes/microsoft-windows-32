@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Environment && os(Windows)
     public import WinSDK
     public import String
 

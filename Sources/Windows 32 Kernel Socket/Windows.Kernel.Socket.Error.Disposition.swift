@@ -1,4 +1,4 @@
-#if os(Windows)
+#if StandardLibraryExtensions && os(Windows)
     internal import WinSDK
 
     extension Windows.`32`.Kernel.Socket.Error {

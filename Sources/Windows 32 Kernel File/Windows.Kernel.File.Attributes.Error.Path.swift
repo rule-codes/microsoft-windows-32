@@ -1,4 +1,4 @@
-#if os(Windows)
+#if File && os(Windows)
     extension Windows.`32`.Kernel.File.Attributes.Error {
 
         public enum Path: Swift.Error, Sendable, Equatable {

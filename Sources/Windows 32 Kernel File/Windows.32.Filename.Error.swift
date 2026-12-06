@@ -1,4 +1,4 @@
-#if os(Windows)
+#if File && os(Windows)
     extension Windows.`32`.Filename {
 
         public enum Error: Swift::Error, Sendable, Equatable {

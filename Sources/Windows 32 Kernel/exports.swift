@@ -1,15 +1,7 @@
-@_exported public import Windows_32_Kernel_Clock
-@_exported public import Windows_32_Kernel_Console
-@_exported public import Windows_32_Kernel_Core
-@_exported public import Windows_32_Kernel_Directory
-@_exported public import Windows_32_Kernel_Environment
-@_exported public import Windows_32_Kernel_File
-@_exported public import Windows_32_Kernel_IO
-@_exported public import Windows_32_Kernel_Lock
-@_exported public import Windows_32_Kernel_Memory_Map
-@_exported public import Windows_32_Kernel_Process
-@_exported public import Windows_32_Kernel_Socket
-@_exported public import Windows_32_Kernel_System
-@_exported public import Windows_32_Kernel_Terminal
-@_exported public import Windows_32_Kernel_Thread
-@_exported public import Windows_32_Kernel_Time
+#if Kernel
+    @_exported public import Error
+    @_exported public import Memory
+    @_exported public import Microsoft_Windows_32
+    @_exported public import Path
+    @_exported public import Time
+#endif

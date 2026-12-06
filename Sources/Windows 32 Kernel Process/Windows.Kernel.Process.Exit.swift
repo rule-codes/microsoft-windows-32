@@ -1,4 +1,4 @@
-#if os(Windows)
+#if File && os(Windows)
     internal import CRT
     public import WinSDK
 

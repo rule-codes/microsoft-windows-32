@@ -1,4 +1,4 @@
-#if os(Windows)
+#if File && os(Windows)
     public import WinSDK
 
     extension Windows.`32`.Kernel.File.Delete {

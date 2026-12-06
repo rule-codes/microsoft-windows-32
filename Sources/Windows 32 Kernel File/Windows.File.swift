@@ -1,6 +1,8 @@
-public import Microsoft_Windows_32
+#if File
+    public import Microsoft_Windows_32
 
-extension Microsoft_Windows_32::Windows {
+    extension Microsoft_Windows_32::Windows {
 
-    public enum File: Sendable {}
-}
+        public enum File: Sendable {}
+    }
+#endif

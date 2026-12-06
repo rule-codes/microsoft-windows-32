@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Clock && os(Windows)
     public import WinSDK
     internal import Windows_32_Kernel_Clock
 

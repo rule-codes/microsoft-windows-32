@@ -1,1 +1,3 @@
-@_exported public import Windows_32_Kernel_Core
+#if IO
+    @_exported public import Windows_32_Kernel
+#endif

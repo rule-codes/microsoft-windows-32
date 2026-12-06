@@ -1,67 +1,69 @@
-import CPU
+#if System
+    import CPU
 
-#if os(Windows)
-    internal import WinSDK
+    #if os(Windows)
+        internal import WinSDK
 
-    extension CPU.NUMA {
+        extension CPU.NUMA {
 
-        /// The NUMA nodes up to `GetNumaHighestNodeNumber`, each with its processor mask.
-        public static var state: State {
-            var highest: ULONG = 0
-            guard GetNumaHighestNodeNumber(&highest) else {
-                return .unavailable
-            }
-
-            var nodes: [Node] = []
-
-            for number in (0...UInt(highest)) {
-                guard let processors = processors(of: USHORT(number)) else {
-                    continue
+            /// The NUMA nodes up to `GetNumaHighestNodeNumber`, each with its processor mask.
+            public static var state: State {
+                var highest: ULONG = 0
+                guard GetNumaHighestNodeNumber(&highest) else {
+                    return .unavailable
                 }
-                nodes.append(Node(id: Node.ID(_unchecked: Ordinal(number)), processors: processors))
+
+                var nodes: [Node] = []
+
+                for number in (0...UInt(highest)) {
+                    guard let processors = processors(of: USHORT(number)) else {
+                        continue
+                    }
+                    nodes.append(Node(id: Node.ID(_unchecked: Ordinal(number)), processors: processors))
+                }
+
+                switch nodes.count {
+                case 0:
+                    return .unavailable
+
+                case 1:
+                    return .uniform
+
+                default:
+                    return .nonUniform(nodes: nodes)
+                }
             }
 
-            switch nodes.count {
-            case 0:
-                return .unavailable
+            private static func processors(of node: USHORT) -> Set<CPU.Logical.ID>? {
+                var affinity = GROUP_AFFINITY()
 
-            case 1:
-                return .uniform
+                guard GetNumaNodeProcessorMaskEx(node, &affinity) else {
+                    var mask: ULONGLONG = 0
+                    guard GetNumaNodeProcessorMask(UCHAR(node), &mask) else {
+                        return nil
+                    }
+                    return processors(in: KAFFINITY(mask), group: 0)
+                }
 
-            default:
-                return .nonUniform(nodes: nodes)
+                return processors(in: affinity.Mask, group: UInt(affinity.Group))
+            }
+
+            private static func processors(in mask: KAFFINITY, group: UInt) -> Set<CPU.Logical.ID> {
+                var processors = Set<CPU.Logical.ID>()
+                var remaining = mask
+
+                var bit: UInt = 0
+                while remaining != 0 {
+                    if remaining & 1 != 0 {
+                        processors.insert(CPU.Logical.ID(_unchecked: Ordinal(group * 64 + bit)))
+                    }
+                    remaining >>= 1
+                    bit += 1
+                }
+
+                return processors
             }
         }
 
-        private static func processors(of node: USHORT) -> Set<CPU.Logical.ID>? {
-            var affinity = GROUP_AFFINITY()
-
-            guard GetNumaNodeProcessorMaskEx(node, &affinity) else {
-                var mask: ULONGLONG = 0
-                guard GetNumaNodeProcessorMask(UCHAR(node), &mask) else {
-                    return nil
-                }
-                return processors(in: KAFFINITY(mask), group: 0)
-            }
-
-            return processors(in: affinity.Mask, group: UInt(affinity.Group))
-        }
-
-        private static func processors(in mask: KAFFINITY, group: UInt) -> Set<CPU.Logical.ID> {
-            var processors = Set<CPU.Logical.ID>()
-            var remaining = mask
-
-            var bit: UInt = 0
-            while remaining != 0 {
-                if remaining & 1 != 0 {
-                    processors.insert(CPU.Logical.ID(_unchecked: Ordinal(group * 64 + bit)))
-                }
-                remaining >>= 1
-                bit += 1
-            }
-
-            return processors
-        }
-    }
-
+    #endif
 #endif

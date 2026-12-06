@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Environment && os(Windows)
     extension Windows.`32`.Kernel.Environment.Entries {
 
         public struct Entry: Sendable {

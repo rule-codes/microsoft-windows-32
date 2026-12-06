@@ -1,50 +1,52 @@
-import CPU
+#if System
+    import CPU
 
-#if os(Windows)
-    internal import WinSDK
+    #if os(Windows)
+        internal import WinSDK
 
-    extension CPU.Core {
+        extension CPU.Core {
 
-        /// The physical cores, one `RelationProcessorCore` record each from
-        /// `GetLogicalProcessorInformationEx`. A failed call reports one core.
-        public static var count: Count {
-            var length: DWORD = 0
-            _ = unsafe GetLogicalProcessorInformationEx(RelationProcessorCore, nil, &length)
-            guard length > 0 else {
-                return Count(_unchecked: Cardinal(1 as UInt))
-            }
-
-            var buffer = [UInt8](repeating: 0, count: Int(length))
-            let cores: UInt = unsafe buffer.withUnsafeMutableBytes { bytes in
-                guard let base = unsafe bytes.baseAddress else { return 0 }
-                let information = unsafe base.assumingMemoryBound(
-                    to: SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX.self
-                )
-                guard unsafe GetLogicalProcessorInformationEx(RelationProcessorCore, information, &length) else {
-                    return 0
+            /// The physical cores, one `RelationProcessorCore` record each from
+            /// `GetLogicalProcessorInformationEx`. A failed call reports one core.
+            public static var count: Count {
+                var length: DWORD = 0
+                _ = unsafe GetLogicalProcessorInformationEx(RelationProcessorCore, nil, &length)
+                guard length > 0 else {
+                    return Count(_unchecked: Cardinal(1 as UInt))
                 }
 
-                var cores: UInt = 0
-                var offset = 0
-                while offset < Int(length) {
-                    let record = unsafe (base + offset).assumingMemoryBound(
+                var buffer = [UInt8](repeating: 0, count: Int(length))
+                let cores: UInt = unsafe buffer.withUnsafeMutableBytes { bytes in
+                    guard let base = unsafe bytes.baseAddress else { return 0 }
+                    let information = unsafe base.assumingMemoryBound(
                         to: SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX.self
                     )
-                    let size = Int(unsafe record.pointee.Size)
-                    guard size > 0 else { break }
-                    if unsafe record.pointee.Relationship == RelationProcessorCore {
-                        cores += 1
+                    guard unsafe GetLogicalProcessorInformationEx(RelationProcessorCore, information, &length) else {
+                        return 0
                     }
-                    offset += size
+
+                    var cores: UInt = 0
+                    var offset = 0
+                    while offset < Int(length) {
+                        let record = unsafe (base + offset).assumingMemoryBound(
+                            to: SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX.self
+                        )
+                        let size = Int(unsafe record.pointee.Size)
+                        guard size > 0 else { break }
+                        if unsafe record.pointee.Relationship == RelationProcessorCore {
+                            cores += 1
+                        }
+                        offset += size
+                    }
+                    return cores
                 }
-                return cores
-            }
 
-            guard cores > 0 else {
-                return Count(_unchecked: Cardinal(1 as UInt))
+                guard cores > 0 else {
+                    return Count(_unchecked: Cardinal(1 as UInt))
+                }
+                return Count(_unchecked: Cardinal(cores))
             }
-            return Count(_unchecked: Cardinal(cores))
         }
-    }
 
+    #endif
 #endif

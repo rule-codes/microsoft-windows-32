@@ -1,4 +1,4 @@
-#if os(Windows)
+#if System && os(Windows)
     internal import WinSDK
 
     extension Windows.`32`.Kernel {

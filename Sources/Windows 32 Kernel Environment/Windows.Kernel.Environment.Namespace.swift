@@ -1,4 +1,6 @@
-extension Windows.`32`.Kernel {
+#if Environment
+    extension Windows.`32`.Kernel {
 
-    public enum Environment {}
-}
+        public enum Environment {}
+    }
+#endif

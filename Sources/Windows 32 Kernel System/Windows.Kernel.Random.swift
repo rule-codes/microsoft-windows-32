@@ -1,4 +1,4 @@
-#if os(Windows)
+#if System && os(Windows)
     public import Standard_Library_Extensions_Span
     public import WinSDK
     public import Random

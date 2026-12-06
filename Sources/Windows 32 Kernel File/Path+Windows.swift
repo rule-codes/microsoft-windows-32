@@ -1,4 +1,4 @@
-#if os(Windows)
+#if File && os(Windows)
 
     extension Path.`Protocol` where Self: ~Copyable {
 

@@ -1,4 +1,4 @@
-#if os(Windows)
+#if IO && os(Windows)
     internal import WinSDK
 
     extension Windows.`32`.Kernel.IO.Completion.Port.Cancel.Pending {

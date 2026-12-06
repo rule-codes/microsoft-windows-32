@@ -1,4 +1,4 @@
-#if os(Windows)
+#if MemoryMap && os(Windows)
     public import Error
     public import Memory
     public import WinSDK

@@ -1,10 +1,12 @@
-import Error
+#if Environment
+    import Error
 
-extension Windows.`32`.Kernel.Environment.Error {
-    public enum Invalid: Swift.Error, Sendable, Equatable, Hashable {
+    extension Windows.`32`.Kernel.Environment.Error {
+        public enum Invalid: Swift.Error, Sendable, Equatable, Hashable {
 
-        case emptyName
+            case emptyName
 
-        case nameContainsEquals
+            case nameContainsEquals
+        }
     }
-}
+#endif

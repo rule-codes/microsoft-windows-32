@@ -1,4 +1,4 @@
-#if os(Windows)
+#if File && os(Windows)
     public import Pair
     internal import WinSDK
 

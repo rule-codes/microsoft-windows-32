@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Kernel && os(Windows)
     public import WinSDK
 
     extension Windows.`32`.Kernel.Directory.Working {

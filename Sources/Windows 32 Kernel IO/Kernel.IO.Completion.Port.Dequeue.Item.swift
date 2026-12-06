@@ -1,4 +1,4 @@
-#if os(Windows)
+#if IO && os(Windows)
     extension Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
 
         @safe

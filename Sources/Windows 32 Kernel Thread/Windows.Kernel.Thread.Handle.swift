@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Kernel && os(Windows)
 
     extension Windows.`32`.Kernel.Thread {
 

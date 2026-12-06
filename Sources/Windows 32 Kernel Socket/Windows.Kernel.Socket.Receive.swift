@@ -1,4 +1,4 @@
-#if os(Windows)
+#if StandardLibraryExtensions && os(Windows)
     public import Error
     public import Standard_Library_Extensions_Span
     public import WinSDK

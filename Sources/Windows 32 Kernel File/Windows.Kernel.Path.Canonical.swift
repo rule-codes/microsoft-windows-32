@@ -1,4 +1,4 @@
-#if os(Windows)
+#if File && os(Windows)
     internal import WinSDK
     public import String
 

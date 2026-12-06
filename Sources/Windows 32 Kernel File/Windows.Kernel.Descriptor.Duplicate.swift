@@ -1,5 +1,5 @@
-#if os(Windows)
-    @_spi(Syscall) import Windows_32_Kernel_Core
+#if File && os(Windows)
+    @_spi(Syscall) import Windows_32_Kernel
     public import WinSDK
 
     extension Windows.`32`.Kernel.Descriptor.Duplicate {

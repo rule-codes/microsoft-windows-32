@@ -1,4 +1,4 @@
-#if os(Windows)
+#if LoaderVocabulary && os(Windows)
     import WinSDK
     import Testing
 

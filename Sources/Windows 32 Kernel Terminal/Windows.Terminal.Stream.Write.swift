@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Terminal && os(Windows)
     public import Terminal
 
     extension Terminal.Stream.Write {
