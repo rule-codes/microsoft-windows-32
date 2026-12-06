@@ -15,10 +15,10 @@
 
             @unsafe
             public static func spawn(
-                executable: UnsafePointer<WCHAR>?,
-                commandLine: UnsafeMutablePointer<WCHAR>,
+                executable: UnsafePointer<UInt16>?,
+                commandLine: UnsafeMutablePointer<UInt16>,
                 environment: UnsafeMutableRawPointer?,
-                workingDirectory: UnsafePointer<WCHAR>?,
+                workingDirectory: UnsafePointer<UInt16>?,
                 actions: borrowing Actions
             ) throws(Microsoft.Windows.`32`.Kernel.Process.Error) -> Result {
                 try unsafe _spawn(
@@ -34,10 +34,10 @@
 
             @unsafe
             public static func spawn(
-                executable: UnsafePointer<WCHAR>?,
-                commandLine: UnsafeMutablePointer<WCHAR>,
+                executable: UnsafePointer<UInt16>?,
+                commandLine: UnsafeMutablePointer<UInt16>,
                 environment: UnsafeMutableRawPointer?,
-                workingDirectory: UnsafePointer<WCHAR>?,
+                workingDirectory: UnsafePointer<UInt16>?,
                 actions: borrowing Actions,
                 job: borrowing Microsoft.Windows.`32`.Kernel.Process.Job
             ) throws(Microsoft.Windows.`32`.Kernel.Process.Error) -> Result {

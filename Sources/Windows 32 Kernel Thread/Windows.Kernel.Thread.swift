@@ -47,7 +47,7 @@
         @inlinable
         public static func join(
             _ handle: Microsoft.Windows.`32`.Kernel.Thread.Handle,
-            timeout: DWORD = INFINITE
+            timeout: UInt32 = INFINITE
         ) -> Bool {
             let result = WaitForSingleObject(handle._handle, timeout)
             return result == WAIT_OBJECT_0

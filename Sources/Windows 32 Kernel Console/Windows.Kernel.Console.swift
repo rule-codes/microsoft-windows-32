@@ -65,9 +65,9 @@
     extension Microsoft.Windows.`32`.Kernel.Console {
 
         @inlinable
-        public static func read(
+        package static func read(
             _ handle: HANDLE,
-            into buffer: UnsafeMutableBufferPointer<WCHAR>
+            into buffer: UnsafeMutableBufferPointer<UInt16>
         ) -> Int? {
             var charsRead: DWORD = 0
             guard ReadConsoleW(handle, buffer.baseAddress, DWORD(buffer.count), &charsRead, nil)
@@ -78,9 +78,9 @@
         }
 
         @inlinable
-        public static func write(
+        package static func write(
             _ handle: HANDLE,
-            from buffer: UnsafeBufferPointer<WCHAR>
+            from buffer: UnsafeBufferPointer<UInt16>
         ) -> Int? {
             var charsWritten: DWORD = 0
             guard WriteConsoleW(handle, buffer.baseAddress, DWORD(buffer.count), &charsWritten, nil)

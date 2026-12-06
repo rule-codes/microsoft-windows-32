@@ -65,8 +65,8 @@
 
         @inlinable
         public static func getAttributes(
-            path: UnsafePointer<WCHAR>
-        ) -> DWORD {
+            path: UnsafePointer<UInt16>
+        ) -> UInt32 {
             GetFileAttributesW(path)
         }
 

@@ -50,14 +50,14 @@
         @inlinable
         @discardableResult
         public static func setAttributes(
-            path: UnsafePointer<WCHAR>,
+            path: UnsafePointer<UInt16>,
             attributes: Attributes
         ) -> Bool {
             WinSDK.SetFileAttributesW(path, attributes.rawValue)
         }
 
         public static func setAttributes(
-            path: UnsafePointer<WCHAR>,
+            path: UnsafePointer<UInt16>,
             to attributes: Attributes
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) {
             guard WinSDK.SetFileAttributesW(path, attributes.rawValue) else {
@@ -68,7 +68,7 @@
         }
 
         public static func setReadOnly(
-            path: UnsafePointer<WCHAR>,
+            path: UnsafePointer<UInt16>,
             _ readOnly: Bool
         ) -> Bool {
             let current = GetFileAttributesW(path)
@@ -87,7 +87,7 @@
         }
 
         public static func setHidden(
-            path: UnsafePointer<WCHAR>,
+            path: UnsafePointer<UInt16>,
             _ hidden: Bool
         ) -> Bool {
             let current = GetFileAttributesW(path)
@@ -109,7 +109,7 @@
     extension Microsoft.Windows.`32`.Kernel.File {
 
         public static func getAttributes(
-            path: UnsafePointer<WCHAR>
+            path: UnsafePointer<UInt16>
         ) -> Attributes? {
             let result = GetFileAttributesW(path)
             guard result != INVALID_FILE_ATTRIBUTES else {

@@ -131,10 +131,10 @@
 
     extension Memory.Shared {
 
-        public static func map(
+        package static func map(
             _ handle: HANDLE,
 
-            access: DWORD = 0xF001F,
+            access: UInt32 = 0xF001F,
             offset: UInt64 = 0,
             size: Int = 0
         ) throws(Memory.Shared.Error) -> UnsafeMutableRawPointer {

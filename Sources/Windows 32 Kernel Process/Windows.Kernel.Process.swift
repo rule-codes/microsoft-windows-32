@@ -59,12 +59,12 @@
     extension Microsoft.Windows.`32`.Kernel.Process {
 
         public static func create(
-            applicationName: UnsafePointer<WCHAR>? = nil,
-            commandLine: UnsafeMutablePointer<WCHAR>,
+            applicationName: UnsafePointer<UInt16>? = nil,
+            commandLine: UnsafeMutablePointer<UInt16>,
             inheritHandles: Bool = false,
-            creationFlags: DWORD = 0,
+            creationFlags: UInt32 = 0,
             environment: UnsafeMutableRawPointer? = nil,
-            currentDirectory: UnsafePointer<WCHAR>? = nil
+            currentDirectory: UnsafePointer<UInt16>? = nil
         ) throws(Error) -> Info {
             var startupInfo = STARTUPINFOW()
             startupInfo.cb = DWORD(MemoryLayout<STARTUPINFOW>.size)
@@ -97,10 +97,10 @@
         }
 
         public static func create(
-            commandLine: UnsafeMutablePointer<WCHAR>,
+            commandLine: UnsafeMutablePointer<UInt16>,
             startupInfo: inout STARTUPINFOW,
             inheritHandles: Bool = true,
-            creationFlags: DWORD = 0
+            creationFlags: UInt32 = 0
         ) throws(Error) -> Info {
             var processInfo = PROCESS_INFORMATION()
 

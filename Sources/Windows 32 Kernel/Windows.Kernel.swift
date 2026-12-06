@@ -6,11 +6,11 @@
 
         extension Microsoft.Windows.`32`.Kernel.Descriptor {
 
-            public static func owning(handle: HANDLE) -> Self {
+            package static func owning(handle: HANDLE) -> Self {
                 Self(_rawValue: UInt(bitPattern: handle))
             }
 
-            public var handle: HANDLE {
+            package var handle: HANDLE {
                 Self.handle(from: _rawValue)
             }
 

@@ -11,13 +11,13 @@
     extension Microsoft.Windows.`32`.Kernel.Pipe.Named {
 
         public static func create(
-            name: UnsafePointer<WCHAR>,
+            name: UnsafePointer<UInt16>,
             openMode: OpenMode = .accessDuplex,
             pipeMode: PipeMode = .defaultByte,
-            maxInstances: DWORD = DWORD(PIPE_UNLIMITED_INSTANCES),
-            outBufferSize: DWORD = 4096,
-            inBufferSize: DWORD = 4096,
-            defaultTimeout: DWORD = 0
+            maxInstances: UInt32 = UInt32(PIPE_UNLIMITED_INSTANCES),
+            outBufferSize: UInt32 = 4096,
+            inBufferSize: UInt32 = 4096,
+            defaultTimeout: UInt32 = 0
         ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
             let handle = WinSDK.CreateNamedPipeW(
                 name,
@@ -76,7 +76,7 @@
     extension Microsoft.Windows.`32`.Kernel.Pipe.Named {
 
         public static func open(
-            name: UnsafePointer<WCHAR>,
+            name: UnsafePointer<UInt16>,
             access: Microsoft.Windows.`32`.Kernel.File.Open.Mode = .readWrite
         ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
             let handle = CreateFileW(
@@ -97,8 +97,8 @@
         }
 
         public static func wait(
-            name: UnsafePointer<WCHAR>,
-            timeout: DWORD = DWORD(NMPWAIT_WAIT_FOREVER)
+            name: UnsafePointer<UInt16>,
+            timeout: UInt32 = UInt32(NMPWAIT_WAIT_FOREVER)
         ) -> Bool {
             WaitNamedPipeW(name, timeout)
         }
@@ -157,7 +157,7 @@
         public static func peek(
             _ pipe: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer? = nil
-        ) -> (read: DWORD, available: DWORD, leftInMessage: DWORD)? {
+        ) -> (read: UInt32, available: UInt32, leftInMessage: UInt32)? {
             peek(pipe._rawValue, into: buffer)
         }
     }

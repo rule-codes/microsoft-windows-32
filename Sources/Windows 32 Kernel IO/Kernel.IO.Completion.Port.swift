@@ -162,7 +162,7 @@
         @inlinable
         public static func post(
             _ port: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
-            bytes: DWORD = 0,
+            bytes: UInt32 = 0,
             key: Key = .zero,
             overlapped: LPOVERLAPPED? = nil
         ) throws(Error) {

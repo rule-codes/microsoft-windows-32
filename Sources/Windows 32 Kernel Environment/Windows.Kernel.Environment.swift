@@ -4,7 +4,7 @@
     extension Microsoft.Windows.`32`.Kernel.Environment {
 
         public static func get(
-            name: UnsafePointer<WCHAR>,
+            name: UnsafePointer<UInt16>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
         ) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) -> Int {
             let wbuffer = UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
@@ -26,7 +26,7 @@
         }
 
         public static func get(
-            name: UnsafePointer<WCHAR>
+            name: UnsafePointer<UInt16>
         ) -> [UInt16]? {
 
             let requiredSize = GetEnvironmentVariableW(name, nil, 0)
@@ -50,8 +50,8 @@
         }
 
         public static func set(
-            name: UnsafePointer<WCHAR>,
-            value: UnsafePointer<WCHAR>
+            name: UnsafePointer<UInt16>,
+            value: UnsafePointer<UInt16>
         ) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) {
             guard SetEnvironmentVariableW(name, value) else {
                 throw .current()
@@ -59,7 +59,7 @@
         }
 
         public static func unset(
-            name: UnsafePointer<WCHAR>
+            name: UnsafePointer<UInt16>
         ) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) {
             guard SetEnvironmentVariableW(name, nil) else {
                 let error = GetLastError()
