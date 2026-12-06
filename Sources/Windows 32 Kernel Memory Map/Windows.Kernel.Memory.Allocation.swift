@@ -61,7 +61,6 @@
                 throw .invalid(.length)
             }
 
-            let mask = UInt(alignment) - 1
             for _ in 0..<16 {
                 let reservation = unsafe VirtualAlloc(
                     nil,
@@ -73,11 +72,11 @@
                     throw .map(Error::Error.captureLastError())
                 }
 
-                let aligned = (unsafe UInt(bitPattern: reservation) + mask) & ~mask
+                let aligned = unsafe reservation.alignedUp(toMultipleOf: alignment)
                 _ = unsafe VirtualFree(reservation, 0, DWORD(MEM_RELEASE))
 
                 let result = unsafe VirtualAlloc(
-                    UnsafeMutableRawPointer(bitPattern: aligned),
+                    aligned,
                     SIZE_T(size),
                     DWORD(MEM_COMMIT | MEM_RESERVE),
                     protection.windowsVirtualProtect

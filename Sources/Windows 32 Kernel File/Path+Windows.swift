@@ -33,6 +33,8 @@
             do throws(Path.Error) {
                 try self.init(value)
             } catch {
+                // swift-linter:disable:next fatal error outside tests
+                // REASON: a path literal is source text, and an invalid one is a programming error that ExpressibleByStringLiteral gives no way to throw.
                 fatalError("Invalid path literal: \(value) (\(error))")
             }
         }

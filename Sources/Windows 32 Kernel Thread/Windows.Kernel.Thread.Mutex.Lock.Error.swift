@@ -1,0 +1,11 @@
+#if os(Windows)
+
+    extension Windows.`32`.Kernel.Thread.Mutex.Lock {
+
+        public enum Error: Swift.Error, Sendable {
+
+            case contention
+        }
+    }
+
+#endif

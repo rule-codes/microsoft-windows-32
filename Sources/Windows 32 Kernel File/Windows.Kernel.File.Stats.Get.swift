@@ -153,9 +153,6 @@
             case pipe = 0x0003
         }
 
-        @available(*, deprecated, renamed: "Kind")
-        public typealias FileType = Kind
-
         @inlinable
         package static func getType(
             _ handle: UInt

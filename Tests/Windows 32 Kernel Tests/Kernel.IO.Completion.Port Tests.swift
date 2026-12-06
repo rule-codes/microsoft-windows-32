@@ -83,14 +83,14 @@
 
             #expect(result.bytes == expected)
             #expect(result.key == expectedKey)
-            #expect(result.overlapped == nil)
+            #expect(unsafe result.overlapped == nil)
         }
 
         @Test
         func `post multiple completions and dequeue in order`() throws {
             let port = try Kernel.IO.Completion.Port.create()
 
-            try (0..<DWORD(5)).forEach { i in
+            for i in 0..<DWORD(5) {
                 try Kernel.IO.Completion.Port.post(
                     port,
                     bytes: i * 10,
@@ -98,7 +98,7 @@
                 )
             }
 
-            try (0..<DWORD(5)).forEach { i in
+            for i in 0..<DWORD(5) {
                 let result = try Kernel.IO.Completion.Port.Dequeue.single(port, timeout: 1000)
                 #expect(result.bytes == i * 10)
                 #expect(result.key.rawValue == ULONG_PTR(i))

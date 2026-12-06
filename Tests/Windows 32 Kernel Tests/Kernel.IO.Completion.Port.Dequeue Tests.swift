@@ -57,7 +57,7 @@
             #expect(item.bytes == 42)
             #expect(item.key == .init(rawValue: 0xBEEF))
             #expect(item.overlapped != nil)
-            #expect(item.overlapped == ov)
+            #expect(unsafe item.overlapped == ov)
             #expect(item.status == .ok)
         }
 
@@ -70,7 +70,7 @@
                 status: .ok
             )
 
-            #expect(item.overlapped == nil)
+            #expect(unsafe item.overlapped == nil)
             #expect(item.status == .ok)
         }
 
@@ -134,7 +134,7 @@
             let item = try Kernel.IO.Completion.Port.Dequeue.single(port, timeout: 1_000)
             #expect(item.bytes == 7)
             #expect(item.key == .init(rawValue: 1))
-            #expect(item.overlapped == ov)
+            #expect(unsafe item.overlapped == ov)
             #expect(item.status == .ok)
         }
 
@@ -147,7 +147,7 @@
             let item = try Kernel.IO.Completion.Port.Dequeue.single(port, timeout: 1_000)
             #expect(item.bytes == 42)
             #expect(item.key == .init(rawValue: 123))
-            #expect(item.overlapped == nil)
+            #expect(unsafe item.overlapped == nil)
             #expect(item.status == .ok)
         }
     }

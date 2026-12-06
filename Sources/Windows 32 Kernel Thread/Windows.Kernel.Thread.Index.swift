@@ -25,6 +25,7 @@
 
     extension Windows.`32`.Kernel.Thread.Index {
 
+        @unsafe
         public var value: UnsafeMutableRawPointer? {
             get {
                 TlsGetValue(index)

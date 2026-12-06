@@ -4,7 +4,7 @@
     extension Windows.`32`.Kernel.Directory {
 
         @safe
-        public final class Stream: @unchecked Sendable {
+        public final class Stream {
             private var handle: HANDLE?
             private var findData: WIN32_FIND_DATAW
             private var firstEntry: Bool

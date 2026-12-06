@@ -3,6 +3,8 @@
 
     extension Windows.`32`.Kernel.Thread {
 
+        // swift-linter:disable:next unchecked sendable without reason
+        // REASON: the only stored state is an SRWLOCK, which Windows reads and writes atomically from any thread.
         public final class Mutex: @unchecked Sendable {
             private var srwlock: SRWLOCK
 
@@ -25,14 +27,6 @@
 
     extension Windows.`32`.Kernel.Thread.Mutex {
 
-        public struct Lock: Sendable {
-            let mutex: Windows.`32`.Kernel.Thread.Mutex
-        }
-
-        fileprivate func acquireBlocking() {
-            AcquireSRWLockExclusive(&srwlock)
-        }
-
         public func withLock<T, E: Swift.Error>(_ body: () throws(E) -> T) throws(E) -> T {
             lock()
             defer { unlock() }
@@ -40,28 +34,10 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Thread.Mutex.Lock {
-
-        public enum Error: Swift.Error, Sendable {
-
-            case contention
-        }
-
-        public func callAsFunction() {
-            mutex.acquireBlocking()
-        }
-
-        public func immediate() throws(Error) {
-            guard TryAcquireSRWLockExclusive(&mutex.srwlock) != 0 else {
-                throw .contention
-            }
-        }
-    }
-
     extension Windows.`32`.Kernel.Thread.Mutex {
 
         func withUnsafeMutablePointer<T>(_ body: (UnsafeMutablePointer<SRWLOCK>) -> T) -> T {
-            Swift.withUnsafeMutablePointer(to: &srwlock, body)
+            unsafe Swift.withUnsafeMutablePointer(to: &srwlock, body)
         }
     }
 

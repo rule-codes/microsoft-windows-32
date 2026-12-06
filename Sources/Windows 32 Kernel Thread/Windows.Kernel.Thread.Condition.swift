@@ -3,6 +3,8 @@
 
     extension Windows.`32`.Kernel.Thread {
 
+        // swift-linter:disable:next unchecked sendable without reason
+        // REASON: the only stored state is a CONDITION_VARIABLE, which Windows reads and writes atomically from any thread.
         public final class Condition: @unchecked Sendable {
             private var cond: CONDITION_VARIABLE
 

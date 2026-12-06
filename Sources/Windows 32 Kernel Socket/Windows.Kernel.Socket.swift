@@ -44,12 +44,6 @@
 
     extension Windows.`32`.Kernel.Socket {
 
-        @available(*, deprecated, renamed: "Kind")
-        public typealias SocketType = Kind
-    }
-
-    extension Windows.`32`.Kernel.Socket {
-
         public static func create(
             family: Family,
             type: Kind,

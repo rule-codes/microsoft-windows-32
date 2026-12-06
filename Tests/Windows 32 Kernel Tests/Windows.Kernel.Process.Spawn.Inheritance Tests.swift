@@ -70,8 +70,6 @@
             }
         }
 
-        struct NoResult: Swift.Error {}
-
         /// Whether one child spawned with an inherited pipe wrote `x` to it; a failure to spawn is `false`.
         static func capture() -> Bool {
             do {
@@ -98,14 +96,14 @@
         static func spawn(
             _ command: Swift.String,
             actions: consuming Windows.`32`.Kernel.Process.Spawn.Actions
-        ) throws -> UInt {
+        ) throws(Windows.`32`.Kernel.Process.Error) -> UInt {
             var commandLine: [WCHAR] = Array(command.utf16)
             commandLine.append(0)
             let executable: [WCHAR] = Array(#"C:\Windows\System32\cmd.exe"#.utf16) + [0]
 
             var spawned: Windows.`32`.Kernel.Process.Spawn.Result?
-            try unsafe executable.withUnsafeBufferPointer { exePtr in
-                try unsafe commandLine.withUnsafeMutableBufferPointer { cmdPtr in
+            try unsafe executable.withUnsafeBufferPointer { exePtr throws(Windows.`32`.Kernel.Process.Error) in
+                try unsafe commandLine.withUnsafeMutableBufferPointer { cmdPtr throws(Windows.`32`.Kernel.Process.Error) in
                     spawned = try unsafe Windows.`32`.Kernel.Process.Spawn.spawn(
                         executable: exePtr.baseAddress,
                         commandLine: cmdPtr.baseAddress!,
@@ -116,7 +114,7 @@
                 }
             }
             guard let result = consume spawned else {
-                throw NoResult()
+                fatalError("spawn returned without a result or an error")
             }
             let process = unsafe duplicate(result.processHandle._rawValue)
             _ = consume result

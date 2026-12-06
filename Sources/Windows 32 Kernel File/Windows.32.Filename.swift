@@ -141,6 +141,8 @@
             do throws(Error) {
                 try self.init(value)
             } catch {
+                // swift-linter:disable:next fatal error outside tests
+                // REASON: a filename literal is source text, and an invalid one is a programming error that ExpressibleByStringLiteral gives no way to throw.
                 fatalError("Invalid path component literal: \(value) (\(error))")
             }
         }

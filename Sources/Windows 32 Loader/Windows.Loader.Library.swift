@@ -75,12 +75,6 @@
         }
     }
 
-    extension Windows.Loader.Library {
-
-        @available(*, deprecated, renamed: "Options")
-        public typealias Flags = Options
-    }
-
     extension Windows.Loader.Library.Options {
 
         public static let dontResolveDllReferences = Self(

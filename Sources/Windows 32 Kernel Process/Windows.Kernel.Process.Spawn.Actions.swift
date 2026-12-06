@@ -51,13 +51,13 @@ extension Windows.`32`.Kernel.Process.Spawn {
                     throw .create(.win32(err))
                 }
 
-                unsafe (self._attributeListRaw = raw)
-                unsafe (self._inheritHandlesRaw = nil)
+                unsafe self._attributeListRaw = raw
+                unsafe self._inheritHandlesRaw = nil
                 self._inheritHandlesCount = 0
                 self._attributeListSize = size
-                unsafe (self._stdinHandle = nil)
-                unsafe (self._stdoutHandle = nil)
-                unsafe (self._stderrHandle = nil)
+                unsafe self._stdinHandle = nil
+                unsafe self._stdoutHandle = nil
+                unsafe self._stderrHandle = nil
             #else
 
                 throw .create(.win32(0))
@@ -103,15 +103,15 @@ extension Windows.`32`.Kernel.Process.Spawn {
     extension Windows.`32`.Kernel.Process.Spawn.Actions {
 
         public mutating func setStdin(_ descriptor: borrowing Windows.`32`.Kernel.Descriptor) {
-            unsafe (_stdinHandle = UnsafeMutableRawPointer(bitPattern: descriptor._raw))
+            unsafe _stdinHandle = UnsafeMutableRawPointer(bitPattern: descriptor._raw)
         }
 
         public mutating func setStdout(_ descriptor: borrowing Windows.`32`.Kernel.Descriptor) {
-            unsafe (_stdoutHandle = UnsafeMutableRawPointer(bitPattern: descriptor._raw))
+            unsafe _stdoutHandle = UnsafeMutableRawPointer(bitPattern: descriptor._raw)
         }
 
         public mutating func setStderr(_ descriptor: borrowing Windows.`32`.Kernel.Descriptor) {
-            unsafe (_stderrHandle = UnsafeMutableRawPointer(bitPattern: descriptor._raw))
+            unsafe _stderrHandle = UnsafeMutableRawPointer(bitPattern: descriptor._raw)
         }
     }
 
@@ -147,7 +147,7 @@ extension Windows.`32`.Kernel.Process.Spawn {
                 unsafe old.deallocate()
             }
             unsafe (newRaw + _inheritHandlesCount).initialize(to: handle)
-            unsafe (self._inheritHandlesRaw = newRaw)
+            unsafe self._inheritHandlesRaw = newRaw
             self._inheritHandlesCount = newCount
 
             guard let attrList = unsafe _attributeListRaw else {
@@ -167,7 +167,7 @@ extension Windows.`32`.Kernel.Process.Spawn {
 
                 let err = Error::Error.captureLastError()
                 unsafe attrList.deallocate()
-                unsafe (self._attributeListRaw = nil)
+                unsafe self._attributeListRaw = nil
                 throw .create(err)
             }
 
