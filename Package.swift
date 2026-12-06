@@ -16,94 +16,94 @@ let package = Package(
 
         .library(
             name: "Microsoft Windows 32 Kernel",
-            targets: ["Windows 32 Kernel"]
+            targets: ["Microsoft Windows 32 Kernel"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel Clock",
-            targets: ["Windows 32 Kernel Clock"]
+            targets: ["Microsoft Windows 32 Kernel Clock"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel Lock",
-            targets: ["Windows 32 Kernel Lock"]
+            targets: ["Microsoft Windows 32 Kernel Lock"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel Console",
-            targets: ["Windows 32 Kernel Console"]
+            targets: ["Microsoft Windows 32 Kernel Console"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel Directory",
-            targets: ["Windows 32 Kernel Directory"]
+            targets: ["Microsoft Windows 32 Kernel Directory"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel Environment",
-            targets: ["Windows 32 Kernel Environment"]
+            targets: ["Microsoft Windows 32 Kernel Environment"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel File",
-            targets: ["Windows 32 Kernel File"]
+            targets: ["Microsoft Windows 32 Kernel File"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel IO",
-            targets: ["Windows 32 Kernel IO"]
+            targets: ["Microsoft Windows 32 Kernel IO"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel Terminal",
-            targets: ["Windows 32 Kernel Terminal"]
+            targets: ["Microsoft Windows 32 Kernel Terminal"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel Memory Map",
-            targets: ["Windows 32 Kernel Memory Map"]
+            targets: ["Microsoft Windows 32 Kernel Memory Map"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel Process",
-            targets: ["Windows 32 Kernel Process"]
+            targets: ["Microsoft Windows 32 Kernel Process"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel Socket",
-            targets: ["Windows 32 Kernel Socket"]
+            targets: ["Microsoft Windows 32 Kernel Socket"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel System",
-            targets: ["Windows 32 Kernel System"]
+            targets: ["Microsoft Windows 32 Kernel System"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel Thread",
-            targets: ["Windows 32 Kernel Thread"]
+            targets: ["Microsoft Windows 32 Kernel Thread"]
         ),
         .library(
             name: "Microsoft Windows 32 Kernel Time",
-            targets: ["Windows 32 Kernel Time"]
+            targets: ["Microsoft Windows 32 Kernel Time"]
         ),
 
         .library(
             name: "Microsoft Windows 32 Identity",
-            targets: ["Windows 32 Identity"]
+            targets: ["Microsoft Windows 32 Identity"]
         ),
         .library(
             name: "Microsoft Windows 32 Interop",
-            targets: ["Windows 32 Interop"]
+            targets: ["Microsoft Windows 32 Interop"]
         ),
         .library(
             name: "Microsoft Windows 32 Loader",
-            targets: ["Windows 32 Loader"]
+            targets: ["Microsoft Windows 32 Loader"]
         ),
         .library(
             name: "Microsoft Windows 32 Memory",
-            targets: ["Windows 32 Memory"]
+            targets: ["Microsoft Windows 32 Memory"]
         ),
 
     ],
     traits: [
-        .trait(name: "Kernel", description: "Windows 32 Kernel: handles, errors, files, directories, consoles and threads"),
-        .trait(name: "Clock", description: "Windows 32 Kernel Clock, Lock and Time", enabledTraits: ["Kernel"]),
-        .trait(name: "File", description: "Windows 32 Kernel File and Process", enabledTraits: ["Kernel"]),
-        .trait(name: "Environment", description: "Windows 32 Kernel Environment", enabledTraits: ["Kernel"]),
-        .trait(name: "IO", description: "Windows 32 Kernel IO", enabledTraits: ["Kernel"]),
-        .trait(name: "Terminal", description: "Windows 32 Kernel Terminal", enabledTraits: ["Kernel", "IO"]),
-        .trait(name: "MemoryMap", description: "Windows 32 Kernel Memory Map", enabledTraits: ["Kernel"]),
-        .trait(name: "StandardLibraryExtensions", description: "Windows 32 Kernel Socket", enabledTraits: ["Kernel"]),
-        .trait(name: "System", description: "Windows 32 Kernel System", enabledTraits: ["Kernel"]),
-        .trait(name: "LoaderVocabulary", description: "Windows 32 Loader"),
+        .trait(name: "Kernel", description: "Microsoft Windows 32 Kernel: handles, errors, files, directories, consoles and threads"),
+        .trait(name: "Clock", description: "Microsoft Windows 32 Kernel Clock, Lock and Time", enabledTraits: ["Kernel"]),
+        .trait(name: "File", description: "Microsoft Windows 32 Kernel File and Process", enabledTraits: ["Kernel"]),
+        .trait(name: "Environment", description: "Microsoft Windows 32 Kernel Environment", enabledTraits: ["Kernel"]),
+        .trait(name: "IO", description: "Microsoft Windows 32 Kernel IO", enabledTraits: ["Kernel"]),
+        .trait(name: "Terminal", description: "Microsoft Windows 32 Kernel Terminal", enabledTraits: ["Kernel", "IO"]),
+        .trait(name: "MemoryMap", description: "Microsoft Windows 32 Kernel Memory Map", enabledTraits: ["Kernel"]),
+        .trait(name: "StandardLibraryExtensions", description: "Microsoft Windows 32 Kernel Socket", enabledTraits: ["Kernel"]),
+        .trait(name: "System", description: "Microsoft Windows 32 Kernel System", enabledTraits: ["Kernel"]),
+        .trait(name: "LoaderVocabulary", description: "Microsoft Windows 32 Loader"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/microsoft", branch: "main"),
@@ -193,7 +193,7 @@ let package = Package(
         ),
 
         .target(
-            name: "Windows 32 Kernel",
+            name: "Microsoft Windows 32 Kernel",
             dependencies: [
                 .target(name: "Microsoft Windows 32"),
                 .product(name: "Error", package: "error"),
@@ -212,48 +212,48 @@ let package = Package(
         ),
 
         .target(
-            name: "Windows 32 Kernel Clock",
+            name: "Microsoft Windows 32 Kernel Clock",
             dependencies: [
-                .target(name: "Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "Clock", package: "clock"),
             ]
         ),
 
         .target(
-            name: "Windows 32 Kernel Lock",
+            name: "Microsoft Windows 32 Kernel Lock",
             dependencies: [
-                .target(name: "Windows 32 Kernel"),
-                .target(name: "Windows 32 Kernel Clock"),
+                .target(name: "Microsoft Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel Clock"),
             ]
         ),
 
         .target(
-            name: "Windows 32 Kernel Console",
+            name: "Microsoft Windows 32 Kernel Console",
             dependencies: [
-                .target(name: "Windows 32 Kernel")
+                .target(name: "Microsoft Windows 32 Kernel")
             ]
         ),
 
         .target(
-            name: "Windows 32 Kernel Directory",
+            name: "Microsoft Windows 32 Kernel Directory",
             dependencies: [
-                .target(name: "Windows 32 Kernel")
+                .target(name: "Microsoft Windows 32 Kernel")
             ]
         ),
 
         .target(
-            name: "Windows 32 Kernel Environment",
+            name: "Microsoft Windows 32 Kernel Environment",
             dependencies: [
-                .target(name: "Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "Sequence", package: "sequence"),
                 .product(name: "String", package: "string"),
             ]
         ),
 
         .target(
-            name: "Windows 32 Kernel File",
+            name: "Microsoft Windows 32 Kernel File",
             dependencies: [
-                .target(name: "Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Space", package: "space"),
                 .product(name: "Pair", package: "pair"),
@@ -263,27 +263,27 @@ let package = Package(
         ),
 
         .target(
-            name: "Windows 32 Kernel IO",
+            name: "Microsoft Windows 32 Kernel IO",
             dependencies: [
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
-                .target(name: "Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
 
         .target(
-            name: "Windows 32 Kernel Terminal",
+            name: "Microsoft Windows 32 Kernel Terminal",
             dependencies: [
-                .target(name: "Windows 32 Kernel"),
-                .target(name: "Windows 32 Kernel IO"),
+                .target(name: "Microsoft Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel IO"),
                 .product(name: "Terminal", package: "terminal"),
             ]
         ),
 
         .target(
-            name: "Windows 32 Kernel Memory Map",
+            name: "Microsoft Windows 32 Kernel Memory Map",
             dependencies: [
-                .target(name: "Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel"),
                 .product(
                     name: "Memory Allocation",
                     package: "memory"
@@ -293,26 +293,26 @@ let package = Package(
         ),
 
         .target(
-            name: "Windows 32 Kernel Process",
+            name: "Microsoft Windows 32 Kernel Process",
             dependencies: [
-                .target(name: "Windows 32 Kernel"),
-                .target(name: "Windows 32 Kernel File"),
+                .target(name: "Microsoft Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel File"),
             ]
         ),
 
         .target(
-            name: "Windows 32 Kernel Socket",
+            name: "Microsoft Windows 32 Kernel Socket",
             dependencies: [
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
-                .target(name: "Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel"),
             ]
         ),
 
         .target(
-            name: "Windows 32 Kernel System",
+            name: "Microsoft Windows 32 Kernel System",
             dependencies: [
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
-                .target(name: "Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "CPU", package: "cpu"),
                 .product(name: "Memory", package: "memory"),
                 .product(name: "Random", package: "random"),
@@ -321,36 +321,36 @@ let package = Package(
         ),
 
         .target(
-            name: "Windows 32 Kernel Thread",
+            name: "Microsoft Windows 32 Kernel Thread",
             dependencies: [
-                .target(name: "Windows 32 Kernel")
+                .target(name: "Microsoft Windows 32 Kernel")
             ]
         ),
 
         .target(
-            name: "Windows 32 Kernel Time",
+            name: "Microsoft Windows 32 Kernel Time",
             dependencies: [
-                .target(name: "Windows 32 Kernel"),
-                .target(name: "Windows 32 Kernel Clock"),
+                .target(name: "Microsoft Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel Clock"),
             ]
         ),
 
         .target(
-            name: "Windows 32 Identity",
-            dependencies: [
-                .target(name: "Microsoft Windows 32")
-            ]
-        ),
-
-        .target(
-            name: "Windows 32 Interop",
+            name: "Microsoft Windows 32 Identity",
             dependencies: [
                 .target(name: "Microsoft Windows 32")
             ]
         ),
 
         .target(
-            name: "Windows 32 Loader",
+            name: "Microsoft Windows 32 Interop",
+            dependencies: [
+                .target(name: "Microsoft Windows 32")
+            ]
+        ),
+
+        .target(
+            name: "Microsoft Windows 32 Loader",
             dependencies: [
                 .target(name: "Microsoft Windows 32"),
                 .product(name: "Loader Vocabulary", package: "loader-vocabulary"),
@@ -358,7 +358,7 @@ let package = Package(
         ),
 
         .target(
-            name: "Windows 32 Memory",
+            name: "Microsoft Windows 32 Memory",
             dependencies: [
                 .target(name: "Microsoft Windows 32"),
                 .target(name: "Windows Memory Shims", condition: .when(platforms: [.windows])),
@@ -366,23 +366,23 @@ let package = Package(
         ),
 
         .testTarget(
-            name: "Windows 32 Kernel Tests",
+            name: "Microsoft Windows 32 Kernel Tests",
             dependencies: [
-                .target(name: "Windows 32 Kernel"),
-                .target(name: "Windows 32 Kernel Clock"),
-                .target(name: "Windows 32 Kernel Lock"),
-                .target(name: "Windows 32 Kernel Console"),
-                .target(name: "Windows 32 Kernel Directory"),
-                .target(name: "Windows 32 Kernel Environment"),
-                .target(name: "Windows 32 Kernel File"),
-                .target(name: "Windows 32 Kernel IO"),
-                .target(name: "Windows 32 Kernel Terminal"),
-                .target(name: "Windows 32 Kernel Memory Map"),
-                .target(name: "Windows 32 Kernel Process"),
-                .target(name: "Windows 32 Kernel Socket"),
-                .target(name: "Windows 32 Kernel System"),
-                .target(name: "Windows 32 Kernel Thread"),
-                .target(name: "Windows 32 Kernel Time"),
+                .target(name: "Microsoft Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel Clock"),
+                .target(name: "Microsoft Windows 32 Kernel Lock"),
+                .target(name: "Microsoft Windows 32 Kernel Console"),
+                .target(name: "Microsoft Windows 32 Kernel Directory"),
+                .target(name: "Microsoft Windows 32 Kernel Environment"),
+                .target(name: "Microsoft Windows 32 Kernel File"),
+                .target(name: "Microsoft Windows 32 Kernel IO"),
+                .target(name: "Microsoft Windows 32 Kernel Terminal"),
+                .target(name: "Microsoft Windows 32 Kernel Memory Map"),
+                .target(name: "Microsoft Windows 32 Kernel Process"),
+                .target(name: "Microsoft Windows 32 Kernel Socket"),
+                .target(name: "Microsoft Windows 32 Kernel System"),
+                .target(name: "Microsoft Windows 32 Kernel Thread"),
+                .target(name: "Microsoft Windows 32 Kernel Time"),
                 .product(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"
@@ -396,9 +396,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Windows 32 Loader Tests",
+            name: "Microsoft Windows 32 Loader Tests",
             dependencies: [
-                .target(name: "Windows 32 Loader")
+                .target(name: "Microsoft Windows 32 Loader")
             ]
         ),
     ],
