@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Windows.`32`.Kernel.Close {
+    extension Microsoft.Windows.`32`.Kernel.Close {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,20 +33,20 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Close.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Close.Test.Unit {
         @Test
         func `Close namespace exists`() {
-            _ = Windows.`32`.Kernel.Close.self
+            _ = Microsoft.Windows.`32`.Kernel.Close.self
         }
     }
 
-    extension Windows.`32`.Kernel.Close.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Close.Test.Unit {
         @Test
         func `close with invalid descriptor throws handle error`() {
             let invalid = Kernel.Descriptor.invalid
 
             do {
-                try Windows.`32`.Kernel.Close.close(invalid)
+                try Microsoft.Windows.`32`.Kernel.Close.close(invalid)
                 Issue.record("Expected error")
             } catch is Kernel.Close.Error {
 
@@ -60,7 +60,7 @@
             let invalid = Kernel.Descriptor.invalid
 
             do {
-                try Windows.`32`.Kernel.Close.close(invalid)
+                try Microsoft.Windows.`32`.Kernel.Close.close(invalid)
                 Issue.record("Expected error")
             } catch let error as Kernel.Close.Error {
                 if case .handle(.invalid) = error {
@@ -74,7 +74,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Close.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.Close.Test.EdgeCase {
         @Test
         func `Kernel.Descriptor.invalid is detected`() {
             let invalid = Kernel.Descriptor.invalid

@@ -2,7 +2,7 @@
     public import Terminal
     public import WinSDK
 
-    extension Windows.`32`.Kernel.IO.Write {
+    extension Microsoft.Windows.`32`.Kernel.IO.Write {
 
         public static func write(
             _ stream: Terminal.Stream,

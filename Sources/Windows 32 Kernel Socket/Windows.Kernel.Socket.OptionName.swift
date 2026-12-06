@@ -1,7 +1,7 @@
 #if StandardLibraryExtensions && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public struct OptionName: RawRepresentable, Sendable, Equatable {
             public let rawValue: Int32
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.OptionName {
+    extension Microsoft.Windows.`32`.Kernel.Socket.OptionName {
 
         public static let reuseAddr = Self(rawValue: SO_REUSEADDR)
 

@@ -56,10 +56,10 @@
 
         public static func open(
             name: Swift.String,
-            size: Windows.`32`.Kernel.File.Size,
+            size: Microsoft.Windows.`32`.Kernel.File.Size,
             access: Memory.Shared.Access,
             options: Memory.Shared.Options = []
-        ) throws(Memory.Shared.Error) -> Windows.`32`.Kernel.Descriptor {
+        ) throws(Memory.Shared.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
             guard options.contains(.create) else {
                 return try open(name: name, access: access)
             }
@@ -89,7 +89,7 @@
                     _ = CloseHandle(handle)
                     throw .open(error)
                 }
-                return Windows.`32`.Kernel.Descriptor(_rawValue: UInt(bitPattern: handle))
+                return Microsoft.Windows.`32`.Kernel.Descriptor(_rawValue: UInt(bitPattern: handle))
             }
             if let openError {
                 throw openError
@@ -100,7 +100,7 @@
         public static func open(
             name: Swift.String,
             access: Memory.Shared.Access
-        ) throws(Memory.Shared.Error) -> Windows.`32`.Kernel.Descriptor {
+        ) throws(Memory.Shared.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
             var wideName = Array(name.utf16)
             wideName.append(0)
 
@@ -120,7 +120,7 @@
             }
 
             if let handle {
-                return Windows.`32`.Kernel.Descriptor(_rawValue: UInt(bitPattern: handle))
+                return Microsoft.Windows.`32`.Kernel.Descriptor(_rawValue: UInt(bitPattern: handle))
             }
             if let openError {
                 throw openError

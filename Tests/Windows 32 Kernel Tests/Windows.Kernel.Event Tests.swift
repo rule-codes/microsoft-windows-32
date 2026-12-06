@@ -16,19 +16,19 @@
     import Windows_32_Kernel_Thread
     import Windows_32_Kernel_Time
 
-    extension Windows.`32`.Kernel.Event {
+    extension Microsoft.Windows.`32`.Kernel.Event {
         @Suite struct Test {
             @Suite struct Unit {}
         }
     }
 
-    extension Windows.`32`.Kernel.Event.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Event.Test.Unit {
         @Test
-        func `a fresh event times out and a signaled event stays signaled`() throws(Windows.`32`
+        func `a fresh event times out and a signaled event stays signaled`() throws(Microsoft.Windows.`32`
             .Kernel
             .Event.Error)
         {
-            let event = try Windows.`32`.Kernel.Event()
+            let event = try Microsoft.Windows.`32`.Kernel.Event()
             let waiting = try event.wait(timeout: 0)
             #expect(!waiting)
             try event.signal()
@@ -39,11 +39,11 @@
         }
 
         @Test
-        func `signaling one event leaves another event waiting`() throws(Windows.`32`.Kernel.Event
+        func `signaling one event leaves another event waiting`() throws(Microsoft.Windows.`32`.Kernel.Event
             .Error)
         {
-            let first = try Windows.`32`.Kernel.Event()
-            let second = try Windows.`32`.Kernel.Event()
+            let first = try Microsoft.Windows.`32`.Kernel.Event()
+            let second = try Microsoft.Windows.`32`.Kernel.Event()
             try first.signal()
             let signaled = try first.wait(timeout: 0)
             let unrelated = try second.wait(timeout: 0)

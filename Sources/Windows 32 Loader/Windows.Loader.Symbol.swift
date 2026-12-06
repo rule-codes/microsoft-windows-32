@@ -2,7 +2,7 @@
     public import Loader_Vocabulary
     public import WinSDK
 
-    extension Windows.Loader.Symbol {
+    extension Microsoft.Windows.`32`.Loader.Symbol {
 
         @unsafe
         public static func lookup(
@@ -23,7 +23,7 @@
             case .default:
 
                 procAddress =
-                    if let mainHandle = Windows.Loader.Library.getHandle(moduleName: nil) {
+                    if let mainHandle = Microsoft.Windows.`32`.Loader.Library.getHandle(moduleName: nil) {
                         name.withCString { namePtr in
                             unsafe WinSDK.GetProcAddress(
                                 mainHandle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),

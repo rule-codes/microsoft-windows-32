@@ -2,7 +2,7 @@
 
     public import Error
 
-    extension Windows.`32`.Kernel.Thread.Affinity {
+    extension Microsoft.Windows.`32`.Kernel.Thread.Affinity {
 
         public enum Error: Swift.Error, Sendable, Equatable, Hashable {
 
@@ -16,7 +16,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Thread.Affinity.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.Thread.Affinity.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .unsupported:

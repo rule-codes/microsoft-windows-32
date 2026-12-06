@@ -1,7 +1,7 @@
 #if StandardLibraryExtensions && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public struct `Protocol`: RawRepresentable, Sendable, Equatable {
             public let rawValue: Int32
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.`Protocol` {
+    extension Microsoft.Windows.`32`.Kernel.Socket.`Protocol` {
 
         public static let tcp = Self(rawValue: IPPROTO_TCP.rawValue)
 

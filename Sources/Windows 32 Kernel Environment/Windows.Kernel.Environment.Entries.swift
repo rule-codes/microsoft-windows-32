@@ -1,7 +1,7 @@
 #if Environment && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Environment {
+    extension Microsoft.Windows.`32`.Kernel.Environment {
 
         public struct Entries: ~Copyable {
             private let block: LPWCH
@@ -22,7 +22,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Environment.Entries {
+    extension Microsoft.Windows.`32`.Kernel.Environment.Entries {
         public func makeIterator() -> Iterator {
             Iterator(current: block)
         }
@@ -41,7 +41,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Environment {
+    extension Microsoft.Windows.`32`.Kernel.Environment {
 
         public static func all() -> [String: String]? {
             guard let entries = Entries() else { return nil }

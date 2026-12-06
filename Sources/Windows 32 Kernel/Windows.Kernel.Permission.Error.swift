@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.Permission {
+    extension Microsoft.Windows.`32`.Kernel.Permission {
 
         public enum Error: Swift.Error, Sendable, Equatable, Hashable {
 
@@ -11,7 +11,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Permission.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.Permission.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .denied:

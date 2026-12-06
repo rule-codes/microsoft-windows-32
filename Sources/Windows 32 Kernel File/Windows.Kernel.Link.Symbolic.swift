@@ -1,17 +1,17 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Link.Symbolic {
+    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic {
 
         public static func create(
             target: borrowing Path,
             linkPath: borrowing Path,
             isDirectory: Bool = false
-        ) throws(Windows.`32`.Kernel.Link.Symbolic.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) {
             try unsafe target.view.withUnsafePointer {
-                targetPtr throws(Windows.`32`.Kernel.Link.Symbolic.Error) in
+                targetPtr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
                 try unsafe linkPath.view.withUnsafePointer {
-                    linkPtr throws(Windows.`32`.Kernel.Link.Symbolic.Error) in
+                    linkPtr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
                     try create(
                         target: targetPtr,
                         linkPath: linkPtr,
@@ -25,7 +25,7 @@
             target: UnsafePointer<Path.Char>,
             linkPath: UnsafePointer<Path.Char>,
             isDirectory: Bool = false
-        ) throws(Windows.`32`.Kernel.Link.Symbolic.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) {
             let wTarget = UnsafeRawPointer(target).assumingMemoryBound(to: WCHAR.self)
             let wLink = UnsafeRawPointer(linkPath).assumingMemoryBound(to: WCHAR.self)
 
@@ -42,9 +42,9 @@
         public static func readTarget(
             path: borrowing Path,
             into buffer: UnsafeMutableBufferPointer<UInt16>
-        ) throws(Windows.`32`.Kernel.Link.Symbolic.Error) -> Int {
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> Int {
             try unsafe path.view.withUnsafePointer {
-                ptr throws(Windows.`32`.Kernel.Link.Symbolic.Error) in
+                ptr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
                 try readTarget(unsafePath: ptr, into: buffer)
             }
         }
@@ -52,7 +52,7 @@
         public static func readTarget(
             unsafePath: UnsafePointer<Path.Char>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
-        ) throws(Windows.`32`.Kernel.Link.Symbolic.Error) -> Int {
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> Int {
             let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
 
             let handle = CreateFileW(
@@ -156,7 +156,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Link.Symbolic.Error {
+    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error {
 
         @usableFromInline
         internal static func current() -> Self {
@@ -169,19 +169,19 @@
 
         package static func current(from win32Code: UInt32) -> Self {
             switch win32Code {
-            case Error::Error.Code.File.notFound,
-                Error::Error.Code.File.pathNotFound:
+            case UInt32(ERROR_FILE_NOT_FOUND),
+                UInt32(ERROR_PATH_NOT_FOUND):
                 return .notFound
 
-            case Error::Error.Code.Access.denied:
+            case UInt32(ERROR_ACCESS_DENIED):
                 return .permission
 
-            case Error::Error.Code.File.exists,
-                Error::Error.Code.File.alreadyExists:
+            case UInt32(ERROR_FILE_EXISTS),
+                UInt32(ERROR_ALREADY_EXISTS):
                 return .exists
 
-            case Error::Error.Code.Storage.diskFull,
-                Error::Error.Code.Storage.handleDiskFull:
+            case UInt32(ERROR_DISK_FULL),
+                UInt32(ERROR_HANDLE_DISK_FULL):
                 return .noSpace
 
             case UInt32(ERROR_NOT_A_REPARSE_POINT):

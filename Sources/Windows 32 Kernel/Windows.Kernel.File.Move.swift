@@ -1,15 +1,15 @@
 #if Kernel
     import Error
 
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         public enum Move: Sendable {}
     }
 
-    extension Windows.`32`.Kernel.File.Move {
+    extension Microsoft.Windows.`32`.Kernel.File.Move {
     }
 
-    extension Windows.`32`.Kernel.File.Move.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.File.Move.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .notFound: return "source path not found"

@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File.Clone {
+    extension Microsoft.Windows.`32`.Kernel.File.Clone {
 
         public enum Error: Swift.Error, Sendable, Equatable {
 
@@ -19,7 +19,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Clone.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.File.Clone.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .notSupported:

@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         public enum Space {}
     }

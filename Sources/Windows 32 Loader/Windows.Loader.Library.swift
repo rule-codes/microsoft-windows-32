@@ -2,7 +2,7 @@
     public import Loader_Vocabulary
     public import WinSDK
 
-    extension Windows.Loader.Library {
+    extension Microsoft.Windows.`32`.Loader.Library {
 
         @unsafe
         // swift-linter:disable:next raw concept
@@ -64,7 +64,7 @@
         }
     }
 
-    extension Windows.Loader.Library {
+    extension Microsoft.Windows.`32`.Loader.Library {
 
         public struct Options: OptionSet, Sendable {
             public let rawValue: UInt32
@@ -75,7 +75,7 @@
         }
     }
 
-    extension Windows.Loader.Library.Options {
+    extension Microsoft.Windows.`32`.Loader.Library.Options {
 
         public static let dontResolveDllReferences = Self(
             rawValue: UInt32(DONT_RESOLVE_DLL_REFERENCES)

@@ -1,7 +1,7 @@
 #if IO && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Cancel.Pending {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel.Pending {
 
         public struct Result: Sendable {
             let succeeded: Bool
@@ -9,7 +9,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Cancel.Pending.Result {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel.Pending.Result {
 
         public func callAsFunction() {}
 
@@ -17,7 +17,7 @@
             if succeeded {
                 return true
             }
-            return lastError != Windows.`32`.Kernel.IO.Completion.Port.Error.Code.Lookup.notFound
+            return lastError != Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error.Code.Lookup.notFound
         }
     }
 

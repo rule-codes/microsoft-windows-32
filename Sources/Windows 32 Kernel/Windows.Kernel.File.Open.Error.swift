@@ -1,13 +1,13 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File.Open {
+    extension Microsoft.Windows.`32`.Kernel.File.Open {
         public enum Error: Swift.Error, Sendable {
             case path(Path.Resolution.Error)
-            case handle(Windows.`32`.Kernel.Descriptor.Validity.Error)
+            case handle(Microsoft.Windows.`32`.Kernel.Descriptor.Validity.Error)
             case platform(Error::Error)
         }
     }
 
-    extension Windows.`32`.Kernel.File.Open.Error: Equatable {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Error: Equatable {
         public static func == (lhs: Self, rhs: Self) -> Bool {
             switch (lhs, rhs) {
             case (.path(let l), .path(let r)): return l == r
@@ -18,7 +18,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Open.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .path(let e): return "path: \(e)"

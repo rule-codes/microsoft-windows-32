@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Windows.`32`.Kernel.Link.Symbolic {
+    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,18 +33,18 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Link.Symbolic.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic.Test.Unit {
         @Test
         func `Symlink namespace exists`() {
-            _ = Windows.`32`.Kernel.Link.Symbolic.self
+            _ = Microsoft.Windows.`32`.Kernel.Link.Symbolic.self
         }
     }
 
-    extension Windows.`32`.Kernel.Link.Symbolic.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic.Test.Unit {
         @Test
         func `Error.notFound maps from FILE_NOT_FOUND`() {
             let error = Kernel.Link.Symbolic.Error.current(
-                from: Error::Error.Code.File.notFound
+                from: UInt32(ERROR_FILE_NOT_FOUND)
             )
             if case .notFound = error {
 
@@ -56,7 +56,7 @@
         @Test
         func `Error.permission maps from ACCESS_DENIED`() {
             let error = Kernel.Link.Symbolic.Error.current(
-                from: Error::Error.Code.Access.denied
+                from: UInt32(ERROR_ACCESS_DENIED)
             )
             if case .permission = error {
 
@@ -68,7 +68,7 @@
         @Test
         func `Error.exists maps from FILE_EXISTS`() {
             let error = Kernel.Link.Symbolic.Error.current(
-                from: Error::Error.Code.File.exists
+                from: UInt32(ERROR_FILE_EXISTS)
             )
             if case .exists = error {
 
@@ -80,7 +80,7 @@
         @Test
         func `Error.noSpace maps from DISK_FULL`() {
             let error = Kernel.Link.Symbolic.Error.current(
-                from: Error::Error.Code.Storage.diskFull
+                from: UInt32(ERROR_DISK_FULL)
             )
             if case .noSpace = error {
 
@@ -100,7 +100,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Link.Symbolic.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic.Test.EdgeCase {
         @Test
         func `symlink creation succeeds or throws a Symbolic error`() throws {
 
@@ -119,7 +119,7 @@
                         let wlink = UnsafeRawPointer(linkPtr.baseAddress!).assumingMemoryBound(
                             to: UInt16.self
                         )
-                        try Windows.`32`.Kernel.Link.Symbolic.create(
+                        try Microsoft.Windows.`32`.Kernel.Link.Symbolic.create(
                             target: wtarget,
                             linkPath: wlink
                         )
@@ -130,8 +130,8 @@
                     let wlink = UnsafeRawPointer(linkPtr.baseAddress!).assumingMemoryBound(
                         to: Path.Char.self
                     )
-                    do throws(Windows.`32`.Kernel.File.Delete.Error) {
-                        try Windows.`32`.Kernel.File.Delete.delete(unsafePath: wlink)
+                    do throws(Microsoft.Windows.`32`.Kernel.File.Delete.Error) {
+                        try Microsoft.Windows.`32`.Kernel.File.Delete.delete(unsafePath: wlink)
                     } catch {
                         // The link may already be gone; the test only cleans up.
                     }
@@ -142,7 +142,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Link.Symbolic.Test.Integration {
+    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic.Test.Integration {
 
         @Test
         func `readTarget returns the link's own target, not the end of the chain`() throws {
@@ -174,7 +174,7 @@
 
             try middle.withUnsafeBufferPointer { linkPointer in
                 try target.withUnsafeBufferPointer { targetPointer in
-                    try Windows.`32`.Kernel.Link.Symbolic.create(
+                    try Microsoft.Windows.`32`.Kernel.Link.Symbolic.create(
                         target: targetPointer.baseAddress!,
                         linkPath: linkPointer.baseAddress!
                     )
@@ -184,7 +184,7 @@
 
             try outer.withUnsafeBufferPointer { linkPointer in
                 try middle.withUnsafeBufferPointer { targetPointer in
-                    try Windows.`32`.Kernel.Link.Symbolic.create(
+                    try Microsoft.Windows.`32`.Kernel.Link.Symbolic.create(
                         target: targetPointer.baseAddress!,
                         linkPath: linkPointer.baseAddress!
                     )
@@ -195,7 +195,7 @@
             var buffer = [UInt16](repeating: 0, count: 1024)
             let count = try outer.withUnsafeBufferPointer { linkPointer in
                 try buffer.withUnsafeMutableBufferPointer { bufferPointer in
-                    try Windows.`32`.Kernel.Link.Symbolic.readTarget(
+                    try Microsoft.Windows.`32`.Kernel.Link.Symbolic.readTarget(
                         unsafePath: linkPointer.baseAddress!,
                         into: bufferPointer
                     )
@@ -229,10 +229,10 @@
             defer { _ = name.withUnsafeBufferPointer { DeleteFileW($0.baseAddress) } }
 
             var buffer = [UInt16](repeating: 0, count: 1024)
-            #expect(throws: Windows.`32`.Kernel.Link.Symbolic.Error.notSymbolicLink) {
+            #expect(throws: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error.notSymbolicLink) {
                 try name.withUnsafeBufferPointer { namePointer in
                     try buffer.withUnsafeMutableBufferPointer { bufferPointer in
-                        try Windows.`32`.Kernel.Link.Symbolic.readTarget(
+                        try Microsoft.Windows.`32`.Kernel.Link.Symbolic.readTarget(
                             unsafePath: namePointer.baseAddress!,
                             into: bufferPointer
                         )
@@ -264,7 +264,7 @@
                         linkPointer.baseAddress!,
                         count: linkPointer.indices.dropLast().count
                     )
-                    try Windows.`32`.Kernel.Link.Symbolic.create(target: target, at: at)
+                    try Microsoft.Windows.`32`.Kernel.Link.Symbolic.create(target: target, at: at)
                 }
             }
             defer { _ = link.withUnsafeBufferPointer { RemoveDirectoryW($0.baseAddress) } }

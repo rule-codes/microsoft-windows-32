@@ -3,7 +3,7 @@
         internal import WinSDK
     #endif
 
-    extension Windows.`32`.Kernel.Close {
+    extension Microsoft.Windows.`32`.Kernel.Close {
 
         internal static func close(_ handle: UInt) -> Bool {
             #if os(Windows)

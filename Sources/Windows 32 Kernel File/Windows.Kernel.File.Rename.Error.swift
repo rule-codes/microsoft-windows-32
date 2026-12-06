@@ -1,5 +1,7 @@
 #if File && os(Windows)
-    extension Windows.`32`.Kernel.File.Rename {
+    internal import WinSDK
+
+    extension Microsoft.Windows.`32`.Kernel.File.Rename {
 
         public struct Error: Swift.Error, Sendable {
             public let code: Error::Error.Code
@@ -10,18 +12,18 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Rename.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Rename.Error {
 
         public static let destinationExists = Self(
-            code: .win32(Error::Error.Code.File.alreadyExists)
+            code: .win32(UInt32(ERROR_ALREADY_EXISTS))
         )
 
         public static let permissionDenied = Self(
-            code: .win32(Error::Error.Code.Access.denied)
+            code: .win32(UInt32(ERROR_ACCESS_DENIED))
         )
 
         public static let sharingViolation = Self(
-            code: .win32(Error::Error.Code.Access.sharingViolation)
+            code: .win32(UInt32(ERROR_SHARING_VIOLATION))
         )
 
         public static let notSupported = Self(code: .win32(0x32))
@@ -34,9 +36,9 @@
         public var isTransient: Bool {
             guard let win32 = code.win32 else { return false }
             switch win32 {
-            case Error::Error.Code.Access.denied,
-                Error::Error.Code.Access.sharingViolation,
-                Error::Error.Code.Access.lockViolation:
+            case UInt32(ERROR_ACCESS_DENIED),
+                UInt32(ERROR_SHARING_VIOLATION),
+                UInt32(ERROR_LOCK_VIOLATION):
                 return true
 
             default:
@@ -47,8 +49,8 @@
         public var isDestinationExists: Bool {
             guard let win32 = code.win32 else { return false }
             switch win32 {
-            case Error::Error.Code.File.exists,
-                Error::Error.Code.File.alreadyExists:
+            case UInt32(ERROR_FILE_EXISTS),
+                UInt32(ERROR_ALREADY_EXISTS):
                 return true
 
             default:

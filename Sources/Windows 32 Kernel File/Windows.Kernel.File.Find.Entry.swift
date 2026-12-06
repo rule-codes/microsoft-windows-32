@@ -1,7 +1,7 @@
 #if File && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.File.Find {
+    extension Microsoft.Windows.`32`.Kernel.File.Find {
 
         public struct Entry: Sendable {
 
@@ -11,7 +11,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Find.Entry {
+    extension Microsoft.Windows.`32`.Kernel.File.Find.Entry {
 
         public var isDirectory: Bool {
             (attributes & DWORD(FILE_ATTRIBUTE_DIRECTORY)) != 0

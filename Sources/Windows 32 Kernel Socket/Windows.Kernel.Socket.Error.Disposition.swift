@@ -1,7 +1,7 @@
 #if StandardLibraryExtensions && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.Socket.Error {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Error {
 
         public enum Disposition: Sendable, Equatable {
 

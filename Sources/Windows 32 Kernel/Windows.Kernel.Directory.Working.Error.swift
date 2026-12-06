@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.Directory.Working {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Working {
 
         public enum Error: Swift.Error, Sendable {
 
@@ -9,7 +9,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Working.Error: Equatable {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Working.Error: Equatable {
         public static func == (lhs: Self, rhs: Self) -> Bool {
             switch (lhs, rhs) {
             case (.path(let l), .path(let r)): return l == r
@@ -19,7 +19,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Working.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Working.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .path(let e): return "working directory: \(e)"

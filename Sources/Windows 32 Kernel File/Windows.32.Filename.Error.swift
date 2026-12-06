@@ -1,5 +1,5 @@
 #if File && os(Windows)
-    extension Windows.`32`.Filename {
+    extension Microsoft.Windows.`32`.Filename {
 
         public enum Error: Swift::Error, Sendable, Equatable {
 
@@ -21,7 +21,7 @@
         }
     }
 
-    extension Windows.`32`.Filename.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Filename.Error: CustomStringConvertible {
 
         public var description: Swift::String {
             switch self {

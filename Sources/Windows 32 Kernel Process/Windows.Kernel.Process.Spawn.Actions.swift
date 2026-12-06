@@ -3,7 +3,7 @@
         internal import WinSDK
     #endif
 
-    extension Windows.`32`.Kernel.Process.Spawn {
+    extension Microsoft.Windows.`32`.Kernel.Process.Spawn {
 
         public struct Actions: ~Copyable {
             #if os(Windows)
@@ -23,7 +23,7 @@
                 internal var _stderrHandle: HANDLE?
             #endif
 
-            public init() throws(Windows.`32`.Kernel.Process.Error) {
+            public init() throws(Microsoft.Windows.`32`.Kernel.Process.Error) {
                 #if os(Windows)
 
                     var size: SIZE_T = 0
@@ -84,7 +84,7 @@
 
         private let processThreadAttributeHandleList: DWORD = 0x20002
 
-        extension Windows.`32`.Kernel.Process.Spawn.Actions {
+        extension Microsoft.Windows.`32`.Kernel.Process.Spawn.Actions {
 
             internal var _attributeList: LPPROC_THREAD_ATTRIBUTE_LIST? {
                 unsafe (_attributeListRaw.map { LPPROC_THREAD_ATTRIBUTE_LIST($0) })
@@ -101,26 +101,26 @@
             }
         }
 
-        extension Windows.`32`.Kernel.Process.Spawn.Actions {
+        extension Microsoft.Windows.`32`.Kernel.Process.Spawn.Actions {
 
-            public mutating func setStdin(_ descriptor: borrowing Windows.`32`.Kernel.Descriptor) {
+            public mutating func setStdin(_ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor) {
                 unsafe _stdinHandle = UnsafeMutableRawPointer(bitPattern: descriptor._raw)
             }
 
-            public mutating func setStdout(_ descriptor: borrowing Windows.`32`.Kernel.Descriptor) {
+            public mutating func setStdout(_ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor) {
                 unsafe _stdoutHandle = UnsafeMutableRawPointer(bitPattern: descriptor._raw)
             }
 
-            public mutating func setStderr(_ descriptor: borrowing Windows.`32`.Kernel.Descriptor) {
+            public mutating func setStderr(_ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor) {
                 unsafe _stderrHandle = UnsafeMutableRawPointer(bitPattern: descriptor._raw)
             }
         }
 
-        extension Windows.`32`.Kernel.Process.Spawn.Actions {
+        extension Microsoft.Windows.`32`.Kernel.Process.Spawn.Actions {
 
             public mutating func markHandleInheritable(
-                _ descriptor: borrowing Windows.`32`.Kernel.Descriptor
-            ) throws(Windows.`32`.Kernel.Process.Error) {
+                _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+            ) throws(Microsoft.Windows.`32`.Kernel.Process.Error) {
                 guard let handle = unsafe UnsafeMutableRawPointer(bitPattern: descriptor._raw) else {
                     throw .create(.win32(UInt32(ERROR_INVALID_HANDLE)))
                 }
@@ -139,7 +139,7 @@
 
             internal mutating func _appendInheritedHandle(
                 _ handle: HANDLE
-            ) throws(Windows.`32`.Kernel.Process.Error) {
+            ) throws(Microsoft.Windows.`32`.Kernel.Process.Error) {
                 let newCount = _inheritHandlesCount + 1
                 let newRaw = unsafe UnsafeMutablePointer<HANDLE?>.allocate(capacity: newCount)
                 if let old = _inheritHandlesRaw {

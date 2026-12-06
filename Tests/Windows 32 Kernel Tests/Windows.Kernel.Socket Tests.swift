@@ -19,7 +19,7 @@
     import Windows_32_Kernel_Time
     @_spi(Syscall) import Error
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -28,30 +28,30 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `startup succeeds`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            #expect(Windows.`32`.Kernel.Socket.cleanup())
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            #expect(Microsoft.Windows.`32`.Kernel.Socket.cleanup())
         }
 
         @Test
         func `startup and cleanup can be called multiple times`() throws {
 
-            try Windows.`32`.Kernel.Socket.startup()
-            try Windows.`32`.Kernel.Socket.startup()
-            #expect(Windows.`32`.Kernel.Socket.cleanup())
-            #expect(Windows.`32`.Kernel.Socket.cleanup())
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            #expect(Microsoft.Windows.`32`.Kernel.Socket.cleanup())
+            #expect(Microsoft.Windows.`32`.Kernel.Socket.cleanup())
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `create TCP socket`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
-            let sock = try Windows.`32`.Kernel.Socket.create(
+            let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(
                 family: .inet,
                 type: .stream,
                 protocol: .tcp
@@ -63,10 +63,10 @@
 
         @Test
         func `create UDP socket`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
-            let sock = try Windows.`32`.Kernel.Socket.create(
+            let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(
                 family: .inet,
                 type: .datagram,
                 protocol: .udp
@@ -78,10 +78,10 @@
 
         @Test
         func `create IPv6 socket`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
-            let sock = try Windows.`32`.Kernel.Socket.create(
+            let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(
                 family: .inet6,
                 type: .stream,
                 protocol: .tcp
@@ -93,224 +93,224 @@
 
         @Test
         func `close socket succeeds`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
-            let sock = try Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
-            Windows.`32`.Kernel.Socket.close(sock)
+            let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
+            Microsoft.Windows.`32`.Kernel.Socket.close(sock)
 
         }
 
         @Test
         func `create multiple sockets are independent`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
-            let sock1 = try Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
+            let sock1 = try Microsoft.Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
 
-            let sock2 = try Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
+            let sock2 = try Microsoft.Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
 
             #expect(sock1._rawValue != sock2._rawValue)
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `Family.inet exists`() {
-            let family = Windows.`32`.Kernel.Socket.Family.inet
+            let family = Microsoft.Windows.`32`.Kernel.Socket.Family.inet
             #expect(family.rawValue == AF_INET)
         }
 
         @Test
         func `Family.inet6 exists`() {
-            let family = Windows.`32`.Kernel.Socket.Family.inet6
+            let family = Microsoft.Windows.`32`.Kernel.Socket.Family.inet6
             #expect(family.rawValue == AF_INET6)
         }
 
         @Test
         func `Family.unspec exists`() {
-            let family = Windows.`32`.Kernel.Socket.Family.unspec
+            let family = Microsoft.Windows.`32`.Kernel.Socket.Family.unspec
             #expect(family.rawValue == AF_UNSPEC)
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `Kind.stream exists`() {
-            let type = Windows.`32`.Kernel.Socket.Kind.stream
+            let type = Microsoft.Windows.`32`.Kernel.Socket.Kind.stream
             #expect(type.rawValue == SOCK_STREAM)
         }
 
         @Test
         func `Kind.datagram exists`() {
-            let type = Windows.`32`.Kernel.Socket.Kind.datagram
+            let type = Microsoft.Windows.`32`.Kernel.Socket.Kind.datagram
             #expect(type.rawValue == SOCK_DGRAM)
         }
 
         @Test
         func `Kind.raw exists`() {
-            let type = Windows.`32`.Kernel.Socket.Kind.raw
+            let type = Microsoft.Windows.`32`.Kernel.Socket.Kind.raw
             #expect(type.rawValue == SOCK_RAW)
         }
     }
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         fileprivate typealias Proto = `Protocol`
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `Protocol.tcp exists`() {
-            let proto = Windows.`32`.Kernel.Socket.Proto.tcp
+            let proto = Microsoft.Windows.`32`.Kernel.Socket.Proto.tcp
             #expect(proto.rawValue == IPPROTO_TCP.rawValue)
         }
 
         @Test
         func `Protocol.udp exists`() {
-            let proto = Windows.`32`.Kernel.Socket.Proto.udp
+            let proto = Microsoft.Windows.`32`.Kernel.Socket.Proto.udp
             #expect(proto.rawValue == IPPROTO_UDP.rawValue)
         }
 
         @Test
         func `Protocol.default exists`() {
-            let proto = Windows.`32`.Kernel.Socket.Proto.default
+            let proto = Microsoft.Windows.`32`.Kernel.Socket.Proto.default
             #expect(proto.rawValue == 0)
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `htons converts port correctly`() {
             let port: UInt16 = 8080
-            let networkOrder = Windows.`32`.Kernel.Socket.htons(port)
-            let hostOrder = Windows.`32`.Kernel.Socket.ntohs(networkOrder)
+            let networkOrder = Microsoft.Windows.`32`.Kernel.Socket.htons(port)
+            let hostOrder = Microsoft.Windows.`32`.Kernel.Socket.ntohs(networkOrder)
             #expect(hostOrder == port)
         }
 
         @Test
         func `htonl converts value correctly`() {
             let value: UInt32 = 0x1234_5678
-            let networkOrder = Windows.`32`.Kernel.Socket.htonl(value)
-            let hostOrder = Windows.`32`.Kernel.Socket.ntohl(networkOrder)
+            let networkOrder = Microsoft.Windows.`32`.Kernel.Socket.htonl(value)
+            let hostOrder = Microsoft.Windows.`32`.Kernel.Socket.ntohl(networkOrder)
             #expect(hostOrder == value)
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `setReuseAddress succeeds`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
-            let sock = try Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
+            let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
 
-            try Windows.`32`.Kernel.Socket.setReuseAddress(sock, enabled: true)
+            try Microsoft.Windows.`32`.Kernel.Socket.setReuseAddress(sock, enabled: true)
         }
 
         @Test
         func `setNoDelay succeeds on TCP socket`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
-            let sock = try Windows.`32`.Kernel.Socket.create(
+            let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(
                 family: .inet,
                 type: .stream,
                 protocol: .tcp
             )
 
-            try Windows.`32`.Kernel.Socket.setNoDelay(sock, enabled: true)
+            try Microsoft.Windows.`32`.Kernel.Socket.setNoDelay(sock, enabled: true)
         }
 
         @Test
         func `setKeepAlive succeeds`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
-            let sock = try Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
+            let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
 
-            try Windows.`32`.Kernel.Socket.setKeepAlive(sock, enabled: true)
+            try Microsoft.Windows.`32`.Kernel.Socket.setKeepAlive(sock, enabled: true)
         }
 
         @Test
         func `setReceiveBuffer succeeds`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
-            let sock = try Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
+            let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
 
-            try Windows.`32`.Kernel.Socket.setReceiveBuffer(sock, size: 65536)
+            try Microsoft.Windows.`32`.Kernel.Socket.setReceiveBuffer(sock, size: 65536)
         }
 
         @Test
         func `setSendBuffer succeeds`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
-            let sock = try Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
+            let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
 
-            try Windows.`32`.Kernel.Socket.setSendBuffer(sock, size: 65536)
+            try Microsoft.Windows.`32`.Kernel.Socket.setSendBuffer(sock, size: 65536)
         }
 
         @Test
         func `getError returns zero for new socket`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
-            let sock = try Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
+            let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
 
-            let error = try Windows.`32`.Kernel.Socket.getError(sock)
+            let error = try Microsoft.Windows.`32`.Kernel.Socket.getError(sock)
             #expect(error == 0)
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `OptionLevel.socket exists`() {
-            let level = Windows.`32`.Kernel.Socket.OptionLevel.socket
+            let level = Microsoft.Windows.`32`.Kernel.Socket.OptionLevel.socket
             #expect(level.rawValue == SOL_SOCKET)
         }
 
         @Test
         func `OptionLevel.tcp exists`() {
-            let level = Windows.`32`.Kernel.Socket.OptionLevel.tcp
+            let level = Microsoft.Windows.`32`.Kernel.Socket.OptionLevel.tcp
             #expect(level.rawValue == IPPROTO_TCP.rawValue)
         }
 
         @Test
         func `OptionLevel.ipv4 exists`() {
-            let level = Windows.`32`.Kernel.Socket.OptionLevel.ipv4
+            let level = Microsoft.Windows.`32`.Kernel.Socket.OptionLevel.ipv4
             #expect(level.rawValue == IPPROTO_IP)
         }
 
         @Test
         func `OptionLevel.ipv6 exists`() {
-            let level = Windows.`32`.Kernel.Socket.OptionLevel.ipv6
+            let level = Microsoft.Windows.`32`.Kernel.Socket.OptionLevel.ipv6
             #expect(level.rawValue == IPPROTO_IPV6.rawValue)
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `OptionName.reuseAddr exists`() {
-            let name = Windows.`32`.Kernel.Socket.OptionName.reuseAddr
+            let name = Microsoft.Windows.`32`.Kernel.Socket.OptionName.reuseAddr
             #expect(name.rawValue == SO_REUSEADDR)
         }
 
         @Test
         func `OptionName.keepAlive exists`() {
-            let name = Windows.`32`.Kernel.Socket.OptionName.keepAlive
+            let name = Microsoft.Windows.`32`.Kernel.Socket.OptionName.keepAlive
             #expect(name.rawValue == SO_KEEPALIVE)
         }
 
         @Test
         func `OptionName.tcpNoDelay exists`() {
-            let name = Windows.`32`.Kernel.Socket.OptionName.tcpNoDelay
+            let name = Microsoft.Windows.`32`.Kernel.Socket.OptionName.tcpNoDelay
             #expect(name.rawValue == TCP_NODELAY)
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `Backlog.default exists`() {
             let backlog = Kernel.Socket.Backlog.default
@@ -336,7 +336,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `Shutdown.How.sdReceive exists`() {
             let how = Kernel.Socket.Shutdown.How.sdReceive
@@ -356,47 +356,47 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
         func `SendOptions.none exists`() {
-            let flags = Windows.`32`.Kernel.Socket.SendOptions.none
+            let flags = Microsoft.Windows.`32`.Kernel.Socket.SendOptions.none
             #expect(flags.rawValue == 0)
         }
 
         @Test
         func `SendOptions.outOfBand exists`() {
-            let flags = Windows.`32`.Kernel.Socket.SendOptions.outOfBand
+            let flags = Microsoft.Windows.`32`.Kernel.Socket.SendOptions.outOfBand
             #expect(flags.rawValue == MSG_OOB)
         }
 
         @Test
         func `ReceiveOptions.none exists`() {
-            let flags = Windows.`32`.Kernel.Socket.ReceiveOptions.none
+            let flags = Microsoft.Windows.`32`.Kernel.Socket.ReceiveOptions.none
             #expect(flags.rawValue == 0)
         }
 
         @Test
         func `ReceiveOptions.peek exists`() {
-            let flags = Windows.`32`.Kernel.Socket.ReceiveOptions.peek
+            let flags = Microsoft.Windows.`32`.Kernel.Socket.ReceiveOptions.peek
             #expect(flags.rawValue == MSG_PEEK)
         }
 
         @Test
         func `ReceiveOptions.waitAll exists`() {
-            let flags = Windows.`32`.Kernel.Socket.ReceiveOptions.waitAll
+            let flags = Microsoft.Windows.`32`.Kernel.Socket.ReceiveOptions.waitAll
             #expect(flags.rawValue == MSG_WAITALL)
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Test.EdgeCase {
         @Test
         func `create and immediately close many sockets`() throws {
-            try Windows.`32`.Kernel.Socket.startup()
-            defer { Windows.`32`.Kernel.Socket.cleanup() }
+            try Microsoft.Windows.`32`.Kernel.Socket.startup()
+            defer { Microsoft.Windows.`32`.Kernel.Socket.cleanup() }
 
             for _ in 0..<100 {
-                let sock = try Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
-                Windows.`32`.Kernel.Socket.close(sock)
+                let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
+                Microsoft.Windows.`32`.Kernel.Socket.close(sock)
             }
         }
 

@@ -1,13 +1,13 @@
 #if File
-    extension Windows.`32`.Kernel {
+    extension Microsoft.Windows.`32`.Kernel {
 
         public enum Process: Sendable {}
     }
 
-    extension Windows.`32`.Kernel.Process {
+    extension Microsoft.Windows.`32`.Kernel.Process {
     }
 
-    extension Windows.`32`.Kernel.Process.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.Process.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .create(let c): return "create: \(c)"

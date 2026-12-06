@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File.Clone {
+    extension Microsoft.Windows.`32`.Kernel.File.Clone {
 
         public enum Behavior: Sendable, Equatable {
 

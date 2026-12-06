@@ -1,5 +1,5 @@
 #if File && os(Windows)
-    extension Windows.`32`.Kernel.File.Copy {
+    extension Microsoft.Windows.`32`.Kernel.File.Copy {
 
         public struct Options: Sendable, Equatable {
 

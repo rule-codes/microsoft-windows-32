@@ -1,7 +1,7 @@
 #if Kernel && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Directory {
+    extension Microsoft.Windows.`32`.Kernel.Directory {
 
         public struct Iterator: ~Copyable {
             @usableFromInline
@@ -26,26 +26,26 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Iterator {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Iterator {
 
         public static func open(
             path: borrowing Path
-        ) throws(Windows.`32`.Kernel.Directory.Error) -> Self {
+        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Self {
             try unsafe path.view.withUnsafePointer {
-                ptr throws(Windows.`32`.Kernel.Directory.Error) in
+                ptr throws(Microsoft.Windows.`32`.Kernel.Directory.Error) in
                 try open(unsafePath: ptr)
             }
         }
 
         public static func open(
             unsafePath: UnsafePointer<Path.Char>
-        ) throws(Windows.`32`.Kernel.Directory.Error) -> Self {
+        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Self {
             var findData = WIN32_FIND_DATAW()
             let handle = _findFirst(unsafePath: unsafePath, findData: &findData)
 
             guard let handle, handle != INVALID_HANDLE_VALUE else {
                 let error = GetLastError()
-                throw Windows.`32`.Kernel.Directory.Error(_windowsError: error)
+                throw Microsoft.Windows.`32`.Kernel.Directory.Error(_windowsError: error)
             }
 
             return Self(handle: handle, findData: findData)
@@ -83,7 +83,7 @@
             }
         }
 
-        public mutating func next() throws(Windows.`32`.Kernel.Directory.Error) -> Windows.`32`
+        public mutating func next() throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Microsoft.Windows.`32`
             .Kernel.Directory.Entry?
         {
             if firstEntry {
@@ -96,7 +96,7 @@
                 if error == DWORD(ERROR_NO_MORE_FILES) {
                     return nil
                 }
-                throw Windows.`32`.Kernel.Directory.Error(_windowsError: error)
+                throw Microsoft.Windows.`32`.Kernel.Directory.Error(_windowsError: error)
             }
 
             return entryFromFindData()
@@ -111,13 +111,13 @@
         }
 
         @usableFromInline
-        internal func entryFromFindData() -> Windows.`32`.Kernel.Directory.Entry {
+        internal func entryFromFindData() -> Microsoft.Windows.`32`.Kernel.Directory.Entry {
             Self._entry(from: findData)
         }
 
         internal static func _entry(
             from findData: WIN32_FIND_DATAW
-        ) -> Windows.`32`.Kernel.Directory.Entry {
+        ) -> Microsoft.Windows.`32`.Kernel.Directory.Entry {
 
             var nameChars = withUnsafeBytes(of: findData.cFileName) { buffer in
                 let ptr = buffer.nonEmptyBaseAddress.assumingMemoryBound(to: UInt16.self)
@@ -131,7 +131,7 @@
             }
             nameChars.append(0)
 
-            let type: Windows.`32`.Kernel.File.Stats.Kind?
+            let type: Microsoft.Windows.`32`.Kernel.File.Stats.Kind?
             type =
                 if (findData.dwFileAttributes & DWORD(FILE_ATTRIBUTE_REPARSE_POINT)) != 0 {
                     .link(.symbolic)
@@ -141,22 +141,22 @@
                     .regular
                 }
 
-            return Windows.`32`.Kernel.Directory.Entry(rawName: nameChars, inode: nil, type: type)
+            return Microsoft.Windows.`32`.Kernel.Directory.Entry(rawName: nameChars, inode: nil, type: type)
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Error {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Error {
 
         package init(_windowsError error: DWORD) {
             switch error {
-            case Error::Error.Code.File.notFound,
-                Error::Error.Code.File.pathNotFound:
+            case UInt32(ERROR_FILE_NOT_FOUND),
+                UInt32(ERROR_PATH_NOT_FOUND):
                 self = .notFound
 
-            case Error::Error.Code.Access.denied:
+            case UInt32(ERROR_ACCESS_DENIED):
                 self = .permission
 
-            case Error::Error.Code.Directory.invalidName:
+            case UInt32(ERROR_DIRECTORY):
 
                 self = .notDirectory
 

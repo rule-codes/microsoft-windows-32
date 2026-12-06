@@ -1,7 +1,7 @@
 #if IO && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Cancel {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel {
 
         @safe
         // swift-linter:disable:next unchecked sendable without reason
@@ -9,12 +9,12 @@
         public struct Pending: @unchecked Sendable {
             let handle: UInt
 
-            let overlappedPtr: UnsafeMutablePointer<Windows.`32`.Kernel.IO.Completion.Port.Overlapped>
+            let overlappedPtr: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>
 
             @unsafe
             init(
                 _ handle: UInt,
-                overlapped: UnsafeMutablePointer<Windows.`32`.Kernel.IO.Completion.Port.Overlapped>
+                overlapped: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>
             ) {
                 self.handle = handle
                 self.overlappedPtr = unsafe overlapped
@@ -22,25 +22,25 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Cancel.Pending {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel.Pending {
 
         public func callAsFunction() {
             let ptr = unsafe overlappedPtr
             _ = unsafe withUnsafeMutablePointer(to: &ptr.pointee.raw) { rawPtr in
-                Windows.`32`.Kernel.IO.Completion.Port.Cancel.pending(handle, overlapped: rawPtr)
+                Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel.pending(handle, overlapped: rawPtr)
             }
         }
 
         public var status: Bool {
             let ptr = unsafe overlappedPtr
             let result = unsafe withUnsafeMutablePointer(to: &ptr.pointee.raw) { rawPtr in
-                Windows.`32`.Kernel.IO.Completion.Port.Cancel.pending(handle, overlapped: rawPtr)
+                Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel.pending(handle, overlapped: rawPtr)
             }
             if result {
                 return true
             }
             return GetLastError()
-                != Windows.`32`.Kernel.IO.Completion.Port.Error.Code.Lookup.notFound
+                != Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error.Code.Lookup.notFound
         }
     }
 

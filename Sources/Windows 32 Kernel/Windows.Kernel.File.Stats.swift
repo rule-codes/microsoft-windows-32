@@ -1,43 +1,43 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         public struct Stats: Sendable, Equatable {
 
-            public let size: Windows.`32`.Kernel.File.Size
+            public let size: Microsoft.Windows.`32`.Kernel.File.Size
 
             public let type: Kind
 
-            public let permissions: Windows.`32`.Kernel.File.Permissions
+            public let permissions: Microsoft.Windows.`32`.Kernel.File.Permissions
 
-            public let uid: Windows.`32`.Kernel.User.ID
+            public let uid: Microsoft.Windows.`32`.Kernel.User.ID
 
-            public let gid: Windows.`32`.Kernel.Group.ID
+            public let gid: Microsoft.Windows.`32`.Kernel.Group.ID
 
-            public let inode: Windows.`32`.Kernel.Inode
+            public let inode: Microsoft.Windows.`32`.Kernel.Inode
 
-            public let device: Windows.`32`.Kernel.Device
+            public let device: Microsoft.Windows.`32`.Kernel.Device
 
-            public let linkCount: Windows.`32`.Kernel.Link.Count
+            public let linkCount: Microsoft.Windows.`32`.Kernel.Link.Count
 
-            public let accessTime: Windows.`32`.Kernel.Time
+            public let accessTime: Time::Time.Instant
 
-            public let modificationTime: Windows.`32`.Kernel.Time
+            public let modificationTime: Time::Time.Instant
 
-            public let changeTime: Windows.`32`.Kernel.Time
+            public let changeTime: Time::Time.Instant
 
             @inlinable
             public init(
-                size: Windows.`32`.Kernel.File.Size,
+                size: Microsoft.Windows.`32`.Kernel.File.Size,
                 type: Kind,
-                permissions: Windows.`32`.Kernel.File.Permissions,
-                uid: Windows.`32`.Kernel.User.ID,
-                gid: Windows.`32`.Kernel.Group.ID,
-                inode: Windows.`32`.Kernel.Inode,
-                device: Windows.`32`.Kernel.Device,
-                linkCount: Windows.`32`.Kernel.Link.Count,
-                accessTime: Windows.`32`.Kernel.Time,
-                modificationTime: Windows.`32`.Kernel.Time,
-                changeTime: Windows.`32`.Kernel.Time
+                permissions: Microsoft.Windows.`32`.Kernel.File.Permissions,
+                uid: Microsoft.Windows.`32`.Kernel.User.ID,
+                gid: Microsoft.Windows.`32`.Kernel.Group.ID,
+                inode: Microsoft.Windows.`32`.Kernel.Inode,
+                device: Microsoft.Windows.`32`.Kernel.Device,
+                linkCount: Microsoft.Windows.`32`.Kernel.Link.Count,
+                accessTime: Time::Time.Instant,
+                modificationTime: Time::Time.Instant,
+                changeTime: Time::Time.Instant
             ) {
                 self.size = size
                 self.type = type

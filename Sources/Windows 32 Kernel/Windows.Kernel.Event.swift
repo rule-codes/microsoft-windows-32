@@ -1,11 +1,11 @@
 #if Kernel && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel {
+    extension Microsoft.Windows.`32`.Kernel {
         public struct Event: ~Copyable, Sendable {
             private let descriptor: Descriptor
 
-            public init() throws(Windows.`32`.Kernel.Event.Error) {
+            public init() throws(Microsoft.Windows.`32`.Kernel.Event.Error) {
                 guard let handle = unsafe CreateEventW(nil, true, false, nil) else {
                     throw .platform(.win32(unsafe GetLastError()))
                 }
@@ -14,7 +14,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Event {
+    extension Microsoft.Windows.`32`.Kernel.Event {
         public func signal() throws(Error) {
             let handle = unsafe HANDLE(bitPattern: descriptor._raw)
             guard unsafe SetEvent(handle) else {

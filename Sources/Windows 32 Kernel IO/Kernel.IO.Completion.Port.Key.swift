@@ -2,7 +2,7 @@
     public import Error
     public import WinSDK
 
-    extension Windows.`32`.Kernel.IO.Completion.Port {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
 
         public struct Key: RawRepresentable, Sendable, Equatable, Hashable {
             public let rawValue: ULONG_PTR
@@ -14,7 +14,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Key {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key {
 
         @inlinable
         public init(_ id: ULONG_PTR) {
@@ -40,12 +40,12 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Key {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key {
 
         public static let zero = Self(rawValue: 0)
     }
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Key: ExpressibleByIntegerLiteral {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key: ExpressibleByIntegerLiteral {
         @inlinable
         public init(integerLiteral value: UInt) {
             self.init(rawValue: ULONG_PTR(value))

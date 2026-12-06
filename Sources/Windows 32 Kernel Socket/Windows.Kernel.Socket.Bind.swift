@@ -2,10 +2,10 @@
     public import Error
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         package static func bind(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             address: UnsafePointer<sockaddr>,
             addressLength: Int32
         ) throws(Error) {
@@ -13,8 +13,8 @@
         }
 
         public static func bind(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
-            address: Windows.`32`.Kernel.Socket.Address.Storage
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            address: Microsoft.Windows.`32`.Kernel.Socket.Address.Storage
         ) throws(Error) {
             try address.withUnsafeAddress { pointer, length throws(Error) in
                 try bind(socket._rawValue, address: pointer, addressLength: length)
@@ -33,7 +33,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         @inlinable
         // swift-linter:disable:next raw concept

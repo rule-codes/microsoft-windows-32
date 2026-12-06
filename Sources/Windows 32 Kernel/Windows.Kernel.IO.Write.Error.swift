@@ -1,14 +1,14 @@
 #if Kernel
-    extension Windows.`32`.Kernel.IO.Write {
+    extension Microsoft.Windows.`32`.Kernel.IO.Write {
 
         public enum Error: Swift.Error, Sendable {
-            case handle(Windows.`32`.Kernel.Descriptor.Validity.Error)
-            case blocking(Windows.`32`.Kernel.IO.Blocking.Error)
+            case handle(Microsoft.Windows.`32`.Kernel.Descriptor.Validity.Error)
+            case blocking(Microsoft.Windows.`32`.Kernel.IO.Blocking.Error)
             case platform(Error::Error)
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Write.Error: Equatable {
+    extension Microsoft.Windows.`32`.Kernel.IO.Write.Error: Equatable {
         public static func == (lhs: Self, rhs: Self) -> Bool {
             switch (lhs, rhs) {
             case (.handle(let l), .handle(let r)): return l == r
@@ -19,7 +19,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Write.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.IO.Write.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .handle(let e): return "handle: \(e)"

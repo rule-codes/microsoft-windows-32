@@ -1,15 +1,15 @@
 #if Kernel
     import Error
 
-    extension Windows.`32`.Kernel.Directory {
+    extension Microsoft.Windows.`32`.Kernel.Directory {
 
         public enum Remove: Sendable {}
     }
 
-    extension Windows.`32`.Kernel.Directory.Remove {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Remove {
     }
 
-    extension Windows.`32`.Kernel.Directory.Remove.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Remove.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .notFound: return "directory not found"

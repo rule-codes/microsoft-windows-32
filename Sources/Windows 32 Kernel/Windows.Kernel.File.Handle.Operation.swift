@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File.Handle {
+    extension Microsoft.Windows.`32`.Kernel.File.Handle {
 
         public enum Operation: Swift.String, Sendable {
             case read

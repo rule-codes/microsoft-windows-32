@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Windows.`32`.Kernel.File.Flush.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Flush.Error {
 
         @inlinable
         public var code: Error::Error.Code {

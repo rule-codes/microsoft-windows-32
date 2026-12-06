@@ -106,6 +106,7 @@ let package = Package(
         .trait(name: "LoaderVocabulary", description: "Windows 32 Loader"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/microsoft", branch: "main"),
         .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["Lock", "Map", "Shared", "Cursor", "MemorySmall", "MemoryAllocatorArena", "MemoryInline"]),
         .package(
             url: "https://github.com/rule-codes/clock",
@@ -182,7 +183,9 @@ let package = Package(
 
         .target(
             name: "Microsoft Windows 32",
-            dependencies: []
+            dependencies: [
+                .product(name: "Microsoft", package: "microsoft")
+            ]
         ),
         .target(
             name: "Windows Memory Shims",

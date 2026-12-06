@@ -2,34 +2,34 @@
     public import WinSDK
     public import String
 
-    extension Windows.`32`.Kernel.File.Stats {
+    extension Microsoft.Windows.`32`.Kernel.File.Stats {
 
         public static func get(
             path: borrowing Path.Borrowed
-        ) throws(Windows.`32`.Kernel.File.Stats.Error) -> Windows.`32`.Kernel.File.Stats {
-            try unsafe path.withUnsafePointer { ptr throws(Windows.`32`.Kernel.File.Stats.Error) in
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> Microsoft.Windows.`32`.Kernel.File.Stats {
+            try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) in
                 try _get(unsafePath: ptr, followSymlinks: true)
             }
         }
 
         public static func lget(
             path: borrowing Path.Borrowed
-        ) throws(Windows.`32`.Kernel.File.Stats.Error) -> Windows.`32`.Kernel.File.Stats {
-            try unsafe path.withUnsafePointer { ptr throws(Windows.`32`.Kernel.File.Stats.Error) in
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> Microsoft.Windows.`32`.Kernel.File.Stats {
+            try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) in
                 try _get(unsafePath: ptr, followSymlinks: false)
             }
         }
 
         public static func get(
-            descriptor: borrowing Windows.`32`.Kernel.Descriptor
-        ) throws(Windows.`32`.Kernel.File.Stats.Error) -> Windows.`32`.Kernel.File.Stats {
-            try Windows.`32`.Kernel.File.getStats(descriptor._rawValue)
+            descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> Microsoft.Windows.`32`.Kernel.File.Stats {
+            try Microsoft.Windows.`32`.Kernel.File.getStats(descriptor._rawValue)
         }
 
         internal static func _get(
             unsafePath: UnsafePointer<Path.Char>,
             followSymlinks: Bool
-        ) throws(Windows.`32`.Kernel.File.Stats.Error) -> Windows.`32`.Kernel.File.Stats {
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> Microsoft.Windows.`32`.Kernel.File.Stats {
             let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
             var flags = DWORD(FILE_FLAG_BACKUP_SEMANTICS)
             if !followSymlinks {
@@ -57,44 +57,44 @@
                     Error::Error(code: Error::Error.captureLastError())
                 )
             }
-            return Windows.`32`.Kernel.File.Stats(_from: info)
+            return Microsoft.Windows.`32`.Kernel.File.Stats(_from: info)
         }
     }
 
-    extension Windows.`32`.Kernel.File.Delete {
+    extension Microsoft.Windows.`32`.Kernel.File.Delete {
 
         public static func delete(
             _ path: borrowing Path.Borrowed
-        ) throws(Windows.`32`.Kernel.File.Delete.Error) {
-            try unsafe path.withUnsafePointer { ptr throws(Windows.`32`.Kernel.File.Delete.Error) in
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Delete.Error) {
+            try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows.`32`.Kernel.File.Delete.Error) in
                 try delete(unsafePath: ptr)
             }
         }
     }
 
-    extension Windows.`32`.Kernel.File.Open {
+    extension Microsoft.Windows.`32`.Kernel.File.Open {
 
         public static func open(
             path: borrowing Path.Borrowed,
-            mode: Windows.`32`.Kernel.File.Open.Mode,
-            options: Windows.`32`.Kernel.File.Open.Options,
-            permissions: Windows.`32`.Kernel.File.Permissions
-        ) throws(Windows.`32`.Kernel.File.Open.Error) -> Windows.`32`.Kernel.Descriptor {
-            try unsafe path.withUnsafePointer { ptr throws(Windows.`32`.Kernel.File.Open.Error) in
-                try open(unsafePath: ptr, mode: mode, options: options, permissions: permissions)
+            mode: Microsoft.Windows.`32`.Kernel.File.Open.Mode,
+            permissions: Microsoft.Windows.`32`.Kernel.File.Permissions,
+            options: Microsoft.Windows.`32`.Kernel.File.Open.Options
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Open.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
+            try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows.`32`.Kernel.File.Open.Error) in
+                try open(unsafePath: ptr, mode: mode, permissions: permissions, options: options)
             }
         }
     }
 
-    extension Windows.`32`.Kernel.File.Times {
+    extension Microsoft.Windows.`32`.Kernel.File.Times {
 
         public static func set(
-            access accessTime: Windows.`32`.Kernel.Time,
-            modification modificationTime: Windows.`32`.Kernel.Time,
+            access accessTime: Time::Time.Instant,
+            modification modificationTime: Time::Time.Instant,
             at path: borrowing Path.Borrowed,
             followSymlinks: Bool = true
-        ) throws(Windows.`32`.Kernel.File.Times.Error) {
-            try unsafe path.withUnsafePointer { ptr throws(Windows.`32`.Kernel.File.Times.Error) in
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) {
+            try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) in
                 let wpath = UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
                 var flags = DWORD(FILE_FLAG_BACKUP_SEMANTICS)
                 if !followSymlinks {
@@ -127,14 +127,14 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Attributes {
+    extension Microsoft.Windows.`32`.Kernel.File.Attributes {
 
         public static func set(
-            _ permissions: Windows.`32`.Kernel.File.Permissions,
+            _ permissions: Microsoft.Windows.`32`.Kernel.File.Permissions,
             at path: borrowing Path.Borrowed
-        ) throws(Windows.`32`.Kernel.File.Attributes.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) {
             try unsafe path.withUnsafePointer {
-                ptr throws(Windows.`32`.Kernel.File.Attributes.Error) in
+                ptr throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) in
                 let wpath = UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
                 let current = GetFileAttributesW(wpath)
                 guard current != INVALID_FILE_ATTRIBUTES else {
@@ -157,29 +157,29 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Move {
+    extension Microsoft.Windows.`32`.Kernel.File.Move {
 
         public static func move(
             from oldPath: borrowing Path.Borrowed,
             to newPath: borrowing Path.Borrowed
-        ) throws(Windows.`32`.Kernel.File.Move.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
             try unsafe oldPath.withUnsafePointer {
-                oldPtr throws(Windows.`32`.Kernel.File.Move.Error) in
+                oldPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
                 try unsafe newPath.withUnsafePointer {
-                    newPtr throws(Windows.`32`.Kernel.File.Move.Error) in
+                    newPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
                     try move(from: oldPtr, to: newPtr, replaceExisting: true)
                 }
             }
         }
     }
 
-    extension Windows.`32`.Kernel.File.Times {
+    extension Microsoft.Windows.`32`.Kernel.File.Times {
 
         public static func set(
-            access accessTime: Windows.`32`.Kernel.Time,
-            modification modificationTime: Windows.`32`.Kernel.Time,
-            on descriptor: borrowing Windows.`32`.Kernel.Descriptor
-        ) throws(Windows.`32`.Kernel.File.Times.Error) {
+            access accessTime: Time::Time.Instant,
+            modification modificationTime: Time::Time.Instant,
+            on descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) {
             var access = FILETIME(_from: accessTime)
             var write = FILETIME(_from: modificationTime)
             let handle = UnsafeMutableRawPointer(bitPattern: descriptor._rawValue)
@@ -191,42 +191,42 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Seek {
+    extension Microsoft.Windows.`32`.Kernel.File.Seek {
 
         public typealias Whence = Origin
 
         @discardableResult
         public static func seek(
-            _ descriptor: borrowing Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             offset: Int64,
             whence: Whence
-        ) throws(Windows.`32`.Kernel.File.Seek.Error) -> Int64 {
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Seek.Error) -> Int64 {
             try seek(descriptor, offset: offset, origin: whence)
         }
     }
 
-    extension Windows.`32`.Kernel.Link {
+    extension Microsoft.Windows.`32`.Kernel.Link {
 
         public static func create(
             at linkPath: borrowing Path.Borrowed,
             to existingPath: borrowing Path.Borrowed
-        ) throws(Windows.`32`.Kernel.Link.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Error) {
             try unsafe existingPath.withUnsafePointer {
-                sourcePtr throws(Windows.`32`.Kernel.Link.Error) in
+                sourcePtr throws(Microsoft.Windows.`32`.Kernel.Link.Error) in
                 try unsafe linkPath.withUnsafePointer {
-                    linkPtr throws(Windows.`32`.Kernel.Link.Error) in
+                    linkPtr throws(Microsoft.Windows.`32`.Kernel.Link.Error) in
                     try create(source: sourcePtr, linkPath: linkPtr)
                 }
             }
         }
     }
 
-    extension Windows.`32`.Kernel.File.Attributes {
+    extension Microsoft.Windows.`32`.Kernel.File.Attributes {
 
         public static func set(
-            _ permissions: Windows.`32`.Kernel.File.Permissions,
-            on descriptor: borrowing Windows.`32`.Kernel.Descriptor
-        ) throws(Windows.`32`.Kernel.File.Attributes.Error) {
+            _ permissions: Microsoft.Windows.`32`.Kernel.File.Permissions,
+            on descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) {
             let handle = UnsafeMutableRawPointer(bitPattern: descriptor._rawValue)
             var info = FILE_BASIC_INFO()
             guard
@@ -270,16 +270,16 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Link.Symbolic {
+    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic {
 
         public static func create(
             target: borrowing Path.Borrowed,
             at linkPath: borrowing Path.Borrowed
-        ) throws(Windows.`32`.Kernel.Link.Symbolic.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) {
             try unsafe target.withUnsafePointer {
-                targetPtr throws(Windows.`32`.Kernel.Link.Symbolic.Error) in
+                targetPtr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
                 try unsafe linkPath.withUnsafePointer {
-                    linkPtr throws(Windows.`32`.Kernel.Link.Symbolic.Error) in
+                    linkPtr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
 
                     let wTarget = UnsafeRawPointer(targetPtr).assumingMemoryBound(to: WCHAR.self)
                     let attributes = GetFileAttributesW(wTarget)
@@ -293,7 +293,7 @@
 
         public static func readTarget(
             at path: borrowing Path.Borrowed
-        ) throws(Windows.`32`.Kernel.Link.Symbolic.Error) -> String::String {
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> String::String {
 
             let capacity = 32768
             let raw = UnsafeMutablePointer<UInt16>.allocate(capacity: capacity)
@@ -301,7 +301,7 @@
             unsafe raw.initialize(repeating: 0, count: capacity)
             let buf = unsafe UnsafeMutableBufferPointer(start: raw, count: capacity)
             let length = try unsafe path.withUnsafePointer {
-                ptr throws(Windows.`32`.Kernel.Link.Symbolic.Error) in
+                ptr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
                 try unsafe readTarget(unsafePath: ptr, into: buf)
             }
 
@@ -323,7 +323,7 @@
 
     extension FILETIME {
 
-        internal init(_from instant: Windows.`32`.Kernel.Time) {
+        internal init(_from instant: Time::Time.Instant) {
             let epochOffset: Int64 = 116_444_736_000_000_000
             let intervals =
                 instant.secondsSinceUnixEpoch * 10_000_000

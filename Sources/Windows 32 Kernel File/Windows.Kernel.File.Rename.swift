@@ -1,12 +1,12 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         public enum Rename {}
     }
 
-    extension Windows.`32`.Kernel.File.Rename {
+    extension Microsoft.Windows.`32`.Kernel.File.Rename {
 
         public static func atomic(
             from source: borrowing Path,

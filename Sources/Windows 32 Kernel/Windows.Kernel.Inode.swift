@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel {
+    extension Microsoft.Windows.`32`.Kernel {
 
         public struct Inode: RawRepresentable, Sendable, Equatable, Hashable {
             public let rawValue: UInt64
@@ -16,14 +16,14 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Inode: ExpressibleByIntegerLiteral {
+    extension Microsoft.Windows.`32`.Kernel.Inode: ExpressibleByIntegerLiteral {
         @inlinable
         public init(integerLiteral value: UInt64) {
             self.rawValue = value
         }
     }
 
-    extension Windows.`32`.Kernel.Inode: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.Inode: CustomStringConvertible {
         public var description: Swift.String {
             "\(rawValue)"
         }

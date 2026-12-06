@@ -2,12 +2,12 @@
     public import Memory
     public import Space
 
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         public typealias Size = Space::Space.Magnitude<Space>.Value<Int64>
     }
 
-    extension Windows.`32`.Kernel.File.Size {
+    extension Microsoft.Windows.`32`.Kernel.File.Size {
 
         public static let kilobyte: Self = Self(1024)
 
@@ -21,7 +21,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Size {
+    extension Microsoft.Windows.`32`.Kernel.File.Size {
 
         @inlinable
         public init(pages: Int, pageSize: UInt) {
@@ -39,13 +39,13 @@
         }
 
         @inlinable
-        public init(_ delta: Windows.`32`.Kernel.File.Delta) {
+        public init(_ delta: Microsoft.Windows.`32`.Kernel.File.Delta) {
             precondition(delta.underlying >= 0, "Delta must be non-negative to convert to Size")
             self.init(delta.underlying)
         }
     }
 
-    extension Windows.`32`.Kernel.File.Size {
+    extension Microsoft.Windows.`32`.Kernel.File.Size {
 
         @inlinable
         public var isZero: Bool {
@@ -58,7 +58,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Size {
+    extension Microsoft.Windows.`32`.Kernel.File.Size {
 
         public func isAligned(to alignment: Memory.Alignment) -> Bool {
             let mask: Int64 = alignment.mask()
@@ -79,7 +79,7 @@
     extension Int {
 
         @inlinable
-        public init(_ size: Windows.`32`.Kernel.File.Size) {
+        public init(_ size: Microsoft.Windows.`32`.Kernel.File.Size) {
             self = Int(size.underlying)
         }
     }

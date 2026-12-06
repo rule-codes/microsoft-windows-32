@@ -2,17 +2,17 @@
     public import Pair
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         public enum Find: Sendable {}
     }
 
-    extension Windows.`32`.Kernel.File.Find {
+    extension Microsoft.Windows.`32`.Kernel.File.Find {
 
         public typealias First = Pair<Handle, Entry>
     }
 
-    extension Windows.`32`.Kernel.File.Find {
+    extension Microsoft.Windows.`32`.Kernel.File.Find {
 
         // swift-linter:disable:next raw concept
         // REASON: Windows system-call text, as FindFirstFileW takes it, wildcards included; looked at Path, which describes a path rather than this search pattern.
@@ -32,9 +32,9 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Find.Handle {
+    extension Microsoft.Windows.`32`.Kernel.File.Find.Handle {
 
-        public mutating func next() -> Windows.`32`.Kernel.File.Find.Entry? {
+        public mutating func next() -> Microsoft.Windows.`32`.Kernel.File.Find.Entry? {
             var findData = WIN32_FIND_DATAW()
             guard unsafe FindNextFileW(_raw, &findData) else {
                 return nil
@@ -46,7 +46,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         // swift-linter:disable:next raw concept
         // REASON: Windows system-call text, handed verbatim to GetFileAttributesW, which is a leaf in this package; looked at Path, available in this target, and left the system call taking its own text.

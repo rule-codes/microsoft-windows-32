@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Windows.`32`.Kernel.Socket.Error {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Error {
 
         @inlinable
         public var code: Error::Error.Code {
@@ -10,7 +10,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Error {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Error {
 
         @inlinable
         public init(code: Error::Error.Code) {

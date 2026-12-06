@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Windows.`32`.Kernel.Directory.Create {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Create {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,18 +33,18 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Create.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Create.Test.Unit {
         @Test
         func `Mkdir namespace exists`() {
-            _ = Windows.`32`.Kernel.Directory.Create.self
+            _ = Microsoft.Windows.`32`.Kernel.Directory.Create.self
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Create.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Create.Test.Unit {
         @Test
         func `Error.notFound maps from PATH_NOT_FOUND`() {
             let error = Kernel.Directory.Create.Error.current(
-                from: Error::Error.Code.File.pathNotFound
+                from: UInt32(ERROR_PATH_NOT_FOUND)
             )
             if case .notFound = error {
 
@@ -56,7 +56,7 @@
         @Test
         func `Error.permission maps from ACCESS_DENIED`() {
             let error = Kernel.Directory.Create.Error.current(
-                from: Error::Error.Code.Access.denied
+                from: UInt32(ERROR_ACCESS_DENIED)
             )
             if case .permission = error {
 
@@ -68,7 +68,7 @@
         @Test
         func `Error.exists maps from FILE_EXISTS`() {
             let error = Kernel.Directory.Create.Error.current(
-                from: Error::Error.Code.File.exists
+                from: UInt32(ERROR_FILE_EXISTS)
             )
             if case .exists = error {
 
@@ -80,7 +80,7 @@
         @Test
         func `Error.exists maps from ALREADY_EXISTS`() {
             let error = Kernel.Directory.Create.Error.current(
-                from: Error::Error.Code.File.alreadyExists
+                from: UInt32(ERROR_ALREADY_EXISTS)
             )
             if case .exists = error {
 
@@ -92,7 +92,7 @@
         @Test
         func `Error.noSpace maps from DISK_FULL`() {
             let error = Kernel.Directory.Create.Error.current(
-                from: Error::Error.Code.Storage.diskFull
+                from: UInt32(ERROR_DISK_FULL)
             )
             if case .noSpace = error {
 
@@ -102,7 +102,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Create.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Create.Test.EdgeCase {
         @Test
         func `Permissions.standardDirectory exists`() {
             let perms = Kernel.File.Permissions.standardDirectory

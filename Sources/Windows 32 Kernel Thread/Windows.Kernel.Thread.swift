@@ -1,17 +1,17 @@
 #if Kernel && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel {
+    extension Microsoft.Windows.`32`.Kernel {
 
         public enum Thread: Sendable {}
     }
 
-    extension Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows.`32`.Kernel.Thread {
 
         @inlinable
         public static func create(
             _ body: @escaping @Sendable () -> Void
-        ) throws(Windows.`32`.Kernel.Thread.Error) -> Windows.`32`.Kernel.Thread.Handle {
+        ) throws(Microsoft.Windows.`32`.Kernel.Thread.Error) -> Microsoft.Windows.`32`.Kernel.Thread.Handle {
             let context = UnsafeMutablePointer<(@Sendable () -> Void)>.allocate(capacity: 1)
             context.initialize(to: body)
 
@@ -41,12 +41,12 @@
                 throw .create(Error::Error(code: lastError))
             }
 
-            return Windows.`32`.Kernel.Thread.Handle(_handle: handle)
+            return Microsoft.Windows.`32`.Kernel.Thread.Handle(_handle: handle)
         }
 
         @inlinable
         public static func join(
-            _ handle: Windows.`32`.Kernel.Thread.Handle,
+            _ handle: Microsoft.Windows.`32`.Kernel.Thread.Handle,
             timeout: DWORD = INFINITE
         ) -> Bool {
             let result = WaitForSingleObject(handle._handle, timeout)
@@ -54,12 +54,12 @@
         }
 
         @inlinable
-        public static func close(_ handle: Windows.`32`.Kernel.Thread.Handle) {
+        public static func close(_ handle: Microsoft.Windows.`32`.Kernel.Thread.Handle) {
             _ = CloseHandle(handle._handle)
         }
     }
 
-    extension Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows.`32`.Kernel.Thread {
 
         @inlinable
         public static func yield() {
@@ -67,17 +67,17 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows.`32`.Kernel.Thread {
 
         @inlinable
-        public static func current() -> Windows.`32`.Kernel.Thread.Handle {
-            Windows.`32`.Kernel.Thread.Handle(_handle: GetCurrentThread())
+        public static func current() -> Microsoft.Windows.`32`.Kernel.Thread.Handle {
+            Microsoft.Windows.`32`.Kernel.Thread.Handle(_handle: GetCurrentThread())
         }
 
         @available(
             *,
             deprecated,
-            message: "Use Windows.`32`.Kernel.Thread.ID.current for portable, typed thread identity."
+            message: "Use Microsoft.Windows.`32`.Kernel.Thread.ID.current for portable, typed thread identity."
         )
         @inlinable
         public static func currentID() -> DWORD {
@@ -85,7 +85,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Thread.Handle {
+    extension Microsoft.Windows.`32`.Kernel.Thread.Handle {
 
         @inlinable
         package init(_handle: HANDLE) {
@@ -101,7 +101,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Thread.Handle {
+    extension Microsoft.Windows.`32`.Kernel.Thread.Handle {
 
         public var isCurrent: Bool {
             GetThreadId(_handle) == GetCurrentThreadId()

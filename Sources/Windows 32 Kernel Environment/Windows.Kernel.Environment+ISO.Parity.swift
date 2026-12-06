@@ -2,7 +2,7 @@
     public import WinSDK
     public import String
 
-    extension Windows.`32`.Kernel.Environment {
+    extension Microsoft.Windows.`32`.Kernel.Environment {
 
         public static func get(_ name: Swift.String) -> String::String? {
             var wname = Array(name.utf16)
@@ -24,7 +24,7 @@
             _ name: Swift.String,
             to value: Swift.String,
             overwrite: Bool = true
-        ) throws(Windows.`32`.Kernel.Environment.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) {
 
             var wname = Array(name.utf16)
             wname.append(0)
@@ -54,7 +54,7 @@
             }
         }
 
-        public static func unset(_ name: Swift.String) throws(Windows.`32`.Kernel.Environment.Error) {
+        public static func unset(_ name: Swift.String) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) {
             var wname = Array(name.utf16)
             wname.append(0)
             let ok = wname.withUnsafeBufferPointer { buf in
@@ -74,7 +74,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Environment.Entries.Entry {
+    extension Microsoft.Windows.`32`.Kernel.Environment.Entries.Entry {
 
         public var name: String::String.Borrowed {
             @_lifetime(borrow self)

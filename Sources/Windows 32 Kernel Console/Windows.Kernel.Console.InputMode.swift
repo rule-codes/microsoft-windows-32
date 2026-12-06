@@ -1,7 +1,7 @@
 #if Kernel && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.Console {
+    extension Microsoft.Windows.`32`.Kernel.Console {
 
         public struct InputMode: OptionSet, Sendable {
             public let rawValue: UInt32
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Console.InputMode {
+    extension Microsoft.Windows.`32`.Kernel.Console.InputMode {
 
         public static let enableLineInput = Self(rawValue: UInt32(ENABLE_LINE_INPUT))
 

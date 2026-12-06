@@ -2,7 +2,7 @@
 
     public import Binary
 
-    extension Windows.`32` {
+    extension Microsoft.Windows.`32` {
 
         /// A Win32 file name: non-empty, with none of `\ / : * ? " < > |` and no code unit below 0x20.
         ///
@@ -22,7 +22,7 @@
         }
     }
 
-    extension Windows.`32`.Filename {
+    extension Microsoft.Windows.`32`.Filename {
 
         /// The primary separator, `\`.
         public static var separator: Path.Char { 0x5C }
@@ -39,7 +39,7 @@
         ]
     }
 
-    extension Windows.`32`.Filename {
+    extension Microsoft.Windows.`32`.Filename {
 
         /// The filename `string` spells.
         @inlinable
@@ -97,7 +97,7 @@
         }
     }
 
-    extension Windows.`32`.Filename {
+    extension Microsoft.Windows.`32`.Filename {
 
         /// The name as text.
         @inlinable
@@ -122,19 +122,19 @@
 
         /// The text of `filename`.
         @inlinable
-        public init(_ filename: Windows.`32`.Filename) {
+        public init(_ filename: Microsoft.Windows.`32`.Filename) {
             self = filename.string
         }
     }
 
-    extension Windows.`32`.Filename: CustomStringConvertible, CustomDebugStringConvertible {
+    extension Microsoft.Windows.`32`.Filename: CustomStringConvertible, CustomDebugStringConvertible {
 
         public var description: Swift::String { string }
 
         public var debugDescription: Swift::String { "Path.Component(\"\(string)\")" }
     }
 
-    extension Windows.`32`.Filename: ExpressibleByStringLiteral {
+    extension Microsoft.Windows.`32`.Filename: ExpressibleByStringLiteral {
 
         @inlinable
         public init(stringLiteral value: Swift::String) {
@@ -149,9 +149,9 @@
     }
 
     /// Interpolated text is a filename by the same rule as a plain literal.
-    extension Windows.`32`.Filename: ExpressibleByStringInterpolation {}
+    extension Microsoft.Windows.`32`.Filename: ExpressibleByStringInterpolation {}
 
-    extension Windows.`32`.Filename: Binary.Serializable {
+    extension Microsoft.Windows.`32`.Filename: Binary.Serializable {
 
         /// The name's text, as UTF-8.
         @inlinable

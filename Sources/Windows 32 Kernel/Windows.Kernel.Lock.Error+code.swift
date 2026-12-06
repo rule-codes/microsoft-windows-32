@@ -1,11 +1,11 @@
 #if Kernel && os(Windows)
 
-    extension Windows.`32`.Kernel.Lock.Error {
+    extension Microsoft.Windows.`32`.Kernel.Lock.Error {
 
         @inlinable
         public init?(code: Error::Error.Code) {
             switch code {
-            case .Windows.ERROR_LOCK_VIOLATION:
+            case .ERROR_LOCK_VIOLATION:
                 self = .contention
 
             default:

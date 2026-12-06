@@ -1,5 +1,5 @@
 #if IO && os(Windows)
-    extension Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
 
         @safe
         @frozen
@@ -9,10 +9,10 @@
 
             public let bytes: UInt32
 
-            public let key: Windows.`32`.Kernel.IO.Completion.Port.Key
+            public let key: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key
 
             @unsafe
-            public let overlapped: UnsafeMutablePointer<Windows.`32`.Kernel.IO.Completion.Port.Overlapped>?
+            public let overlapped: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>?
 
             public let status: Status
 
@@ -20,9 +20,9 @@
             @inlinable
             public init(
                 bytes: UInt32,
-                key: Windows.`32`.Kernel.IO.Completion.Port.Key,
+                key: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key,
                 overlapped: UnsafeMutablePointer<
-                    Windows.`32`.Kernel.IO.Completion.Port.Overlapped
+                    Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped
                 >?,
                 status: Status
             ) {

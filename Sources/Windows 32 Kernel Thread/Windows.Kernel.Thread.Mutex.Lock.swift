@@ -1,14 +1,14 @@
 #if Kernel && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Thread.Mutex {
+    extension Microsoft.Windows.`32`.Kernel.Thread.Mutex {
 
         public struct Lock: Sendable {
-            let mutex: Windows.`32`.Kernel.Thread.Mutex
+            let mutex: Microsoft.Windows.`32`.Kernel.Thread.Mutex
         }
     }
 
-    extension Windows.`32`.Kernel.Thread.Mutex.Lock {
+    extension Microsoft.Windows.`32`.Kernel.Thread.Mutex.Lock {
 
         public func callAsFunction() {
             mutex.withUnsafeMutablePointer { pointer in

@@ -1,7 +1,7 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Process {
+    extension Microsoft.Windows.`32`.Kernel.Process {
 
         @inlinable
         public static func getCurrentId() -> UInt32 {
@@ -34,7 +34,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Process {
+    extension Microsoft.Windows.`32`.Kernel.Process {
 
         public struct Info {
 
@@ -48,7 +48,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Process.Info {
+    extension Microsoft.Windows.`32`.Kernel.Process.Info {
 
         public func close() {
             _ = CloseHandle(processHandle)
@@ -56,7 +56,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Process {
+    extension Microsoft.Windows.`32`.Kernel.Process {
 
         public static func create(
             applicationName: UnsafePointer<WCHAR>? = nil,

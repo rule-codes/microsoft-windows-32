@@ -1,7 +1,7 @@
 #if Kernel
     public import Error
 
-    extension Windows.`32`.Kernel.File.Delete {
+    extension Microsoft.Windows.`32`.Kernel.File.Delete {
         public enum Error: Swift.Error, Sendable, Equatable {
 
             case notFound

@@ -19,13 +19,13 @@
     import Windows_32_Kernel_Time
     import Path
 
-    extension Windows.`32`.Kernel.File.Stats {
+    extension Microsoft.Windows.`32`.Kernel.File.Stats {
         enum Test {
             @Suite struct Integration {}
         }
     }
 
-    extension Windows.`32`.Kernel.File.Stats.Test.Integration {
+    extension Microsoft.Windows.`32`.Kernel.File.Stats.Test.Integration {
 
         @Test
         func `lget classifies a directory symbolic link as a symbolic link`() throws {
@@ -58,15 +58,15 @@
 
             let unfollowed = try link.withUnsafeBufferPointer { buffer in
                 let path = unsafe Path.Borrowed(buffer.baseAddress!, count: buffer.indices.dropLast().count)
-                return try Windows.`32`.Kernel.File.Stats.lget(path: path)
+                return try Microsoft.Windows.`32`.Kernel.File.Stats.lget(path: path)
             }
             let followed = try link.withUnsafeBufferPointer { buffer in
                 let path = unsafe Path.Borrowed(buffer.baseAddress!, count: buffer.indices.dropLast().count)
-                return try Windows.`32`.Kernel.File.Stats.get(path: path)
+                return try Microsoft.Windows.`32`.Kernel.File.Stats.get(path: path)
             }
 
-            #expect(unfollowed.type == Windows.`32`.Kernel.File.Stats.Kind.link(.symbolic))
-            #expect(followed.type == Windows.`32`.Kernel.File.Stats.Kind.directory)
+            #expect(unfollowed.type == Microsoft.Windows.`32`.Kernel.File.Stats.Kind.link(.symbolic))
+            #expect(followed.type == Microsoft.Windows.`32`.Kernel.File.Stats.Kind.directory)
         }
     }
 

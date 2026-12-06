@@ -1,18 +1,18 @@
 #if Kernel
     import Error
 
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         public enum Times {}
     }
 
-    extension Windows.`32`.Kernel.File.Times {
+    extension Microsoft.Windows.`32`.Kernel.File.Times {
     }
 
-    extension Windows.`32`.Kernel.File.Times.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Times.Error {
     }
 
-    extension Windows.`32`.Kernel.File.Times.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.File.Times.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .path(let pathError):

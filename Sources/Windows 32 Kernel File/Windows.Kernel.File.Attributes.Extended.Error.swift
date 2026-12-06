@@ -1,7 +1,7 @@
 #if File && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.File.Attributes.Extended {
+    extension Microsoft.Windows.`32`.Kernel.File.Attributes.Extended {
 
         public struct Error: Swift::Error, Sendable {
             public let code: Error::Error.Code
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Attributes.Extended.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error {
 
         public static let notFound = Self(code: .win32(UInt32(ERROR_NOT_FOUND)))
 

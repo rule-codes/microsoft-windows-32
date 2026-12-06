@@ -1,5 +1,5 @@
 #if File && os(Windows)
-    extension Windows.`32`.Kernel.File.Attributes {
+    extension Microsoft.Windows.`32`.Kernel.File.Attributes {
 
         public enum Error: Swift.Error, Sendable, Equatable {
 
@@ -13,7 +13,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Attributes.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.File.Attributes.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .path(let pathError):

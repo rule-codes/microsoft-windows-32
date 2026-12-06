@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Windows.`32`.Kernel.File.Clone.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Clone.Error {
 
         public init(from syscall: Syscall) {
             switch syscall {
@@ -15,17 +15,17 @@
         @_spi(Syscall)
         public init(code: Error::Error.Code, operation: Operation) {
             switch code {
-            case _ where code == .Windows.ERROR_FILE_NOT_FOUND:
+            case _ where code == .ERROR_FILE_NOT_FOUND:
                 self = .sourceNotFound
 
-            case _ where code == .Windows.ERROR_FILE_EXISTS,
-                _ where code == .Windows.ERROR_ALREADY_EXISTS:
+            case _ where code == .ERROR_FILE_EXISTS,
+                _ where code == .ERROR_ALREADY_EXISTS:
                 self = .destinationExists
 
-            case _ where code == .Windows.ERROR_ACCESS_DENIED:
+            case _ where code == .ERROR_ACCESS_DENIED:
                 self = .permissionDenied
 
-            case _ where code == .Windows.ERROR_NOT_SAME_DEVICE:
+            case _ where code == .ERROR_NOT_SAME_DEVICE:
                 self = .crossDevice
 
             default:

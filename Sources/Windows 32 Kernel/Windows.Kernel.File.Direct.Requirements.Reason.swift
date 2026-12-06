@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File.Direct.Requirements {
+    extension Microsoft.Windows.`32`.Kernel.File.Direct.Requirements {
 
         public enum Reason: Sendable, Equatable, CustomStringConvertible {
             case platformUnsupported
@@ -9,7 +9,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Direct.Requirements.Reason {
+    extension Microsoft.Windows.`32`.Kernel.File.Direct.Requirements.Reason {
         public var description: Swift.String {
             switch self {
             case .platformUnsupported:

@@ -1,19 +1,19 @@
 #if Kernel
     public import Space
 
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         public typealias Offset = Space::Space.Coordinate.X<Space>.Value<Int64>
 
         public typealias Delta = Space::Space.Displacement.X<Space>.Value<Int64>
     }
 
-    extension Windows.`32`.Kernel.File.Offset {
+    extension Microsoft.Windows.`32`.Kernel.File.Offset {
 
         public static let max = Self(Int64.max)
     }
 
-    extension Windows.`32`.Kernel.File.Offset {
+    extension Microsoft.Windows.`32`.Kernel.File.Offset {
 
         @inlinable
         public init(_ value: Int) {

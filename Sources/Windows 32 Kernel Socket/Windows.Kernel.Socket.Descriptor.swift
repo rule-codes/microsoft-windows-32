@@ -1,7 +1,7 @@
 #if StandardLibraryExtensions && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public struct Descriptor: ~Copyable, Sendable {
             @usableFromInline
@@ -21,7 +21,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Descriptor {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Descriptor {
 
         public static var invalid: Self {
             Self(_raw: UInt64.max)
@@ -33,7 +33,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Descriptor {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Descriptor {
 
         @inlinable
         package init(_rawValue: UInt) {

@@ -52,7 +52,7 @@
             SetLastError(DWORD(ERROR_FILE_NOT_FOUND))
 
             let code = Error::Error.captureLastError()
-            #expect(code.win32 == Error::Error.Code.File.notFound)
+            #expect(code.win32 == UInt32(ERROR_FILE_NOT_FOUND))
         }
 
         @Test
@@ -61,32 +61,6 @@
 
             let code = Error::Error.captureLastError()
             #expect(code.win32 == 0)
-        }
-    }
-
-    extension Error::Error.Test.Unit {
-        @Test
-        func `Code.File.notFound exists`() {
-            let code = Error::Error.Code.File.notFound
-            #expect(code == DWORD(ERROR_FILE_NOT_FOUND))
-        }
-
-        @Test
-        func `Code.File.pathNotFound exists`() {
-            let code = Error::Error.Code.File.pathNotFound
-            #expect(code == DWORD(ERROR_PATH_NOT_FOUND))
-        }
-
-        @Test
-        func `Code.Access.denied exists`() {
-            let code = Error::Error.Code.Access.denied
-            #expect(code == DWORD(ERROR_ACCESS_DENIED))
-        }
-
-        @Test
-        func `Code.Handle.invalid exists`() {
-            let code = Error::Error.Code.Handle.invalid
-            #expect(code == DWORD(ERROR_INVALID_HANDLE))
         }
     }
 

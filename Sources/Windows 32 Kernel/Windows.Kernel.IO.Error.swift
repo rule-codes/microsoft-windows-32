@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.IO {
+    extension Microsoft.Windows.`32`.Kernel.IO {
 
         public enum Error: Swift.Error, Sendable, Equatable, Hashable {
 
@@ -19,7 +19,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.IO.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .broken:

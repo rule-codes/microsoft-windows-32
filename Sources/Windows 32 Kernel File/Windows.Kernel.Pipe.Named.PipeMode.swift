@@ -1,7 +1,7 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Pipe.Named {
+    extension Microsoft.Windows.`32`.Kernel.Pipe.Named {
 
         public struct PipeMode: OptionSet, Sendable {
             public let rawValue: DWORD
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Pipe.Named.PipeMode {
+    extension Microsoft.Windows.`32`.Kernel.Pipe.Named.PipeMode {
 
         public static let typeByte = Self(rawValue: DWORD(PIPE_TYPE_BYTE))
 

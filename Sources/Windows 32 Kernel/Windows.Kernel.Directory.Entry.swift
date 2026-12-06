@@ -1,20 +1,20 @@
 #if Kernel
     import Path
 
-    extension Windows.`32`.Kernel.Directory {
+    extension Microsoft.Windows.`32`.Kernel.Directory {
 
         public struct Entry: Sendable {
 
             public let rawName: [UInt16]
 
-            public let inode: Windows.`32`.Kernel.Inode?
+            public let inode: Microsoft.Windows.`32`.Kernel.Inode?
 
-            public let type: Windows.`32`.Kernel.File.Stats.Kind?
+            public let type: Microsoft.Windows.`32`.Kernel.File.Stats.Kind?
 
             public init(
                 rawName: [UInt16],
-                inode: Windows.`32`.Kernel.Inode? = nil,
-                type: Windows.`32`.Kernel.File.Stats.Kind? = nil
+                inode: Microsoft.Windows.`32`.Kernel.Inode? = nil,
+                type: Microsoft.Windows.`32`.Kernel.File.Stats.Kind? = nil
             ) {
                 precondition(
                     rawName.last == 0,
@@ -28,7 +28,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Entry {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Entry {
 
         public var isDotOrDotDot: Bool {
             rawName == [0x002E, 0x0000] || rawName == [0x002E, 0x002E, 0x0000]

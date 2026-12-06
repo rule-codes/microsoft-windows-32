@@ -4,7 +4,7 @@
     public import Standard_Library_Extensions_Span
     public import WinSDK
 
-    extension Windows.`32`.Kernel.IO.Read {
+    extension Microsoft.Windows.`32`.Kernel.IO.Read {
 
         package static func read(
             _ handle: UInt,
@@ -29,7 +29,7 @@
             if !success {
                 let error = GetLastError()
 
-                if error == Error::Error.Code.IO.handleEOF {
+                if error == UInt32(ERROR_HANDLE_EOF) {
                     return 0
                 }
                 throw .current()
@@ -41,7 +41,7 @@
         package static func pread(
             _ handle: UInt,
             into buffer: UnsafeMutableRawBufferPointer,
-            at offset: Windows.`32`.Kernel.File.Offset
+            at offset: Microsoft.Windows.`32`.Kernel.File.Offset
         ) throws(Error) -> Int {
             guard let baseAddress = buffer.baseAddress else {
                 return 0
@@ -76,7 +76,7 @@
 
             if !readSuccess {
                 let error = GetLastError()
-                if error == Error::Error.Code.IO.handleEOF {
+                if error == UInt32(ERROR_HANDLE_EOF) {
                     return 0
                 }
                 throw .current()
@@ -86,10 +86,10 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Read {
+    extension Microsoft.Windows.`32`.Kernel.IO.Read {
 
         public static func read(
-            _ descriptor: borrowing Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer
         ) throws(Error) -> Int {
             guard descriptor.isValid else {
@@ -99,9 +99,9 @@
         }
 
         public static func pread(
-            _ descriptor: borrowing Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer,
-            at offset: Windows.`32`.Kernel.File.Offset
+            at offset: Microsoft.Windows.`32`.Kernel.File.Offset
         ) throws(Error) -> Int {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
@@ -110,10 +110,10 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Read {
+    extension Microsoft.Windows.`32`.Kernel.IO.Read {
 
         public static func read(
-            _ descriptor: borrowing Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into output: inout Span<Byte>.Output
         ) throws(Error) -> Int {
             try unsafe output.withUnsafeMutableBufferPointer {
@@ -134,7 +134,7 @@
 
         @inlinable
         public static func read(
-            _ descriptor: borrowing Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into span: inout Span<UInt8>.Mutable
         ) throws(Error) -> Int {
             try span.withUnsafeMutableBytes {
@@ -145,9 +145,9 @@
 
         @inlinable
         public static func pread(
-            _ descriptor: borrowing Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into span: inout Span<UInt8>.Mutable,
-            at offset: Windows.`32`.Kernel.File.Offset
+            at offset: Microsoft.Windows.`32`.Kernel.File.Offset
         ) throws(Error) -> Int {
             try span.withUnsafeMutableBytes {
                 (buffer: UnsafeMutableRawBufferPointer) throws(Error) -> Int in
@@ -156,11 +156,11 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Read {
-        public typealias Error = Windows.`32`.Kernel.IO.Read.Error
+    extension Microsoft.Windows.`32`.Kernel.IO.Read {
+        public typealias Error = Microsoft.Windows.`32`.Kernel.IO.Read.Error
     }
 
-    extension Windows.`32`.Kernel.IO.Read.Error {
+    extension Microsoft.Windows.`32`.Kernel.IO.Read.Error {
 
         @usableFromInline
         internal static func current() -> Self {

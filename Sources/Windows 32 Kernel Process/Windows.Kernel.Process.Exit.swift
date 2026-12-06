@@ -2,12 +2,12 @@
     internal import CRT
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Process {
+    extension Microsoft.Windows.`32`.Kernel.Process {
 
         public enum Exit {}
     }
 
-    extension Windows.`32`.Kernel.Process.Exit {
+    extension Microsoft.Windows.`32`.Kernel.Process.Exit {
 
         public static func now(_ exitCode: UInt32) -> Never {
             ExitProcess(exitCode)

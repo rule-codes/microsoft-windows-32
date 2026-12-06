@@ -2,11 +2,6 @@
 
     extension Error::Error.Code {
 
-        public enum Windows {}
-    }
-
-    extension Error::Error.Code.Windows {
-
         @inlinable
         public static var ERROR_FILE_NOT_FOUND: Error::Error.Code { .win32(2) }
 
@@ -32,7 +27,7 @@
         public static var ERROR_CANT_RESOLVE_FILENAME: Error::Error.Code { .win32(1921) }
     }
 
-    extension Error::Error.Code.Windows {
+    extension Error::Error.Code {
 
         @inlinable
         public static var ERROR_NOT_SAME_DEVICE: Error::Error.Code { .win32(17) }
@@ -44,7 +39,7 @@
         public static var ERROR_DIRECTORY: Error::Error.Code { .win32(267) }
     }
 
-    extension Error::Error.Code.Windows {
+    extension Error::Error.Code {
 
         @inlinable
         public static var ERROR_WRITE_PROTECT: Error::Error.Code { .win32(19) }
@@ -56,7 +51,7 @@
         public static var ERROR_LOCK_VIOLATION: Error::Error.Code { .win32(33) }
     }
 
-    extension Error::Error.Code.Windows {
+    extension Error::Error.Code {
 
         @inlinable
         public static var ERROR_INVALID_DRIVE: Error::Error.Code { .win32(15) }
@@ -68,7 +63,7 @@
         public static var ERROR_BAD_PATHNAME: Error::Error.Code { .win32(161) }
     }
 
-    extension Error::Error.Code.Windows {
+    extension Error::Error.Code {
 
         @inlinable
         public static var ERROR_BAD_NETPATH: Error::Error.Code { .win32(53) }
@@ -77,7 +72,7 @@
         public static var ERROR_BAD_NET_NAME: Error::Error.Code { .win32(67) }
     }
 
-    extension Error::Error.Code.Windows {
+    extension Error::Error.Code {
 
         @inlinable
         public static var ERROR_NOT_ENOUGH_MEMORY: Error::Error.Code { .win32(8) }
@@ -89,13 +84,13 @@
         public static var ERROR_TOO_MANY_OPEN_FILES: Error::Error.Code { .win32(4) }
     }
 
-    extension Error::Error.Code.Windows {
+    extension Error::Error.Code {
 
         @inlinable
         public static var ERROR_INVALID_HANDLE: Error::Error.Code { .win32(6) }
     }
 
-    extension Error::Error.Code.Windows {
+    extension Error::Error.Code {
 
         @inlinable
         public static var ERROR_HANDLE_EOF: Error::Error.Code { .win32(38) }
@@ -110,7 +105,7 @@
         public static var ERROR_NO_DATA: Error::Error.Code { .win32(232) }
     }
 
-    extension Error::Error.Code.Windows {
+    extension Error::Error.Code {
 
         @inlinable
         public static var ERROR_INVALID_PARAMETER: Error::Error.Code { .win32(87) }

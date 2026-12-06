@@ -6,13 +6,13 @@
         internal import WinSDK
     #endif
 
-    extension Windows.`32`.Kernel.Lock {
+    extension Microsoft.Windows.`32`.Kernel.Lock {
 
         public static func lock(
-            _ descriptor: borrowing Windows.`32`.Kernel.Descriptor,
-            range: Windows.`32`.Kernel.Lock.Range,
-            kind: Windows.`32`.Kernel.Lock.Kind
-        ) throws(Windows.`32`.Kernel.Lock.Error) {
+            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            range: Microsoft.Windows.`32`.Kernel.Lock.Range,
+            kind: Microsoft.Windows.`32`.Kernel.Lock.Kind
+        ) throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
             #if os(Windows)
                 guard try validate(range) else { return }
                 var overlapped = OVERLAPPED()
@@ -26,18 +26,18 @@
                 }
 
                 guard let handle = UnsafeMutableRawPointer(bitPattern: descriptor._rawValue) else {
-                    throw Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
+                    throw Microsoft.Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
                 guard unsafe LockFileEx(handle, flags, 0, lengthLow, lengthHigh, &overlapped) else {
-                    throw Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
+                    throw Microsoft.Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
             #endif
         }
 
         public static func unlock(
-            _ descriptor: borrowing Windows.`32`.Kernel.Descriptor,
-            range: Windows.`32`.Kernel.Lock.Range
-        ) throws(Windows.`32`.Kernel.Lock.Error) {
+            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            range: Microsoft.Windows.`32`.Kernel.Lock.Range
+        ) throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
             #if os(Windows)
                 guard try validate(range) else { return }
                 var overlapped = OVERLAPPED()
@@ -46,17 +46,17 @@
                 overlapped.OffsetHigh = offsetHigh
 
                 guard let handle = UnsafeMutableRawPointer(bitPattern: descriptor._rawValue) else {
-                    throw Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
+                    throw Microsoft.Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
                 guard unsafe UnlockFileEx(handle, 0, lengthLow, lengthHigh, &overlapped) else {
-                    throw Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
+                    throw Microsoft.Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
             #endif
         }
 
         static func validate(
-            _ range: Windows.`32`.Kernel.Lock.Range
-        ) throws(Windows.`32`.Kernel.Lock.Error) -> Bool {
+            _ range: Microsoft.Windows.`32`.Kernel.Lock.Range
+        ) throws(Microsoft.Windows.`32`.Kernel.Lock.Error) -> Bool {
             guard case .bytes(let start, let end) = range else { return true }
             if end.underlying < start.underlying {
                 throw .invalidRange(start: start.underlying, end: end.underlying)
@@ -67,7 +67,7 @@
         #if os(Windows)
 
             static func lockParameters(
-                range: Windows.`32`.Kernel.Lock.Range
+                range: Microsoft.Windows.`32`.Kernel.Lock.Range
             ) -> (offsetLow: DWORD, offsetHigh: DWORD, lengthLow: DWORD, lengthHigh: DWORD) {
                 switch range {
                 case .file:
@@ -87,23 +87,23 @@
         #endif
     }
 
-    extension Windows.`32`.Kernel.Lock {
+    extension Microsoft.Windows.`32`.Kernel.Lock {
 
         public enum Immediate {}
     }
 
-    extension Windows.`32`.Kernel.Lock.Immediate {
+    extension Microsoft.Windows.`32`.Kernel.Lock.Immediate {
 
         public static func lock(
-            _ descriptor: borrowing Windows.`32`.Kernel.Descriptor,
-            range: Windows.`32`.Kernel.Lock.Range,
-            kind: Windows.`32`.Kernel.Lock.Kind
-        ) throws(Windows.`32`.Kernel.Lock.Error) {
+            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            range: Microsoft.Windows.`32`.Kernel.Lock.Range,
+            kind: Microsoft.Windows.`32`.Kernel.Lock.Kind
+        ) throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
             #if os(Windows)
 
-                guard try Windows.`32`.Kernel.Lock.validate(range) else { return }
+                guard try Microsoft.Windows.`32`.Kernel.Lock.validate(range) else { return }
                 var overlapped = OVERLAPPED()
-                let (offsetLow, offsetHigh, lengthLow, lengthHigh) = Windows.`32`.Kernel.Lock
+                let (offsetLow, offsetHigh, lengthLow, lengthHigh) = Microsoft.Windows.`32`.Kernel.Lock
                     .lockParameters(range: range)
                 overlapped.Offset = offsetLow
                 overlapped.OffsetHigh = offsetHigh
@@ -114,10 +114,10 @@
                 }
 
                 guard let handle = UnsafeMutableRawPointer(bitPattern: descriptor._rawValue) else {
-                    throw Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
+                    throw Microsoft.Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
                 guard unsafe LockFileEx(handle, flags, 0, lengthLow, lengthHigh, &overlapped) else {
-                    throw Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
+                    throw Microsoft.Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
             #endif
         }

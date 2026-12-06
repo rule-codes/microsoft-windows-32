@@ -20,7 +20,7 @@
     import Error
     import Path
 
-    extension Windows.`32`.Kernel.File.Open {
+    extension Microsoft.Windows.`32`.Kernel.File.Open {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -29,10 +29,10 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Open.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Test.Unit {
         @Test
         func `File.Open namespace exists`() {
-            _ = Windows.`32`.Kernel.File.Open.self
+            _ = Microsoft.Windows.`32`.Kernel.File.Open.self
         }
 
         @Test
@@ -51,7 +51,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Open.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Test.Unit {
         @Test
         func `Mode.read exists`() {
             let mode = Kernel.File.Open.Mode.read
@@ -74,7 +74,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Open.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Test.Unit {
         @Test
         func `Options.create exists`() {
             let options = Kernel.File.Open.Options.create
@@ -124,7 +124,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Open.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Test.Unit {
         @Test
         func `Mode.read converts to GENERIC_READ`() {
             let mode = Kernel.File.Open.Mode.read
@@ -185,7 +185,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Open.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Test.EdgeCase {
         @Test
         func `Mode can be combined`() {
             let mode = Kernel.File.Open.Mode(read: true, write: true)

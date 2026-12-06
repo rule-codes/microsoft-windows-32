@@ -7,18 +7,18 @@
     #if os(Windows)
         public import WinSDK
 
-        extension Microsoft_Windows_32::Windows.File {
+        extension Microsoft.Windows.`32`.File {
 
             public struct Stats: Sendable, Equatable {
 
-                public let base: Windows.`32`.Kernel.File.Stats
+                public let base: Microsoft.Windows.`32`.Kernel.File.Stats
 
-                public let creationTime: Windows.`32`.Kernel.Time
+                public let creationTime: Time::Time.Instant
 
                 @inlinable
                 public init(
-                    base: Windows.`32`.Kernel.File.Stats,
-                    creationTime: Windows.`32`.Kernel.Time
+                    base: Microsoft.Windows.`32`.Kernel.File.Stats,
+                    creationTime: Time::Time.Instant
                 ) {
                     self.base = base
                     self.creationTime = creationTime
@@ -26,45 +26,45 @@
             }
         }
 
-        extension Microsoft_Windows_32::Windows.File.Stats {
+        extension Microsoft.Windows.`32`.File.Stats {
 
             @inlinable
-            public var size: Windows.`32`.Kernel.File.Size { base.size }
+            public var size: Microsoft.Windows.`32`.Kernel.File.Size { base.size }
 
             @inlinable
-            public var type: Windows.`32`.Kernel.File.Stats.Kind { base.type }
+            public var type: Microsoft.Windows.`32`.Kernel.File.Stats.Kind { base.type }
 
             @inlinable
-            public var permissions: Windows.`32`.Kernel.File.Permissions { base.permissions }
+            public var permissions: Microsoft.Windows.`32`.Kernel.File.Permissions { base.permissions }
 
             @inlinable
-            public var uid: Windows.`32`.Kernel.User.ID { base.uid }
+            public var uid: Microsoft.Windows.`32`.Kernel.User.ID { base.uid }
 
             @inlinable
-            public var gid: Windows.`32`.Kernel.Group.ID { base.gid }
+            public var gid: Microsoft.Windows.`32`.Kernel.Group.ID { base.gid }
 
             @inlinable
-            public var inode: Windows.`32`.Kernel.Inode { base.inode }
+            public var inode: Microsoft.Windows.`32`.Kernel.Inode { base.inode }
 
             @inlinable
-            public var device: Windows.`32`.Kernel.Device { base.device }
+            public var device: Microsoft.Windows.`32`.Kernel.Device { base.device }
 
             @inlinable
-            public var linkCount: Windows.`32`.Kernel.Link.Count { base.linkCount }
+            public var linkCount: Microsoft.Windows.`32`.Kernel.Link.Count { base.linkCount }
 
             @inlinable
-            public var accessTime: Windows.`32`.Kernel.Time { base.accessTime }
+            public var accessTime: Time::Time.Instant { base.accessTime }
 
             @inlinable
-            public var modificationTime: Windows.`32`.Kernel.Time { base.modificationTime }
+            public var modificationTime: Time::Time.Instant { base.modificationTime }
 
             @inlinable
-            public var changeTime: Windows.`32`.Kernel.Time { base.changeTime }
+            public var changeTime: Time::Time.Instant { base.changeTime }
         }
 
-        extension Microsoft_Windows_32::Windows.File.Stats {
+        extension Microsoft.Windows.`32`.File.Stats {
 
-            public typealias Error = Windows.`32`.Kernel.File.Stats.Error
+            public typealias Error = Microsoft.Windows.`32`.Kernel.File.Stats.Error
 
             public static func get(path: borrowing Path) throws(Error) -> Self {
                 try unsafe path.view.withUnsafePointer { ptr throws(Error) in
@@ -124,7 +124,7 @@
 
             package static func get(handle: UInt) throws(Error) -> Self {
                 var info = BY_HANDLE_FILE_INFORMATION()
-                guard GetFileInformationByHandle(Windows.`32`.Kernel.Descriptor.handle(from: handle), &info)
+                guard GetFileInformationByHandle(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), &info)
                 else {
                     throw Error(_windowsError: GetLastError())
                 }
@@ -132,27 +132,27 @@
             }
 
             public static func get(
-                descriptor: borrowing Windows.`32`.Kernel.Descriptor
+                descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
             ) throws(Error) -> Self {
                 try get(handle: descriptor._rawValue)
             }
         }
 
-        extension Microsoft_Windows_32::Windows.File.Stats {
+        extension Microsoft.Windows.`32`.File.Stats {
 
             internal init(_from info: BY_HANDLE_FILE_INFORMATION) {
                 self.init(
-                    base: Windows.`32`.Kernel.File.Stats(_from: info),
-                    creationTime: Windows.`32`.Kernel.Time(_from: info.ftCreationTime)
+                    base: Microsoft.Windows.`32`.Kernel.File.Stats(_from: info),
+                    creationTime: Time::Time.Instant(_from: info.ftCreationTime)
                 )
             }
         }
 
-        extension Windows.`32`.Kernel.File.Stats.Error {
+        extension Microsoft.Windows.`32`.Kernel.File.Stats.Error {
 
             internal init(_windowsError error: DWORD) {
                 let errorCode = Error::Error.Code.win32(error)
-                if let e = Windows.`32`.Kernel.Descriptor.Validity.Error(code: errorCode) {
+                if let e = Microsoft.Windows.`32`.Kernel.Descriptor.Validity.Error(code: errorCode) {
                     self = .handle(e)
                     return
                 }
@@ -160,7 +160,7 @@
             }
         }
 
-        extension Windows.`32`.Kernel.Time {
+        extension Time::Time.Instant {
 
             internal init(_from ft: FILETIME) {
 

@@ -1,7 +1,7 @@
 #if Kernel
     public import Path
 
-    extension Windows.`32`.Kernel.File.Direct {
+    extension Microsoft.Windows.`32`.Kernel.File.Direct {
 
         public enum Requirements: Sendable, Equatable {
 
@@ -11,7 +11,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Direct.Requirements {
+    extension Microsoft.Windows.`32`.Kernel.File.Direct.Requirements {
 
         public init(_ path: borrowing Path.Borrowed) {
             self = .unknown(reason: .sectorSizeUndetermined)

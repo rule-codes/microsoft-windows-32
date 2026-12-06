@@ -1,7 +1,7 @@
 #if File && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.File.Find {
+    extension Microsoft.Windows.`32`.Kernel.File.Find {
 
         public enum Error: Swift.Error, Sendable, Hashable {
 

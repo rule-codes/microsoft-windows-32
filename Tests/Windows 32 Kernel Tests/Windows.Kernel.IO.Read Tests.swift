@@ -19,7 +19,7 @@
     import Windows_32_Kernel_Time
     import Error
 
-    extension Windows.`32`.Kernel.IO.Read {
+    extension Microsoft.Windows.`32`.Kernel.IO.Read {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -28,19 +28,19 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Read.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.IO.Read.Test.Unit {
         @Test
         func `IO.Read namespace exists`() {
-            _ = Windows.`32`.Kernel.IO.Read.self
+            _ = Microsoft.Windows.`32`.Kernel.IO.Read.self
         }
 
         @Test
         func `IO.Read.Error type alias exists`() {
-            _ = Windows.`32`.Kernel.IO.Read.Error.self
+            _ = Microsoft.Windows.`32`.Kernel.IO.Read.Error.self
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Read.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.IO.Read.Test.Unit {
         @Test
         func `read with invalid descriptor throws handle error`() {
             let invalid = Kernel.Descriptor.invalid
@@ -48,7 +48,7 @@
 
             #expect(throws: Kernel.IO.Read.Error.self) {
                 try buffer.withUnsafeMutableBytes { bufferPtr in
-                    _ = try Windows.`32`.Kernel.IO.Read.read(invalid, into: bufferPtr)
+                    _ = try Microsoft.Windows.`32`.Kernel.IO.Read.read(invalid, into: bufferPtr)
                 }
             }
         }
@@ -60,7 +60,7 @@
 
             #expect(throws: Kernel.IO.Read.Error.self) {
                 try buffer.withUnsafeMutableBytes { bufferPtr in
-                    _ = try Windows.`32`.Kernel.IO.Read.pread(
+                    _ = try Microsoft.Windows.`32`.Kernel.IO.Read.pread(
                         invalid,
                         into: bufferPtr,
                         at: Kernel.File.Offset(0)
@@ -70,7 +70,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Read.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.IO.Read.Test.Unit {
         @Test
         func `read with empty buffer returns zero`() throws {
 
@@ -95,14 +95,14 @@
 
             var emptyBuffer: [UInt8] = []
             let bytesRead = try emptyBuffer.withUnsafeMutableBytes { bufferPtr in
-                try Windows.`32`.Kernel.IO.Read.read(descriptor, into: bufferPtr)
+                try Microsoft.Windows.`32`.Kernel.IO.Read.read(descriptor, into: bufferPtr)
             }
 
             #expect(bytesRead == 0)
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Read.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.IO.Read.Test.EdgeCase {
         @Test
         func `Kernel.Descriptor.invalid is invalid`() {
             let invalid = Kernel.Descriptor.invalid

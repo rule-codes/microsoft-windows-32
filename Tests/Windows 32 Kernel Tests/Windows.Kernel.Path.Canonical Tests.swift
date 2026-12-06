@@ -43,11 +43,11 @@
         @Test
         func `physical resolution errors retain semantic path failures`() {
             #expect(
-                Path.Resolution.Error(code: .Windows.ERROR_CANT_RESOLVE_FILENAME)
+                Path.Resolution.Error(code: .ERROR_CANT_RESOLVE_FILENAME)
                     == .loop
             )
             #expect(
-                Path.Resolution.Error(code: .Windows.ERROR_FILENAME_EXCED_RANGE)
+                Path.Resolution.Error(code: .ERROR_FILENAME_EXCED_RANGE)
                     == .nameTooLong
             )
         }

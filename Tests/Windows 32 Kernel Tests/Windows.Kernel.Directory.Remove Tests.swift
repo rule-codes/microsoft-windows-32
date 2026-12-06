@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Windows.`32`.Kernel.Directory.Remove {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Remove {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,18 +33,18 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Remove.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Remove.Test.Unit {
         @Test
         func `Rmdir namespace exists`() {
-            _ = Windows.`32`.Kernel.Directory.Remove.self
+            _ = Microsoft.Windows.`32`.Kernel.Directory.Remove.self
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Remove.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Remove.Test.Unit {
         @Test
         func `Error.notFound maps from FILE_NOT_FOUND`() {
             let error = Kernel.Directory.Remove.Error.current(
-                from: Error::Error.Code.File.notFound
+                from: UInt32(ERROR_FILE_NOT_FOUND)
             )
             if case .notFound = error {
 
@@ -56,7 +56,7 @@
         @Test
         func `Error.notFound maps from PATH_NOT_FOUND`() {
             let error = Kernel.Directory.Remove.Error.current(
-                from: Error::Error.Code.File.pathNotFound
+                from: UInt32(ERROR_PATH_NOT_FOUND)
             )
             if case .notFound = error {
 
@@ -68,7 +68,7 @@
         @Test
         func `Error.permission maps from ACCESS_DENIED`() {
             let error = Kernel.Directory.Remove.Error.current(
-                from: Error::Error.Code.Access.denied
+                from: UInt32(ERROR_ACCESS_DENIED)
             )
             if case .permission = error {
 
@@ -80,7 +80,7 @@
         @Test
         func `Error.notEmpty maps from DIR_NOT_EMPTY`() {
             let error = Kernel.Directory.Remove.Error.current(
-                from: Error::Error.Code.Directory.notEmpty
+                from: UInt32(ERROR_DIR_NOT_EMPTY)
             )
             if case .notEmpty = error {
 
@@ -92,7 +92,7 @@
         @Test
         func `Error.busy maps from SHARING_VIOLATION`() {
             let error = Kernel.Directory.Remove.Error.current(
-                from: Error::Error.Code.Access.sharingViolation
+                from: UInt32(ERROR_SHARING_VIOLATION)
             )
             if case .busy = error {
 
@@ -102,7 +102,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Remove.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Remove.Test.EdgeCase {
         @Test
         func `rmdir on nonexistent path throws notFound`() {
             let fakePath = "C:\\nonexistent_dir_12345_\(GetCurrentProcessId())"
@@ -113,7 +113,7 @@
                     let ptr = UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
                         to: UInt16.self
                     )
-                    try Windows.`32`.Kernel.Directory.Remove.remove(unsafePath: ptr)
+                    try Microsoft.Windows.`32`.Kernel.Directory.Remove.remove(unsafePath: ptr)
                 }
             }
         }

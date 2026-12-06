@@ -1,7 +1,7 @@
 #if Environment && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.Environment.Entries {
+    extension Microsoft.Windows.`32`.Kernel.Environment.Entries {
 
         public struct Iterator: IteratorProtocol {
             private var current: LPWCH
@@ -12,11 +12,11 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Environment.Entries.Iterator {
+    extension Microsoft.Windows.`32`.Kernel.Environment.Entries.Iterator {
 
         internal var position: LPWCH { current }
 
-        public mutating func next() -> Windows.`32`.Kernel.Environment.Entries.Entry? {
+        public mutating func next() -> Microsoft.Windows.`32`.Kernel.Environment.Entries.Entry? {
 
             guard current.pointee != 0 else {
                 return nil
@@ -39,7 +39,7 @@
 
             current = end.advanced(by: 1)
 
-            return Windows.`32`.Kernel.Environment.Entries.Entry(raw: chars)
+            return Microsoft.Windows.`32`.Kernel.Environment.Entries.Entry(raw: chars)
         }
     }
 

@@ -3,7 +3,7 @@
     public import WinSDK
     public import Random
 
-    extension Windows.`32`.Kernel.Random {
+    extension Microsoft.Windows.`32`.Kernel.Random {
 
         public static func bCryptGenRandom(
             _ buffer: UnsafeMutableRawBufferPointer

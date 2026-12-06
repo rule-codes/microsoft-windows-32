@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Windows.`32`.Kernel.Thread.Mutex.Lock {
+    extension Microsoft.Windows.`32`.Kernel.Thread.Mutex.Lock {
 
         public enum Error: Swift.Error, Sendable {
 

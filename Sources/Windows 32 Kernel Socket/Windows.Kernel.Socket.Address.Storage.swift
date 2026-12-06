@@ -1,7 +1,7 @@
 #if StandardLibraryExtensions && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.Socket.Address {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Address {
 
         public struct Storage: Sendable {
             internal var value: sockaddr_storage
@@ -14,10 +14,10 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Address.Storage {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Address.Storage {
 
-        public var family: Windows.`32`.Kernel.Socket.Family {
-            Windows.`32`.Kernel.Socket.Family(rawValue: Int32(value.ss_family))
+        public var family: Microsoft.Windows.`32`.Kernel.Socket.Family {
+            Microsoft.Windows.`32`.Kernel.Socket.Family(rawValue: Int32(value.ss_family))
         }
 
         internal func withUnsafeAddress<Result, Failure: Swift.Error>(

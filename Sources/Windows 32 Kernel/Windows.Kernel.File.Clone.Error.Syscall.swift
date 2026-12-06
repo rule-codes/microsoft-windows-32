@@ -1,7 +1,7 @@
 #if Kernel
     public import Error
 
-    extension Windows.`32`.Kernel.File.Clone.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Clone.Error {
 
         public enum Syscall: Swift.Error, Sendable {
 

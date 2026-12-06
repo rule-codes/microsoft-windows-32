@@ -2,18 +2,18 @@
     public import Error
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public static func listen(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
-            backlog: Windows.`32`.Kernel.Socket.Backlog
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            backlog: Microsoft.Windows.`32`.Kernel.Socket.Backlog
         ) throws(Error) {
             try listen(socket._rawValue, backlog: backlog)
         }
 
         package static func listen(
             _ socket: UInt,
-            backlog: Windows.`32`.Kernel.Socket.Backlog
+            backlog: Microsoft.Windows.`32`.Kernel.Socket.Backlog
         ) throws(Error) {
             let result = WinSDK.listen(SOCKET(socket), backlog.rawValue)
             guard result == 0 else {
@@ -22,10 +22,10 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Backlog {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Backlog {
 
-        public static var max: Windows.`32`.Kernel.Socket.Backlog {
-            Windows.`32`.Kernel.Socket.Backlog(rawValue: SOMAXCONN)
+        public static var max: Microsoft.Windows.`32`.Kernel.Socket.Backlog {
+            Microsoft.Windows.`32`.Kernel.Socket.Backlog(rawValue: SOMAXCONN)
         }
     }
 

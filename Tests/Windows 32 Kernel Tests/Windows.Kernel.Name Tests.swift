@@ -20,16 +20,16 @@
     import CPU
     import Memory
 
-    extension Windows.`32`.Kernel.Name {
+    extension Microsoft.Windows.`32`.Kernel.Name {
         enum Test {
             @Suite struct Unit {}
         }
     }
 
-    extension Windows.`32`.Kernel.Name.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Name.Test.Unit {
         @Test
         func `current reports Windows with a release and machine`() throws {
-            let name = try #require(Windows.`32`.Kernel.Name.current)
+            let name = try #require(Microsoft.Windows.`32`.Kernel.Name.current)
             #expect(name.system == "Windows")
             #expect(!name.release.isEmpty)
             #expect(name.machine != "unknown")
@@ -80,7 +80,7 @@
             @Test
             func `sleep completes`() {
                 let elapsed = ContinuousClock().measure {
-                    Windows.`32`.Kernel.Thread.sleep(.milliseconds(10))
+                    Microsoft.Windows.`32`.Kernel.Thread.sleep(.milliseconds(10))
                 }
                 #expect(elapsed >= .milliseconds(9))
             }
@@ -88,7 +88,7 @@
             @Test
             func `sleep zero completes immediately`() {
                 let start = GetTickCount64()
-                Windows.`32`.Kernel.Thread.sleep(.zero)
+                Microsoft.Windows.`32`.Kernel.Thread.sleep(.zero)
                 #expect(GetTickCount64() - start < 100)
             }
         }

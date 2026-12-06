@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.Descriptor.Validity {
+    extension Microsoft.Windows.`32`.Kernel.Descriptor.Validity {
 
         public enum Error: Swift.Error, Sendable, Equatable, Hashable {
 
@@ -9,7 +9,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Descriptor.Validity.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.Descriptor.Validity.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .invalid:

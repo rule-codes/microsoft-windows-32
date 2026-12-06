@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Windows.`32`.Kernel.Time {
+    extension Time::Time.Instant {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,24 +33,24 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Time.Test.Unit {
+    extension Time::Time.Instant.Test.Unit {
         @Test
         func `Time namespace exists`() {
-            _ = Windows.`32`.Kernel.Time.self
+            _ = Time::Time.Instant.self
         }
     }
 
-    extension Windows.`32`.Kernel.Time.Test.Unit {
+    extension Time::Time.Instant.Test.Unit {
         @Test
         func `systemTime returns valid FILETIME`() {
-            let ft = Windows.`32`.Kernel.Time.systemTime()
+            let ft = Time::Time.Instant.systemTime()
 
             #expect(ft.dwHighDateTime > 0 || ft.dwLowDateTime > 0)
         }
 
         @Test
         func `realtime returns reasonable value`() {
-            let now = Windows.`32`.Kernel.Time.realtime()
+            let now = Time::Time.Instant.realtime()
 
             #expect(now.secondsSinceUnixEpoch > 1_577_836_800)
             #expect(now.nanosecondFraction >= 0)
@@ -60,7 +60,7 @@
         @Test
         func `realtime nanosecond fraction aligned to 100-ns boundary`() {
 
-            let now = Windows.`32`.Kernel.Time.realtime()
+            let now = Time::Time.Instant.realtime()
             #expect(now.nanosecondFraction % 100 == 0)
         }
     }

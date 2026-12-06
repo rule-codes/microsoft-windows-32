@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.IO {
+    extension Microsoft.Windows.`32`.Kernel.IO {
 
         public enum Blocking: Sendable {}
     }

@@ -1,7 +1,7 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         public struct Attributes: OptionSet, Sendable {
             public let rawValue: DWORD
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Attributes {
+    extension Microsoft.Windows.`32`.Kernel.File.Attributes {
 
         public static let readOnly = Self(rawValue: DWORD(FILE_ATTRIBUTE_READONLY))
 
@@ -45,7 +45,7 @@
         public static let encrypted = Self(rawValue: DWORD(FILE_ATTRIBUTE_ENCRYPTED))
     }
 
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         @inlinable
         @discardableResult
@@ -59,7 +59,7 @@
         public static func setAttributes(
             path: UnsafePointer<WCHAR>,
             to attributes: Attributes
-        ) throws(Windows.`32`.Kernel.File.Attributes.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) {
             guard WinSDK.SetFileAttributesW(path, attributes.rawValue) else {
                 throw .platform(
                     Error::Error(code: Error::Error.captureLastError())
@@ -106,7 +106,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         public static func getAttributes(
             path: UnsafePointer<WCHAR>

@@ -1,6 +1,6 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
-        public typealias Descriptor = Windows.`32`.Kernel.Descriptor
+        public typealias Descriptor = Microsoft.Windows.`32`.Kernel.Descriptor
     }
 #endif

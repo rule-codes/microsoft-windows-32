@@ -2,7 +2,7 @@
     public import Error
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public struct SendOptions: OptionSet, Sendable {
             public let rawValue: Int32
@@ -13,7 +13,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.SendOptions {
+    extension Microsoft.Windows.`32`.Kernel.Socket.SendOptions {
 
         public static let outOfBand = Self(rawValue: MSG_OOB)
 
@@ -22,10 +22,10 @@
         public static let none = Self(rawValue: 0)
     }
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         package static func send(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             buffer: UnsafeRawPointer,
             length: Int,
             flags: SendOptions = .none
@@ -52,7 +52,7 @@
         }
 
         package static func send(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             buffer: UnsafeBufferPointer<UInt8>,
             flags: SendOptions = .none
         ) throws(Error) -> Int {
@@ -63,20 +63,20 @@
         }
 
         package static func sendTo(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             buffer: UnsafeRawPointer,
             length: Int,
-            flags: SendOptions = .none,
             destAddr: UnsafePointer<sockaddr>,
-            destAddrLength: Int32
+            destAddrLength: Int32,
+            flags: SendOptions = .none
         ) throws(Error) -> Int {
             try sendTo(
                 socket._rawValue,
                 buffer: buffer,
                 length: length,
-                flags: flags,
                 destAddr: destAddr,
-                destAddrLength: destAddrLength
+                destAddrLength: destAddrLength,
+                flags: flags
             )
         }
 
@@ -84,9 +84,9 @@
             _ socket: UInt,
             buffer: UnsafeRawPointer,
             length: Int,
-            flags: SendOptions = .none,
             destAddr: UnsafePointer<sockaddr>,
-            destAddrLength: Int32
+            destAddrLength: Int32,
+            flags: SendOptions = .none
         ) throws(Error) -> Int {
             let result = WinSDK.sendto(
                 SOCKET(socket),
@@ -103,12 +103,12 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public static func send(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             from span: Swift.Span<UInt8>,
-            to address: Windows.`32`.Kernel.Socket.Address.Storage,
+            to address: Microsoft.Windows.`32`.Kernel.Socket.Address.Storage,
             flags: SendOptions = .none
         ) throws(Error) -> Int {
             try unsafe span.withUnsafeBytes { buffer throws(Error) in
@@ -119,9 +119,9 @@
                             socket._rawValue,
                             buffer: buffer.baseAddress ?? UnsafeRawPointer(fallback),
                             length: buffer.count,
-                            flags: flags,
                             destAddr: pointer,
-                            destAddrLength: length
+                            destAddrLength: length,
+                            flags: flags
                         )
                     }
                 }

@@ -1,14 +1,14 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Pipe {
+    extension Microsoft.Windows.`32`.Kernel.Pipe {
 
         public struct Named {
             private init() {}
         }
     }
 
-    extension Windows.`32`.Kernel.Pipe.Named {
+    extension Microsoft.Windows.`32`.Kernel.Pipe.Named {
 
         public static func create(
             name: UnsafePointer<WCHAR>,
@@ -18,7 +18,7 @@
             outBufferSize: DWORD = 4096,
             inBufferSize: DWORD = 4096,
             defaultTimeout: DWORD = 0
-        ) throws(Windows.`32`.Kernel.Pipe.Error) -> Windows.`32`.Kernel.Descriptor {
+        ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
             let handle = WinSDK.CreateNamedPipeW(
                 name,
                 openMode.rawValue,
@@ -34,13 +34,13 @@
                 throw .current()
             }
 
-            return Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
+            return Microsoft.Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
         }
 
         package static func connect(
             _ handle: UInt
-        ) throws(Windows.`32`.Kernel.Pipe.Error) -> Bool {
-            if ConnectNamedPipe(Windows.`32`.Kernel.Descriptor.handle(from: handle), nil) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) -> Bool {
+            if ConnectNamedPipe(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), nil) {
                 return true
             }
 
@@ -54,31 +54,31 @@
 
         package static func disconnect(
             _ handle: UInt
-        ) throws(Windows.`32`.Kernel.Pipe.Error) {
-            guard DisconnectNamedPipe(Windows.`32`.Kernel.Descriptor.handle(from: handle)) else {
+        ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) {
+            guard DisconnectNamedPipe(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle)) else {
                 throw .current()
             }
         }
 
         public static func connect(
-            _ pipe: borrowing Windows.`32`.Kernel.Descriptor
-        ) throws(Windows.`32`.Kernel.Pipe.Error) -> Bool {
+            _ pipe: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+        ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) -> Bool {
             try connect(pipe._rawValue)
         }
 
         public static func disconnect(
-            _ pipe: borrowing Windows.`32`.Kernel.Descriptor
-        ) throws(Windows.`32`.Kernel.Pipe.Error) {
+            _ pipe: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+        ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) {
             try disconnect(pipe._rawValue)
         }
     }
 
-    extension Windows.`32`.Kernel.Pipe.Named {
+    extension Microsoft.Windows.`32`.Kernel.Pipe.Named {
 
         public static func open(
             name: UnsafePointer<WCHAR>,
-            access: Windows.`32`.Kernel.File.Open.Mode = .readWrite
-        ) throws(Windows.`32`.Kernel.Pipe.Error) -> Windows.`32`.Kernel.Descriptor {
+            access: Microsoft.Windows.`32`.Kernel.File.Open.Mode = .readWrite
+        ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
             let handle = CreateFileW(
                 name,
                 access.windowsDesiredAccess,
@@ -93,7 +93,7 @@
                 throw .current()
             }
 
-            return Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
+            return Microsoft.Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
         }
 
         public static func wait(
@@ -104,7 +104,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Pipe.Named {
+    extension Microsoft.Windows.`32`.Kernel.Pipe.Named {
 
         package static func getInfo(_ handle: UInt) -> (current: DWORD, max: DWORD)? {
             var flags: DWORD = 0
@@ -112,7 +112,7 @@
             var inBufferSize: DWORD = 0
             var maxInstances: DWORD = 0
 
-            let pipePtr = Windows.`32`.Kernel.Descriptor.handle(from: handle)
+            let pipePtr = Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle)
             guard GetNamedPipeInfo(pipePtr, &flags, &outBufferSize, &inBufferSize, &maxInstances)
             else {
                 return nil
@@ -136,7 +136,7 @@
             var leftInMessage: DWORD = 0
 
             let result = PeekNamedPipe(
-                Windows.`32`.Kernel.Descriptor.handle(from: handle),
+                Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 buffer?.baseAddress,
                 DWORD(buffer?.count ?? 0),
                 &bytesRead,
@@ -149,13 +149,13 @@
         }
 
         package static func getInfo(
-            _ pipe: borrowing Windows.`32`.Kernel.Descriptor
+            _ pipe: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
         ) -> (current: DWORD, max: DWORD)? {
             getInfo(pipe._rawValue)
         }
 
         public static func peek(
-            _ pipe: borrowing Windows.`32`.Kernel.Descriptor,
+            _ pipe: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer? = nil
         ) -> (read: DWORD, available: DWORD, leftInMessage: DWORD)? {
             peek(pipe._rawValue, into: buffer)

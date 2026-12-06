@@ -1,6 +1,6 @@
 public import Microsoft_Windows_32
 
-extension Windows {
+extension Microsoft.Windows.`32` {
 
     public enum Memory: Sendable {}
 }

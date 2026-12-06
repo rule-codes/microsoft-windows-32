@@ -19,7 +19,7 @@
     import Windows_32_Kernel_Time
     import Error
 
-    extension Windows.`32`.Kernel.IO.Write {
+    extension Microsoft.Windows.`32`.Kernel.IO.Write {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -28,19 +28,19 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Write.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.IO.Write.Test.Unit {
         @Test
         func `IO.Write namespace exists`() {
-            _ = Windows.`32`.Kernel.IO.Write.self
+            _ = Microsoft.Windows.`32`.Kernel.IO.Write.self
         }
 
         @Test
         func `IO.Write.Error type alias exists`() {
-            _ = Windows.`32`.Kernel.IO.Write.Error.self
+            _ = Microsoft.Windows.`32`.Kernel.IO.Write.Error.self
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Write.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.IO.Write.Test.Unit {
         @Test
         func `write with invalid descriptor throws handle error`() {
             let invalid = Kernel.Descriptor.invalid
@@ -48,7 +48,7 @@
 
             #expect(throws: Kernel.IO.Write.Error.self) {
                 try data.withUnsafeBytes { bufferPtr in
-                    _ = try Windows.`32`.Kernel.IO.Write.write(invalid, from: bufferPtr)
+                    _ = try Microsoft.Windows.`32`.Kernel.IO.Write.write(invalid, from: bufferPtr)
                 }
             }
         }
@@ -60,7 +60,7 @@
 
             #expect(throws: Kernel.IO.Write.Error.self) {
                 try data.withUnsafeBytes { bufferPtr in
-                    _ = try Windows.`32`.Kernel.IO.Write.pwrite(
+                    _ = try Microsoft.Windows.`32`.Kernel.IO.Write.pwrite(
                         invalid,
                         from: bufferPtr,
                         at: Kernel.File.Offset(0)
@@ -70,7 +70,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Write.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.IO.Write.Test.Unit {
         @Test
         func `write with empty buffer returns zero`() throws {
 
@@ -95,17 +95,17 @@
 
             let emptyData: [UInt8] = []
             let bytesWritten = try emptyData.withUnsafeBytes { bufferPtr in
-                try Windows.`32`.Kernel.IO.Write.write(descriptor, from: bufferPtr)
+                try Microsoft.Windows.`32`.Kernel.IO.Write.write(descriptor, from: bufferPtr)
             }
 
             #expect(bytesWritten == 0)
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Write.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.IO.Write.Test.EdgeCase {
         @Test
         func `Error type is Kernel.IO.Write.Error`() {
-            let _: Windows.`32`.Kernel.IO.Write.Error.Type = Kernel.IO.Write.Error.self
+            let _: Microsoft.Windows.`32`.Kernel.IO.Write.Error.Type = Kernel.IO.Write.Error.self
         }
     }
 

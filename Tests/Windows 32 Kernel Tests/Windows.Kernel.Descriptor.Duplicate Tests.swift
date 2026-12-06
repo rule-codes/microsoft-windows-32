@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Windows.`32`.Kernel.Descriptor.Duplicate {
+    extension Microsoft.Windows.`32`.Kernel.Descriptor.Duplicate {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,20 +33,20 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Descriptor.Duplicate.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Descriptor.Duplicate.Test.Unit {
         @Test
         func `Dup namespace exists`() {
-            _ = Windows.`32`.Kernel.Descriptor.Duplicate.self
+            _ = Microsoft.Windows.`32`.Kernel.Descriptor.Duplicate.self
         }
     }
 
-    extension Windows.`32`.Kernel.Descriptor.Duplicate.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Descriptor.Duplicate.Test.Unit {
         @Test
         func `dup with invalid descriptor throws handle error`() {
             let invalid = Kernel.Descriptor.invalid
 
             #expect(throws: Kernel.Descriptor.Duplicate.Error.self) {
-                _ = try Windows.`32`.Kernel.Descriptor.Duplicate.duplicate(invalid)
+                _ = try Microsoft.Windows.`32`.Kernel.Descriptor.Duplicate.duplicate(invalid)
             }
         }
 
@@ -55,7 +55,7 @@
             let invalid = Kernel.Descriptor.invalid
 
             do {
-                _ = try Windows.`32`.Kernel.Descriptor.Duplicate.duplicate(invalid)
+                _ = try Microsoft.Windows.`32`.Kernel.Descriptor.Duplicate.duplicate(invalid)
                 Issue.record("Expected error")
             } catch let error as Kernel.Descriptor.Duplicate.Error {
                 if case .handle(.invalid) = error {

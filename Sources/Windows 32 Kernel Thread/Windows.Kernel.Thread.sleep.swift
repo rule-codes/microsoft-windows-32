@@ -1,7 +1,7 @@
 #if Kernel && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows.`32`.Kernel.Thread {
 
         /// Suspends the calling thread for `duration`, rounded down to milliseconds, `Sleep`.
         @inlinable

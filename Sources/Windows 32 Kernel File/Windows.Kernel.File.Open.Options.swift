@@ -1,7 +1,7 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.File.Open.Options {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Options {
 
         public static let create = Self(rawValue: 1 << 0)
 
@@ -20,7 +20,7 @@
         public static let direct = Self(rawValue: 1 << 7)
     }
 
-    extension Windows.`32`.Kernel.File.Open.Options {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Options {
 
         package var windowsCreationDisposition: DWORD {
             let hasCreate = contains(.create)
@@ -66,7 +66,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Open.Options {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Options {
 
         public static let overlapped = Self(rawValue: 1 << 16)
 
@@ -75,7 +75,7 @@
         public static let deleteOnClose = Self(rawValue: 1 << 18)
     }
 
-    extension Windows.`32`.Kernel.File.Open.Options {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Options {
 
         package var windowsFlagsAndAttributesFull: DWORD {
             var flags = windowsFlagsAndAttributes

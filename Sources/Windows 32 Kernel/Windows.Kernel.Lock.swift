@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel {
+    extension Microsoft.Windows.`32`.Kernel {
 
         public enum Lock: Sendable {}
     }

@@ -1,16 +1,16 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Link {
+    extension Microsoft.Windows.`32`.Kernel.Link {
 
         public static func create(
             source: borrowing Path,
             linkPath: borrowing Path
-        ) throws(Windows.`32`.Kernel.Link.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Error) {
             try unsafe source.view.withUnsafePointer {
-                sourcePtr throws(Windows.`32`.Kernel.Link.Error) in
+                sourcePtr throws(Microsoft.Windows.`32`.Kernel.Link.Error) in
                 try unsafe linkPath.view.withUnsafePointer {
-                    linkPtr throws(Windows.`32`.Kernel.Link.Error) in
+                    linkPtr throws(Microsoft.Windows.`32`.Kernel.Link.Error) in
                     try create(source: sourcePtr, linkPath: linkPtr)
                 }
             }
@@ -19,7 +19,7 @@
         public static func create(
             source: UnsafePointer<Path.Char>,
             linkPath: UnsafePointer<Path.Char>
-        ) throws(Windows.`32`.Kernel.Link.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Error) {
             let wSource = UnsafeRawPointer(source).assumingMemoryBound(to: WCHAR.self)
             let wLink = UnsafeRawPointer(linkPath).assumingMemoryBound(to: WCHAR.self)
 
@@ -29,7 +29,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Link.Error {
+    extension Microsoft.Windows.`32`.Kernel.Link.Error {
 
         @usableFromInline
         internal static func current() -> Self {
@@ -42,19 +42,19 @@
 
         package static func current(from win32Code: UInt32) -> Self {
             switch win32Code {
-            case Error::Error.Code.File.notFound,
-                Error::Error.Code.File.pathNotFound:
+            case UInt32(ERROR_FILE_NOT_FOUND),
+                UInt32(ERROR_PATH_NOT_FOUND):
                 return .notFound
 
-            case Error::Error.Code.Access.denied:
+            case UInt32(ERROR_ACCESS_DENIED):
                 return .permission
 
-            case Error::Error.Code.File.exists,
-                Error::Error.Code.File.alreadyExists:
+            case UInt32(ERROR_FILE_EXISTS),
+                UInt32(ERROR_ALREADY_EXISTS):
                 return .exists
 
-            case Error::Error.Code.Storage.diskFull,
-                Error::Error.Code.Storage.handleDiskFull:
+            case UInt32(ERROR_DISK_FULL),
+                UInt32(ERROR_HANDLE_DISK_FULL):
                 return .noSpace
 
             default:

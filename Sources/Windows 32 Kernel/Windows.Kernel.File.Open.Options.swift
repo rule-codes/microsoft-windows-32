@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File.Open {
+    extension Microsoft.Windows.`32`.Kernel.File.Open {
 
         public struct Options: OptionSet, Sendable, Hashable {
 

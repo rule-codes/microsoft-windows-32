@@ -20,7 +20,7 @@
     import Error
     import Path
 
-    extension Windows.`32`.Kernel.File.Delete {
+    extension Microsoft.Windows.`32`.Kernel.File.Delete {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -29,18 +29,18 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Delete.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.File.Delete.Test.Unit {
         @Test
         func `Unlink namespace exists`() {
-            _ = Windows.`32`.Kernel.File.Delete.self
+            _ = Microsoft.Windows.`32`.Kernel.File.Delete.self
         }
     }
 
-    extension Windows.`32`.Kernel.File.Delete.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.File.Delete.Test.Unit {
         @Test
         func `Error.notFound maps from FILE_NOT_FOUND`() {
             let error = Kernel.File.Delete.Error.current(
-                from: Error::Error.Code.File.notFound
+                from: UInt32(ERROR_FILE_NOT_FOUND)
             )
             if case .notFound = error {
 
@@ -52,7 +52,7 @@
         @Test
         func `Error.notFound maps from PATH_NOT_FOUND`() {
             let error = Kernel.File.Delete.Error.current(
-                from: Error::Error.Code.File.pathNotFound
+                from: UInt32(ERROR_PATH_NOT_FOUND)
             )
             if case .notFound = error {
 
@@ -64,7 +64,7 @@
         @Test
         func `Error.permission maps from ACCESS_DENIED`() {
             let error = Kernel.File.Delete.Error.current(
-                from: Error::Error.Code.Access.denied
+                from: UInt32(ERROR_ACCESS_DENIED)
             )
             if case .permission = error {
 
@@ -76,7 +76,7 @@
         @Test
         func `Error.busy maps from SHARING_VIOLATION`() {
             let error = Kernel.File.Delete.Error.current(
-                from: Error::Error.Code.Access.sharingViolation
+                from: UInt32(ERROR_SHARING_VIOLATION)
             )
             if case .busy = error {
 
@@ -86,7 +86,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Delete.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.File.Delete.Test.EdgeCase {
         @Test
         func `unlink nonexistent file throws notFound`() {
             let filePath = "C:\\nonexistent_file_\(GetCurrentProcessId()).tmp"
@@ -97,7 +97,7 @@
                     let wpath = UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
                         to: UInt16.self
                     )
-                    try Windows.`32`.Kernel.File.Delete.delete(unsafePath: wpath)
+                    try Microsoft.Windows.`32`.Kernel.File.Delete.delete(unsafePath: wpath)
                 }
             }
         }

@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File.Direct.Mode {
+    extension Microsoft.Windows.`32`.Kernel.File.Direct.Mode {
 
         public enum Resolved: Sendable, Equatable {
             case direct

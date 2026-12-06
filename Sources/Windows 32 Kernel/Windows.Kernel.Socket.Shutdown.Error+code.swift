@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Windows.`32`.Kernel.Socket.Shutdown.Error {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Shutdown.Error {
 
         @usableFromInline
         internal init(code: Error::Error.Code) {

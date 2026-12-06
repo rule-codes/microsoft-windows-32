@@ -2,11 +2,11 @@
 
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.Thread.Affinity {
+    extension Microsoft.Windows.`32`.Kernel.Thread.Affinity {
 
         public static func setMask(
             cores: Set<Int>
-        ) throws(Windows.`32`.Kernel.Thread.Affinity.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Thread.Affinity.Error) {
             guard let maxCPU = cores.max(), maxCPU < 64 else {
                 throw .tooManyCPUs
             }

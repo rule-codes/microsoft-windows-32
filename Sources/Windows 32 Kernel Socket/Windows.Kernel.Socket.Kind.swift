@@ -1,7 +1,7 @@
 #if StandardLibraryExtensions && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public struct Kind: RawRepresentable, Sendable, Equatable {
             public let rawValue: Int32
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Kind {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Kind {
 
         public static let stream = Self(rawValue: SOCK_STREAM)
 

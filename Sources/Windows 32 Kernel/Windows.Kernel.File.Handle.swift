@@ -1,19 +1,19 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         @frozen
         public struct Handle: ~Copyable, Sendable {
 
-            public let descriptor: Windows.`32`.Kernel.File.Descriptor
+            public let descriptor: Microsoft.Windows.`32`.Kernel.File.Descriptor
 
-            public let direct: Windows.`32`.Kernel.File.Direct.Mode.Resolved
+            public let direct: Microsoft.Windows.`32`.Kernel.File.Direct.Mode.Resolved
 
-            public let requirements: Windows.`32`.Kernel.File.Direct.Requirements
+            public let requirements: Microsoft.Windows.`32`.Kernel.File.Direct.Requirements
 
             public init(
-                descriptor: consuming Windows.`32`.Kernel.File.Descriptor,
-                direct: Windows.`32`.Kernel.File.Direct.Mode.Resolved,
-                requirements: Windows.`32`.Kernel.File.Direct.Requirements
+                descriptor: consuming Microsoft.Windows.`32`.Kernel.File.Descriptor,
+                direct: Microsoft.Windows.`32`.Kernel.File.Direct.Mode.Resolved,
+                requirements: Microsoft.Windows.`32`.Kernel.File.Direct.Requirements
             ) {
                 self.descriptor = descriptor
                 self.direct = direct

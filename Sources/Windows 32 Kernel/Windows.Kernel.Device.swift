@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel {
+    extension Microsoft.Windows.`32`.Kernel {
 
         public struct Device: RawRepresentable, Sendable, Equatable, Hashable {
             public let rawValue: UInt64
@@ -16,7 +16,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Device: ExpressibleByIntegerLiteral {
+    extension Microsoft.Windows.`32`.Kernel.Device: ExpressibleByIntegerLiteral {
         @inlinable
         public init(integerLiteral value: UInt64) {
             self.rawValue = value

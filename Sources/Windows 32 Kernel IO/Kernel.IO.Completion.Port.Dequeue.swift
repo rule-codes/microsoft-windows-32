@@ -2,24 +2,24 @@
     public import Error
     public import WinSDK
 
-    extension Windows.`32`.Kernel.IO.Completion.Port {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
 
         public enum Dequeue {}
     }
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
 
         @inlinable
         package static func single(
             _ port: UInt,
             timeout: UInt32
-        ) throws(Windows.`32`.Kernel.IO.Completion.Port.Error) -> Item {
+        ) throws(Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error) -> Item {
             var bytes: DWORD = 0
             var key: ULONG_PTR = 0
             var overlapped: LPOVERLAPPED? = nil
 
             let ok = unsafe GetQueuedCompletionStatus(
-                Windows.`32`.Kernel.Descriptor.handle(from: port),
+                Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: port),
                 &bytes,
                 &key,
                 &overlapped,
@@ -29,16 +29,16 @@
             @unsafe
             func toOverlapped(
                 _ raw: LPOVERLAPPED?
-            ) -> UnsafeMutablePointer<Windows.`32`.Kernel.IO.Completion.Port.Overlapped>? {
+            ) -> UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>? {
                 guard let raw = unsafe raw else { return nil }
                 return unsafe UnsafeMutableRawPointer(raw)
-                    .assumingMemoryBound(to: Windows.`32`.Kernel.IO.Completion.Port.Overlapped.self)
+                    .assumingMemoryBound(to: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped.self)
             }
 
             if ok {
                 return unsafe Item(
                     bytes: UInt32(bytes),
-                    key: Windows.`32`.Kernel.IO.Completion.Port.Key(rawValue: key),
+                    key: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key(rawValue: key),
                     overlapped: toOverlapped(overlapped),
                     status: .ok
                 )
@@ -55,7 +55,7 @@
 
                 return unsafe Item(
                     bytes: UInt32(bytes),
-                    key: Windows.`32`.Kernel.IO.Completion.Port.Key(rawValue: key),
+                    key: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key(rawValue: key),
                     overlapped: toOverlapped(overlapped),
                     status: .platform(Error::Error(code: .win32(error)))
                 )
@@ -68,9 +68,9 @@
         @inlinable
         package static func batch(
             _ port: UInt,
-            entries: UnsafeMutableBufferPointer<Windows.`32`.Kernel.IO.Completion.Port.Entry>,
+            entries: UnsafeMutableBufferPointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Entry>,
             timeout: UInt32
-        ) throws(Windows.`32`.Kernel.IO.Completion.Port.Error) -> Int {
+        ) throws(Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error) -> Int {
             guard let base = unsafe entries.baseAddress else { return 0 }
 
             let rawBase = unsafe UnsafeMutableRawPointer(base)
@@ -78,7 +78,7 @@
 
             var removed: ULONG = 0
             let result = unsafe GetQueuedCompletionStatusEx(
-                Windows.`32`.Kernel.Descriptor.handle(from: port),
+                Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: port),
                 rawBase,
                 ULONG(entries.count),
                 &removed,
@@ -98,23 +98,23 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
 
         @inlinable
         public static func single(
-            _ port: borrowing Windows.`32`.Kernel.Descriptor,
+            _ port: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             timeout: UInt32
-        ) throws(Windows.`32`.Kernel.IO.Completion.Port.Error) -> Item {
+        ) throws(Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error) -> Item {
             try single(port._rawValue, timeout: timeout)
         }
 
         @unsafe
         @inlinable
         public static func batch(
-            _ port: borrowing Windows.`32`.Kernel.Descriptor,
-            entries: UnsafeMutableBufferPointer<Windows.`32`.Kernel.IO.Completion.Port.Entry>,
+            _ port: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            entries: UnsafeMutableBufferPointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Entry>,
             timeout: UInt32
-        ) throws(Windows.`32`.Kernel.IO.Completion.Port.Error) -> Int {
+        ) throws(Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error) -> Int {
             try unsafe batch(port._rawValue, entries: entries, timeout: timeout)
         }
     }

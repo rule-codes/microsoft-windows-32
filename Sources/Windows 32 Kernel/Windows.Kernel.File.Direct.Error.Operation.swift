@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File.Direct.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Direct.Error {
 
         public enum Operation: Sendable, Equatable {
             case open
@@ -10,6 +10,6 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Direct.Error.Operation {
+    extension Microsoft.Windows.`32`.Kernel.File.Direct.Error.Operation {
     }
 #endif

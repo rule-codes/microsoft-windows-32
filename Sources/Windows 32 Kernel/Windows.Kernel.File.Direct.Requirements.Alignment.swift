@@ -1,7 +1,7 @@
 #if Kernel
     public import Memory
 
-    extension Windows.`32`.Kernel.File.Direct.Requirements {
+    extension Microsoft.Windows.`32`.Kernel.File.Direct.Requirements {
 
         public struct Alignment: Sendable, Equatable {
 

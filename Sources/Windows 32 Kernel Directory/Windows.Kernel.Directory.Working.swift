@@ -1,11 +1,11 @@
 #if Kernel && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Directory.Working {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Working {
 
         public static func get(
             into buffer: UnsafeMutableBufferPointer<UInt16>
-        ) throws(Windows.`32`.Kernel.Directory.Working.Error) -> Int {
+        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> Int {
             let wbuffer = UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
                 to: WCHAR.self
             )
@@ -24,7 +24,7 @@
             return Int(result)
         }
 
-        public static func get() throws(Windows.`32`.Kernel.Directory.Working.Error) -> [UInt16] {
+        public static func get() throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> [UInt16] {
 
             let requiredSize = GetCurrentDirectoryW(0, nil)
             guard requiredSize > 0 else {
@@ -43,16 +43,16 @@
 
         public static func set(
             path: borrowing Path
-        ) throws(Windows.`32`.Kernel.Directory.Working.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) {
             try unsafe path.view.withUnsafePointer {
-                ptr throws(Windows.`32`.Kernel.Directory.Working.Error) in
+                ptr throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) in
                 try set(unsafePath: ptr)
             }
         }
 
         public static func set(
             unsafePath: UnsafePointer<Path.Char>
-        ) throws(Windows.`32`.Kernel.Directory.Working.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) {
             let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
             guard SetCurrentDirectoryW(wpath) else {
                 throw .current()
@@ -60,7 +60,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Working.Error {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Working.Error {
 
         @usableFromInline
         internal static func current() -> Self {

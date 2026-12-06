@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Windows.`32`.Kernel.Directory {
+    extension Microsoft.Windows.`32`.Kernel.Directory {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,31 +33,31 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Test.Unit {
         @Test
         func `Directory namespace exists`() {
-            _ = Windows.`32`.Kernel.Directory.self
+            _ = Microsoft.Windows.`32`.Kernel.Directory.self
         }
 
         @Test
         func `Directory.Iterator type exists`() {
-            _ = Windows.`32`.Kernel.Directory.Iterator.self
+            _ = Microsoft.Windows.`32`.Kernel.Directory.Iterator.self
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Test.Unit {
         @Test
         func `Iterator type exists`() {
 
-            _ = Windows.`32`.Kernel.Directory.Iterator.self
+            _ = Microsoft.Windows.`32`.Kernel.Directory.Iterator.self
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Test.Unit {
         @Test
         func `Error.notFound maps from FILE_NOT_FOUND`() {
             let error = Kernel.Directory.Error(
-                _windowsError: Error::Error.Code.File.notFound
+                _windowsError: UInt32(ERROR_FILE_NOT_FOUND)
             )
             if case .notFound = error {
 
@@ -69,7 +69,7 @@
         @Test
         func `Error.notFound maps from PATH_NOT_FOUND`() {
             let error = Kernel.Directory.Error(
-                _windowsError: Error::Error.Code.File.pathNotFound
+                _windowsError: UInt32(ERROR_PATH_NOT_FOUND)
             )
             if case .notFound = error {
 
@@ -81,7 +81,7 @@
         @Test
         func `Error.permission maps from ACCESS_DENIED`() {
             let error = Kernel.Directory.Error(
-                _windowsError: Error::Error.Code.Access.denied
+                _windowsError: UInt32(ERROR_ACCESS_DENIED)
             )
             if case .permission = error {
 
@@ -91,7 +91,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Test.EdgeCase {
         @Test
         func `Entry.withName borrows UTF-16 name without its terminator`() throws {
             let entry = Kernel.Directory.Entry(
@@ -124,7 +124,7 @@
                 let stream = try Kernel.Directory.open(at: path)
                 stream.close()
 
-                do throws(Windows.`32`.Kernel.Directory.Error) {
+                do throws(Microsoft.Windows.`32`.Kernel.Directory.Error) {
                     _ = try stream.next()
                     Issue.record("Expected .closed")
                 } catch {

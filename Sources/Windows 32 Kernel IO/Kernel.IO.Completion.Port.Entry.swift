@@ -2,7 +2,7 @@
     public import Error
     public import WinSDK
 
-    extension Windows.`32`.Kernel.IO.Completion.Port {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
 
         @safe
         // swift-linter:disable:next unchecked sendable without reason
@@ -19,23 +19,23 @@
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Entry {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Entry {
 
         @unsafe
         @inlinable
-        public var overlapped: UnsafeMutablePointer<Windows.`32`.Kernel.IO.Completion.Port.Overlapped>? {
+        public var overlapped: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>? {
             guard let rawPtr = unsafe raw.lpOverlapped else { return nil }
             return unsafe UnsafeMutableRawPointer(rawPtr)
-                .assumingMemoryBound(to: Windows.`32`.Kernel.IO.Completion.Port.Overlapped.self)
+                .assumingMemoryBound(to: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped.self)
         }
 
         @inlinable
-        public var key: Windows.`32`.Kernel.IO.Completion.Port.Key {
-            Windows.`32`.Kernel.IO.Completion.Port.Key(rawValue: raw.lpCompletionKey)
+        public var key: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key {
+            Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key(rawValue: raw.lpCompletionKey)
         }
     }
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Entry {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Entry {
 
         public var bytes: Bytes { Bytes(entry: self) }
     }

@@ -4,13 +4,13 @@
 
         @inlinable
         public var isNotFound: Bool {
-            self == .Windows.ERROR_FILE_NOT_FOUND
-                || self == .Windows.ERROR_PATH_NOT_FOUND
+            self == .ERROR_FILE_NOT_FOUND
+                || self == .ERROR_PATH_NOT_FOUND
         }
 
         @inlinable
         public var isPermissionDenied: Bool {
-            self == .Windows.ERROR_ACCESS_DENIED
+            self == .ERROR_ACCESS_DENIED
         }
 
         @inlinable
@@ -20,30 +20,30 @@
 
         @inlinable
         public var isReadOnly: Bool {
-            self == .Windows.ERROR_WRITE_PROTECT
+            self == .ERROR_WRITE_PROTECT
         }
 
         @inlinable
         public var isNoSpace: Bool {
-            self == .Windows.ERROR_DISK_FULL
+            self == .ERROR_DISK_FULL
         }
 
         @inlinable
         public var isNotDirectory: Bool {
-            self == .Windows.ERROR_DIRECTORY
+            self == .ERROR_DIRECTORY
         }
 
         @inlinable
         public var isInvalidPath: Bool {
-            self == .Windows.ERROR_INVALID_NAME
-                || self == .Windows.ERROR_BAD_PATHNAME
-                || self == .Windows.ERROR_INVALID_DRIVE
+            self == .ERROR_INVALID_NAME
+                || self == .ERROR_BAD_PATHNAME
+                || self == .ERROR_INVALID_DRIVE
         }
 
         @inlinable
         public var isNetworkNotFound: Bool {
-            self == .Windows.ERROR_BAD_NETPATH
-                || self == .Windows.ERROR_BAD_NET_NAME
+            self == .ERROR_BAD_NETPATH
+                || self == .ERROR_BAD_NET_NAME
         }
     }
 

@@ -2,7 +2,7 @@
 
     public import Error
 
-    extension Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows.`32`.Kernel.Thread {
 
         public enum Error: Swift.Error, Sendable, Equatable, Hashable {
 
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Thread.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.Thread.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .create(let error):

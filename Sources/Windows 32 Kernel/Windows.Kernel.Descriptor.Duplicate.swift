@@ -1,9 +1,9 @@
 #if Kernel
-    extension Windows.`32`.Kernel.Descriptor {
+    extension Microsoft.Windows.`32`.Kernel.Descriptor {
 
         public enum Duplicate: Sendable {}
     }
 
-    extension Windows.`32`.Kernel.Descriptor.Duplicate {
+    extension Microsoft.Windows.`32`.Kernel.Descriptor.Duplicate {
     }
 #endif

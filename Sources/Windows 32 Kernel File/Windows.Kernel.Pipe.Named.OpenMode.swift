@@ -1,7 +1,7 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Pipe.Named {
+    extension Microsoft.Windows.`32`.Kernel.Pipe.Named {
 
         public struct OpenMode: OptionSet, Sendable {
             public let rawValue: DWORD
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Pipe.Named.OpenMode {
+    extension Microsoft.Windows.`32`.Kernel.Pipe.Named.OpenMode {
 
         public static let accessDuplex = Self(rawValue: DWORD(PIPE_ACCESS_DUPLEX))
 

@@ -18,17 +18,17 @@
     import Windows_32_Kernel_Thread
     import Windows_32_Kernel_Time
 
-    extension Windows.`32`.Kernel.Process.Test.Integration {
+    extension Microsoft.Windows.`32`.Kernel.Process.Test.Integration {
 
         @Test
         func `a child spawned without stdio does not hold another pipe open`() throws {
-            let pipe = try Windows.`32`.Kernel.Pipe.pipe()
+            let pipe = try Microsoft.Windows.`32`.Kernel.Pipe.pipe()
             let pair = consume pipe.underlying
             let read = pair.first
 
             let bystander = try Inheritance.spawn(
                 "cmd.exe /C ping -n 11 127.0.0.1 >NUL",
-                actions: Windows.`32`.Kernel.Process.Spawn.Actions()
+                actions: Microsoft.Windows.`32`.Kernel.Process.Spawn.Actions()
             )
             let write = pair.second
             _ = consume write
@@ -42,10 +42,10 @@
         func `concurrent captures reach end of file while bystanders run`() throws {
             let started = unsafe GetTickCount64()
             let workers = (0..<4).map { _ in Inheritance.Worker() }
-            var threads: [Windows.`32`.Kernel.Thread.Handle] = []
+            var threads: [Microsoft.Windows.`32`.Kernel.Thread.Handle] = []
             for worker in workers {
                 threads.append(
-                    try Windows.`32`.Kernel.Thread.create {
+                    try Microsoft.Windows.`32`.Kernel.Thread.create {
                         worker.run(captures: 5)
                     }
                 )
@@ -56,7 +56,7 @@
                 bystanders.append(
                     try Inheritance.spawn(
                         "cmd.exe /C ping -n 21 127.0.0.1 >NUL",
-                        actions: Windows.`32`.Kernel.Process.Spawn.Actions()
+                        actions: Microsoft.Windows.`32`.Kernel.Process.Spawn.Actions()
                     )
                 )
                 unsafe Sleep(100)
@@ -87,8 +87,8 @@
         /// Whether one child spawned with an inherited pipe wrote `x` to it; a failure to spawn is `false`.
         static func capture() -> Bool {
             do {
-                var actions = try Windows.`32`.Kernel.Process.Spawn.Actions()
-                let pipe = try Windows.`32`.Kernel.Pipe.pipe()
+                var actions = try Microsoft.Windows.`32`.Kernel.Process.Spawn.Actions()
+                let pipe = try Microsoft.Windows.`32`.Kernel.Pipe.pipe()
                 try actions.markHandleInheritable(pipe.write)
                 actions.setStdout(pipe.write)
 
@@ -109,16 +109,16 @@
 
         static func spawn(
             _ command: Swift.String,
-            actions: consuming Windows.`32`.Kernel.Process.Spawn.Actions
-        ) throws(Windows.`32`.Kernel.Process.Error) -> UInt {
+            actions: consuming Microsoft.Windows.`32`.Kernel.Process.Spawn.Actions
+        ) throws(Microsoft.Windows.`32`.Kernel.Process.Error) -> UInt {
             var commandLine: [WCHAR] = Array(command.utf16)
             commandLine.append(0)
             let executable: [WCHAR] = Array(#"C:\Windows\System32\cmd.exe"#.utf16) + [0]
 
-            var spawned: Windows.`32`.Kernel.Process.Spawn.Result?
-            try unsafe executable.withUnsafeBufferPointer { exePtr throws(Windows.`32`.Kernel.Process.Error) in
-                try unsafe commandLine.withUnsafeMutableBufferPointer { cmdPtr throws(Windows.`32`.Kernel.Process.Error) in
-                    spawned = try unsafe Windows.`32`.Kernel.Process.Spawn.spawn(
+            var spawned: Microsoft.Windows.`32`.Kernel.Process.Spawn.Result?
+            try unsafe executable.withUnsafeBufferPointer { exePtr throws(Microsoft.Windows.`32`.Kernel.Process.Error) in
+                try unsafe commandLine.withUnsafeMutableBufferPointer { cmdPtr throws(Microsoft.Windows.`32`.Kernel.Process.Error) in
+                    spawned = try unsafe Microsoft.Windows.`32`.Kernel.Process.Spawn.spawn(
                         executable: exePtr.baseAddress,
                         commandLine: cmdPtr.baseAddress!,
                         environment: nil,

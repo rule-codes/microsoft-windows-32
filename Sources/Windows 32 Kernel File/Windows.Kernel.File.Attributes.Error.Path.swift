@@ -1,5 +1,5 @@
 #if File && os(Windows)
-    extension Windows.`32`.Kernel.File.Attributes.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Attributes.Error {
 
         public enum Path: Swift.Error, Sendable, Equatable {
             case notFound

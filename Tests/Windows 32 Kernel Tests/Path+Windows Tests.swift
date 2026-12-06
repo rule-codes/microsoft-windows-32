@@ -35,7 +35,7 @@
             @Test func `interpolated literals`() {
                 let name = "a"
                 let path: Path = #"C:\Users\\#(name)"#
-                let component: Windows.`32`.Filename = "\(name).txt"
+                let component: Microsoft.Windows.`32`.Filename = "\(name).txt"
                 #expect(path == #"C:\Users\a"#)
                 #expect(component == "a.txt")
             }
@@ -74,13 +74,14 @@
             }
             @Test func filenames() {
                 for (text, error) in [
-                    ("CON", Windows.`32`.Filename.Error.reservedName), ("nul.txt", .reservedName), ("a:b", .containsReservedCharacter), ("a.", .trailingDotOrSpace), ("a\\b", .containsPathSeparator),
+                    ("CON", Microsoft.Windows.`32`.Filename.Error.reservedName), ("nul.txt", .reservedName),
+                    ("a:b", .containsReservedCharacter), ("a.", .trailingDotOrSpace), ("a\\b", .containsPathSeparator),
                     ("", .empty),
                 ] {
-                    #expect(throws: error) { _ = try Windows.`32`.Filename(text) }
+                    #expect(throws: error) { _ = try Microsoft.Windows.`32`.Filename(text) }
                 }
-                #expect(throws: Never.self) { _ = try Windows.`32`.Filename("..") }
-                #expect(throws: Never.self) { _ = try Windows.`32`.Filename("console.txt") }
+                #expect(throws: Never.self) { _ = try Microsoft.Windows.`32`.Filename("..") }
+                #expect(throws: Never.self) { _ = try Microsoft.Windows.`32`.Filename("console.txt") }
             }
 
             @Test func `text gets backslashes, except in a verbatim path`() throws {

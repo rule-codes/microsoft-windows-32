@@ -5,38 +5,38 @@
         internal import WinSDK
     #endif
 
-    extension Windows.`32`.Kernel.Pipe {
+    extension Microsoft.Windows.`32`.Kernel.Pipe {
 
         public typealias Descriptors = Tagged<
-            Windows.`32`.Kernel.Pipe,
-            Pair<Windows.`32`.Kernel.Descriptor, Windows.`32`.Kernel.Descriptor>
+            Microsoft.Windows.`32`.Kernel.Pipe,
+            Pair<Microsoft.Windows.`32`.Kernel.Descriptor, Microsoft.Windows.`32`.Kernel.Descriptor>
         >
     }
 
     extension Tagged
     where
-        Tag == Windows.`32`.Kernel.Pipe,
-        Underlying == Pair<Windows.`32`.Kernel.Descriptor, Windows.`32`.Kernel.Descriptor>
+        Tag == Microsoft.Windows.`32`.Kernel.Pipe,
+        Underlying == Pair<Microsoft.Windows.`32`.Kernel.Descriptor, Microsoft.Windows.`32`.Kernel.Descriptor>
     {
 
-        public var read: Windows.`32`.Kernel.Descriptor {
+        public var read: Microsoft.Windows.`32`.Kernel.Descriptor {
             @inlinable _read { yield underlying.first }
         }
 
-        public var write: Windows.`32`.Kernel.Descriptor {
+        public var write: Microsoft.Windows.`32`.Kernel.Descriptor {
             @inlinable _read { yield underlying.second }
         }
 
         @inlinable
         package init(
-            read: consuming Windows.`32`.Kernel.Descriptor,
-            write: consuming Windows.`32`.Kernel.Descriptor
+            read: consuming Microsoft.Windows.`32`.Kernel.Descriptor,
+            write: consuming Microsoft.Windows.`32`.Kernel.Descriptor
         ) {
             self.init(_unchecked: Pair(read, write))
         }
     }
 
-    extension Windows.`32`.Kernel.Pipe {
+    extension Microsoft.Windows.`32`.Kernel.Pipe {
 
         public static func pipe() throws(Error) -> Descriptors {
             #if os(Windows)
@@ -57,8 +57,8 @@
                 }
 
                 return Descriptors(
-                    read: Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: read)),
-                    write: Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: write))
+                    read: Microsoft.Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: read)),
+                    write: Microsoft.Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: write))
                 )
             #else
 
@@ -67,7 +67,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Pipe.Error {
+    extension Microsoft.Windows.`32`.Kernel.Pipe.Error {
 
         @usableFromInline
         internal static func current() -> Self {

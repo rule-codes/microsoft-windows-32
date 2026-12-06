@@ -1,7 +1,7 @@
 #if System && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel {
+    extension Microsoft.Windows.`32`.Kernel {
 
         /// The running system's identification: the product, its version and the native architecture.
         public struct Name: Sendable, Hashable {
@@ -23,7 +23,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Name {
+    extension Microsoft.Windows.`32`.Kernel.Name {
 
         /// The running system's name, or `nil` when the registry holds no build number.
         public static var current: Self? {

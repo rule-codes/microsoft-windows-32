@@ -1,5 +1,5 @@
 #if Environment && os(Windows)
-    extension Windows.`32`.Kernel.Environment.Entries {
+    extension Microsoft.Windows.`32`.Kernel.Environment.Entries {
 
         public struct Entry: Sendable {
 
@@ -24,7 +24,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Environment.Entries.Entry {
+    extension Microsoft.Windows.`32`.Kernel.Environment.Entries.Entry {
 
         public var string: String? {
             String(decoding: raw, as: UTF16.self)

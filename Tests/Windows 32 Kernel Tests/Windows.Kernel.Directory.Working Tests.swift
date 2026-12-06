@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Windows.`32`.Kernel.Directory.Working {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Working {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,17 +33,17 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Working.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Working.Test.Unit {
         @Test
         func `Directory.Working namespace exists`() {
-            _ = Windows.`32`.Kernel.Directory.Working.self
+            _ = Microsoft.Windows.`32`.Kernel.Directory.Working.self
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Working.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Working.Test.Unit {
         @Test
         func `get() returns non-empty path`() throws {
-            let cwd = try Windows.`32`.Kernel.Directory.Working.get()
+            let cwd = try Microsoft.Windows.`32`.Kernel.Directory.Working.get()
             #expect(!cwd.isEmpty)
         }
 
@@ -51,14 +51,14 @@
         func `get(into:) works with buffer`() throws {
             var buffer = [UInt16](repeating: 0, count: 260)
             let length = try buffer.withUnsafeMutableBufferPointer { bufferPtr in
-                try Windows.`32`.Kernel.Directory.Working.get(into: bufferPtr)
+                try Microsoft.Windows.`32`.Kernel.Directory.Working.get(into: bufferPtr)
             }
             #expect(length > 0)
         }
 
         @Test
         func `get() result matches GetCurrentDirectoryW`() throws {
-            let cwd = try Windows.`32`.Kernel.Directory.Working.get()
+            let cwd = try Microsoft.Windows.`32`.Kernel.Directory.Working.get()
 
             var buffer = [WCHAR](repeating: 0, count: 260)
             let length = GetCurrentDirectoryW(DWORD(buffer.count), &buffer)
@@ -68,14 +68,14 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Directory.Working.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.Directory.Working.Test.EdgeCase {
         @Test
         func `get(into:) with small buffer throws`() {
             var buffer = [UInt16](repeating: 0, count: 1)
 
             #expect(throws: Kernel.Directory.Working.Error.self) {
                 try buffer.withUnsafeMutableBufferPointer { bufferPtr in
-                    _ = try Windows.`32`.Kernel.Directory.Working.get(into: bufferPtr)
+                    _ = try Microsoft.Windows.`32`.Kernel.Directory.Working.get(into: bufferPtr)
                 }
             }
         }

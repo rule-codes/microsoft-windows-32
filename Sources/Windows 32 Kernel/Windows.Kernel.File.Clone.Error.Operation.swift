@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File.Clone.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Clone.Error {
 
         public enum Operation: Swift.String, Sendable, Equatable {
             case clonefile

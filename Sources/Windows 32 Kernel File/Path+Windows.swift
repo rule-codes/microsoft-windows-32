@@ -19,8 +19,8 @@
                 for index in (0..<count) {
                     let unit = unsafe source[index]
                     unsafe base[index] =
-                        !verbatim && unit == Windows.`32`.Filename.alternateSeparator
-                        ? Windows.`32`.Filename.separator : unit
+                        !verbatim && unit == Microsoft.Windows.`32`.Filename.alternateSeparator
+                        ? Microsoft.Windows.`32`.Filename.separator : unit
                 }
             }
         }
@@ -101,28 +101,28 @@
 
         /// The last component, or `nil` when the path has none.
         @inlinable
-        public var lastComponent: Windows.`32`.Filename? {
+        public var lastComponent: Microsoft.Windows.`32`.Filename? {
             let end = _lastNonSeparator(before: view.count)
             guard end > 0 else { return nil }
             let start = _lastSeparator(before: end).map { $0 + 1 } ?? 0
             let span = unsafe Swift::Span<Path.Char>(_unsafeStart: view.pointer + start, count: end - start)
-            return Windows.`32`.Filename(unchecked: span)
+            return Microsoft.Windows.`32`.Filename(unchecked: span)
         }
 
         /// The path with `component` after it, joined by one separator.
         @inlinable
-        public borrowing func appending(_ component: Windows.`32`.Filename) -> Self {
+        public borrowing func appending(_ component: Microsoft.Windows.`32`.Filename) -> Self {
             Self.joining(
                 view,
-                separator: endsWithSeparator ? nil : Windows.`32`.Filename.separator,
+                separator: endsWithSeparator ? nil : Microsoft.Windows.`32`.Filename.separator,
                 component.view
             )
         }
 
         /// The path with the component that `string` spells after it.
         @inlinable
-        public borrowing func appending(_ string: Swift::String) throws(Windows.`32`.Filename.Error) -> Self {
-            appending(try Windows.`32`.Filename(string))
+        public borrowing func appending(_ string: Swift::String) throws(Microsoft.Windows.`32`.Filename.Error) -> Self {
+            appending(try Microsoft.Windows.`32`.Filename(string))
         }
 
         /// `other` resolved against this path: `other` itself when it is absolute, otherwise both
@@ -134,7 +134,7 @@
             }
             return Self.joining(
                 view,
-                separator: endsWithSeparator ? nil : Windows.`32`.Filename.separator,
+                separator: endsWithSeparator ? nil : Microsoft.Windows.`32`.Filename.separator,
                 other.view
             )
         }
@@ -189,7 +189,7 @@
 
         /// `lhs` with `rhs` after it.
         @inlinable
-        public static func / (lhs: Self, rhs: Windows.`32`.Filename) -> Self {
+        public static func / (lhs: Self, rhs: Microsoft.Windows.`32`.Filename) -> Self {
             lhs.appending(rhs)
         }
 
@@ -215,7 +215,7 @@
         @inlinable
         package borrowing func _isSeparator(at index: Int) -> Bool {
             let unit = unsafe view.pointer[index]
-            return unit == Windows.`32`.Filename.separator || unit == Windows.`32`.Filename.alternateSeparator
+            return unit == Microsoft.Windows.`32`.Filename.separator || unit == Microsoft.Windows.`32`.Filename.alternateSeparator
         }
 
         @inlinable
@@ -269,9 +269,9 @@
         public var endIndex: Int { path.count }
 
         @inlinable
-        public subscript(position: Int) -> Windows.`32`.Filename {
+        public subscript(position: Int) -> Microsoft.Windows.`32`.Filename {
             let end = path._firstSeparator(from: position) ?? endIndex
-            return Windows.`32`.Filename(unchecked: path.content.extracting(position..<end))
+            return Microsoft.Windows.`32`.Filename(unchecked: path.content.extracting(position..<end))
         }
 
         @inlinable

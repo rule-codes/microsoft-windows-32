@@ -1,12 +1,12 @@
 #if Kernel && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel {
+    extension Microsoft.Windows.`32`.Kernel {
 
         public enum Console {}
     }
 
-    extension Windows.`32`.Kernel.Console {
+    extension Microsoft.Windows.`32`.Kernel.Console {
 
         @inlinable
         package static func standardInput() -> HANDLE? {
@@ -33,7 +33,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Console {
+    extension Microsoft.Windows.`32`.Kernel.Console {
 
         @inlinable
         package static func getInputMode(_ handle: HANDLE) -> InputMode? {
@@ -62,7 +62,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Console {
+    extension Microsoft.Windows.`32`.Kernel.Console {
 
         @inlinable
         public static func read(
@@ -105,7 +105,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Console {
+    extension Microsoft.Windows.`32`.Kernel.Console {
 
         package static func getScreenBufferInfo(_ handle: HANDLE) -> ScreenBufferInfo? {
             var info = CONSOLE_SCREEN_BUFFER_INFO()

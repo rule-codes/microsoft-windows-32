@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Windows.`32`.Kernel.Pipe {
+    extension Microsoft.Windows.`32`.Kernel.Pipe {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,22 +33,22 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Pipe.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Pipe.Test.Unit {
         @Test
         func `Pipe namespace exists`() {
-            _ = Windows.`32`.Kernel.Pipe.self
+            _ = Microsoft.Windows.`32`.Kernel.Pipe.self
         }
 
         @Test
         func `Pipe.Descriptors type exists`() {
-            _ = Windows.`32`.Kernel.Pipe.Descriptors.self
+            _ = Microsoft.Windows.`32`.Kernel.Pipe.Descriptors.self
         }
     }
 
-    extension Windows.`32`.Kernel.Pipe.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Pipe.Test.Unit {
         @Test
         func `pipe() returns valid Descriptors`() throws {
-            let descriptors = try Windows.`32`.Kernel.Pipe.pipe()
+            let descriptors = try Microsoft.Windows.`32`.Kernel.Pipe.pipe()
 
             let readIsValid = descriptors.read.isValid
             #expect(readIsValid)
@@ -57,11 +57,11 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Pipe.Test.EdgeCase {
+    extension Microsoft.Windows.`32`.Kernel.Pipe.Test.EdgeCase {
         @Test
         func `create and close many pipes`() throws {
             for _ in 0..<100 {
-                _ = try Windows.`32`.Kernel.Pipe.pipe()
+                _ = try Microsoft.Windows.`32`.Kernel.Pipe.pipe()
 
             }
         }

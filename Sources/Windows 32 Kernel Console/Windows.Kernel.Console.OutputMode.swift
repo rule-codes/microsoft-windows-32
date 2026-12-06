@@ -1,7 +1,7 @@
 #if Kernel && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.Console {
+    extension Microsoft.Windows.`32`.Kernel.Console {
 
         public struct OutputMode: OptionSet, Sendable {
             public let rawValue: UInt32
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Console.OutputMode {
+    extension Microsoft.Windows.`32`.Kernel.Console.OutputMode {
 
         public static let enableProcessedOutput = Self(rawValue: UInt32(ENABLE_PROCESSED_OUTPUT))
 

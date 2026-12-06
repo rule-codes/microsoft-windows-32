@@ -1,7 +1,7 @@
 #if Kernel && os(Windows)
     package import WinSDK
 
-    extension Windows.`32`.Kernel.Console {
+    extension Microsoft.Windows.`32`.Kernel.Console {
 
         public struct ScreenBufferInfo {
 

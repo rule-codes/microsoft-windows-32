@@ -3,7 +3,7 @@
     public import Standard_Library_Extensions_Span
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public struct ReceiveOptions: OptionSet, Sendable {
             public let rawValue: Int32
@@ -14,7 +14,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.ReceiveOptions {
+    extension Microsoft.Windows.`32`.Kernel.Socket.ReceiveOptions {
 
         public static let peek = Self(rawValue: MSG_PEEK)
 
@@ -25,10 +25,10 @@
         public static let none = Self(rawValue: 0)
     }
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         package static func receive(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             buffer: UnsafeMutableRawPointer,
             length: Int,
             flags: ReceiveOptions = .none
@@ -55,7 +55,7 @@
         }
 
         package static func receive(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             buffer: UnsafeMutableBufferPointer<UInt8>,
             flags: ReceiveOptions = .none
         ) throws(Error) -> Int {
@@ -66,20 +66,20 @@
         }
 
         package static func receiveFrom(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             buffer: UnsafeMutableRawPointer,
             length: Int,
-            flags: ReceiveOptions = .none,
             srcAddr: UnsafeMutablePointer<sockaddr>,
-            srcAddrLength: UnsafeMutablePointer<Int32>
+            srcAddrLength: UnsafeMutablePointer<Int32>,
+            flags: ReceiveOptions = .none
         ) throws(Error) -> Int {
             try receiveFrom(
                 socket._rawValue,
                 buffer: buffer,
                 length: length,
-                flags: flags,
                 srcAddr: srcAddr,
-                srcAddrLength: srcAddrLength
+                srcAddrLength: srcAddrLength,
+                flags: flags
             )
         }
 
@@ -87,9 +87,9 @@
             _ socket: UInt,
             buffer: UnsafeMutableRawPointer,
             length: Int,
-            flags: ReceiveOptions = .none,
             srcAddr: UnsafeMutablePointer<sockaddr>,
-            srcAddrLength: UnsafeMutablePointer<Int32>
+            srcAddrLength: UnsafeMutablePointer<Int32>,
+            flags: ReceiveOptions = .none
         ) throws(Error) -> Int {
             let result = WinSDK.recvfrom(
                 SOCKET(socket),
@@ -106,15 +106,15 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public static func receive(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             into span: inout Span<UInt8>.Mutable,
             flags: ReceiveOptions = .none
-        ) throws(Error) -> (count: Int, address: Windows.`32`.Kernel.Socket.Address.Storage) {
+        ) throws(Error) -> (count: Int, address: Microsoft.Windows.`32`.Kernel.Socket.Address.Storage) {
             try unsafe span.withUnsafeMutableBytes { buffer throws(Error) in
-                var address = Windows.`32`.Kernel.Socket.Address.Storage()
+                var address = Microsoft.Windows.`32`.Kernel.Socket.Address.Storage()
                 var zero: UInt8 = 0
                 let count = try unsafe Swift.withUnsafeMutablePointer(to: &zero) {
                     fallback throws(Error) in
@@ -123,9 +123,9 @@
                             socket._rawValue,
                             buffer: buffer.baseAddress ?? UnsafeMutableRawPointer(fallback),
                             length: buffer.count,
-                            flags: flags,
                             srcAddr: pointer,
-                            srcAddrLength: length
+                            srcAddrLength: length,
+                            flags: flags
                         )
                     }
                 }

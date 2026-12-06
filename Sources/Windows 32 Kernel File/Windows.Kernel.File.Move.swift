@@ -1,7 +1,7 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.File.Move {
+    extension Microsoft.Windows.`32`.Kernel.File.Move {
 
         public struct Options: OptionSet, Sendable {
             public let rawValue: DWORD
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Move.Options {
+    extension Microsoft.Windows.`32`.Kernel.File.Move.Options {
 
         public static let replaceExisting = Self(rawValue: DWORD(MOVEFILE_REPLACE_EXISTING))
 
@@ -23,13 +23,13 @@
         public static let delayUntilReboot = Self(rawValue: DWORD(MOVEFILE_DELAY_UNTIL_REBOOT))
     }
 
-    extension Windows.`32`.Kernel.File.Move {
+    extension Microsoft.Windows.`32`.Kernel.File.Move {
 
         public static func move(
             from oldPath: borrowing Path,
             to newPath: borrowing Path,
             replaceExisting: Bool = false
-        ) throws(Windows.`32`.Kernel.File.Move.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
             let options: Options = replaceExisting ? .replaceExisting : []
             try move(from: oldPath, to: newPath, options: options)
         }
@@ -38,11 +38,11 @@
             from oldPath: borrowing Path,
             to newPath: borrowing Path,
             options: Options
-        ) throws(Windows.`32`.Kernel.File.Move.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
             try unsafe oldPath.view.withUnsafePointer {
-                oldPtr throws(Windows.`32`.Kernel.File.Move.Error) in
+                oldPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
                 try unsafe newPath.view.withUnsafePointer {
-                    newPtr throws(Windows.`32`.Kernel.File.Move.Error) in
+                    newPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
                     try move(
                         from: oldPtr,
                         to: newPtr,
@@ -56,7 +56,7 @@
             from oldPath: UnsafePointer<Path.Char>,
             to newPath: UnsafePointer<Path.Char>,
             replaceExisting: Bool = false
-        ) throws(Windows.`32`.Kernel.File.Move.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
             let options: Options = replaceExisting ? .replaceExisting : []
             try move(from: oldPath, to: newPath, options: options)
         }
@@ -65,7 +65,7 @@
             from oldPath: UnsafePointer<Path.Char>,
             to newPath: UnsafePointer<Path.Char>,
             options: Options
-        ) throws(Windows.`32`.Kernel.File.Move.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
             let wOldPath = UnsafeRawPointer(oldPath).assumingMemoryBound(to: WCHAR.self)
             let wNewPath = UnsafeRawPointer(newPath).assumingMemoryBound(to: WCHAR.self)
 
@@ -75,7 +75,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Move.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Move.Error {
 
         @usableFromInline
         internal static func current() -> Self {
@@ -88,18 +88,18 @@
 
         package static func current(from win32Code: UInt32) -> Self {
             switch win32Code {
-            case Error::Error.Code.File.notFound,
-                Error::Error.Code.File.pathNotFound:
+            case UInt32(ERROR_FILE_NOT_FOUND),
+                UInt32(ERROR_PATH_NOT_FOUND):
                 return .notFound
 
-            case Error::Error.Code.Access.denied:
+            case UInt32(ERROR_ACCESS_DENIED):
                 return .permission
 
-            case Error::Error.Code.File.exists,
-                Error::Error.Code.File.alreadyExists:
+            case UInt32(ERROR_FILE_EXISTS),
+                UInt32(ERROR_ALREADY_EXISTS):
                 return .exists
 
-            case Error::Error.Code.Access.sharingViolation:
+            case UInt32(ERROR_SHARING_VIOLATION):
                 return .busy
 
             default:

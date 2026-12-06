@@ -16,21 +16,21 @@
     import Windows_32_Kernel_Thread
     import Windows_32_Kernel_Time
 
-    extension Windows.`32`.Kernel.Process.Job {
+    extension Microsoft.Windows.`32`.Kernel.Process.Job {
         @Suite struct Test {
             @Suite struct Unit {}
         }
     }
 
-    extension Windows.`32`.Kernel.Process.Job.Test.Unit {
+    extension Microsoft.Windows.`32`.Kernel.Process.Job.Test.Unit {
         @Test
-        func `assigning an invalid process reports its typed error`() throws(Windows.`32`.Kernel
+        func `assigning an invalid process reports its typed error`() throws(Microsoft.Windows.`32`.Kernel
             .Process
             .Error)
         {
-            let job = try Windows.`32`.Kernel.Process.Job()
-            let invalid = Windows.`32`.Kernel.Descriptor.invalid
-            do throws(Windows.`32`.Kernel.Process.Error) {
+            let job = try Microsoft.Windows.`32`.Kernel.Process.Job()
+            let invalid = Microsoft.Windows.`32`.Kernel.Descriptor.invalid
+            do throws(Microsoft.Windows.`32`.Kernel.Process.Error) {
                 try job.assign(invalid)
                 Issue.record("expected an invalid process handle error")
             } catch {

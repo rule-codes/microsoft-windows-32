@@ -1,32 +1,32 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.File.Open {
+    extension Microsoft.Windows.`32`.Kernel.File.Open {
 
         @inlinable
         public static func open(
             path: borrowing Path,
-            mode: Windows.`32`.Kernel.File.Open.Mode,
-            options: Windows.`32`.Kernel.File.Open.Options,
-            permissions: Windows.`32`.Kernel.File.Permissions = .standard
-        ) throws(Windows.`32`.Kernel.File.Open.Error) -> Windows.`32`.Kernel.Descriptor {
+            mode: Microsoft.Windows.`32`.Kernel.File.Open.Mode,
+            permissions: Microsoft.Windows.`32`.Kernel.File.Permissions = .standard,
+            options: Microsoft.Windows.`32`.Kernel.File.Open.Options
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Open.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
             try unsafe path.view.withUnsafePointer {
-                ptr throws(Windows.`32`.Kernel.File.Open.Error) in
+                ptr throws(Microsoft.Windows.`32`.Kernel.File.Open.Error) in
                 try open(
                     unsafePath: ptr,
                     mode: mode,
-                    options: options,
-                    permissions: permissions
+                    permissions: permissions,
+                    options: options
                 )
             }
         }
 
         public static func open(
             unsafePath: UnsafePointer<Path.Char>,
-            mode: Windows.`32`.Kernel.File.Open.Mode,
-            options: Windows.`32`.Kernel.File.Open.Options,
-            permissions: Windows.`32`.Kernel.File.Permissions = .standard
-        ) throws(Windows.`32`.Kernel.File.Open.Error) -> Windows.`32`.Kernel.Descriptor {
+            mode: Microsoft.Windows.`32`.Kernel.File.Open.Mode,
+            permissions: Microsoft.Windows.`32`.Kernel.File.Permissions = .standard,
+            options: Microsoft.Windows.`32`.Kernel.File.Open.Options
+        ) throws(Microsoft.Windows.`32`.Kernel.File.Open.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
             var desiredAccess = mode.windowsDesiredAccess
 
             if options.contains(.append) && mode.write {
@@ -58,11 +58,11 @@
                 throw .current()
             }
 
-            return Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
+            return Microsoft.Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
         }
     }
 
-    extension Windows.`32`.Kernel.File.Open.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Error {
 
         @usableFromInline
         internal static func current() -> Self {

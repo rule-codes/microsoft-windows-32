@@ -1,12 +1,12 @@
 #if Kernel
-    extension Windows.`32`.Kernel.Close {
+    extension Microsoft.Windows.`32`.Kernel.Close {
         public enum Error: Swift.Error, Sendable {
-            case handle(Windows.`32`.Kernel.Descriptor.Validity.Error)
+            case handle(Microsoft.Windows.`32`.Kernel.Descriptor.Validity.Error)
             case platform(Error::Error)
         }
     }
 
-    extension Windows.`32`.Kernel.Close.Error: Equatable {
+    extension Microsoft.Windows.`32`.Kernel.Close.Error: Equatable {
         public static func == (lhs: Self, rhs: Self) -> Bool {
             switch (lhs, rhs) {
             case (.handle(let l), .handle(let r)): return l == r
@@ -16,7 +16,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Close.Error: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.Close.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .handle(let e): return "handle: \(e)"

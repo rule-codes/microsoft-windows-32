@@ -1,7 +1,7 @@
 #if File && os(Windows)
     internal import WinSDK
 
-    extension Windows.`32`.Kernel.Process.Job {
+    extension Microsoft.Windows.`32`.Kernel.Process.Job {
         public struct Limit: OptionSet, Sendable {
             public let rawValue: UInt32
 
@@ -11,7 +11,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Process.Job.Limit {
+    extension Microsoft.Windows.`32`.Kernel.Process.Job.Limit {
         public static var killOnClose: Self {
             Self(rawValue: UInt32(JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE))
         }

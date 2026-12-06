@@ -1,5 +1,5 @@
 #if File && os(Windows)
-    extension Windows.`32`.Kernel.File.Chown {
+    extension Microsoft.Windows.`32`.Kernel.File.Chown {
 
         public enum Error: Swift.Error, Sendable, Equatable {
             case path(Path)

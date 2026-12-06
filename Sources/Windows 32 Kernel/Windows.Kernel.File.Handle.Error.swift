@@ -2,7 +2,7 @@
     public import Error
     public import Memory
 
-    extension Windows.`32`.Kernel.File.Handle {
+    extension Microsoft.Windows.`32`.Kernel.File.Handle {
 
         public enum Error: Swift.Error, Sendable, Equatable {
             case invalidHandle

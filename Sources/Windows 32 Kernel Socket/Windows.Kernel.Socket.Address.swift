@@ -1,5 +1,5 @@
 #if StandardLibraryExtensions && os(Windows)
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public enum Address: Sendable {}
     }

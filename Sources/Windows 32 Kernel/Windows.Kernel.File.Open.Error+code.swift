@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Windows.`32`.Kernel.File.Open.Error {
+    extension Microsoft.Windows.`32`.Kernel.File.Open.Error {
 
         @inlinable
         package init(code: Error::Error.Code) {
@@ -8,7 +8,7 @@
                 self = .path(e)
                 return
             }
-            if let e = Windows.`32`.Kernel.Descriptor.Validity.Error(code: code) {
+            if let e = Microsoft.Windows.`32`.Kernel.Descriptor.Validity.Error(code: code) {
                 self = .handle(e)
                 return
             }

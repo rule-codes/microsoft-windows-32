@@ -1,12 +1,12 @@
 #if Environment && os(Windows)
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Environment {
+    extension Microsoft.Windows.`32`.Kernel.Environment {
 
         public static func get(
             name: UnsafePointer<WCHAR>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
-        ) throws(Windows.`32`.Kernel.Environment.Error) -> Int {
+        ) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) -> Int {
             let wbuffer = UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
                 to: WCHAR.self
             )
@@ -52,7 +52,7 @@
         public static func set(
             name: UnsafePointer<WCHAR>,
             value: UnsafePointer<WCHAR>
-        ) throws(Windows.`32`.Kernel.Environment.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) {
             guard SetEnvironmentVariableW(name, value) else {
                 throw .current()
             }
@@ -60,7 +60,7 @@
 
         public static func unset(
             name: UnsafePointer<WCHAR>
-        ) throws(Windows.`32`.Kernel.Environment.Error) {
+        ) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) {
             guard SetEnvironmentVariableW(name, nil) else {
                 let error = GetLastError()
                 if error == DWORD(ERROR_ENVVAR_NOT_FOUND) {
@@ -71,7 +71,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Environment.Error {
+    extension Microsoft.Windows.`32`.Kernel.Environment.Error {
 
         @usableFromInline
         internal static func current() -> Self {

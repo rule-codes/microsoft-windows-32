@@ -2,19 +2,19 @@
     public import Error
     public import WinSDK
 
-    extension Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public static func shutdown(
-            _ socket: borrowing Windows.`32`.Kernel.Socket.Descriptor,
-            how: Windows.`32`.Kernel.Socket.Shutdown.How
-        ) throws(Windows.`32`.Kernel.Socket.Shutdown.Error) {
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            how: Microsoft.Windows.`32`.Kernel.Socket.Shutdown.How
+        ) throws(Microsoft.Windows.`32`.Kernel.Socket.Shutdown.Error) {
             try shutdown(socket._rawValue, how: how)
         }
 
         package static func shutdown(
             _ socket: UInt,
-            how: Windows.`32`.Kernel.Socket.Shutdown.How
-        ) throws(Windows.`32`.Kernel.Socket.Shutdown.Error) {
+            how: Microsoft.Windows.`32`.Kernel.Socket.Shutdown.How
+        ) throws(Microsoft.Windows.`32`.Kernel.Socket.Shutdown.Error) {
             let sdHow: Int32
             switch how {
             case .read:
@@ -34,7 +34,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.Socket.Shutdown.How {
+    extension Microsoft.Windows.`32`.Kernel.Socket.Shutdown.How {
 
         public static var sdReceive: Int32 { SD_RECEIVE }
 

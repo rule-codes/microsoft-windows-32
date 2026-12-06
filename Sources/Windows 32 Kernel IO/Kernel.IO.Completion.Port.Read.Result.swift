@@ -1,7 +1,7 @@
 #if IO && os(Windows)
     public import Error
 
-    extension Windows.`32`.Kernel.IO.Completion.Port.Read {
+    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Read {
 
         public enum Result: Sendable, Equatable {
 

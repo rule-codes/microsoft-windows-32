@@ -1,5 +1,5 @@
 #if Kernel
-    extension Windows.`32`.Kernel.File {
+    extension Microsoft.Windows.`32`.Kernel.File {
 
         public struct Permissions: RawRepresentable, Sendable, Equatable, Hashable {
             public let rawValue: UInt16
@@ -11,7 +11,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Permissions {
+    extension Microsoft.Windows.`32`.Kernel.File.Permissions {
 
         public static let ownerRead = Self(rawValue: 0o400)
 
@@ -78,7 +78,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Permissions: ExpressibleByIntegerLiteral {
+    extension Microsoft.Windows.`32`.Kernel.File.Permissions: ExpressibleByIntegerLiteral {
 
         @inlinable
         public init(integerLiteral value: UInt16) {
@@ -86,7 +86,7 @@
         }
     }
 
-    extension Windows.`32`.Kernel.File.Permissions: CustomStringConvertible {
+    extension Microsoft.Windows.`32`.Kernel.File.Permissions: CustomStringConvertible {
         public var description: Swift.String {
             let owner =
                 "\(rawValue & 0o400 != 0 ? "r" : "-")\(rawValue & 0o200 != 0 ? "w" : "-")\(rawValue & 0o100 != 0 ? "x" : "-")"
