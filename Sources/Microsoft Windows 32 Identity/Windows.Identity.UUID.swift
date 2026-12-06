@@ -59,7 +59,7 @@
                 return formatManually(bytes, letters: letters)
             }
 
-            defer { RpcStringFreeA(&stringPtr) }
+            defer { unsafe RpcStringFreeA(&stringPtr) }
 
             let result = String(cString: ptr)
             return letters == .uppercase ? result.uppercased() : result.lowercased()
