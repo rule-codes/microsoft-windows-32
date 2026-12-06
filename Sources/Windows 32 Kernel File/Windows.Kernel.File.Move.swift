@@ -28,16 +28,7 @@
         public static func move(
             from oldPath: borrowing Path,
             to newPath: borrowing Path,
-            replaceExisting: Bool = false
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
-            let options: Options = replaceExisting ? .replaceExisting : []
-            try move(from: oldPath, to: newPath, options: options)
-        }
-
-        public static func move(
-            from oldPath: borrowing Path,
-            to newPath: borrowing Path,
-            options: Options
+            options: Options = []
         ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
             try unsafe oldPath.view.withUnsafePointer {
                 oldPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
@@ -55,16 +46,7 @@
         public static func move(
             from oldPath: UnsafePointer<Path.Char>,
             to newPath: UnsafePointer<Path.Char>,
-            replaceExisting: Bool = false
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
-            let options: Options = replaceExisting ? .replaceExisting : []
-            try move(from: oldPath, to: newPath, options: options)
-        }
-
-        public static func move(
-            from oldPath: UnsafePointer<Path.Char>,
-            to newPath: UnsafePointer<Path.Char>,
-            options: Options
+            options: Options = []
         ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
             let wOldPath = UnsafeRawPointer(oldPath).assumingMemoryBound(to: WCHAR.self)
             let wNewPath = UnsafeRawPointer(newPath).assumingMemoryBound(to: WCHAR.self)

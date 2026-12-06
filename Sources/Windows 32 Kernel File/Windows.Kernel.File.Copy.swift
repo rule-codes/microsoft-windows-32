@@ -11,14 +11,14 @@
         public static func copy(
             from source: borrowing Path,
             to destination: borrowing Path,
-            overwrite: Bool = false
+            existing: Microsoft.Windows.`32`.Kernel.File.Existing = .kept
         ) throws(Error) {
             try unsafe source.view.withUnsafePointer { srcPtr throws(Error) in
                 try unsafe destination.view.withUnsafePointer { dstPtr throws(Error) in
                     try copy(
                         from: srcPtr,
                         to: dstPtr,
-                        overwrite: overwrite
+                        existing: existing
                     )
                 }
             }
@@ -27,12 +27,12 @@
         public static func copy(
             from source: UnsafePointer<Path.Char>,
             to destination: UnsafePointer<Path.Char>,
-            overwrite: Bool = false
+            existing: Microsoft.Windows.`32`.Kernel.File.Existing = .kept
         ) throws(Error) {
             let wSource = UnsafeRawPointer(source).assumingMemoryBound(to: WCHAR.self)
             let wDest = UnsafeRawPointer(destination).assumingMemoryBound(to: WCHAR.self)
 
-            let failIfExists = !overwrite
+            let failIfExists = existing == .kept
 
             guard CopyFileW(wSource, wDest, failIfExists) else {
                 throw Error(fromLastError: Error::Error.captureLastError())

@@ -6,7 +6,7 @@
         public static func create(
             target: borrowing Path,
             linkPath: borrowing Path,
-            isDirectory: Bool = false
+            kind: Kind = .file
         ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) {
             try unsafe target.view.withUnsafePointer {
                 targetPtr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
@@ -15,7 +15,7 @@
                     try create(
                         target: targetPtr,
                         linkPath: linkPtr,
-                        isDirectory: isDirectory
+                        kind: kind
                     )
                 }
             }
@@ -24,13 +24,13 @@
         public static func create(
             target: UnsafePointer<Path.Char>,
             linkPath: UnsafePointer<Path.Char>,
-            isDirectory: Bool = false
+            kind: Kind = .file
         ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) {
             let wTarget = UnsafeRawPointer(target).assumingMemoryBound(to: WCHAR.self)
             let wLink = UnsafeRawPointer(linkPath).assumingMemoryBound(to: WCHAR.self)
 
             var flags: DWORD = DWORD(SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE)
-            if isDirectory {
+            if kind == .directory {
                 flags |= DWORD(SYMBOLIC_LINK_FLAG_DIRECTORY)
             }
 

@@ -92,12 +92,12 @@
             access accessTime: Time::Time.Instant,
             modification modificationTime: Time::Time.Instant,
             at path: borrowing Path.Borrowed,
-            followSymlinks: Bool = true
+            symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) {
             try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) in
                 let wpath = UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
                 var flags = DWORD(FILE_FLAG_BACKUP_SEMANTICS)
-                if !followSymlinks {
+                if symbolicLink == .unfollowed {
                     flags |= DWORD(FILE_FLAG_OPEN_REPARSE_POINT)
                 }
                 let handle = CreateFileW(
@@ -167,7 +167,7 @@
                 oldPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
                 try unsafe newPath.withUnsafePointer {
                     newPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
-                    try move(from: oldPtr, to: newPtr, replaceExisting: true)
+                    try move(from: oldPtr, to: newPtr, options: .replaceExisting)
                 }
             }
         }
@@ -283,10 +283,11 @@
 
                     let wTarget = UnsafeRawPointer(targetPtr).assumingMemoryBound(to: WCHAR.self)
                     let attributes = GetFileAttributesW(wTarget)
-                    let isDirectory =
+                    let kind: Kind =
                         attributes != INVALID_FILE_ATTRIBUTES
-                        && (attributes & DWORD(FILE_ATTRIBUTE_DIRECTORY)) != 0
-                    try create(target: targetPtr, linkPath: linkPtr, isDirectory: isDirectory)
+                            && (attributes & DWORD(FILE_ATTRIBUTE_DIRECTORY)) != 0
+                        ? .directory : .file
+                    try create(target: targetPtr, linkPath: linkPtr, kind: kind)
                 }
             }
         }

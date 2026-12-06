@@ -28,9 +28,6 @@
     extension Microsoft.Windows.`32`.Interop {
 
         @inline(always)
-        public static func ok(_ value: Bool) -> Bool { value }
-
-        @inline(always)
         public static func ok(_ value: BOOLEAN) -> Bool { value != 0 }
     }
 #endif

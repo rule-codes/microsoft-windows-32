@@ -23,14 +23,14 @@
         public static func set(
             _ name: Swift.String,
             to value: Swift.String,
-            overwrite: Bool = true
+            existing: Microsoft.Windows.`32`.Kernel.Environment.Existing = .replaced
         ) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) {
 
             var wname = Array(name.utf16)
             wname.append(0)
             var wvalue = Array(value.utf16)
             wvalue.append(0)
-            if !overwrite {
+            if existing == .kept {
                 let exists = wname.withUnsafeBufferPointer { buf in
                     let wptr = UnsafeRawPointer(buf.nonEmptyBaseAddress).assumingMemoryBound(
                         to: WCHAR.self

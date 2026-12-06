@@ -63,7 +63,7 @@
 
         public static func list(
             path: borrowing Path.Borrowed,
-            followSymlinks: Bool = true
+            symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) -> [Swift::String] {
             var data = WIN32_FIND_STREAM_DATA()
             let find = unsafe path.withUnsafePointer { pointer in
@@ -101,7 +101,7 @@
         public static func get(
             name: Swift::String,
             path: borrowing Path.Borrowed,
-            followSymlinks: Bool = true
+            symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) -> [UInt8] {
             try requireFile(path)
             let handle = try open(
@@ -139,7 +139,7 @@
             name: Swift::String,
             value: UnsafeRawBufferPointer,
             path: borrowing Path.Borrowed,
-            followSymlinks: Bool = true
+            symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) {
             try requireFile(path)
             let handle = try open(
@@ -169,7 +169,7 @@
         public static func remove(
             name: Swift::String,
             path: borrowing Path.Borrowed,
-            followSymlinks: Bool = true
+            symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) {
             try requireFile(path)
             let deleted = unsafe stream(name, of: path).withUnsafeBufferPointer { buffer in

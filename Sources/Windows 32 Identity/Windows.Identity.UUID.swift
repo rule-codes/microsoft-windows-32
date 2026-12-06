@@ -39,7 +39,7 @@
             )
         }
 
-        public static func unparse(_ bytes: Bytes, uppercase: Bool = false) -> String {
+        public static func unparse(_ bytes: Bytes, letters: Letters = .lowercase) -> String {
 
             var winUUID = WinSDK.UUID(
                 Data1: (UInt32(bytes.0) << 24) | (UInt32(bytes.1) << 16) | (UInt32(bytes.2) << 8)
@@ -56,18 +56,18 @@
             let status = UuidToStringA(&winUUID, &stringPtr)
             guard status == RPC_S_OK, let ptr = stringPtr else {
 
-                return formatManually(bytes, uppercase: uppercase)
+                return formatManually(bytes, letters: letters)
             }
 
             defer { RpcStringFreeA(&stringPtr) }
 
             let result = String(cString: ptr)
-            return uppercase ? result.uppercased() : result.lowercased()
+            return letters == .uppercase ? result.uppercased() : result.lowercased()
         }
 
-        private static func formatManually(_ bytes: Bytes, uppercase: Bool) -> String {
+        private static func formatManually(_ bytes: Bytes, letters: Letters) -> String {
             let hexChars: [Character] =
-                uppercase
+                letters == .uppercase
                 ? Array("0123456789ABCDEF")
                 : Array("0123456789abcdef")
 

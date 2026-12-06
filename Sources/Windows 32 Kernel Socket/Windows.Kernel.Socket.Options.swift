@@ -95,13 +95,13 @@
             return value != 0
         }
 
-        public static func setBoolOption(
+        public static func setOption(
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             level: OptionLevel,
             name: OptionName,
-            value: Bool
+            setting: Setting
         ) throws(Error) {
-            var intValue: Int32 = value ? 1 : 0
+            var intValue: Int32 = setting == .enabled ? 1 : 0
             try setOption(
                 socket,
                 level: level,
@@ -140,16 +140,16 @@
 
         public static func setReuseAddress(
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
-            enabled: Bool
+            _ setting: Setting
         ) throws(Error) {
-            try setBoolOption(socket, level: .socket, name: .reuseAddr, value: enabled)
+            try setOption(socket, level: .socket, name: .reuseAddr, setting: setting)
         }
 
         public static func setNoDelay(
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
-            enabled: Bool
+            _ setting: Setting
         ) throws(Error) {
-            try setBoolOption(socket, level: .tcp, name: .tcpNoDelay, value: enabled)
+            try setOption(socket, level: .tcp, name: .tcpNoDelay, setting: setting)
         }
 
         package static func getError(
@@ -174,9 +174,9 @@
 
         public static func setKeepAlive(
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
-            enabled: Bool
+            _ setting: Setting
         ) throws(Error) {
-            try setBoolOption(socket, level: .socket, name: .keepAlive, value: enabled)
+            try setOption(socket, level: .socket, name: .keepAlive, setting: setting)
         }
     }
 

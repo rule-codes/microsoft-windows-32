@@ -30,6 +30,16 @@
 
             return Memory.Map.Region(base: mappedAddr, length: length)
         }
+
+        /// Releases anonymous memory that `map` reserved and committed.
+        public static func unmap(
+            addr: Memory.Address,
+            length: Memory.Address.Count
+        ) throws(Memory.Map.Error) {
+            guard unsafe WinSDK.VirtualFree(UnsafeMutableRawPointer(addr), 0, DWORD(MEM_RELEASE)) else {
+                throw .unmap(Error::Error.captureLastError())
+            }
+        }
     }
 
 #endif

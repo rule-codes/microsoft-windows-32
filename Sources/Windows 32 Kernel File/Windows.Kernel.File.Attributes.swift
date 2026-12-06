@@ -67,42 +67,30 @@
             }
         }
 
-        public static func setReadOnly(
+        /// Adds `attributes` to the file's attributes; false when it cannot read or write them.
+        @discardableResult
+        public static func insertAttributes(
             path: UnsafePointer<UInt16>,
-            _ readOnly: Bool
+            _ attributes: Attributes
         ) -> Bool {
-            let current = GetFileAttributesW(path)
-            guard current != INVALID_FILE_ATTRIBUTES else {
+            guard var current = unsafe getAttributes(path: path) else {
                 return false
             }
-
-            var newAttributes = current
-            if readOnly {
-                newAttributes |= DWORD(FILE_ATTRIBUTE_READONLY)
-            } else {
-                newAttributes &= ~DWORD(FILE_ATTRIBUTE_READONLY)
-            }
-
-            return WinSDK.SetFileAttributesW(path, newAttributes)
+            current.insert(attributes)
+            return unsafe WinSDK.SetFileAttributesW(path, current.rawValue)
         }
 
-        public static func setHidden(
+        /// Takes `attributes` out of the file's attributes; false when it cannot read or write them.
+        @discardableResult
+        public static func removeAttributes(
             path: UnsafePointer<UInt16>,
-            _ hidden: Bool
+            _ attributes: Attributes
         ) -> Bool {
-            let current = GetFileAttributesW(path)
-            guard current != INVALID_FILE_ATTRIBUTES else {
+            guard var current = unsafe getAttributes(path: path) else {
                 return false
             }
-
-            var newAttributes = current
-            if hidden {
-                newAttributes |= DWORD(FILE_ATTRIBUTE_HIDDEN)
-            } else {
-                newAttributes &= ~DWORD(FILE_ATTRIBUTE_HIDDEN)
-            }
-
-            return WinSDK.SetFileAttributesW(path, newAttributes)
+            current.subtract(attributes)
+            return unsafe WinSDK.SetFileAttributesW(path, current.rawValue)
         }
     }
 

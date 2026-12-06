@@ -131,10 +131,9 @@
                 protection: .readWrite
             )
 
-            try Memory.Map.unmap(
+            try Memory.Map.Anonymous.unmap(
                 addr: addr,
-                length: Memory.Address.Count(pageSize),
-                isAnonymous: true
+                length: Memory.Address.Count(pageSize)
             )
         }
     }

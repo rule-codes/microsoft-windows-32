@@ -11,14 +11,14 @@
         public static func atomic(
             from source: borrowing Path,
             to destination: borrowing Path,
-            replaceExisting: Bool
+            existing: Microsoft.Windows.`32`.Kernel.File.Existing
         ) throws(Error) {
             try unsafe source.view.withUnsafePointer { srcPtr throws(Error) in
                 try unsafe destination.view.withUnsafePointer { dstPtr throws(Error) in
                     try atomic(
                         from: srcPtr,
                         to: dstPtr,
-                        replaceExisting: replaceExisting
+                        existing: existing
                     )
                 }
             }
@@ -27,7 +27,7 @@
         public static func atomic(
             from source: UnsafePointer<Path.Char>,
             to destination: UnsafePointer<Path.Char>,
-            replaceExisting: Bool
+            existing: Microsoft.Windows.`32`.Kernel.File.Existing
         ) throws(Error) {
             let wSource = UnsafeRawPointer(source).assumingMemoryBound(to: WCHAR.self)
             let wDest = UnsafeRawPointer(destination).assumingMemoryBound(to: WCHAR.self)
@@ -79,7 +79,7 @@
             )
 
             let info = buffer.assumingMemoryBound(to: FILE_RENAME_INFO.self)
-            info.pointee.Flags = replaceExisting ? DWORD(FILE_RENAME_FLAG_REPLACE_IF_EXISTS) : 0
+            info.pointee.Flags = existing == .replaced ? DWORD(FILE_RENAME_FLAG_REPLACE_IF_EXISTS) : 0
             info.pointee.RootDirectory = nil
             info.pointee.FileNameLength = DWORD(nameByteCount - MemoryLayout<WCHAR>.size)
 

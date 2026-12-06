@@ -61,7 +61,7 @@
         public static func create(
             applicationName: UnsafePointer<UInt16>? = nil,
             commandLine: UnsafeMutablePointer<UInt16>,
-            inheritHandles: Bool = false,
+            handles: Handles = .withheld,
             creationFlags: UInt32 = 0,
             environment: UnsafeMutableRawPointer? = nil,
             currentDirectory: UnsafePointer<UInt16>? = nil
@@ -76,7 +76,7 @@
                 commandLine,
                 nil,
                 nil,
-                inheritHandles,
+                handles == .inherited,
                 creationFlags,
                 environment,
                 currentDirectory,
@@ -99,7 +99,7 @@
         public static func create(
             commandLine: UnsafeMutablePointer<UInt16>,
             startupInfo: inout STARTUPINFOW,
-            inheritHandles: Bool = true,
+            handles: Handles = .inherited,
             creationFlags: UInt32 = 0
         ) throws(Error) -> Info {
             var processInfo = PROCESS_INFORMATION()
@@ -109,7 +109,7 @@
                 commandLine,
                 nil,
                 nil,
-                inheritHandles,
+                handles == .inherited,
                 creationFlags,
                 nil,
                 nil,

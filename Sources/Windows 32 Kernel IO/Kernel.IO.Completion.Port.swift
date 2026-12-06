@@ -127,7 +127,7 @@
         package static func result(
             _ handle: UInt,
             overlapped: inout Overlapped,
-            wait: Bool = false
+            incomplete: Incomplete = .thrown
         ) throws(Error) -> UInt32 {
             var count: DWORD = 0
             let success = unsafe withUnsafeMutablePointer(to: &overlapped.raw) { rawPtr in
@@ -135,7 +135,7 @@
                     Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                     rawPtr,
                     &count,
-                    wait
+                    incomplete == .awaited
                 )
             }
 
@@ -201,9 +201,9 @@
         public static func result(
             _ handle: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             overlapped: inout Overlapped,
-            wait: Bool = false
+            incomplete: Incomplete = .thrown
         ) throws(Error) -> UInt32 {
-            try result(handle._rawValue, overlapped: &overlapped, wait: wait)
+            try result(handle._rawValue, overlapped: &overlapped, incomplete: incomplete)
         }
     }
 

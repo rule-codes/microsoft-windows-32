@@ -205,7 +205,7 @@
 
             let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
 
-            try Microsoft.Windows.`32`.Kernel.Socket.setReuseAddress(sock, enabled: true)
+            try Microsoft.Windows.`32`.Kernel.Socket.setReuseAddress(sock, .enabled)
         }
 
         @Test
@@ -219,7 +219,7 @@
                 protocol: .tcp
             )
 
-            try Microsoft.Windows.`32`.Kernel.Socket.setNoDelay(sock, enabled: true)
+            try Microsoft.Windows.`32`.Kernel.Socket.setNoDelay(sock, .enabled)
         }
 
         @Test
@@ -229,7 +229,7 @@
 
             let sock = try Microsoft.Windows.`32`.Kernel.Socket.create(family: .inet, type: .stream)
 
-            try Microsoft.Windows.`32`.Kernel.Socket.setKeepAlive(sock, enabled: true)
+            try Microsoft.Windows.`32`.Kernel.Socket.setKeepAlive(sock, .enabled)
         }
 
         @Test

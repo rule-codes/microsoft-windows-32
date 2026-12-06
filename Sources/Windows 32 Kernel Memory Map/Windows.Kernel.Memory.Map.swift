@@ -107,20 +107,12 @@
             return unsafe Memory.Address(result)
         }
 
+        /// Unmaps a view of a file mapping; anonymous memory goes through `Memory.Map.Anonymous.unmap`.
         public static func unmap(
             addr: Memory.Address,
-            length: Memory.Address.Count,
-            isAnonymous: Bool = false
+            length: Memory.Address.Count
         ) throws(Memory.Map.Error) {
-            let success: Bool
-            success =
-                if isAnonymous {
-                    unsafe WinSDK.VirtualFree(UnsafeMutableRawPointer(addr), 0, DWORD(MEM_RELEASE))
-                } else {
-                    unsafe WinSDK.UnmapViewOfFile(addr.pointer)
-                }
-
-            guard success else {
+            guard unsafe WinSDK.UnmapViewOfFile(addr.pointer) else {
                 throw .unmap(Error::Error.captureLastError())
             }
         }
