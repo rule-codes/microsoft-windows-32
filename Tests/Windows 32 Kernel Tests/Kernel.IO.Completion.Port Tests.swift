@@ -150,7 +150,7 @@
 
             let postCount = 5
 
-            try (0..<postCount).forEach { i in
+            for i in (0..<postCount) {
                 try Kernel.IO.Completion.Port.post(
                     port,
                     bytes: DWORD(i * 10),
@@ -165,7 +165,7 @@
 
             #expect(count == postCount)
 
-            (0..<count).forEach { i in
+            for i in (0..<count) {
                 #expect(entries[i].bytes.transferred == Kernel.File.Size(i * 10))
                 #expect(entries[i].key == Kernel.IO.Completion.Port.Key(ULONG_PTR(i)))
             }
@@ -175,7 +175,7 @@
         func `batch dequeue with smaller buffer than completions`() throws {
             let port = try Kernel.IO.Completion.Port.create()
 
-            try (0..<10).forEach { i in
+            for i in (0..<10) {
                 try Kernel.IO.Completion.Port.post(
                     port,
                     bytes: DWORD(i),

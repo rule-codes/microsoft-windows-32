@@ -78,7 +78,7 @@
             var result = ""
             result.reserveCapacity(36)
 
-            (0..<4).forEach { i in
+            for i in (0..<4) {
                 let byte = withUnsafeBytes(of: bytes) { $0[i] }
                 let (h, l) = hex(byte)
                 result.append(h)
@@ -86,7 +86,7 @@
             }
             result.append("-")
 
-            (4..<6).forEach { i in
+            for i in (4..<6) {
                 let byte = withUnsafeBytes(of: bytes) { $0[i] }
                 let (h, l) = hex(byte)
                 result.append(h)
@@ -94,7 +94,7 @@
             }
             result.append("-")
 
-            (6..<8).forEach { i in
+            for i in (6..<8) {
                 let byte = withUnsafeBytes(of: bytes) { $0[i] }
                 let (h, l) = hex(byte)
                 result.append(h)
@@ -102,7 +102,7 @@
             }
             result.append("-")
 
-            (8..<10).forEach { i in
+            for i in (8..<10) {
                 let byte = withUnsafeBytes(of: bytes) { $0[i] }
                 let (h, l) = hex(byte)
                 result.append(h)
@@ -110,7 +110,7 @@
             }
             result.append("-")
 
-            (10..<16).forEach { i in
+            for i in (10..<16) {
                 let byte = withUnsafeBytes(of: bytes) { $0[i] }
                 let (h, l) = hex(byte)
                 result.append(h)

@@ -33,7 +33,7 @@
             }
 
             var chars = [UInt16](repeating: 0, count: length)
-            (0..<length).forEach { i in
+            for i in (0..<length) {
                 chars[i] = current.advanced(by: i).pointee
             }
 

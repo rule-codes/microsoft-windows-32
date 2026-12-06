@@ -14,9 +14,9 @@ import CPU
 
             var nodes: [Node] = []
 
-            (0...UInt(highest)).forEach { number in
+            for number in (0...UInt(highest)) {
                 guard let processors = processors(of: USHORT(number)) else {
-                    return
+                    continue
                 }
                 nodes.append(Node(id: Node.ID(_unchecked: Ordinal(number)), processors: processors))
             }
