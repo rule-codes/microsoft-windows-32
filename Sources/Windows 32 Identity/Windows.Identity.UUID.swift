@@ -16,7 +16,7 @@
 
         public static func parse(_ string: String) -> Bytes? {
             var winUUID = WinSDK.UUID()
-            let status = unsafe string.withCString { cString in
+            let status = string.withCString { cString in
 
                 unsafe cString.withMemoryRebound(to: UInt8.self, capacity: string.utf8.count + 1) {
                     rebound in
