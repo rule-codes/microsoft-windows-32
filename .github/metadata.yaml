@@ -12,4 +12,4 @@ socialPreview:
   displayName: "Win32"
 readme:
   family: E
-layer: standards
+class: standard
