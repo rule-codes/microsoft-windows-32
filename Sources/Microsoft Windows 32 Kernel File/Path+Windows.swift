@@ -2,10 +2,6 @@
 
     extension Path.`Protocol` where Self: ~Copyable {
 
-        /// The path `string` spells, with Win32's own separator rule: each `/` becomes `\`, except in
-        /// a path that begins `\\?\`, which Win32 passes to the file system without parsing.
-        ///
-        /// Text may not be empty or contain NUL or control characters; see `init(validating:)`.
         @inlinable
         public init(_ string: Swift::String) throws(Path.Error) {
             let units = try Path.Unique(validating: string)
@@ -28,7 +24,6 @@
 
     extension Path.`Protocol` where Self: ~Copyable {
 
-        /// Whether the path names its volume: `C:\…` or `\\…`.
         @inlinable
         public var isAbsolute: Bool {
             if view.count >= 2, _isSeparator(at: 0), _isSeparator(at: 1) {
@@ -37,11 +32,9 @@
             return view.count >= 3 && _isDrive && _isSeparator(at: 2)
         }
 
-        /// Whether the path is resolved against a working directory.
         @inlinable
         public var isRelative: Bool { !isAbsolute }
 
-        /// Whether the path is a volume's root: `C:\`, or a UNC prefix with at most a share.
         @inlinable
         public var isRoot: Bool {
             if view.count >= 2, _isSeparator(at: 0), _isSeparator(at: 1) {
@@ -59,7 +52,6 @@
             return view.count == 3 && _isDrive && _isSeparator(at: 2)
         }
 
-        /// Whether the last code unit is a separator.
         @inlinable
         public var endsWithSeparator: Bool {
             guard let last = view.span.indices.last else { return false }
@@ -69,8 +61,6 @@
 
     extension Path.`Protocol` where Self: ~Copyable {
 
-        /// The path without its last component: `nil` for a root and for a single relative
-        /// component, and the drive's root for a component directly under it.
         @inlinable
         public var parent: Self? {
             guard let separator = _lastSeparator(before: view.count) else { return nil }
@@ -82,7 +72,6 @@
             return prefix(separator)
         }
 
-        /// The last component, or `nil` when the path has none.
         @inlinable
         public var lastComponent: Microsoft.Windows.`32`.Filename? {
             let end = _lastNonSeparator(before: view.count)
@@ -92,7 +81,6 @@
             return Microsoft.Windows.`32`.Filename(unchecked: span)
         }
 
-        /// The path with `component` after it, joined by one separator.
         @inlinable
         public borrowing func appending(_ component: Microsoft.Windows.`32`.Filename) -> Self {
             Self.joining(
@@ -102,14 +90,11 @@
             )
         }
 
-        /// The path with the component that `string` spells after it.
         @inlinable
         public borrowing func appending(_ string: Swift::String) throws(Microsoft.Windows.`32`.Filename.Error) -> Self {
             appending(try Microsoft.Windows.`32`.Filename(string))
         }
 
-        /// `other` resolved against this path: `other` itself when it is absolute, otherwise both
-        /// joined by one separator.
         @inlinable
         public borrowing func appending<Other: Path.`Protocol` & ~Copyable>(_ other: borrowing Other) -> Self {
             if other.isAbsolute {
@@ -125,13 +110,11 @@
 
     extension Path.`Protocol` where Self: ~Copyable {
 
-        /// The components, without separators. A drive (`C:`) is the first component.
         @inlinable
-        public var components: Path.Components {
-            Path.Components(Path(copying: view))
+        public var components: Microsoft.Windows.`32`.Components {
+            Microsoft.Windows.`32`.Components(Path(copying: view))
         }
 
-        /// Whether `other`'s components begin this path's, and both are absolute or both relative.
         @inlinable
         public borrowing func hasPrefix<Other: Path.`Protocol` & ~Copyable>(_ other: borrowing Other) -> Bool {
             guard isAbsolute == other.isAbsolute else { return false }
@@ -143,8 +126,6 @@
             return true
         }
 
-        /// This path relative to `base`: `nil` unless `base` is a prefix of it, and `.` when both are
-        /// the same.
         @inlinable
         public borrowing func relative<Other: Path.`Protocol` & ~Copyable>(to base: borrowing Other) -> Self? {
             guard isAbsolute == base.isAbsolute else { return nil }
@@ -170,13 +151,11 @@
 
     extension Path.`Protocol` {
 
-        /// `lhs` with `rhs` after it.
         @inlinable
         public static func / (lhs: Self, rhs: Microsoft.Windows.`32`.Filename) -> Self {
             lhs.appending(rhs)
         }
 
-        /// `rhs` resolved against `lhs`.
         @_disfavoredOverload
         @inlinable
         public static func / (lhs: Self, rhs: Self) -> Self {
@@ -186,7 +165,6 @@
 
     extension Path.`Protocol` where Self: ~Copyable {
 
-        /// Whether the path begins with a drive letter and a colon.
         @inlinable
         package var _isDrive: Bool {
             guard view.count >= 2 else { return false }
@@ -231,7 +209,6 @@
             return nil
         }
 
-        /// The end of the last component that ends at or before `end`: the index after its last unit.
         @inlinable
         package borrowing func _lastNonSeparator(before end: Int) -> Int {
             var index = end - 1
