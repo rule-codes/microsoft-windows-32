@@ -1,12 +1,12 @@
 #if File
     #if os(Windows)
-        public import WinSDK
-        public import Path
+        internal import WinSDK
+        internal import Path
     #endif
 
     extension Microsoft.Windows.`32`.Kernel.Process {
 
-        public enum Spawn: Sendable {}
+        @frozen public enum Spawn: Sendable {}
     }
 
     #if os(Windows)
@@ -14,6 +14,8 @@
         extension Microsoft.Windows.`32`.Kernel.Process.Spawn {
 
             @unsafe
+            // swift-linter:disable:next unsafe pointer in public signature
+            // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
             public static func spawn(
                 executable: UnsafePointer<UInt16>?,
                 commandLine: UnsafeMutablePointer<UInt16>,
@@ -33,6 +35,8 @@
             }
 
             @unsafe
+            // swift-linter:disable:next unsafe pointer in public signature
+            // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
             public static func spawn(
                 executable: UnsafePointer<UInt16>?,
                 commandLine: UnsafeMutablePointer<UInt16>,
@@ -52,7 +56,7 @@
                     try job.assign(result.processHandle)
                     let thread = unsafe HANDLE(bitPattern: result.threadHandle._raw)
                     guard unsafe ResumeThread(thread) != UInt32.max else {
-                        throw .create(.win32(unsafe GetLastError()))
+                        throw .create(.win32(GetLastError()))
                     }
                 }
             }
@@ -67,20 +71,20 @@
                 suspended: Bool,
                 preparation: (borrowing Result) throws(Microsoft.Windows.`32`.Kernel.Process.Error) -> Void
             ) throws(Microsoft.Windows.`32`.Kernel.Process.Error) -> Result {
-                var startupInfo = STARTUPINFOEXW()
-                startupInfo.StartupInfo.cb = DWORD(MemoryLayout<STARTUPINFOEXW>.size)
+                var startupInfo = unsafe STARTUPINFOEXW()
+                unsafe startupInfo.StartupInfo.cb = unsafe DWORD(MemoryLayout<STARTUPINFOEXW>.size)
 
                 var standardInheritance = try Actions()
                 let inheritsHandles: Bool
                 if actions._inheritHandlesCount > 0 {
-                    startupInfo.lpAttributeList = unsafe actions._attributeList
+                    unsafe startupInfo.lpAttributeList = unsafe actions._attributeList
                     inheritsHandles = true
                 } else {
-                    for handle in unsafe _inheritableStandardHandles(actions) {
+                    for unsafe handle in unsafe _inheritableStandardHandles(actions) {
                         try unsafe standardInheritance._appendInheritedHandle(handle)
                     }
                     inheritsHandles = standardInheritance._inheritHandlesCount > 0
-                    startupInfo.lpAttributeList =
+                    unsafe startupInfo.lpAttributeList =
                         inheritsHandles ? unsafe standardInheritance._attributeList : nil
                 }
 
@@ -91,7 +95,7 @@
                     unsafe startupInfo.StartupInfo.hStdError = handles.stderr
                 }
 
-                var processInfo = PROCESS_INFORMATION()
+                var processInfo = unsafe PROCESS_INFORMATION()
 
                 let creationFlags: DWORD = DWORD(
                     CREATE_UNICODE_ENVIRONMENT | EXTENDED_STARTUPINFO_PRESENT
@@ -122,7 +126,7 @@
                 }
                 _ = consume standardInheritance
 
-                let result = Result(
+                let result = unsafe Result(
                     processHandle: Microsoft.Windows.`32`.Kernel.Descriptor(
                         _raw: UInt(bitPattern: processInfo.hProcess)
                     ),
@@ -156,8 +160,8 @@
                         ]
                     }
 
-                var inheritable: [HANDLE] = []
-                for candidate in candidates {
+                var inheritable: [HANDLE] = unsafe []
+                for unsafe candidate in unsafe candidates {
                     guard let handle = unsafe candidate, unsafe handle != INVALID_HANDLE_VALUE else {
                         continue
                     }

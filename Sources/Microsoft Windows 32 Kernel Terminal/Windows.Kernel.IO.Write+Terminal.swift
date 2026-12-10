@@ -1,14 +1,16 @@
 #if Terminal && os(Windows)
     public import Terminal
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.IO.Write {
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func write(
             _ stream: Terminal.Stream,
             from buffer: UnsafeRawBufferPointer
         ) throws(Error) -> Cardinal {
-            guard buffer.baseAddress != nil else {
+            guard unsafe buffer.baseAddress != nil else {
                 return 0
             }
             let stdHandleId: DWORD
@@ -17,12 +19,12 @@
             case .stdout: stdHandleId = STD_OUTPUT_HANDLE
             case .stderr: stdHandleId = STD_ERROR_HANDLE
             }
-            guard let stdHandle = GetStdHandle(stdHandleId),
-                stdHandle != INVALID_HANDLE_VALUE
+            guard let stdHandle = unsafe GetStdHandle(stdHandleId),
+                unsafe stdHandle != INVALID_HANDLE_VALUE
             else {
                 throw .handle(.invalid)
             }
-            return Cardinal(UInt(try Self.write(UInt(bitPattern: stdHandle), from: buffer)))
+            return unsafe Cardinal(UInt(try Self.write(UInt(bitPattern: stdHandle), from: buffer)))
         }
     }
 

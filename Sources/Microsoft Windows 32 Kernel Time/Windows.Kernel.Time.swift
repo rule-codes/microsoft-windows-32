@@ -1,5 +1,5 @@
 #if Clock && os(Windows)
-    internal import WinSDK
+    package import WinSDK
     internal import Microsoft_Windows_32_Kernel_Clock
 
     extension Time::Time.Instant {

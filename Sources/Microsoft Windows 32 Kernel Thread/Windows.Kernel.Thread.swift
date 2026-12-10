@@ -107,9 +107,11 @@
             unsafe GetThreadId(_handle) == GetCurrentThreadId()
         }
 
-        public consuming func join() {
-            _ = unsafe WaitForSingleObject(_handle, INFINITE)
-            _ = unsafe CloseHandle(_handle)
+        public consuming func join() throws(Microsoft.Windows.`32`.Kernel.Thread.Error) {
+            defer { _ = unsafe CloseHandle(_handle) }
+            guard unsafe WaitForSingleObject(_handle, INFINITE) == WAIT_OBJECT_0 else {
+                throw .join(Error::Error(code: .win32(GetLastError())))
+            }
         }
 
         public consuming func detach() {

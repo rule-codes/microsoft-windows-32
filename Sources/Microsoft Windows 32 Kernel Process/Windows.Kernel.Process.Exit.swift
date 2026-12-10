@@ -1,10 +1,10 @@
 #if File && os(Windows)
     internal import CRT
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Process {
 
-        public enum Exit {}
+        @frozen public enum Exit {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.Process.Exit {

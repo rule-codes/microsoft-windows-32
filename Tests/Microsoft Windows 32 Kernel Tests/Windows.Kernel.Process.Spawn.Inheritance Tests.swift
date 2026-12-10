@@ -62,7 +62,7 @@
                 unsafe Sleep(100)
             }
 
-            for thread in threads { thread.join() }
+            for thread in threads { try thread.join() }
             let elapsed = unsafe GetTickCount64() - started
             for bystander in bystanders { Inheritance.terminate(bystander) }
 
@@ -84,7 +84,6 @@
             }
         }
 
-        /// Whether one child spawned with an inherited pipe wrote `x` to it; a failure to spawn is `false`.
         static func capture() -> Bool {
             do {
                 var actions = try Microsoft.Windows.`32`.Kernel.Process.Spawn.Actions()

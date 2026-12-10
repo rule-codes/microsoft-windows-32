@@ -4,11 +4,13 @@
 
     extension Microsoft.Windows.`32`.Kernel.Thread {
 
-        public enum Error: Swift.Error, Sendable, Equatable, Hashable {
+        @frozen public enum Error: Swift.Error, Sendable, Equatable, Hashable {
 
             case create(Error::Error)
 
             case index(Error::Error)
+
+            case join(Error::Error)
         }
     }
 
@@ -20,6 +22,9 @@
 
             case .index(let error):
                 return "thread index allocation failed: \(error)"
+
+            case .join(let error):
+                return "thread join failed: \(error)"
             }
         }
     }

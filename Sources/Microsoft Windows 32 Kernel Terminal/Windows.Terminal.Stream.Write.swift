@@ -8,7 +8,7 @@
             _ bytes: some Swift.Sequence<UInt8>
         ) throws(Microsoft.Windows.`32`.Kernel.IO.Write.Error) -> Cardinal {
             let array = ContiguousArray<UInt8>(bytes)
-            let written = try unsafe array.withUnsafeBufferPointer {
+            let written = try array.withUnsafeBufferPointer {
                 (
                     buffer: UnsafeBufferPointer<UInt8>
                 ) throws(Microsoft.Windows.`32`.Kernel.IO.Write.Error) -> Int in

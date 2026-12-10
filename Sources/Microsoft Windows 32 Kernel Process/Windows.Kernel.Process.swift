@@ -10,33 +10,33 @@
 
         @inlinable
         package static func getCurrentHandle() -> HANDLE {
-            GetCurrentProcess()
+            unsafe GetCurrentProcess()
         }
 
         package static func terminate(handle: HANDLE, exitCode: UInt32) -> Bool {
-            TerminateProcess(handle, exitCode)
+            unsafe TerminateProcess(handle, exitCode)
         }
 
         package static func getExitCode(handle: HANDLE) -> UInt32? {
             var exitCode: DWORD = 0
-            guard GetExitCodeProcess(handle, &exitCode) else {
+            guard unsafe GetExitCodeProcess(handle, &exitCode) else {
                 return nil
             }
 
-            if exitCode == DWORD(STILL_ACTIVE), WaitForSingleObject(handle, 0) != DWORD(WAIT_OBJECT_0) {
+            if exitCode == DWORD(STILL_ACTIVE), unsafe WaitForSingleObject(handle, 0) != DWORD(WAIT_OBJECT_0) {
                 return nil
             }
             return exitCode
         }
 
         package static func wait(handle: HANDLE, timeout: DWORD = DWORD(INFINITE)) -> DWORD {
-            WaitForSingleObject(handle, timeout)
+            unsafe WaitForSingleObject(handle, timeout)
         }
     }
 
     extension Microsoft.Windows.`32`.Kernel.Process {
 
-        public struct Info {
+        @safe @frozen public struct Info {
 
             package let processHandle: HANDLE
 
@@ -51,13 +51,15 @@
     extension Microsoft.Windows.`32`.Kernel.Process.Info {
 
         public func close() {
-            _ = CloseHandle(processHandle)
-            _ = CloseHandle(threadHandle)
+            _ = unsafe CloseHandle(processHandle)
+            _ = unsafe CloseHandle(threadHandle)
         }
     }
 
     extension Microsoft.Windows.`32`.Kernel.Process {
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func create(
             applicationName: UnsafePointer<UInt16>? = nil,
             commandLine: UnsafeMutablePointer<UInt16>,
@@ -66,12 +68,12 @@
             environment: UnsafeMutableRawPointer? = nil,
             currentDirectory: UnsafePointer<UInt16>? = nil
         ) throws(Error) -> Info {
-            var startupInfo = STARTUPINFOW()
-            startupInfo.cb = DWORD(MemoryLayout<STARTUPINFOW>.size)
+            var startupInfo = unsafe STARTUPINFOW()
+            unsafe startupInfo.cb = unsafe DWORD(MemoryLayout<STARTUPINFOW>.size)
 
-            var processInfo = PROCESS_INFORMATION()
+            var processInfo = unsafe PROCESS_INFORMATION()
 
-            let success = CreateProcessW(
+            let success = unsafe CreateProcessW(
                 applicationName,
                 commandLine,
                 nil,
@@ -88,7 +90,7 @@
                 throw .create(Error::Error.captureLastError())
             }
 
-            return Info(
+            return unsafe Info(
                 processHandle: processInfo.hProcess,
                 threadHandle: processInfo.hThread,
                 processId: processInfo.dwProcessId,
@@ -96,15 +98,17 @@
             )
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func create(
             commandLine: UnsafeMutablePointer<UInt16>,
             startupInfo: inout STARTUPINFOW,
             handles: Handles = .inherited,
             creationFlags: UInt32 = 0
         ) throws(Error) -> Info {
-            var processInfo = PROCESS_INFORMATION()
+            var processInfo = unsafe PROCESS_INFORMATION()
 
-            let success = CreateProcessW(
+            let success = unsafe CreateProcessW(
                 nil,
                 commandLine,
                 nil,
@@ -121,7 +125,7 @@
                 throw .create(Error::Error.captureLastError())
             }
 
-            return Info(
+            return unsafe Info(
                 processHandle: processInfo.hProcess,
                 threadHandle: processInfo.hThread,
                 processId: processInfo.dwProcessId,

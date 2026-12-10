@@ -5,7 +5,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Process.Spawn {
 
-        public struct Actions: ~Copyable {
+        @safe @frozen public struct Actions: ~Copyable {
             #if os(Windows)
 
                 internal var _attributeListRaw: UnsafeMutableRawPointer?
@@ -29,7 +29,7 @@
                     var size: SIZE_T = 0
 
                     _ = unsafe InitializeProcThreadAttributeList(nil, 1, 0, &size)
-                    let lastError = unsafe GetLastError()
+                    let lastError = GetLastError()
                     guard lastError == ERROR_INSUFFICIENT_BUFFER else {
                         throw .create(.win32(lastError))
                     }
@@ -47,7 +47,7 @@
                             &size
                         )
                     else {
-                        let err = unsafe GetLastError()
+                        let err = GetLastError()
                         unsafe raw.deallocate()
                         throw .create(.win32(err))
                     }
@@ -67,11 +67,11 @@
 
             deinit {
                 #if os(Windows)
-                    if let list = _attributeListRaw {
+                    if let list = unsafe _attributeListRaw {
                         unsafe DeleteProcThreadAttributeList(LPPROC_THREAD_ATTRIBUTE_LIST(list))
                         unsafe list.deallocate()
                     }
-                    if let handles = _inheritHandlesRaw {
+                    if let handles = unsafe _inheritHandlesRaw {
                         unsafe handles.deinitialize(count: _inheritHandlesCount)
                         unsafe handles.deallocate()
                     }
@@ -94,7 +94,7 @@
                 let standardInput = unsafe _stdinHandle
                 let standardOutput = unsafe _stdoutHandle
                 let standardError = unsafe _stderrHandle
-                guard standardInput != nil || standardOutput != nil || standardError != nil else {
+                guard unsafe standardInput != nil || standardOutput != nil || standardError != nil else {
                     return nil
                 }
                 return unsafe (standardInput, standardOutput, standardError)
@@ -141,8 +141,8 @@
                 _ handle: HANDLE
             ) throws(Microsoft.Windows.`32`.Kernel.Process.Error) {
                 let newCount = _inheritHandlesCount + 1
-                let newRaw = unsafe UnsafeMutablePointer<HANDLE?>.allocate(capacity: newCount)
-                if let old = _inheritHandlesRaw {
+                let newRaw = UnsafeMutablePointer<HANDLE?>.allocate(capacity: newCount)
+                if let old = unsafe _inheritHandlesRaw {
                     unsafe newRaw.update(from: old, count: _inheritHandlesCount)
                     unsafe old.deinitialize(count: _inheritHandlesCount)
                     unsafe old.deallocate()
