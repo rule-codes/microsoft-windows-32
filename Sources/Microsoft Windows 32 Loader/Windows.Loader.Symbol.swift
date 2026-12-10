@@ -1,10 +1,12 @@
 #if LoaderVocabulary && os(Windows)
     public import Loader_Vocabulary
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Loader.Symbol {
 
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the symbol's address, as GetProcAddress returns it, is the result.
         public static func lookup(
             name: String,
             in scope: Loader.Symbol.Scope
@@ -23,7 +25,7 @@
             case .default:
 
                 procAddress =
-                    if let mainHandle = Microsoft.Windows.`32`.Loader.Library.getHandle(moduleName: nil) {
+                    if let mainHandle = unsafe Microsoft.Windows.`32`.Loader.Library.getHandle(moduleName: nil) {
                         name.withCString { namePtr in
                             unsafe WinSDK.GetProcAddress(
                                 mainHandle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
@@ -49,12 +51,14 @@
         }
 
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the symbol's address, as GetProcAddress returns it, is the result.
         public static func lookup(
             ordinal: UInt16,
             in handle: Loader.Library.Handle
         ) throws(Loader.Error) -> UnsafeRawPointer {
 
-            let namePtr = UnsafePointer<CChar>(bitPattern: UInt(ordinal))
+            let namePtr = unsafe UnsafePointer<CChar>(bitPattern: UInt(ordinal))
             let procAddress = unsafe WinSDK.GetProcAddress(
                 handle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
                 namePtr

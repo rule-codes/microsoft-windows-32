@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows.`32`.Identity {
 
-        public enum UUID {}
+        @frozen public enum UUID {}
     }
 
     extension Microsoft.Windows.`32`.Identity.UUID {
@@ -53,15 +53,15 @@
             )
 
             var stringPtr: RPC_CSTR? = nil
-            let status = UuidToStringA(&winUUID, &stringPtr)
-            guard status == RPC_S_OK, let ptr = stringPtr else {
+            let status = unsafe UuidToStringA(&winUUID, &stringPtr)
+            guard status == RPC_S_OK, let ptr = unsafe stringPtr else {
 
                 return formatManually(bytes, letters: letters)
             }
 
             defer { unsafe RpcStringFreeA(&stringPtr) }
 
-            let result = String(cString: ptr)
+            let result = unsafe String(cString: ptr)
             return letters == .uppercase ? result.uppercased() : result.lowercased()
         }
 
@@ -79,7 +79,7 @@
             result.reserveCapacity(36)
 
             for i in (0..<4) {
-                let byte = withUnsafeBytes(of: bytes) { $0[i] }
+                let byte = withUnsafeBytes(of: bytes) { unsafe $0[i] }
                 let (h, l) = hex(byte)
                 result.append(h)
                 result.append(l)
@@ -87,7 +87,7 @@
             result.append("-")
 
             for i in (4..<6) {
-                let byte = withUnsafeBytes(of: bytes) { $0[i] }
+                let byte = withUnsafeBytes(of: bytes) { unsafe $0[i] }
                 let (h, l) = hex(byte)
                 result.append(h)
                 result.append(l)
@@ -95,7 +95,7 @@
             result.append("-")
 
             for i in (6..<8) {
-                let byte = withUnsafeBytes(of: bytes) { $0[i] }
+                let byte = withUnsafeBytes(of: bytes) { unsafe $0[i] }
                 let (h, l) = hex(byte)
                 result.append(h)
                 result.append(l)
@@ -103,7 +103,7 @@
             result.append("-")
 
             for i in (8..<10) {
-                let byte = withUnsafeBytes(of: bytes) { $0[i] }
+                let byte = withUnsafeBytes(of: bytes) { unsafe $0[i] }
                 let (h, l) = hex(byte)
                 result.append(h)
                 result.append(l)
@@ -111,7 +111,7 @@
             result.append("-")
 
             for i in (10..<16) {
-                let byte = withUnsafeBytes(of: bytes) { $0[i] }
+                let byte = withUnsafeBytes(of: bytes) { unsafe $0[i] }
                 let (h, l) = hex(byte)
                 result.append(h)
                 result.append(l)

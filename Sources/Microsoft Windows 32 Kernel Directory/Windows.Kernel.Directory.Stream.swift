@@ -26,13 +26,22 @@
             at path: borrowing Path.Borrowed
         ) throws(Error) -> Stream {
             try unsafe path.withUnsafePointer { (ptr: UnsafePointer<Path.Char>) throws(Error) in
-                var findData = WIN32_FIND_DATAW()
-                let handle = Iterator._findFirst(unsafePath: ptr, findData: &findData)
-                guard let handle, handle != INVALID_HANDLE_VALUE else {
-                    throw Error(_windowsError: GetLastError())
-                }
-                return Stream(handle: handle, findData: findData)
+                try unsafe open(at: ptr)
             }
+        }
+
+        @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the NUL-terminated UTF-16 path, as FindFirstFileW takes it; the Path.Borrowed form above forwards here.
+        public static func open(
+            at path: UnsafePointer<Path.Char>
+        ) throws(Error) -> Stream {
+            var findData = WIN32_FIND_DATAW()
+            let handle = unsafe Iterator._findFirst(unsafePath: path, findData: &findData)
+            guard let handle, handle != INVALID_HANDLE_VALUE else {
+                throw Error(_windowsError: GetLastError())
+            }
+            return Stream(handle: handle, findData: findData)
         }
     }
 

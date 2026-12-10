@@ -15,17 +15,17 @@
         ) throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
             #if os(Windows)
                 guard try validate(range) else { return }
-                var overlapped = OVERLAPPED()
+                var overlapped = unsafe OVERLAPPED()
                 let (offsetLow, offsetHigh, lengthLow, lengthHigh) = lockParameters(range: range)
-                overlapped.Offset = offsetLow
-                overlapped.OffsetHigh = offsetHigh
+                unsafe overlapped.Offset = offsetLow
+                unsafe overlapped.OffsetHigh = offsetHigh
 
                 var flags: DWORD = 0
                 if kind == .exclusive {
                     flags |= DWORD(LOCKFILE_EXCLUSIVE_LOCK)
                 }
 
-                guard let handle = UnsafeMutableRawPointer(bitPattern: descriptor._rawValue) else {
+                guard let handle = unsafe UnsafeMutableRawPointer(bitPattern: descriptor._rawValue) else {
                     throw Microsoft.Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
                 guard unsafe LockFileEx(handle, flags, 0, lengthLow, lengthHigh, &overlapped) else {
@@ -40,12 +40,12 @@
         ) throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
             #if os(Windows)
                 guard try validate(range) else { return }
-                var overlapped = OVERLAPPED()
+                var overlapped = unsafe OVERLAPPED()
                 let (offsetLow, offsetHigh, lengthLow, lengthHigh) = lockParameters(range: range)
-                overlapped.Offset = offsetLow
-                overlapped.OffsetHigh = offsetHigh
+                unsafe overlapped.Offset = offsetLow
+                unsafe overlapped.OffsetHigh = offsetHigh
 
-                guard let handle = UnsafeMutableRawPointer(bitPattern: descriptor._rawValue) else {
+                guard let handle = unsafe UnsafeMutableRawPointer(bitPattern: descriptor._rawValue) else {
                     throw Microsoft.Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
                 guard unsafe UnlockFileEx(handle, 0, lengthLow, lengthHigh, &overlapped) else {
@@ -89,7 +89,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Lock {
 
-        public enum Immediate {}
+        @frozen public enum Immediate {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.Lock.Immediate {
@@ -102,18 +102,18 @@
             #if os(Windows)
 
                 guard try Microsoft.Windows.`32`.Kernel.Lock.validate(range) else { return }
-                var overlapped = OVERLAPPED()
+                var overlapped = unsafe OVERLAPPED()
                 let (offsetLow, offsetHigh, lengthLow, lengthHigh) = Microsoft.Windows.`32`.Kernel.Lock
                     .lockParameters(range: range)
-                overlapped.Offset = offsetLow
-                overlapped.OffsetHigh = offsetHigh
+                unsafe overlapped.Offset = offsetLow
+                unsafe overlapped.OffsetHigh = offsetHigh
 
                 var flags: DWORD = DWORD(LOCKFILE_FAIL_IMMEDIATELY)
                 if kind == .exclusive {
                     flags |= DWORD(LOCKFILE_EXCLUSIVE_LOCK)
                 }
 
-                guard let handle = UnsafeMutableRawPointer(bitPattern: descriptor._rawValue) else {
+                guard let handle = unsafe UnsafeMutableRawPointer(bitPattern: descriptor._rawValue) else {
                     throw Microsoft.Windows.`32`.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
                 guard unsafe LockFileEx(handle, flags, 0, lengthLow, lengthHigh, &overlapped) else {

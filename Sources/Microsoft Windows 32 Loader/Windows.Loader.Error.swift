@@ -1,6 +1,6 @@
 #if LoaderVocabulary && os(Windows)
     public import Loader_Vocabulary
-    public import WinSDK
+    internal import WinSDK
     internal import String
 
     @usableFromInline
@@ -9,27 +9,29 @@
 
         var buffer: LPWSTR?
         let length = withUnsafeMutablePointer(to: &buffer) { bufferSlot in
-            unsafe FormatMessageW(
-                DWORD(
-                    FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM
-                        | FORMAT_MESSAGE_IGNORE_INSERTS
-                ),
-                nil,
-                errorCode,
-                0,
-                unsafe unsafeBitCast(bufferSlot, to: LPWSTR.self),
-                0,
-                nil
-            )
+            unsafe bufferSlot.withMemoryRebound(to: WCHAR.self, capacity: 1) { wide in
+                unsafe FormatMessageW(
+                    DWORD(
+                        FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM
+                            | FORMAT_MESSAGE_IGNORE_INSERTS
+                    ),
+                    nil,
+                    errorCode,
+                    0,
+                    wide,
+                    0,
+                    nil
+                )
+            }
         }
 
         defer {
-            if let buffer {
+            if let buffer = unsafe buffer {
                 unsafe LocalFree(buffer)
             }
         }
 
-        guard length > 0, let buffer else {
+        guard length > 0, let buffer = unsafe buffer else {
             return Loader.Message(ascii: "Win32 loader error (no message text available)")
         }
 
@@ -37,13 +39,13 @@
         while count > 0, unsafe (buffer[count - 1] == 0x000D || buffer[count - 1] == 0x000A) {
             count -= 1
         }
-        let view = unsafe String::String.Borrowed(UnsafePointer(buffer), count: count)
+        let view = unsafe String::String.Borrowed(UnsafePointer(buffer), count: Cardinal(UInt(count)))
         return unsafe Loader.Message(copying: view)
     }
 
     extension Microsoft.Windows.`32`.Loader {
 
-        public enum ErrorCode {}
+        @frozen public enum ErrorCode {}
     }
 
     extension Microsoft.Windows.`32`.Loader.ErrorCode {

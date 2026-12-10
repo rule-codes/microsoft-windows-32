@@ -21,8 +21,8 @@
                 let langNeutralSublangDefault: DWORD = 0x0400
 
                 let length: DWORD = withUnsafeMutablePointer(to: &buffer) { bufferPtr in
-                    bufferPtr.withMemoryRebound(to: WCHAR.self, capacity: 1) { widePtr in
-                        FormatMessageW(
+                    unsafe bufferPtr.withMemoryRebound(to: WCHAR.self, capacity: 1) { widePtr in
+                        unsafe FormatMessageW(
                             flags,
                             nil,
                             rawValue,
@@ -34,11 +34,11 @@
                     }
                 }
 
-                guard length > 0, let buffer else { return nil }
-                defer { _ = LocalFree(buffer) }
+                guard length > 0, let buffer = unsafe buffer else { return nil }
+                defer { _ = unsafe LocalFree(buffer) }
 
-                let u16 = UnsafeBufferPointer(start: buffer, count: Swift.Int(length))
-                var message = Swift.String(decoding: u16, as: UTF16.self)
+                let u16 = unsafe UnsafeBufferPointer(start: buffer, count: Swift.Int(length))
+                var message = unsafe Swift.String(decoding: u16, as: UTF16.self)
 
                 while let last = message.utf8.last,
                     last == UInt8(ascii: "\r") || last == UInt8(ascii: "\n")

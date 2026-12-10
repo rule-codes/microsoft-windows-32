@@ -4,11 +4,6 @@
 
     extension Microsoft.Windows.`32` {
 
-        /// A Win32 file name: non-empty, with none of `\ / : * ? " < > |` and no code unit below 0x20.
-        ///
-        /// Stored inline in ``Path/Small``, which holds the 255 UTF-16 units NTFS allows without
-        /// allocating. Text is held to more: it may not name a reserved device (`CON`, `NUL.txt`, `com1`)
-        /// or end in a dot or a space, which Win32 would strip.
         @frozen
         public struct Filename: Hashable, Sendable {
 
@@ -24,14 +19,10 @@
 
     extension Microsoft.Windows.`32`.Filename {
 
-        /// The primary separator, `\`.
         public static var separator: Path.Char { 0x5C }
 
-        /// The alternate separator, `/`.
         public static var alternateSeparator: Path.Char { 0x2F }
 
-        /// The names Win32 reserves for devices, in upper case. A name whose part before its first dot
-        /// is one of these, compared case-insensitively, names the device.
         public static let reserved: Set<Swift::String> = [
             "CON", "PRN", "AUX", "NUL",
             "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
@@ -41,7 +32,6 @@
 
     extension Microsoft.Windows.`32`.Filename {
 
-        /// The filename `string` spells.
         @inlinable
         public init(_ string: Swift::String) throws(Error) {
             guard !string.isEmpty else { throw .empty }
@@ -70,8 +60,6 @@
             }
         }
 
-        /// The filename a directory entry names, from its code units. The units must be valid UTF-16 and
-        /// hold to the rules for text.
         @inlinable
         public init(platformNative codeUnits: [Path.Char]) throws(Error) {
             guard let string = Swift::String(validating: codeUnits, as: Path.Codec.self) else {
@@ -80,13 +68,11 @@
             try self.init(string)
         }
 
-        /// Code units already known to form a filename: non-empty, no separator, no NUL.
         @inlinable
         public init(unchecked units: Swift::Span<Path.Char>) {
             self.init(_units: Path.Small<256>(units))
         }
 
-        /// Text already known to form a filename.
         @inlinable
         public init(unchecked string: Swift::String) {
             do throws(Path.Error) {
@@ -99,20 +85,17 @@
 
     extension Microsoft.Windows.`32`.Filename {
 
-        /// The name as text.
         @inlinable
         public var string: Swift::String { _units.string }
 
-        /// The number of code units.
         @inlinable
         public var count: Int { _units.count }
 
-        /// The code units and their NUL, lent to a system call.
         @inlinable
         public var view: Path.Borrowed {
             @_lifetime(borrow self) borrowing get {
                 let pointer = unsafe _units.view.pointer
-                let view = unsafe Path.Borrowed(pointer, count: _units.count)
+                let view = unsafe Path.Borrowed(pointer, count: Cardinal(UInt(_units.count)))
                 return unsafe _overrideLifetime(view, borrowing: self)
             }
         }
@@ -120,7 +103,6 @@
 
     extension Swift::String {
 
-        /// The text of `filename`.
         @inlinable
         public init(_ filename: Microsoft.Windows.`32`.Filename) {
             self = filename.string
@@ -148,12 +130,10 @@
         }
     }
 
-    /// Interpolated text is a filename by the same rule as a plain literal.
     extension Microsoft.Windows.`32`.Filename: ExpressibleByStringInterpolation {}
 
     extension Microsoft.Windows.`32`.Filename: Binary.Serializable {
 
-        /// The name's text, as UTF-8.
         @inlinable
         public static func serialize<Buffer: RangeReplaceableCollection>(
             _ filename: borrowing Self,

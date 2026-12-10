@@ -292,14 +292,43 @@
             }
         }
 
+        public static func withTargetBytes<R: ~Copyable>(
+            at path: borrowing Path.Borrowed,
+            _ body: (Swift.Span<Path.Char>) -> R
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> R {
+            try withTargetUnits(at: path) { pointer, count in
+                let span = unsafe Swift.Span(_unsafeStart: pointer, count: count)
+                return body(span)
+            }
+        }
+
+        public static func withTarget<R: ~Copyable>(
+            at path: borrowing Path.Borrowed,
+            _ body: (borrowing String::String.Borrowed) -> R
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> R {
+            try withTargetUnits(at: path) { pointer, count in
+                let view = unsafe String::String.Borrowed(pointer, count: Cardinal(UInt(count)))
+                return body(view)
+            }
+        }
+
         public static func readTarget(
             at path: borrowing Path.Borrowed
         ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> String::String {
+            try withTarget(at: path) { view in
+                String::String(copying: view)
+            }
+        }
+
+        private static func withTargetUnits<R: ~Copyable>(
+            at path: borrowing Path.Borrowed,
+            _ body: (UnsafePointer<Path.Char>, Int) -> R
+        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> R {
 
             let capacity = 32768
-            let raw = UnsafeMutablePointer<UInt16>.allocate(capacity: capacity)
+            let raw = UnsafeMutablePointer<Path.Char>.allocate(capacity: capacity + 1)
             defer { unsafe raw.deallocate() }
-            unsafe raw.initialize(repeating: 0, count: capacity)
+            unsafe raw.initialize(repeating: 0, count: capacity + 1)
             let buf = unsafe UnsafeMutableBufferPointer(start: raw, count: capacity)
             let length = try unsafe path.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
@@ -313,12 +342,11 @@
                 unsafe raw[2] == 0x3F, unsafe raw[3] == 0x5C
             {
                 // SAFETY: the four units checked above are inside the buffer, so `start` stays
-                // within the `length` units that readTarget wrote.
+                // within the `length` units that the reader wrote.
                 start = unsafe raw.advanced(by: 4)
                 count = length - 4
             }
-            let view = unsafe String::String.Borrowed(UnsafePointer(start), count: count)
-            return unsafe String::String(copying: view)
+            return unsafe body(UnsafePointer(start), count)
         }
     }
 

@@ -5,7 +5,7 @@
 
     extension Microsoft.Windows.`32`.Kernel {
 
-        public enum Close: Sendable {}
+        @frozen public enum Close: Sendable {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.Close {
@@ -19,7 +19,7 @@
             descriptor._raw = ~0
 
             #if os(Windows)
-                guard let pointer = UnsafeMutableRawPointer(bitPattern: raw) else {
+                guard let pointer = unsafe UnsafeMutableRawPointer(bitPattern: raw) else {
                     throw .handle(.invalid)
                 }
                 guard unsafe CloseHandle(pointer) else {

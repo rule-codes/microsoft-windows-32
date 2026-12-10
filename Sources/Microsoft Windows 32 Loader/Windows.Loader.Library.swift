@@ -1,6 +1,6 @@
 #if LoaderVocabulary && os(Windows)
     public import Loader_Vocabulary
-    public import WinSDK
+    package import WinSDK
 
     extension Microsoft.Windows.`32`.Loader.Library {
 
@@ -9,10 +9,10 @@
         // REASON: Windows system-call text, as LoadLibraryW takes it, which may be a bare module name searched for by the loader; looked at Path, which this target doesn't depend on.
         public static func open(path: String) throws(Loader.Error) -> Loader.Library.Handle {
             let handle = path.withCString(encodedAs: UTF16.self) { pathPtr in
-                LoadLibraryW(pathPtr)
+                unsafe LoadLibraryW(pathPtr)
             }
 
-            guard let handle else {
+            guard let handle = unsafe handle else {
                 throw .open(captureLastErrorMessage())
             }
 
@@ -25,10 +25,10 @@
             flags: DWORD
         ) throws(Loader.Error) -> Loader.Library.Handle {
             let handle = path.withCString(encodedAs: UTF16.self) { pathPtr in
-                LoadLibraryExW(pathPtr, nil, flags)
+                unsafe LoadLibraryExW(pathPtr, nil, flags)
             }
 
-            guard let handle else {
+            guard let handle = unsafe handle else {
                 throw .open(captureLastErrorMessage())
             }
 
@@ -50,13 +50,13 @@
             let handle: HMODULE? =
                 if let moduleName {
                     moduleName.withCString(encodedAs: UTF16.self) { namePtr in
-                        GetModuleHandleW(namePtr)
+                        unsafe GetModuleHandleW(namePtr)
                     }
                 } else {
-                    GetModuleHandleW(nil)
+                    unsafe GetModuleHandleW(nil)
                 }
 
-            guard let handle else {
+            guard let handle = unsafe handle else {
                 return nil
             }
 
@@ -66,7 +66,7 @@
 
     extension Microsoft.Windows.`32`.Loader.Library {
 
-        public struct Options: OptionSet, Sendable {
+        @frozen public struct Options: OptionSet, Sendable {
             public let rawValue: UInt32
 
             public init(rawValue: UInt32) {

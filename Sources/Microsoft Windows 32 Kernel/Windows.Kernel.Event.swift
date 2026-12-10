@@ -2,12 +2,12 @@
     internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel {
-        public struct Event: ~Copyable, Sendable {
+        @frozen public struct Event: ~Copyable, Sendable {
             private let descriptor: Descriptor
 
             public init() throws(Microsoft.Windows.`32`.Kernel.Event.Error) {
                 guard let handle = unsafe CreateEventW(nil, true, false, nil) else {
-                    throw .platform(.win32(unsafe GetLastError()))
+                    throw .platform(.win32(GetLastError()))
                 }
                 descriptor = Descriptor(_raw: UInt(bitPattern: handle))
             }
@@ -18,7 +18,7 @@
         public func signal() throws(Error) {
             let handle = unsafe HANDLE(bitPattern: descriptor._raw)
             guard unsafe SetEvent(handle) else {
-                throw .platform(.win32(unsafe GetLastError()))
+                throw .platform(.win32(GetLastError()))
             }
         }
 
@@ -27,7 +27,7 @@
             switch unsafe WaitForSingleObject(handle, timeout) {
             case UInt32(WAIT_OBJECT_0): return true
             case UInt32(WAIT_TIMEOUT): return false
-            default: throw .platform(.win32(unsafe GetLastError()))
+            default: throw .platform(.win32(GetLastError()))
             }
         }
     }

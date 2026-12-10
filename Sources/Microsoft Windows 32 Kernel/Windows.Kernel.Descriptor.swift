@@ -5,7 +5,7 @@
 
     extension Microsoft.Windows.`32`.Kernel {
 
-        public struct Descriptor: ~Copyable, Sendable {
+        @frozen public struct Descriptor: ~Copyable, Sendable {
             @usableFromInline
             package var _raw: UInt
 
@@ -17,7 +17,7 @@
             deinit {
                 guard isValid else { return }
                 #if os(Windows)
-                    guard let pointer = UnsafeMutableRawPointer(bitPattern: _raw) else { return }
+                    guard let pointer = unsafe UnsafeMutableRawPointer(bitPattern: _raw) else { return }
                     _ = unsafe CloseHandle(pointer)
                 #endif
             }

@@ -96,10 +96,10 @@ let package = Package(
     traits: [
         .trait(name: "Kernel", description: "Microsoft Windows 32 Kernel: handles, errors, files, directories, consoles and threads"),
         .trait(name: "Clock", description: "Microsoft Windows 32 Kernel Clock, Lock and Time", enabledTraits: ["Kernel"]),
-        .trait(name: "File", description: "Microsoft Windows 32 Kernel File and Process", enabledTraits: ["Kernel"]),
+        .trait(name: "File", description: "Microsoft Windows 32 Kernel File and Process: files, their blocking reads and writes, links, pipes and processes", enabledTraits: ["Kernel"]),
         .trait(name: "Environment", description: "Microsoft Windows 32 Kernel Environment", enabledTraits: ["Kernel"]),
-        .trait(name: "IO", description: "Microsoft Windows 32 Kernel IO", enabledTraits: ["Kernel"]),
-        .trait(name: "Terminal", description: "Microsoft Windows 32 Kernel Terminal", enabledTraits: ["Kernel", "IO"]),
+        .trait(name: "IO", description: "Microsoft Windows 32 Kernel IO: completion ports", enabledTraits: ["Kernel"]),
+        .trait(name: "Terminal", description: "Microsoft Windows 32 Kernel Terminal", enabledTraits: ["Kernel", "File"]),
         .trait(name: "MemoryMap", description: "Microsoft Windows 32 Kernel Memory Map", enabledTraits: ["Kernel"]),
         .trait(name: "StandardLibraryExtensions", description: "Microsoft Windows 32 Kernel Socket", enabledTraits: ["Kernel"]),
         .trait(name: "System", description: "Microsoft Windows 32 Kernel System", enabledTraits: ["Kernel"]),
@@ -237,7 +237,8 @@ let package = Package(
         .target(
             name: "Microsoft Windows 32 Kernel Directory",
             dependencies: [
-                .target(name: "Microsoft Windows 32 Kernel")
+                .target(name: "Microsoft Windows 32 Kernel"),
+                .product(name: "String", package: "string"),
             ]
         ),
 
@@ -259,6 +260,8 @@ let package = Package(
                 .product(name: "Pair", package: "pair"),
                 .product(name: "String", package: "string"),
                 .product(name: "Random", package: "random"),
+                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
+                .product(name: "Byte", package: "byte"),
             ]
         ),
 
@@ -275,7 +278,7 @@ let package = Package(
             name: "Microsoft Windows 32 Kernel Terminal",
             dependencies: [
                 .target(name: "Microsoft Windows 32 Kernel"),
-                .target(name: "Microsoft Windows 32 Kernel IO"),
+                .target(name: "Microsoft Windows 32 Kernel File"),
                 .product(name: "Terminal", package: "terminal"),
             ]
         ),

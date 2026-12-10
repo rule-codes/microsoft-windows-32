@@ -1,4 +1,4 @@
-#if IO && os(Windows)
+#if File && os(Windows)
     public import Byte
     public import Error
     public import Standard_Library_Extensions_Span
@@ -88,6 +88,8 @@
 
     extension Microsoft.Windows.`32`.Kernel.IO.Read {
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the caller's raw buffer, as ReadFile fills it; the layer above gives the Span forms.
         public static func read(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer
@@ -98,6 +100,8 @@
             return Cardinal(UInt(try read(descriptor._rawValue, into: buffer)))
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the caller's raw buffer, as ReadFile fills it; the layer above gives the Span forms.
         public static func pread(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer,

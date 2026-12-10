@@ -4,6 +4,8 @@
 
     extension Path.Canonical {
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the caller's buffer, as GetFullPathNameW fills it.
         public static func resolve(
             path: borrowing Path,
             into buffer: UnsafeMutableBufferPointer<UInt16>
@@ -13,6 +15,8 @@
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the NUL-terminated UTF-16 path and the caller's buffer, as GetFullPathNameW takes them.
         public static func resolve(
             unsafePath: UnsafePointer<Path.Char>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
@@ -45,6 +49,8 @@
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the NUL-terminated UTF-16 path, as GetFullPathNameW takes it.
         public static func resolve(
             unsafePath: UnsafePointer<Path.Char>
         ) throws(Path.Canonical.Error) -> [UInt16] {
@@ -86,7 +92,7 @@
         ) throws(Path.Canonical.Error) -> R {
             try unsafe path.withUnsafePointer { unsafePath throws(Path.Canonical.Error) in
                 try withFinalPath(unsafePath: unsafePath) { pointer, count in
-                    let view = unsafe String::String.Borrowed(pointer, count: count)
+                    let view = unsafe String::String.Borrowed(pointer, count: Cardinal(UInt(count)))
                     return body(view)
                 }
             }

@@ -45,6 +45,12 @@
         public static var ERROR_WRITE_PROTECT: Error::Error.Code { .win32(19) }
 
         @inlinable
+        public static var ERROR_WRITE_FAULT: Error::Error.Code { .win32(29) }
+
+        @inlinable
+        public static var ERROR_IO_DEVICE: Error::Error.Code { .win32(1117) }
+
+        @inlinable
         public static var ERROR_SHARING_VIOLATION: Error::Error.Code { .win32(32) }
 
         @inlinable

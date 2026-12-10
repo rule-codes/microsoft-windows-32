@@ -1,4 +1,4 @@
-#if IO && os(Windows)
+#if File && os(Windows)
     public import Byte
     public import Error
     public import WinSDK
@@ -78,6 +78,8 @@
 
     extension Microsoft.Windows.`32`.Kernel.IO.Write {
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the caller's raw buffer, as WriteFile reads it; the layer above gives the Span forms.
         public static func write(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer
@@ -88,6 +90,8 @@
             return Cardinal(UInt(try write(descriptor._rawValue, from: buffer)))
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the caller's raw buffer, as WriteFile reads it; the layer above gives the Span forms.
         public static func pwrite(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer,

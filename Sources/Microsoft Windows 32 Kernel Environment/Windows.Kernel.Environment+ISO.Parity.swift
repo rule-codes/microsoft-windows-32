@@ -82,7 +82,7 @@
                 let ptr = unsafe _name.withUnsafeBufferPointer { $0.nonEmptyBaseAddress }
                 // swift-linter:disable:next count minus one
                 // REASON: the buffer holds the C text with its NUL terminator, as GetEnvironmentStringsW gives it; the view is the text without the terminator.
-                let view = unsafe String::String.Borrowed(ptr, count: _name.count - 1)
+                let view = unsafe String::String.Borrowed(ptr, count: Cardinal(UInt(_name.count - 1)))
                 return unsafe _overrideLifetime(view, borrowing: self)
             }
         }
@@ -93,7 +93,7 @@
                 let ptr = unsafe _value.withUnsafeBufferPointer { $0.nonEmptyBaseAddress }
                 // swift-linter:disable:next count minus one
                 // REASON: the buffer holds the C text with its NUL terminator, as GetEnvironmentStringsW gives it; the view is the text without the terminator.
-                let view = unsafe String::String.Borrowed(ptr, count: _value.count - 1)
+                let view = unsafe String::String.Borrowed(ptr, count: Cardinal(UInt(_value.count - 1)))
                 return unsafe _overrideLifetime(view, borrowing: self)
             }
         }
