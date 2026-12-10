@@ -5,7 +5,7 @@
     internal import Random
 
     #if os(Windows)
-        internal import WinSDK
+        package import WinSDK
 
         extension Microsoft.Windows.`32`.File {
 

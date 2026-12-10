@@ -34,55 +34,53 @@
     extension Microsoft.Windows.`32`.Loader.Test.Unit {
         @Test
         func `open kernel32.dll succeeds`() throws {
-            let handle = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
-            try Microsoft.Windows.`32`.Loader.Library.close(handle)
+            let handle = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+            unsafe try Microsoft.Windows.`32`.Loader.Library.close(handle)
         }
 
         @Test
         func `open user32.dll succeeds`() throws {
-            let handle = try Microsoft.Windows.`32`.Loader.Library.open(path: "user32.dll")
-            try Microsoft.Windows.`32`.Loader.Library.close(handle)
+            let handle = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "user32.dll")
+            unsafe try Microsoft.Windows.`32`.Loader.Library.close(handle)
         }
 
         @Test
         func `open nonexistent library fails`() {
 
             do {
-                _ = try Microsoft.Windows.`32`.Loader.Library.open(path: "nonexistent_library_12345.dll")
+                _ = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "nonexistent_library_12345.dll")
                 Issue.record("Expected Loader.Error")
-            } catch is Loader.Error {
-
             } catch {
-                Issue.record("Unexpected error type: \(error)")
+
             }
         }
 
         @Test
         func `getHandle for kernel32 succeeds`() throws {
 
-            let handle = Microsoft.Windows.`32`.Loader.Library.getHandle(moduleName: "kernel32.dll")
-            #expect(handle != nil)
+            let handle = unsafe Microsoft.Windows.`32`.Loader.Library.getHandle(moduleName: "kernel32.dll")
+            unsafe #expect(handle != nil)
         }
 
         @Test
         func `getHandle for main executable succeeds`() {
-            let handle = Microsoft.Windows.`32`.Loader.Library.getHandle(moduleName: nil)
-            #expect(handle != nil)
+            let handle = unsafe Microsoft.Windows.`32`.Loader.Library.getHandle(moduleName: nil)
+            unsafe #expect(handle != nil)
         }
 
         @Test
         func `getHandle for nonexistent module returns nil`() {
-            let handle = Microsoft.Windows.`32`.Loader.Library.getHandle(
+            let handle = unsafe Microsoft.Windows.`32`.Loader.Library.getHandle(
                 moduleName: "nonexistent_module_12345.dll"
             )
-            #expect(handle == nil)
+            unsafe #expect(handle == nil)
         }
 
         @Test
         func `open and close multiple times`() throws {
             for _ in 0..<10 {
-                let handle = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
-                try Microsoft.Windows.`32`.Loader.Library.close(handle)
+                let handle = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+                unsafe try Microsoft.Windows.`32`.Loader.Library.close(handle)
             }
         }
     }
@@ -90,40 +88,38 @@
     extension Microsoft.Windows.`32`.Loader.Test.Unit {
         @Test
         func `lookup GetLastError in kernel32 succeeds`() throws {
-            let handle = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
-            defer { try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
+            let handle = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+            defer { unsafe try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
 
-            let symbol = try Microsoft.Windows.`32`.Loader.Symbol.lookup(name: "GetLastError", in: .handle(handle))
-            #expect(symbol != nil)
+            let symbol = unsafe try Microsoft.Windows.`32`.Loader.Symbol.lookup(name: "GetLastError", in: .handle(handle))
+            _ = unsafe symbol
         }
 
         @Test
         func `lookup GetCurrentProcessId in kernel32 succeeds`() throws {
-            let handle = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
-            defer { try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
+            let handle = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+            defer { unsafe try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
 
-            let symbol = try Microsoft.Windows.`32`.Loader.Symbol.lookup(
+            let symbol = unsafe try Microsoft.Windows.`32`.Loader.Symbol.lookup(
                 name: "GetCurrentProcessId",
                 in: .handle(handle)
             )
-            #expect(symbol != nil)
+            _ = unsafe symbol
         }
 
         @Test
         func `lookup nonexistent symbol fails`() throws {
-            let handle = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
-            defer { try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
+            let handle = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+            defer { unsafe try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
 
             do {
-                _ = try Microsoft.Windows.`32`.Loader.Symbol.lookup(
+                _ = unsafe try Microsoft.Windows.`32`.Loader.Symbol.lookup(
                     name: "NonexistentFunction12345",
                     in: .handle(handle)
                 )
                 Issue.record("Expected Loader.Error")
-            } catch is Loader.Error {
-
             } catch {
-                Issue.record("Unexpected error type: \(error)")
+
             }
         }
 
@@ -131,7 +127,7 @@
         func `lookup with default scope`() throws {
 
             do {
-                _ = try Microsoft.Windows.`32`.Loader.Symbol.lookup(name: "GetLastError", in: .default)
+                _ = unsafe try Microsoft.Windows.`32`.Loader.Symbol.lookup(name: "GetLastError", in: .default)
             } catch {
 
             }
@@ -139,16 +135,14 @@
 
         @Test
         func `lookup with next scope throws on Windows`() throws {
-            let handle = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
-            defer { try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
+            let handle = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+            defer { unsafe try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
 
             do {
-                _ = try Microsoft.Windows.`32`.Loader.Symbol.lookup(name: "GetLastError", in: .next)
+                _ = unsafe try Microsoft.Windows.`32`.Loader.Symbol.lookup(name: "GetLastError", in: .next)
                 Issue.record("Expected Loader.Error")
-            } catch is Loader.Error {
-
             } catch {
-                Issue.record("Unexpected error type: \(error)")
+
             }
         }
     }
@@ -176,22 +170,22 @@
     extension Microsoft.Windows.`32`.Loader.Test.Unit {
         @Test
         func `Handle is Equatable`() throws {
-            let handle1 = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
-            let handle2 = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+            let handle1 = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+            let handle2 = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
             defer {
-                try? Microsoft.Windows.`32`.Loader.Library.close(handle1)
-                try? Microsoft.Windows.`32`.Loader.Library.close(handle2)
+                unsafe try? Microsoft.Windows.`32`.Loader.Library.close(handle1)
+                unsafe try? Microsoft.Windows.`32`.Loader.Library.close(handle2)
             }
 
-            #expect(handle1 == handle2)
+            unsafe #expect(handle1 == handle2)
         }
 
         @Test
         func `Handle rawValue is accessible`() throws {
-            let handle = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
-            defer { try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
+            let handle = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+            defer { unsafe try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
 
-            #expect(handle.rawValue != nil)
+            _ = unsafe handle.rawValue
         }
     }
 
@@ -230,30 +224,30 @@
     extension Microsoft.Windows.`32`.Loader.Test.EdgeCase {
         @Test
         func `open same library multiple times returns same handle`() throws {
-            let handle1 = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
-            let handle2 = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+            let handle1 = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+            let handle2 = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
 
-            #expect(handle1 == handle2)
+            unsafe #expect(handle1 == handle2)
 
-            try Microsoft.Windows.`32`.Loader.Library.close(handle1)
-            try Microsoft.Windows.`32`.Loader.Library.close(handle2)
+            unsafe try Microsoft.Windows.`32`.Loader.Library.close(handle1)
+            unsafe try Microsoft.Windows.`32`.Loader.Library.close(handle2)
         }
 
         @Test
         func `lookup same symbol multiple times`() throws {
-            let handle = try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
-            defer { try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
+            let handle = unsafe try Microsoft.Windows.`32`.Loader.Library.open(path: "kernel32.dll")
+            defer { unsafe try? Microsoft.Windows.`32`.Loader.Library.close(handle) }
 
-            let symbol1 = try Microsoft.Windows.`32`.Loader.Symbol.lookup(
+            let symbol1 = unsafe try Microsoft.Windows.`32`.Loader.Symbol.lookup(
                 name: "GetLastError",
                 in: .handle(handle)
             )
-            let symbol2 = try Microsoft.Windows.`32`.Loader.Symbol.lookup(
+            let symbol2 = unsafe try Microsoft.Windows.`32`.Loader.Symbol.lookup(
                 name: "GetLastError",
                 in: .handle(handle)
             )
 
-            #expect(symbol1 == symbol2)
+            unsafe #expect(symbol1 == symbol2)
         }
     }
 

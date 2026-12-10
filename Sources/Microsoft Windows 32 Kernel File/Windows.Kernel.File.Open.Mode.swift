@@ -1,6 +1,6 @@
 #if File
     #if os(Windows)
-        internal import WinSDK
+        package import WinSDK
     #endif
 
     extension Microsoft.Windows.`32`.Kernel.File.Open {

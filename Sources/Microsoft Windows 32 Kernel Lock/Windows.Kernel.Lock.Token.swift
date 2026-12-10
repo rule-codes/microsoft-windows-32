@@ -8,7 +8,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Lock {
 
-        public struct Token: ~Copyable, Sendable {
+        @frozen public struct Token: ~Copyable, Sendable {
 
             @usableFromInline internal let descriptor: Microsoft.Windows.`32`.Kernel.Descriptor
             @usableFromInline internal let range: Microsoft.Windows.`32`.Kernel.Lock.Range
@@ -86,8 +86,8 @@
             deadline: Clock.Continuous.Instant
         ) throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
             #if os(Windows)
-                var backoff: Duration = .milliseconds(1)
-                let maxBackoff: Duration = .milliseconds(100)
+                var backoff: Swift.Duration = .milliseconds(1)
+                let maxBackoff: Swift.Duration = .milliseconds(100)
 
                 while true {
 
@@ -138,7 +138,7 @@
             #if os(Windows)
                 let (seconds, attoseconds) = duration.components
                 let milliseconds = UInt64(seconds) * 1000 + UInt64(attoseconds) / 1_000_000_000_000_000
-                unsafe Sleep(DWORD(milliseconds))
+                Sleep(DWORD(milliseconds))
             #endif
         }
     }

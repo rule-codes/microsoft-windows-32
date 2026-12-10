@@ -1,18 +1,18 @@
 #if Clock && os(Windows)
-    public import WinSDK
+    internal import WinSDK
     internal import Microsoft_Windows_32_Kernel_Clock
 
     extension Time::Time.Instant {
 
         package static func systemTime() -> FILETIME {
             var fileTime = FILETIME()
-            GetSystemTimeAsFileTime(&fileTime)
+            unsafe GetSystemTimeAsFileTime(&fileTime)
             return fileTime
         }
 
         package static func systemTimeRaw() -> UInt64 {
             var fileTime = FILETIME()
-            GetSystemTimeAsFileTime(&fileTime)
+            unsafe GetSystemTimeAsFileTime(&fileTime)
             return UInt64(fileTime.dwHighDateTime) << 32 | UInt64(fileTime.dwLowDateTime)
         }
 

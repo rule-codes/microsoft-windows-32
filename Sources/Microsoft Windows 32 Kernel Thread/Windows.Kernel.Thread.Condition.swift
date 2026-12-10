@@ -1,5 +1,5 @@
 #if Kernel && os(Windows)
-    internal import WinSDK
+    package import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Thread {
 

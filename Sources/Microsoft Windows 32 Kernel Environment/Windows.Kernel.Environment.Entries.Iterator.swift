@@ -1,5 +1,5 @@
 #if Environment && os(Windows)
-    internal import WinSDK
+    public import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Environment.Entries {
 

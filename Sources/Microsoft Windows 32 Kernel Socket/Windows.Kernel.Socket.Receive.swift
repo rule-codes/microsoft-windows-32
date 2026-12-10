@@ -1,7 +1,7 @@
 #if StandardLibraryExtensions && os(Windows)
     internal import Error
     public import Standard_Library_Extensions_Span
-    internal import WinSDK
+    package import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
