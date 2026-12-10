@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
 
-        public enum Dequeue {}
+        @frozen public enum Dequeue {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
@@ -51,7 +51,7 @@
             }
 
             let overlappedPtr = unsafe overlapped
-            if overlappedPtr != nil {
+            if unsafe overlappedPtr != nil {
 
                 return unsafe Item(
                     bytes: UInt32(bytes),
@@ -71,7 +71,7 @@
             entries: UnsafeMutableBufferPointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Entry>,
             timeout: UInt32
         ) throws(Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error) -> Int {
-            guard let base = unsafe entries.baseAddress else { return 0 }
+            guard let base = entries.baseAddress else { return 0 }
 
             let rawBase = unsafe UnsafeMutableRawPointer(base)
                 .assumingMemoryBound(to: OVERLAPPED_ENTRY.self)
@@ -110,6 +110,8 @@
 
         @unsafe
         @inlinable
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func batch(
             _ port: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             entries: UnsafeMutableBufferPointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Entry>,

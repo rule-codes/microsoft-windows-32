@@ -1,11 +1,11 @@
 #if File
     #if os(Windows)
-        public import WinSDK
+        internal import WinSDK
     #endif
 
     extension Microsoft.Windows.`32`.Kernel.File.Open {
 
-        public struct Mode: Sendable, Hashable {
+        @frozen public struct Mode: Sendable, Hashable {
 
             public let read: Bool
 

@@ -1,17 +1,17 @@
 #if IO && os(Windows)
-    public import Error
+    internal import Error
     public import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
 
-        public enum Cancel {}
+        @frozen public enum Cancel {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel {
 
         @inlinable
         package static func all(_ handle: UInt) -> Bool {
-            CancelIoEx(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), nil)
+            unsafe CancelIoEx(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), nil)
         }
 
         @unsafe
@@ -36,13 +36,15 @@
         ) -> Pending.Result {
             let handle = descriptor._rawValue
             let succeeded = unsafe withUnsafeMutablePointer(to: &overlapped.raw) { rawPtr in
-                Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel.pending(handle, overlapped: rawPtr)
+                unsafe Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel.pending(handle, overlapped: rawPtr)
             }
             let lastError = succeeded ? DWORD(0) : GetLastError()
             return Pending.Result(succeeded: succeeded, lastError: lastError)
         }
 
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func pending(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             overlapped: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>

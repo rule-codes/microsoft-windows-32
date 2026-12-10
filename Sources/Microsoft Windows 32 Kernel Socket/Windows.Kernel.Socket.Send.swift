@@ -1,10 +1,10 @@
 #if StandardLibraryExtensions && os(Windows)
-    public import Error
-    public import WinSDK
+    internal import Error
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
-        public struct SendOptions: OptionSet, Sendable {
+        @frozen public struct SendOptions: OptionSet, Sendable {
             public let rawValue: Int32
 
             public init(rawValue: Int32) {
@@ -19,7 +19,7 @@
 
         public static let dontRoute = Self(rawValue: MSG_DONTROUTE)
 
-        public static let none = Self(rawValue: 0)
+        public static let none: Self = []
     }
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
@@ -30,7 +30,7 @@
             length: Int,
             flags: SendOptions = .none
         ) throws(Error) -> Int {
-            try send(socket._rawValue, buffer: buffer, length: length, flags: flags)
+            unsafe try send(socket._rawValue, buffer: buffer, length: length, flags: flags)
         }
 
         package static func send(
@@ -39,7 +39,7 @@
             length: Int,
             flags: SendOptions = .none
         ) throws(Error) -> Int {
-            let result = WinSDK.send(
+            let result = unsafe WinSDK.send(
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
                 Int32(length),
@@ -59,7 +59,7 @@
             guard let baseAddress = buffer.baseAddress else {
                 return 0
             }
-            return try send(socket, buffer: baseAddress, length: buffer.count, flags: flags)
+            return unsafe try send(socket, buffer: baseAddress, length: buffer.count, flags: flags)
         }
 
         package static func sendTo(
@@ -70,7 +70,7 @@
             destAddrLength: Int32,
             flags: SendOptions = .none
         ) throws(Error) -> Int {
-            try sendTo(
+            unsafe try sendTo(
                 socket._rawValue,
                 buffer: buffer,
                 length: length,
@@ -88,7 +88,7 @@
             destAddrLength: Int32,
             flags: SendOptions = .none
         ) throws(Error) -> Int {
-            let result = WinSDK.sendto(
+            let result = unsafe WinSDK.sendto(
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
                 Int32(length),
@@ -111,11 +111,11 @@
             to address: Microsoft.Windows.`32`.Kernel.Socket.Address.Storage,
             flags: SendOptions = .none
         ) throws(Error) -> Cardinal {
-            let sent = try unsafe span.withUnsafeBytes { buffer throws(Error) in
+            let sent = try span.withUnsafeBytes { buffer throws(Error) in
                 var zero: UInt8 = 0
-                return try unsafe Swift.withUnsafePointer(to: &zero) { fallback throws(Error) in
-                    try address.withUnsafeAddress { pointer, length throws(Error) in
-                        try sendTo(
+                return try Swift.withUnsafePointer(to: &zero) { fallback throws(Error) in
+                    unsafe try address.withUnsafeAddress { pointer, length throws(Error) in
+                        unsafe try sendTo(
                             socket._rawValue,
                             buffer: buffer.baseAddress ?? UnsafeRawPointer(fallback),
                             length: buffer.count,

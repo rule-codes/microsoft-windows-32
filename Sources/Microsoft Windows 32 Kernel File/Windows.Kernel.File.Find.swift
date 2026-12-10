@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.File {
 
-        public enum Find: Sendable {}
+        @frozen public enum Find: Sendable {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.File.Find {
@@ -21,14 +21,14 @@
             let handle = unsafe withWideString(path) { wpath in
                 unsafe FindFirstFileW(wpath, &findData)
             }
-            guard let raw = handle, raw != INVALID_HANDLE_VALUE else {
+            guard let raw = unsafe handle, unsafe raw != INVALID_HANDLE_VALUE else {
                 throw Error(lastError: GetLastError())
             }
             let entry = Entry(
                 name: extractFileName(from: &findData),
                 attributes: findData.dwFileAttributes
             )
-            return First(Handle(_raw: raw), entry)
+            return unsafe First(Handle(_raw: raw), entry)
         }
     }
 
@@ -63,18 +63,18 @@
     ) -> R {
         var utf16 = Array(string.utf16)
         utf16.append(0)
-        return unsafe utf16.withUnsafeBufferPointer { buffer in
+        return utf16.withUnsafeBufferPointer { buffer in
             unsafe buffer.nonEmptyBaseAddress.withMemoryRebound(
                 to: WCHAR.self,
                 capacity: buffer.count
             ) { wcharPtr in
-                body(wcharPtr)
+                unsafe body(wcharPtr)
             }
         }
     }
 
     private func extractFileName(from findData: inout WIN32_FIND_DATAW) -> Swift.String {
-        unsafe withUnsafePointer(to: &findData.cFileName) { ptr in
+        withUnsafePointer(to: &findData.cFileName) { ptr in
             unsafe ptr.withMemoryRebound(to: WCHAR.self, capacity: 260) { wcharPtr in
                 var length = 0
                 while length < 260, unsafe wcharPtr[length] != 0 {

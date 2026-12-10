@@ -1,17 +1,19 @@
 #if MemoryMap && os(Windows)
-    public import Error
+    internal import Error
     public import Memory
-    public import WinSDK
+    internal import WinSDK
 
     extension Memory.Lock {
 
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func lock(
             address: UnsafeRawPointer,
             length: Memory.Address.Count
         ) throws(Memory.Lock.Error) {
             guard
-                WinSDK.VirtualLock(
+                unsafe WinSDK.VirtualLock(
                     UnsafeMutableRawPointer(mutating: address),
                     SIZE_T(length.underlying.rawValue)
                 )
@@ -21,12 +23,14 @@
         }
 
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func unlock(
             address: UnsafeRawPointer,
             length: Memory.Address.Count
         ) throws(Memory.Lock.Error) {
             guard
-                WinSDK.VirtualUnlock(
+                unsafe WinSDK.VirtualUnlock(
                     UnsafeMutableRawPointer(mutating: address),
                     SIZE_T(length.underlying.rawValue)
                 )

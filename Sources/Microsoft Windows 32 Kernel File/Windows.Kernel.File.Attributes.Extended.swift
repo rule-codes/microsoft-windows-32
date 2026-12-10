@@ -1,11 +1,11 @@
 #if File && os(Windows)
-    public import WinSDK
+    internal import WinSDK
     public import Path
     import Error
 
     extension Microsoft.Windows.`32`.Kernel.File.Attributes {
 
-        public enum Extended {}
+        @frozen public enum Extended {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.File.Attributes.Extended {
@@ -39,7 +39,7 @@
             access: DWORD,
             disposition: DWORD
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) -> HANDLE {
-            let handle = unsafe stream.withUnsafeBufferPointer { buffer in
+            let handle = stream.withUnsafeBufferPointer { buffer in
                 unsafe CreateFileW(
                     buffer.baseAddress,
                     access,
@@ -50,12 +50,12 @@
                     nil
                 )
             }
-            guard let handle, handle != INVALID_HANDLE_VALUE else {
+            guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 let error = Error.current()
                 if error.code == .win32(UInt32(ERROR_FILE_NOT_FOUND)) { throw .notFound }
                 throw error
             }
-            return handle
+            return unsafe handle
         }
     }
 
@@ -74,18 +74,18 @@
                     0
                 )
             }
-            guard let find, find != INVALID_HANDLE_VALUE else {
+            guard let find = unsafe find, unsafe find != INVALID_HANDLE_VALUE else {
                 let error = Error.current()
                 if error.code == .win32(UInt32(ERROR_HANDLE_EOF)) { return [] }
                 throw error
             }
-            defer { _ = FindClose(find) }
+            defer { _ = unsafe FindClose(find) }
 
             var names: [Swift::String] = []
             repeat {
-                let full = unsafe withUnsafeBytes(of: data.cStreamName) { bytes in
+                let full = withUnsafeBytes(of: data.cStreamName) { bytes in
                     let units = unsafe bytes.bindMemory(to: WCHAR.self)
-                    return Swift::String(decoding: units.prefix { $0 != 0 }, as: UTF16.self)
+                    return unsafe Swift::String(decoding: units.prefix { $0 != 0 }, as: UTF16.self)
                 }
                 let parts = full.split(separator: ":", omittingEmptySubsequences: false)
                 if parts.count == 3, !parts[1].isEmpty {
@@ -104,21 +104,21 @@
             symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) -> [UInt8] {
             try requireFile(path)
-            let handle = try open(
+            let handle = unsafe try open(
                 stream(name, of: path),
                 access: DWORD(GENERIC_READ),
                 disposition: DWORD(OPEN_EXISTING)
             )
-            defer { _ = CloseHandle(handle) }
+            defer { _ = unsafe CloseHandle(handle) }
 
             var size = LARGE_INTEGER()
             guard unsafe GetFileSizeEx(handle, &size) else { throw .current() }
 
-            var bytes = [UInt8](repeating: 0, count: Int(size.QuadPart))
+            var bytes = unsafe [UInt8](repeating: 0, count: Int(size.QuadPart))
             var filled = 0
             while filled < bytes.count {
                 var read: DWORD = 0
-                let success = unsafe bytes.withUnsafeMutableBytes { buffer in
+                let success = bytes.withUnsafeMutableBytes { buffer in
                     guard let base = buffer.baseAddress else { return false }
                     return unsafe ReadFile(
                         handle,
@@ -135,6 +135,8 @@
             return Array(bytes.prefix(filled))
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func set(
             name: Swift::String,
             value: UnsafeRawBufferPointer,
@@ -142,12 +144,12 @@
             symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) {
             try requireFile(path)
-            let handle = try open(
+            let handle = unsafe try open(
                 stream(name, of: path),
                 access: DWORD(GENERIC_WRITE),
                 disposition: DWORD(CREATE_ALWAYS)
             )
-            defer { _ = CloseHandle(handle) }
+            defer { _ = unsafe CloseHandle(handle) }
 
             guard let base = value.baseAddress else { return }
             var written = 0
@@ -172,7 +174,7 @@
             symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) {
             try requireFile(path)
-            let deleted = unsafe stream(name, of: path).withUnsafeBufferPointer { buffer in
+            let deleted = stream(name, of: path).withUnsafeBufferPointer { buffer in
                 unsafe DeleteFileW(buffer.baseAddress)
             }
             guard deleted else {

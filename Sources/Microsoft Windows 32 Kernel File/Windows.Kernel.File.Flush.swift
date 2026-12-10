@@ -1,10 +1,10 @@
 #if File && os(Windows)
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.File.Flush {
 
         package static func flush(_ handle: UInt) throws(Microsoft.Windows.`32`.Kernel.File.Flush.Error) {
-            guard FlushFileBuffers(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle)) else {
+            guard unsafe FlushFileBuffers(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle)) else {
                 throw .current()
             }
         }

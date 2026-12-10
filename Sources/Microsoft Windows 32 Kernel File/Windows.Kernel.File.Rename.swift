@@ -1,9 +1,9 @@
 #if File && os(Windows)
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.File {
 
-        public enum Rename {}
+        @frozen public enum Rename {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.File.Rename {
@@ -15,7 +15,7 @@
         ) throws(Error) {
             try unsafe source.view.withUnsafePointer { srcPtr throws(Error) in
                 try unsafe destination.view.withUnsafePointer { dstPtr throws(Error) in
-                    try atomic(
+                    unsafe try atomic(
                         from: srcPtr,
                         to: dstPtr,
                         existing: existing
@@ -24,15 +24,17 @@
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func atomic(
             from source: UnsafePointer<Path.Char>,
             to destination: UnsafePointer<Path.Char>,
             existing: Microsoft.Windows.`32`.Kernel.File.Existing
         ) throws(Error) {
-            let wSource = UnsafeRawPointer(source).assumingMemoryBound(to: WCHAR.self)
-            let wDest = UnsafeRawPointer(destination).assumingMemoryBound(to: WCHAR.self)
+            let wSource = unsafe UnsafeRawPointer(source).assumingMemoryBound(to: WCHAR.self)
+            let wDest = unsafe UnsafeRawPointer(destination).assumingMemoryBound(to: WCHAR.self)
 
-            let handle = CreateFileW(
+            let handle = unsafe CreateFileW(
                 wSource,
                 DWORD(DELETE) | DWORD(SYNCHRONIZE),
                 DWORD(FILE_SHARE_READ) | DWORD(FILE_SHARE_WRITE) | DWORD(FILE_SHARE_DELETE),
@@ -42,26 +44,26 @@
                 nil
             )
 
-            guard handle != INVALID_HANDLE_VALUE else {
+            guard unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .current()
             }
-            defer { _ = CloseHandle(handle) }
+            defer { _ = unsafe CloseHandle(handle) }
 
             var destLength = 0
-            var ptr = wDest
-            while ptr.pointee != 0 {
+            var ptr = unsafe wDest
+            while unsafe ptr.pointee != 0 {
                 destLength += 1
-                ptr += 1
+                unsafe ptr += 1
             }
 
-            guard let fileNameOffset = MemoryLayout<FILE_RENAME_INFO>.offset(of: \.FileName) else {
+            guard let fileNameOffset = unsafe MemoryLayout<FILE_RENAME_INFO>.offset(of: \.FileName) else {
                 throw .notSupported
             }
 
             let nameByteCount = (destLength + 1) * MemoryLayout<WCHAR>.size
             let totalSize = fileNameOffset + nameByteCount
 
-            let alignment = max(
+            let alignment = unsafe max(
                 MemoryLayout<FILE_RENAME_INFO>.alignment,
                 MemoryLayout<WCHAR>.alignment
             )
@@ -69,33 +71,33 @@
                 byteCount: totalSize,
                 alignment: alignment
             )
-            defer { buffer.deallocate() }
+            defer { unsafe buffer.deallocate() }
 
-            let headerSize = MemoryLayout<FILE_RENAME_INFO>.size
-            buffer.initializeMemory(
+            let headerSize = unsafe MemoryLayout<FILE_RENAME_INFO>.size
+            unsafe buffer.initializeMemory(
                 as: UInt8.self,
                 repeating: 0,
                 count: min(headerSize, totalSize)
             )
 
-            let info = buffer.assumingMemoryBound(to: FILE_RENAME_INFO.self)
-            info.pointee.Flags = existing == .replaced ? DWORD(FILE_RENAME_FLAG_REPLACE_IF_EXISTS) : 0
-            info.pointee.RootDirectory = nil
-            info.pointee.FileNameLength = DWORD(nameByteCount - MemoryLayout<WCHAR>.size)
+            let info = unsafe buffer.assumingMemoryBound(to: FILE_RENAME_INFO.self)
+            unsafe info.pointee.Flags = existing == .replaced ? DWORD(FILE_RENAME_FLAG_REPLACE_IF_EXISTS) : 0
+            unsafe info.pointee.RootDirectory = nil
+            unsafe info.pointee.FileNameLength = DWORD(nameByteCount - MemoryLayout<WCHAR>.size)
 
-            let fileNamePtr = buffer.advanced(by: fileNameOffset).assumingMemoryBound(
+            let fileNamePtr = unsafe buffer.advanced(by: fileNameOffset).assumingMemoryBound(
                 to: WCHAR.self
             )
-            var srcPtr = wDest
+            var srcPtr = unsafe wDest
             var dstIdx = 0
-            while srcPtr.pointee != 0 {
-                fileNamePtr[dstIdx] = srcPtr.pointee
-                srcPtr += 1
+            while unsafe srcPtr.pointee != 0 {
+                unsafe fileNamePtr[dstIdx] = unsafe srcPtr.pointee
+                unsafe srcPtr += 1
                 dstIdx += 1
             }
-            fileNamePtr[dstIdx] = 0
+            unsafe fileNamePtr[dstIdx] = 0
 
-            let success = SetFileInformationByHandle(
+            let success = unsafe SetFileInformationByHandle(
                 handle,
                 FileRenameInfoEx,
                 buffer,

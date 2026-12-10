@@ -1,8 +1,8 @@
 #if MemoryMap && os(Windows)
-    public import Error
+    internal import Error
     public import Memory
     public import Space
-    public import WinSDK
+    internal import WinSDK
 
     extension Memory.Map {
 
@@ -25,7 +25,7 @@
                 isPrivate
                 ? protection.windowsFileMapProtectCopyOnWrite
                 : protection.windowsFileMapProtect
-            let mappingHandle = WinSDK.CreateFileMappingW(
+            let mappingHandle = unsafe WinSDK.CreateFileMappingW(
                 Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 nil,
                 fileMappingProtect,
@@ -38,7 +38,7 @@
                 nil
             )
 
-            guard let mappingHandle, mappingHandle != INVALID_HANDLE_VALUE else {
+            guard let mappingHandle = unsafe mappingHandle, unsafe mappingHandle != INVALID_HANDLE_VALUE else {
                 throw .map(Error::Error.captureLastError())
             }
 
@@ -46,7 +46,7 @@
                 isPrivate
                 ? protection.windowsMapViewAccessCopyOnWrite
                 : protection.windowsMapViewAccess
-            let baseAddress = WinSDK.MapViewOfFile(
+            let baseAddress = unsafe WinSDK.MapViewOfFile(
                 mappingHandle,
                 desiredAccess,
                 DWORD(offset.underlying >> 32),
@@ -56,9 +56,9 @@
 
             let mapError = Error::Error.captureLastError()
 
-            _ = CloseHandle(mappingHandle)
+            _ = unsafe CloseHandle(mappingHandle)
 
-            guard let baseAddress else {
+            guard let baseAddress = unsafe baseAddress else {
                 throw .map(mapError)
             }
 
@@ -94,20 +94,19 @@
 
             let allocationType = DWORD(MEM_COMMIT | MEM_RESERVE)
             let result = unsafe WinSDK.VirtualAlloc(
-                addr.map { UnsafeMutableRawPointer($0) },
+                addr.map { unsafe UnsafeMutableRawPointer($0) },
                 SIZE_T(length.underlying.rawValue),
                 allocationType,
                 protection.windowsVirtualProtect
             )
 
-            guard let result else {
+            guard let result = unsafe result else {
                 throw .map(Error::Error.captureLastError())
             }
 
             return unsafe Memory.Address(result)
         }
 
-        /// Unmaps a view of a file mapping; anonymous memory goes through `Memory.Map.Anonymous.unmap`.
         public static func unmap(
             addr: Memory.Address,
             length: Memory.Address.Count

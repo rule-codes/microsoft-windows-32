@@ -11,7 +11,7 @@
                 && units.view.pointer[2] == 0x3F && units.view.pointer[3] == 0x5C
             let count = units.count
             let source = unsafe units.view.pointer
-            unsafe self.init(count: count) { base in
+            unsafe self.init(count: Cardinal(UInt(count))) { base in
                 for index in (0..<count) {
                     let unit = unsafe source[index]
                     unsafe base[index] =
@@ -69,7 +69,7 @@
                 if view.count == 3 { return nil }
                 return prefix(3)
             }
-            return prefix(separator)
+            return prefix(Cardinal(UInt(separator)))
         }
 
         @inlinable
@@ -143,7 +143,7 @@
             let path = own.path
             let start = index
             let count = path._lastNonSeparator(before: path.count) - start
-            return unsafe Self(count: count) { base in
+            return unsafe Self(count: Cardinal(UInt(count))) { base in
                 unsafe base.initialize(from: path.view.pointer + start, count: count)
             }
         }

@@ -1,10 +1,10 @@
 #if IO && os(Windows)
-    public import Error
+    internal import Error
     public import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
 
-        public struct Key: RawRepresentable, Sendable, Equatable, Hashable {
+        @frozen public struct Key: RawRepresentable, Sendable, Equatable, Hashable {
             public let rawValue: ULONG_PTR
 
             @inlinable
@@ -23,18 +23,24 @@
 
         @unsafe
         @inlinable
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public init(_ pointer: UnsafeRawPointer) {
             self.init(rawValue: ULONG_PTR(UInt(bitPattern: pointer)))
         }
 
         @unsafe
         @inlinable
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public init<T>(pointer: UnsafePointer<T>) {
             self.init(rawValue: ULONG_PTR(UInt(bitPattern: pointer)))
         }
 
         @unsafe
         @inlinable
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public init<T>(pointer: UnsafeMutablePointer<T>) {
             self.init(rawValue: ULONG_PTR(UInt(bitPattern: pointer)))
         }

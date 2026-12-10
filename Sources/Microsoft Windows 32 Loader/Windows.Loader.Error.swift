@@ -1,6 +1,6 @@
 #if LoaderVocabulary && os(Windows)
     public import Loader_Vocabulary
-    internal import WinSDK
+    package import WinSDK
     internal import String
 
     @usableFromInline

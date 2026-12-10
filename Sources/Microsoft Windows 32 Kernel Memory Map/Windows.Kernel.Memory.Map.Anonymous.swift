@@ -1,7 +1,7 @@
 #if MemoryMap && os(Windows)
-    public import Error
+    internal import Error
     public import Memory
-    public import WinSDK
+    internal import WinSDK
 
     extension Memory.Map.Anonymous {
 
@@ -31,7 +31,6 @@
             return Memory.Map.Region(base: mappedAddr, length: length)
         }
 
-        /// Releases anonymous memory that `map` reserved and committed.
         public static func unmap(
             addr: Memory.Address,
             length: Memory.Address.Count

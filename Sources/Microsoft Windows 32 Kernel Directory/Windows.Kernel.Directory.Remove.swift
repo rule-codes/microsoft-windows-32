@@ -1,5 +1,5 @@
 #if Kernel && os(Windows)
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Directory.Remove {
 
@@ -8,7 +8,7 @@
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error) {
             try unsafe path.view.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error) in
-                try remove(unsafePath: ptr)
+                unsafe try remove(unsafePath: ptr)
             }
         }
 
@@ -17,15 +17,17 @@
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error) {
             try unsafe path.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error) in
-                try remove(unsafePath: ptr)
+                unsafe try remove(unsafePath: ptr)
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func remove(
             unsafePath: UnsafePointer<Path.Char>
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error) {
-            let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
-            guard RemoveDirectoryW(wpath) else {
+            let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
+            guard unsafe RemoveDirectoryW(wpath) else {
                 throw .current()
             }
         }

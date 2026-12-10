@@ -1,5 +1,5 @@
 #if IO && os(Windows)
-    public import Error
+    internal import Error
     public import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
@@ -7,14 +7,14 @@
         @safe
         // swift-linter:disable:next unchecked sendable without reason
         // REASON: a value copy of the C OVERLAPPED_ENTRY; its pointer fields are addresses the kernel wrote, not storage that copies of this type share.
-        public struct Entry: @unchecked Sendable {
+        @frozen public struct Entry: @unchecked Sendable {
 
             @usableFromInline
             internal var raw: OVERLAPPED_ENTRY
 
             @inlinable
             public init() {
-                raw = OVERLAPPED_ENTRY()
+                unsafe raw = unsafe OVERLAPPED_ENTRY()
             }
         }
     }
@@ -23,6 +23,8 @@
 
         @unsafe
         @inlinable
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public var overlapped: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>? {
             guard let rawPtr = unsafe raw.lpOverlapped else { return nil }
             return unsafe UnsafeMutableRawPointer(rawPtr)
@@ -31,7 +33,7 @@
 
         @inlinable
         public var key: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key {
-            Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key(rawValue: raw.lpCompletionKey)
+            unsafe Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key(rawValue: raw.lpCompletionKey)
         }
     }
 

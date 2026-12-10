@@ -43,16 +43,16 @@
                 var readHandle: HANDLE? = nil
                 var writeHandle: HANDLE? = nil
 
-                var security = SECURITY_ATTRIBUTES()
-                security.nLength = DWORD(MemoryLayout<SECURITY_ATTRIBUTES>.size)
-                security.bInheritHandle = true
-                security.lpSecurityDescriptor = nil
+                var security = unsafe SECURITY_ATTRIBUTES()
+                unsafe security.nLength = unsafe DWORD(MemoryLayout<SECURITY_ATTRIBUTES>.size)
+                unsafe security.bInheritHandle = true
+                unsafe security.lpSecurityDescriptor = nil
 
                 guard unsafe CreatePipe(&readHandle, &writeHandle, &security, 0) else {
                     throw Error.current()
                 }
 
-                guard let read = readHandle, let write = writeHandle else {
+                guard let read = unsafe readHandle, let write = unsafe writeHandle else {
                     throw Error.current()
                 }
 

@@ -1,7 +1,7 @@
 #if MemoryMap && os(Windows)
-    public import Error
+    internal import Error
     public import Memory
-    public import WinSDK
+    internal import WinSDK
 
     extension Memory.Allocation {
 
@@ -23,13 +23,13 @@
             }
 
             let result = unsafe VirtualAlloc(
-                addr.map { UnsafeMutableRawPointer($0) },
+                addr.map { unsafe UnsafeMutableRawPointer($0) },
                 SIZE_T(size),
                 DWORD(MEM_COMMIT | MEM_RESERVE),
                 protection.windowsVirtualProtect
             )
 
-            guard let result else {
+            guard let result = unsafe result else {
                 throw .map(Error::Error.captureLastError())
             }
 
@@ -69,10 +69,10 @@
                 throw .invalid(.alignment)
             }
 
-            var info = SYSTEM_INFO()
-            GetSystemInfo(&info)
+            var info = unsafe SYSTEM_INFO()
+            unsafe GetSystemInfo(&info)
 
-            if alignment <= Int(info.dwAllocationGranularity) {
+            if unsafe alignment <= Int(info.dwAllocationGranularity) {
                 return try _allocate(size: size, protection: protection)
             }
 
@@ -88,7 +88,7 @@
                     DWORD(MEM_RESERVE),
                     DWORD(PAGE_NOACCESS)
                 )
-                guard let reservation else {
+                guard let reservation = unsafe reservation else {
                     throw .map(Error::Error.captureLastError())
                 }
 
@@ -101,7 +101,7 @@
                     DWORD(MEM_COMMIT | MEM_RESERVE),
                     protection.windowsVirtualProtect
                 )
-                if let result {
+                if let result = unsafe result {
                     return unsafe Memory.Address(result)
                 }
             }
@@ -110,18 +110,18 @@
         }
 
         public static func systemPageSize() -> UInt {
-            var sysInfo = SYSTEM_INFO()
-            GetSystemInfo(&sysInfo)
-            return UInt(sysInfo.dwPageSize)
+            var sysInfo = unsafe SYSTEM_INFO()
+            unsafe GetSystemInfo(&sysInfo)
+            return unsafe UInt(sysInfo.dwPageSize)
         }
 
         public static var system: Memory.Allocation.Granularity {
-            var sysInfo = SYSTEM_INFO()
-            GetSystemInfo(&sysInfo)
-            let granularity = Int(sysInfo.dwAllocationGranularity)
+            var sysInfo = unsafe SYSTEM_INFO()
+            unsafe GetSystemInfo(&sysInfo)
+            let granularity = unsafe Int(sysInfo.dwAllocationGranularity)
 
             do {
-                return Memory.Allocation.Granularity(try Memory.Alignment(granularity))
+                return Memory.Allocation.Granularity(try Memory.Alignment(Cardinal(UInt(clamping: granularity))))
             } catch {
                 preconditionFailure("System allocation granularity is not a valid alignment")
             }

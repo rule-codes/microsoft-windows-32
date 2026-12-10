@@ -3,13 +3,15 @@
 
     extension Microsoft.Windows.`32`.Kernel.Pipe {
 
-        public struct Named {
+        @frozen public struct Named {
             private init() {}
         }
     }
 
     extension Microsoft.Windows.`32`.Kernel.Pipe.Named {
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func create(
             name: UnsafePointer<UInt16>,
             openMode: OpenMode = .accessDuplex,
@@ -19,7 +21,7 @@
             inBufferSize: UInt32 = 4096,
             defaultTimeout: UInt32 = 0
         ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
-            let handle = WinSDK.CreateNamedPipeW(
+            let handle = unsafe WinSDK.CreateNamedPipeW(
                 name,
                 openMode.rawValue,
                 pipeMode.rawValue,
@@ -30,7 +32,7 @@
                 nil
             )
 
-            guard handle != INVALID_HANDLE_VALUE else {
+            guard unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .current()
             }
 
@@ -40,7 +42,7 @@
         package static func connect(
             _ handle: UInt
         ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) -> Bool {
-            if ConnectNamedPipe(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), nil) {
+            if unsafe ConnectNamedPipe(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), nil) {
                 return true
             }
 
@@ -55,7 +57,7 @@
         package static func disconnect(
             _ handle: UInt
         ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) {
-            guard DisconnectNamedPipe(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle)) else {
+            guard unsafe DisconnectNamedPipe(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle)) else {
                 throw .current()
             }
         }
@@ -75,11 +77,13 @@
 
     extension Microsoft.Windows.`32`.Kernel.Pipe.Named {
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func open(
             name: UnsafePointer<UInt16>,
             access: Microsoft.Windows.`32`.Kernel.File.Open.Mode = .readWrite
         ) throws(Microsoft.Windows.`32`.Kernel.Pipe.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
-            let handle = CreateFileW(
+            let handle = unsafe CreateFileW(
                 name,
                 access.windowsDesiredAccess,
                 0,
@@ -89,18 +93,20 @@
                 nil
             )
 
-            guard handle != INVALID_HANDLE_VALUE else {
+            guard unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .current()
             }
 
             return Microsoft.Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func wait(
             name: UnsafePointer<UInt16>,
             timeout: UInt32 = UInt32(NMPWAIT_WAIT_FOREVER)
         ) -> Bool {
-            WaitNamedPipeW(name, timeout)
+            unsafe WaitNamedPipeW(name, timeout)
         }
     }
 
@@ -112,15 +118,15 @@
             var inBufferSize: DWORD = 0
             var maxInstances: DWORD = 0
 
-            let pipePtr = Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle)
-            guard GetNamedPipeInfo(pipePtr, &flags, &outBufferSize, &inBufferSize, &maxInstances)
+            let pipePtr = unsafe Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle)
+            guard unsafe GetNamedPipeInfo(pipePtr, &flags, &outBufferSize, &inBufferSize, &maxInstances)
             else {
                 return nil
             }
 
             var state: DWORD = 0
             var curInstances: DWORD = 0
-            guard GetNamedPipeHandleStateW(pipePtr, &state, &curInstances, nil, nil, nil, 0) else {
+            guard unsafe GetNamedPipeHandleStateW(pipePtr, &state, &curInstances, nil, nil, nil, 0) else {
                 return (0, maxInstances)
             }
 
@@ -135,7 +141,7 @@
             var totalAvailable: DWORD = 0
             var leftInMessage: DWORD = 0
 
-            let result = PeekNamedPipe(
+            let result = unsafe PeekNamedPipe(
                 Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 buffer?.baseAddress,
                 DWORD(buffer?.count ?? 0),
@@ -154,11 +160,13 @@
             getInfo(pipe._rawValue)
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func peek(
             _ pipe: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer? = nil
         ) -> (read: UInt32, available: UInt32, leftInMessage: UInt32)? {
-            peek(pipe._rawValue, into: buffer)
+            unsafe peek(pipe._rawValue, into: buffer)
         }
     }
 

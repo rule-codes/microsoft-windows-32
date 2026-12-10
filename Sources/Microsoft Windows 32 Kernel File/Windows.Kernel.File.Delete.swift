@@ -1,5 +1,5 @@
 #if File && os(Windows)
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.File.Delete {
 
@@ -8,15 +8,17 @@
         ) throws(Microsoft.Windows.`32`.Kernel.File.Delete.Error) {
             try unsafe path.view.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.File.Delete.Error) in
-                try delete(unsafePath: ptr)
+                unsafe try delete(unsafePath: ptr)
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func delete(
             unsafePath: UnsafePointer<Path.Char>
         ) throws(Microsoft.Windows.`32`.Kernel.File.Delete.Error) {
-            let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
-            guard DeleteFileW(wpath) else {
+            let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
+            guard unsafe DeleteFileW(wpath) else {
                 throw .current()
             }
         }

@@ -6,10 +6,9 @@
 
         extension CPU.NUMA {
 
-            /// The NUMA nodes up to `GetNumaHighestNodeNumber`, each with its processor mask.
             public static var state: State {
                 var highest: ULONG = 0
-                guard GetNumaHighestNodeNumber(&highest) else {
+                guard unsafe GetNumaHighestNodeNumber(&highest) else {
                     return .unavailable
                 }
 
@@ -37,9 +36,9 @@
             private static func processors(of node: USHORT) -> Set<CPU.Logical.ID>? {
                 var affinity = GROUP_AFFINITY()
 
-                guard GetNumaNodeProcessorMaskEx(node, &affinity) else {
+                guard unsafe GetNumaNodeProcessorMaskEx(node, &affinity) else {
                     var mask: ULONGLONG = 0
-                    guard GetNumaNodeProcessorMask(UCHAR(node), &mask) else {
+                    guard unsafe GetNumaNodeProcessorMask(UCHAR(node), &mask) else {
                         return nil
                     }
                     return processors(in: KAFFINITY(mask), group: 0)

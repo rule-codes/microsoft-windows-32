@@ -1,10 +1,10 @@
 #if StandardLibraryExtensions && os(Windows)
-    public import Error
-    public import WinSDK
+    internal import Error
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
-        public struct OptionLevel: RawRepresentable, Sendable, Equatable {
+        @frozen public struct OptionLevel: RawRepresentable, Sendable, Equatable {
             public let rawValue: Int32
 
             public init(rawValue: Int32) {
@@ -33,7 +33,7 @@
             value: UnsafeMutableRawPointer,
             length: UnsafeMutablePointer<Int32>
         ) throws(Error) {
-            try getOption(socket._rawValue, level: level, name: name, value: value, length: length)
+            unsafe try getOption(socket._rawValue, level: level, name: name, value: value, length: length)
         }
 
         package static func getOption(
@@ -43,7 +43,7 @@
             value: UnsafeMutableRawPointer,
             length: UnsafeMutablePointer<Int32>
         ) throws(Error) {
-            let result = WinSDK.getsockopt(
+            let result = unsafe WinSDK.getsockopt(
                 SOCKET(socket),
                 level.rawValue,
                 name.rawValue,
@@ -62,7 +62,7 @@
             value: UnsafeRawPointer,
             length: Int32
         ) throws(Error) {
-            try setOption(socket._rawValue, level: level, name: name, value: value, length: length)
+            unsafe try setOption(socket._rawValue, level: level, name: name, value: value, length: length)
         }
 
         package static func setOption(
@@ -72,7 +72,7 @@
             value: UnsafeRawPointer,
             length: Int32
         ) throws(Error) {
-            let result = WinSDK.setsockopt(
+            let result = unsafe WinSDK.setsockopt(
                 SOCKET(socket),
                 level.rawValue,
                 name.rawValue,
@@ -91,7 +91,7 @@
         ) throws(Error) -> Bool {
             var value: Int32 = 0
             var length = Int32(MemoryLayout<Int32>.size)
-            try getOption(socket, level: level, name: name, value: &value, length: &length)
+            unsafe try getOption(socket, level: level, name: name, value: &value, length: &length)
             return value != 0
         }
 
@@ -102,7 +102,7 @@
             setting: Setting
         ) throws(Error) {
             var intValue: Int32 = setting == .enabled ? 1 : 0
-            try setOption(
+            unsafe try setOption(
                 socket,
                 level: level,
                 name: name,
@@ -118,7 +118,7 @@
         ) throws(Error) -> Int32 {
             var value: Int32 = 0
             var length = Int32(MemoryLayout<Int32>.size)
-            try getOption(socket, level: level, name: name, value: &value, length: &length)
+            unsafe try getOption(socket, level: level, name: name, value: &value, length: &length)
             return value
         }
 
@@ -129,7 +129,7 @@
             value: Int32
         ) throws(Error) {
             var intValue = value
-            try setOption(
+            unsafe try setOption(
                 socket,
                 level: level,
                 name: name,
@@ -187,7 +187,7 @@
             address: UnsafeMutablePointer<sockaddr>,
             addressLength: UnsafeMutablePointer<Int32>
         ) throws(Error) {
-            try getSockName(socket._rawValue, address: address, addressLength: addressLength)
+            unsafe try getSockName(socket._rawValue, address: address, addressLength: addressLength)
         }
 
         package static func getSockName(
@@ -195,7 +195,7 @@
             address: UnsafeMutablePointer<sockaddr>,
             addressLength: UnsafeMutablePointer<Int32>
         ) throws(Error) {
-            let result = getsockname(SOCKET(socket), address, addressLength)
+            let result = unsafe getsockname(SOCKET(socket), address, addressLength)
             guard result == 0 else {
                 throw .platform(Error::Error(code: captureLastSocketError()))
             }
@@ -206,7 +206,7 @@
             address: UnsafeMutablePointer<sockaddr>,
             addressLength: UnsafeMutablePointer<Int32>
         ) throws(Error) {
-            try getPeerName(socket._rawValue, address: address, addressLength: addressLength)
+            unsafe try getPeerName(socket._rawValue, address: address, addressLength: addressLength)
         }
 
         package static func getPeerName(
@@ -214,7 +214,7 @@
             address: UnsafeMutablePointer<sockaddr>,
             addressLength: UnsafeMutablePointer<Int32>
         ) throws(Error) {
-            let result = getpeername(SOCKET(socket), address, addressLength)
+            let result = unsafe getpeername(SOCKET(socket), address, addressLength)
             guard result == 0 else {
                 throw .platform(Error::Error(code: captureLastSocketError()))
             }
@@ -224,8 +224,8 @@
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor
         ) throws(Error) -> Microsoft.Windows.`32`.Kernel.Socket.Address.Storage {
             var address = Microsoft.Windows.`32`.Kernel.Socket.Address.Storage()
-            try address.withUnsafeMutableAddress { pointer, length throws(Error) in
-                try getSockName(socket._rawValue, address: pointer, addressLength: length)
+            unsafe try address.withUnsafeMutableAddress { pointer, length throws(Error) in
+                unsafe try getSockName(socket._rawValue, address: pointer, addressLength: length)
             }
             return address
         }
@@ -234,8 +234,8 @@
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor
         ) throws(Error) -> Microsoft.Windows.`32`.Kernel.Socket.Address.Storage {
             var address = Microsoft.Windows.`32`.Kernel.Socket.Address.Storage()
-            try address.withUnsafeMutableAddress { pointer, length throws(Error) in
-                try getPeerName(socket._rawValue, address: pointer, addressLength: length)
+            unsafe try address.withUnsafeMutableAddress { pointer, length throws(Error) in
+                unsafe try getPeerName(socket._rawValue, address: pointer, addressLength: length)
             }
             return address
         }

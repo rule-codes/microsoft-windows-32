@@ -1,10 +1,10 @@
 #if IO && os(Windows)
-    public import Error
+    internal import Error
     public import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Entry {
 
-        public struct Bytes: Sendable {
+        @frozen public struct Bytes: Sendable {
             @usableFromInline
             let entry: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Entry
 
@@ -19,7 +19,7 @@
 
         @inlinable
         public var transferred: Microsoft.Windows.`32`.Kernel.File.Size {
-            Microsoft.Windows.`32`.Kernel.File.Size(Int64(entry.raw.dwNumberOfBytesTransferred))
+            unsafe Microsoft.Windows.`32`.Kernel.File.Size(Int64(entry.raw.dwNumberOfBytesTransferred))
         }
     }
 

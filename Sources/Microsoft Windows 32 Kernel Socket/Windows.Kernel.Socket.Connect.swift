@@ -1,17 +1,17 @@
 #if StandardLibraryExtensions && os(Windows)
-    public import Error
-    public import WinSDK
+    internal import Error
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
-        public enum Connect: Sendable {}
+        @frozen public enum Connect: Sendable {}
 
         package static func connect(
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             address: UnsafePointer<sockaddr>,
             addressLength: Int32
         ) throws(Error) {
-            try connect(socket._rawValue, address: address, addressLength: addressLength)
+            unsafe try connect(socket._rawValue, address: address, addressLength: addressLength)
         }
 
         package static func connect(
@@ -19,7 +19,7 @@
             address: UnsafePointer<sockaddr>,
             addressLength: Int32
         ) throws(Error) {
-            let result = WinSDK.connect(SOCKET(socket), address, addressLength)
+            let result = unsafe WinSDK.connect(SOCKET(socket), address, addressLength)
             guard result == 0 else {
                 throw .platform(Error::Error(code: captureLastSocketError()))
             }
@@ -33,8 +33,8 @@
             address: Microsoft.Windows.`32`.Kernel.Socket.Address.Storage
         ) throws(Microsoft.Windows.`32`.Kernel.Socket.Error) -> Start {
             do throws(Microsoft.Windows.`32`.Kernel.Socket.Error) {
-                try address.withUnsafeAddress { pointer, length throws(Microsoft.Windows.`32`.Kernel.Socket.Error) in
-                    try Microsoft.Windows.`32`.Kernel.Socket.connect(
+                unsafe try address.withUnsafeAddress { pointer, length throws(Microsoft.Windows.`32`.Kernel.Socket.Error) in
+                    unsafe try Microsoft.Windows.`32`.Kernel.Socket.connect(
                         socket._rawValue,
                         address: pointer,
                         addressLength: length

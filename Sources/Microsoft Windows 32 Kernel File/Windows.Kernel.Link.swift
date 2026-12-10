@@ -1,5 +1,5 @@
 #if File && os(Windows)
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Link {
 
@@ -11,19 +11,21 @@
                 sourcePtr throws(Microsoft.Windows.`32`.Kernel.Link.Error) in
                 try unsafe linkPath.view.withUnsafePointer {
                     linkPtr throws(Microsoft.Windows.`32`.Kernel.Link.Error) in
-                    try create(source: sourcePtr, linkPath: linkPtr)
+                    unsafe try create(source: sourcePtr, linkPath: linkPtr)
                 }
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func create(
             source: UnsafePointer<Path.Char>,
             linkPath: UnsafePointer<Path.Char>
         ) throws(Microsoft.Windows.`32`.Kernel.Link.Error) {
-            let wSource = UnsafeRawPointer(source).assumingMemoryBound(to: WCHAR.self)
-            let wLink = UnsafeRawPointer(linkPath).assumingMemoryBound(to: WCHAR.self)
+            let wSource = unsafe UnsafeRawPointer(source).assumingMemoryBound(to: WCHAR.self)
+            let wLink = unsafe UnsafeRawPointer(linkPath).assumingMemoryBound(to: WCHAR.self)
 
-            guard CreateHardLinkW(wLink, wSource, nil) else {
+            guard unsafe CreateHardLinkW(wLink, wSource, nil) else {
                 throw .current()
             }
         }

@@ -1,9 +1,9 @@
 #if IO && os(Windows)
-    public import Error
+    internal import Error
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Write {
 
-        public enum Result: Sendable, Equatable {
+        @frozen public enum Result: Sendable, Equatable {
 
             case pending
 

@@ -6,8 +6,6 @@
 
         extension CPU.Core {
 
-            /// The physical cores, one `RelationProcessorCore` record each from
-            /// `GetLogicalProcessorInformationEx`. A failed call reports one core.
             public static var count: Count {
                 var length: DWORD = 0
                 _ = unsafe GetLogicalProcessorInformationEx(RelationProcessorCore, nil, &length)
@@ -16,8 +14,8 @@
                 }
 
                 var buffer = [UInt8](repeating: 0, count: Int(length))
-                let cores: UInt = unsafe buffer.withUnsafeMutableBytes { bytes in
-                    guard let base = unsafe bytes.baseAddress else { return 0 }
+                let cores: UInt = buffer.withUnsafeMutableBytes { bytes in
+                    guard let base = bytes.baseAddress else { return 0 }
                     let information = unsafe base.assumingMemoryBound(
                         to: SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX.self
                     )

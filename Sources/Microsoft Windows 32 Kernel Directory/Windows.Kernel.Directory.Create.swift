@@ -1,5 +1,5 @@
 #if Kernel && os(Windows)
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Directory.Create {
 
@@ -9,7 +9,7 @@
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Create.Error) {
             try unsafe path.view.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.Directory.Create.Error) in
-                try create(unsafePath: ptr, permissions: permissions)
+                unsafe try create(unsafePath: ptr, permissions: permissions)
             }
         }
 
@@ -19,16 +19,18 @@
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Create.Error) {
             try unsafe path.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.Directory.Create.Error) in
-                try create(unsafePath: ptr, permissions: permissions)
+                unsafe try create(unsafePath: ptr, permissions: permissions)
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func create(
             unsafePath: UnsafePointer<Path.Char>,
             permissions: Microsoft.Windows.`32`.Kernel.File.Permissions = .standardDirectory
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Create.Error) {
-            let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
-            guard CreateDirectoryW(wpath, nil) else {
+            let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
+            guard unsafe CreateDirectoryW(wpath, nil) else {
                 throw .current()
             }
         }

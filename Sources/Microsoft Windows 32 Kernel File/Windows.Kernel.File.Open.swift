@@ -1,5 +1,5 @@
 #if File && os(Windows)
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.File.Open {
 
@@ -12,7 +12,7 @@
         ) throws(Microsoft.Windows.`32`.Kernel.File.Open.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
             try unsafe path.view.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.File.Open.Error) in
-                try open(
+                unsafe try open(
                     unsafePath: ptr,
                     mode: mode,
                     permissions: permissions,
@@ -21,6 +21,8 @@
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func open(
             unsafePath: UnsafePointer<Path.Char>,
             mode: Microsoft.Windows.`32`.Kernel.File.Open.Mode,
@@ -42,9 +44,9 @@
                 flagsAndAttributes |= DWORD(FILE_ATTRIBUTE_READONLY)
             }
 
-            let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
+            let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
 
-            let handle = CreateFileW(
+            let handle = unsafe CreateFileW(
                 wpath,
                 desiredAccess,
                 shareMode,
@@ -54,7 +56,7 @@
                 nil
             )
 
-            guard handle != INVALID_HANDLE_VALUE else {
+            guard unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .current()
             }
 

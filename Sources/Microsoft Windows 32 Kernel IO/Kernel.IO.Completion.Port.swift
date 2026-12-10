@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion {
 
-        public enum Port {
+        @frozen public enum Port {
 
         }
     }
@@ -15,13 +15,13 @@
         public static func create(
             threads: UInt32 = 0
         ) throws(Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
-            let handle = WinSDK.CreateIoCompletionPort(
+            let handle = unsafe WinSDK.CreateIoCompletionPort(
                 INVALID_HANDLE_VALUE,
                 nil,
                 0,
                 DWORD(threads)
             )
-            guard let handle, handle != INVALID_HANDLE_VALUE else {
+            guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .create(Error::Error.captureLastError())
             }
             return Microsoft.Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
@@ -33,13 +33,13 @@
             handle: UInt,
             key: Key
         ) throws(Error) {
-            let result = WinSDK.CreateIoCompletionPort(
+            let result = unsafe WinSDK.CreateIoCompletionPort(
                 Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: port),
                 key.rawValue,
                 0
             )
-            guard result != nil else {
+            guard unsafe result != nil else {
                 throw .associate(Error::Error.captureLastError())
             }
         }
@@ -72,7 +72,7 @@
         ) throws(Error) -> Read.Result {
             var count: DWORD = 0
             let success = unsafe withUnsafeMutablePointer(to: &overlapped.pointee.raw) { rawPtr in
-                ReadFile(
+                unsafe ReadFile(
                     Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                     buffer.baseAddress,
                     DWORD(buffer.count),
@@ -102,7 +102,7 @@
         ) throws(Error) -> Write.Result {
             var count: DWORD = 0
             let success = unsafe withUnsafeMutablePointer(to: &overlapped.pointee.raw) { rawPtr in
-                WriteFile(
+                unsafe WriteFile(
                     Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                     buffer.baseAddress,
                     DWORD(buffer.count),
@@ -131,7 +131,7 @@
         ) throws(Error) -> UInt32 {
             var count: DWORD = 0
             let success = unsafe withUnsafeMutablePointer(to: &overlapped.raw) { rawPtr in
-                GetOverlappedResult(
+                unsafe GetOverlappedResult(
                     Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                     rawPtr,
                     &count,
@@ -179,6 +179,8 @@
 
         @unsafe
         @inlinable
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func read(
             _ handle: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer,
@@ -189,6 +191,8 @@
 
         @unsafe
         @inlinable
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func write(
             _ handle: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer,

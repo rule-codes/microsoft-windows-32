@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel {
 
-        public enum Thread: Sendable {}
+        @frozen public enum Thread: Sendable {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.Thread {
@@ -13,18 +13,18 @@
             _ body: @escaping @Sendable () -> Void
         ) throws(Microsoft.Windows.`32`.Kernel.Thread.Error) -> Microsoft.Windows.`32`.Kernel.Thread.Handle {
             let context = UnsafeMutablePointer<(@Sendable () -> Void)>.allocate(capacity: 1)
-            context.initialize(to: body)
+            unsafe context.initialize(to: body)
 
             let threadProc: LPTHREAD_START_ROUTINE = { ctx in
-                guard let ctx else { return 0 }
-                let bodyPtr = ctx.assumingMemoryBound(to: (@Sendable () -> Void).self)
-                let work = bodyPtr.move()
-                bodyPtr.deallocate()
+                guard let ctx = unsafe ctx else { return 0 }
+                let bodyPtr = unsafe ctx.assumingMemoryBound(to: (@Sendable () -> Void).self)
+                let work = unsafe bodyPtr.move()
+                unsafe bodyPtr.deallocate()
                 work()
                 return 0
             }
 
-            let handle = CreateThread(
+            let handle = unsafe CreateThread(
                 nil,
                 0,
                 threadProc,
@@ -33,15 +33,15 @@
                 nil
             )
 
-            guard let handle else {
+            guard let handle = unsafe handle else {
 
                 let lastError = Error::Error.captureLastError()
-                context.deinitialize(count: 1)
-                context.deallocate()
+                unsafe context.deinitialize(count: 1)
+                unsafe context.deallocate()
                 throw .create(Error::Error(code: lastError))
             }
 
-            return Microsoft.Windows.`32`.Kernel.Thread.Handle(_handle: handle)
+            return unsafe Microsoft.Windows.`32`.Kernel.Thread.Handle(_handle: handle)
         }
 
         @inlinable
@@ -49,13 +49,13 @@
             _ handle: Microsoft.Windows.`32`.Kernel.Thread.Handle,
             timeout: UInt32 = INFINITE
         ) -> Bool {
-            let result = WaitForSingleObject(handle._handle, timeout)
+            let result = unsafe WaitForSingleObject(handle._handle, timeout)
             return result == WAIT_OBJECT_0
         }
 
         @inlinable
         public static func close(_ handle: Microsoft.Windows.`32`.Kernel.Thread.Handle) {
-            _ = CloseHandle(handle._handle)
+            _ = unsafe CloseHandle(handle._handle)
         }
     }
 
@@ -71,7 +71,7 @@
 
         @inlinable
         public static func current() -> Microsoft.Windows.`32`.Kernel.Thread.Handle {
-            Microsoft.Windows.`32`.Kernel.Thread.Handle(_handle: GetCurrentThread())
+            unsafe Microsoft.Windows.`32`.Kernel.Thread.Handle(_handle: GetCurrentThread())
         }
 
         @available(
@@ -94,26 +94,26 @@
 
         @inlinable
         package var _handle: HANDLE {
-            guard let handle = HANDLE(bitPattern: Int(rawValue)) else {
+            guard let handle = unsafe HANDLE(bitPattern: Int(rawValue)) else {
                 preconditionFailure("Thread handle raw value 0 is not a valid HANDLE")
             }
-            return handle
+            return unsafe handle
         }
     }
 
     extension Microsoft.Windows.`32`.Kernel.Thread.Handle {
 
         public var isCurrent: Bool {
-            GetThreadId(_handle) == GetCurrentThreadId()
+            unsafe GetThreadId(_handle) == GetCurrentThreadId()
         }
 
         public consuming func join() {
-            _ = WaitForSingleObject(_handle, INFINITE)
-            _ = CloseHandle(_handle)
+            _ = unsafe WaitForSingleObject(_handle, INFINITE)
+            _ = unsafe CloseHandle(_handle)
         }
 
         public consuming func detach() {
-            _ = CloseHandle(_handle)
+            _ = unsafe CloseHandle(_handle)
         }
     }
 

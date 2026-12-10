@@ -5,11 +5,11 @@
     internal import Random
 
     #if os(Windows)
-        public import WinSDK
+        internal import WinSDK
 
         extension Microsoft.Windows.`32`.File {
 
-            public struct Stats: Sendable, Equatable {
+            @frozen public struct Stats: Sendable, Equatable {
 
                 public let base: Microsoft.Windows.`32`.Kernel.File.Stats
 
@@ -68,12 +68,12 @@
 
             public static func get(path: borrowing Path) throws(Error) -> Self {
                 try unsafe path.view.withUnsafePointer { ptr throws(Error) in
-                    try get(path: UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self))
+                    unsafe try get(path: UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self))
                 }
             }
 
             package static func get(path: UnsafePointer<WCHAR>) throws(Error) -> Self {
-                let handle = CreateFileW(
+                let handle = unsafe CreateFileW(
                     path,
                     DWORD(FILE_READ_ATTRIBUTES),
                     DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
@@ -82,13 +82,13 @@
                     DWORD(FILE_FLAG_BACKUP_SEMANTICS),
                     nil
                 )
-                guard handle != INVALID_HANDLE_VALUE else {
+                guard unsafe handle != INVALID_HANDLE_VALUE else {
                     throw Error(_windowsError: GetLastError())
                 }
-                defer { CloseHandle(handle) }
+                defer { unsafe CloseHandle(handle) }
 
                 var info = BY_HANDLE_FILE_INFORMATION()
-                guard GetFileInformationByHandle(handle, &info) else {
+                guard unsafe GetFileInformationByHandle(handle, &info) else {
                     throw Error(_windowsError: GetLastError())
                 }
                 return Self(_from: info)
@@ -96,12 +96,12 @@
 
             public static func lget(path: borrowing Path) throws(Error) -> Self {
                 try unsafe path.view.withUnsafePointer { ptr throws(Error) in
-                    try lget(path: UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self))
+                    unsafe try lget(path: UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self))
                 }
             }
 
             package static func lget(path: UnsafePointer<WCHAR>) throws(Error) -> Self {
-                let handle = CreateFileW(
+                let handle = unsafe CreateFileW(
                     path,
                     DWORD(FILE_READ_ATTRIBUTES),
                     DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
@@ -110,13 +110,13 @@
                     DWORD(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT),
                     nil
                 )
-                guard handle != INVALID_HANDLE_VALUE else {
+                guard unsafe handle != INVALID_HANDLE_VALUE else {
                     throw Error(_windowsError: GetLastError())
                 }
-                defer { CloseHandle(handle) }
+                defer { unsafe CloseHandle(handle) }
 
                 var info = BY_HANDLE_FILE_INFORMATION()
-                guard GetFileInformationByHandle(handle, &info) else {
+                guard unsafe GetFileInformationByHandle(handle, &info) else {
                     throw Error(_windowsError: GetLastError())
                 }
                 return Self(_from: info)
@@ -124,7 +124,7 @@
 
             package static func get(handle: UInt) throws(Error) -> Self {
                 var info = BY_HANDLE_FILE_INFORMATION()
-                guard GetFileInformationByHandle(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), &info)
+                guard unsafe GetFileInformationByHandle(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), &info)
                 else {
                     throw Error(_windowsError: GetLastError())
                 }

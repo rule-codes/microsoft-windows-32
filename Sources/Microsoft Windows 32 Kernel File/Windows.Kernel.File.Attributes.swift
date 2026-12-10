@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.File {
 
-        public struct Attributes: OptionSet, Sendable {
+        @frozen public struct Attributes: OptionSet, Sendable {
             public let rawValue: DWORD
 
             public init(rawValue: DWORD) {
@@ -49,26 +49,31 @@
 
         @inlinable
         @discardableResult
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func setAttributes(
             path: UnsafePointer<UInt16>,
             attributes: Attributes
         ) -> Bool {
-            WinSDK.SetFileAttributesW(path, attributes.rawValue)
+            unsafe WinSDK.SetFileAttributesW(path, attributes.rawValue)
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func setAttributes(
             path: UnsafePointer<UInt16>,
             to attributes: Attributes
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) {
-            guard WinSDK.SetFileAttributesW(path, attributes.rawValue) else {
+            guard unsafe WinSDK.SetFileAttributesW(path, attributes.rawValue) else {
                 throw .platform(
                     Error::Error(code: Error::Error.captureLastError())
                 )
             }
         }
 
-        /// Adds `attributes` to the file's attributes; false when it cannot read or write them.
         @discardableResult
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func insertAttributes(
             path: UnsafePointer<UInt16>,
             _ attributes: Attributes
@@ -80,8 +85,9 @@
             return unsafe WinSDK.SetFileAttributesW(path, current.rawValue)
         }
 
-        /// Takes `attributes` out of the file's attributes; false when it cannot read or write them.
         @discardableResult
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func removeAttributes(
             path: UnsafePointer<UInt16>,
             _ attributes: Attributes
@@ -96,10 +102,12 @@
 
     extension Microsoft.Windows.`32`.Kernel.File {
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func getAttributes(
             path: UnsafePointer<UInt16>
         ) -> Attributes? {
-            let result = GetFileAttributesW(path)
+            let result = unsafe GetFileAttributesW(path)
             guard result != INVALID_FILE_ATTRIBUTES else {
                 return nil
             }

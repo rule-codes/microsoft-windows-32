@@ -11,7 +11,7 @@
             into buffer: UnsafeMutableBufferPointer<UInt16>
         ) throws(Path.Canonical.Error) -> Cardinal {
             try unsafe path.view.withUnsafePointer { ptr throws(Path.Canonical.Error) in
-                try resolve(unsafePath: ptr, into: buffer)
+                unsafe try resolve(unsafePath: ptr, into: buffer)
             }
         }
 
@@ -21,12 +21,12 @@
             unsafePath: UnsafePointer<Path.Char>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
         ) throws(Path.Canonical.Error) -> Cardinal {
-            let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
-            let wbuffer = UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
+            let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
+            let wbuffer = unsafe UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
                 to: WCHAR.self
             )
 
-            let result = GetFullPathNameW(wpath, DWORD(buffer.count), wbuffer, nil)
+            let result = unsafe GetFullPathNameW(wpath, DWORD(buffer.count), wbuffer, nil)
 
             guard result > 0 else {
                 throw .current()
@@ -45,7 +45,7 @@
             path: borrowing Path
         ) throws(Path.Canonical.Error) -> [UInt16] {
             try unsafe path.view.withUnsafePointer { ptr throws(Path.Canonical.Error) in
-                try resolve(unsafePath: ptr)
+                unsafe try resolve(unsafePath: ptr)
             }
         }
 
@@ -54,16 +54,16 @@
         public static func resolve(
             unsafePath: UnsafePointer<Path.Char>
         ) throws(Path.Canonical.Error) -> [UInt16] {
-            let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
+            let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
 
-            let requiredSize = GetFullPathNameW(wpath, 0, nil, nil)
+            let requiredSize = unsafe GetFullPathNameW(wpath, 0, nil, nil)
             guard requiredSize > 0 else {
                 throw .current()
             }
 
             var buffer = [UInt16](repeating: 0, count: Int(requiredSize))
 
-            let written = GetFullPathNameW(wpath, requiredSize, &buffer, nil)
+            let written = unsafe GetFullPathNameW(wpath, requiredSize, &buffer, nil)
             guard written > 0, written < requiredSize else {
                 throw .current()
             }
@@ -79,7 +79,7 @@
             _ body: (Swift.Span<Path.Char>) -> R
         ) throws(Path.Canonical.Error) -> R {
             try unsafe path.withUnsafePointer { unsafePath throws(Path.Canonical.Error) in
-                try withFinalPath(unsafePath: unsafePath) { pointer, count in
+                unsafe try withFinalPath(unsafePath: unsafePath) { pointer, count in
                     let span = unsafe Swift.Span(_unsafeStart: pointer, count: count)
                     return body(span)
                 }
@@ -91,7 +91,7 @@
             _ body: (borrowing String::String.Borrowed) -> R
         ) throws(Path.Canonical.Error) -> R {
             try unsafe path.withUnsafePointer { unsafePath throws(Path.Canonical.Error) in
-                try withFinalPath(unsafePath: unsafePath) { pointer, count in
+                unsafe try withFinalPath(unsafePath: unsafePath) { pointer, count in
                     let view = unsafe String::String.Borrowed(pointer, count: Cardinal(UInt(count)))
                     return body(view)
                 }
@@ -111,7 +111,7 @@
             _ body: (UnsafePointer<Path.Char>, Int) -> R
         ) throws(Path.Canonical.Error) -> R {
             let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
-            let handle = CreateFileW(
+            let handle = unsafe CreateFileW(
                 wpath,
                 0,
                 DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
@@ -121,13 +121,13 @@
                 nil
             )
 
-            guard handle != INVALID_HANDLE_VALUE else {
+            guard unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .current()
             }
-            defer { _ = CloseHandle(handle) }
+            defer { _ = unsafe CloseHandle(handle) }
 
             let flags = DWORD(FILE_NAME_NORMALIZED)
-            let requiredSize = GetFinalPathNameByHandleW(handle, nil, 0, flags)
+            let requiredSize = unsafe GetFinalPathNameByHandleW(handle, nil, 0, flags)
             guard requiredSize > 0 else {
                 throw .current()
             }
@@ -137,7 +137,7 @@
                 let buffer = UnsafeMutablePointer<Path.Char>.allocate(capacity: capacity)
                 let wbuffer = unsafe UnsafeMutableRawPointer(buffer)
                     .assumingMemoryBound(to: WCHAR.self)
-                let written = GetFinalPathNameByHandleW(
+                let written = unsafe GetFinalPathNameByHandleW(
                     handle,
                     wbuffer,
                     DWORD(capacity),
@@ -158,7 +158,7 @@
                     if start == 6 {
                         unsafe buffer[start] = 0x5C
                     }
-                    let result = body(unsafe UnsafePointer(buffer + start), count - start)
+                    let result = unsafe body(unsafe UnsafePointer(buffer + start), count - start)
                     unsafe buffer.deallocate()
                     return result
                 }

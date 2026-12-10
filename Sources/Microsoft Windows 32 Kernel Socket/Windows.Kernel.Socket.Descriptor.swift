@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
-        public struct Descriptor: ~Copyable, Sendable {
+        @frozen public struct Descriptor: ~Copyable, Sendable {
             @usableFromInline
             package var _raw: UInt64
 
@@ -15,7 +15,7 @@
             deinit {
                 guard isValid else { return }
                 #if os(Windows)
-                    _ = unsafe closesocket(SOCKET(_raw))
+                    _ = closesocket(SOCKET(_raw))
                 #endif
             }
         }

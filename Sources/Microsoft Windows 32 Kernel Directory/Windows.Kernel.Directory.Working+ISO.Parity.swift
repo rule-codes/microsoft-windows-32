@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
     public import String
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Directory.Working {
 
@@ -15,7 +15,7 @@
         public static func withCurrentBytes<R: ~Copyable>(
             _ body: (Swift.Span<Path.Char>) -> R
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> R {
-            try withCurrentUnits { pointer, count in
+            unsafe try withCurrentUnits { pointer, count in
                 let span = unsafe Swift.Span(_unsafeStart: pointer, count: count)
                 return body(span)
             }
@@ -24,7 +24,7 @@
         public static func withCurrent<R: ~Copyable>(
             _ body: (borrowing String::String.Borrowed) -> R
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> R {
-            try withCurrentUnits { pointer, count in
+            unsafe try withCurrentUnits { pointer, count in
                 let view = unsafe String::String.Borrowed(pointer, count: Cardinal(UInt(count)))
                 return body(view)
             }

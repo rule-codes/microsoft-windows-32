@@ -5,8 +5,8 @@
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
         public static func startup() throws(Error) {
-            var wsaData = WSADATA()
-            let result = WSAStartup(makeWord(2, 2), &wsaData)
+            var wsaData = unsafe WSADATA()
+            let result = unsafe WSAStartup(makeWord(2, 2), &wsaData)
             guard result == 0 else {
                 throw .platform(
                     Error::Error(code: Error::Error.Code.win32(DWORD(result)))
@@ -22,7 +22,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
-        public struct Family: RawRepresentable, Sendable, Equatable {
+        @frozen public struct Family: RawRepresentable, Sendable, Equatable {
             public let rawValue: Int32
 
             public init(rawValue: Int32) {

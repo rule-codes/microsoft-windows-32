@@ -1,5 +1,5 @@
 #if MemoryMap && os(Windows)
-    public import Error
+    internal import Error
     public import Memory
 
     extension Memory.Map.Advice {

@@ -53,7 +53,7 @@
         ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> Stats {
             var info = BY_HANDLE_FILE_INFORMATION()
 
-            guard GetFileInformationByHandle(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), &info)
+            guard unsafe GetFileInformationByHandle(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), &info)
             else {
                 throw .platform(
                     Error::Error(code: Error::Error.captureLastError())
@@ -64,20 +64,22 @@
         }
 
         @inlinable
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func getAttributes(
             path: UnsafePointer<UInt16>
         ) -> UInt32 {
-            GetFileAttributesW(path)
+            unsafe GetFileAttributesW(path)
         }
 
         package static func getSize(
             _ handle: UInt
         ) -> UInt64? {
             var size: LARGE_INTEGER = LARGE_INTEGER()
-            guard GetFileSizeEx(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), &size) else {
+            guard unsafe GetFileSizeEx(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), &size) else {
                 return nil
             }
-            return UInt64(bitPattern: size.QuadPart)
+            return unsafe UInt64(bitPattern: size.QuadPart)
         }
     }
 
@@ -101,21 +103,21 @@
         @inlinable
         public static func exists(path: borrowing Path) -> Bool {
             unsafe path.view.withUnsafePointer { ptr in
-                let wpath = UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
-                return GetFileAttributesW(wpath) != INVALID_FILE_ATTRIBUTES
+                let wpath = unsafe UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
+                return unsafe GetFileAttributesW(wpath) != INVALID_FILE_ATTRIBUTES
             }
         }
 
         @inlinable
         package static func exists(path: UnsafePointer<WCHAR>) -> Bool {
-            GetFileAttributesW(path) != INVALID_FILE_ATTRIBUTES
+            unsafe GetFileAttributesW(path) != INVALID_FILE_ATTRIBUTES
         }
 
         @inlinable
         public static func getAttributes(path: borrowing Path) -> Attributes? {
             unsafe path.view.withUnsafePointer { ptr in
-                let wpath = UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
-                let result = GetFileAttributesW(wpath)
+                let wpath = unsafe UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
+                let result = unsafe GetFileAttributesW(wpath)
                 guard result != INVALID_FILE_ATTRIBUTES else {
                     return nil
                 }
@@ -142,7 +144,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.File {
 
-        public enum Kind: DWORD, Sendable {
+        @frozen public enum Kind: DWORD, Sendable {
 
             case unknown = 0x0000
 
@@ -157,7 +159,7 @@
         package static func getType(
             _ handle: UInt
         ) -> Kind {
-            let type = GetFileType(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle))
+            let type = unsafe GetFileType(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle))
             return Kind(rawValue: type) ?? .unknown
         }
 

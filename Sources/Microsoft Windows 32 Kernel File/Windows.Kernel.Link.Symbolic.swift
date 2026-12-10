@@ -1,5 +1,5 @@
 #if File && os(Windows)
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Link.Symbolic {
 
@@ -12,7 +12,7 @@
                 targetPtr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
                 try unsafe linkPath.view.withUnsafePointer {
                     linkPtr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
-                    try create(
+                    unsafe try create(
                         target: targetPtr,
                         linkPath: linkPtr,
                         kind: kind
@@ -21,35 +21,40 @@
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func create(
             target: UnsafePointer<Path.Char>,
             linkPath: UnsafePointer<Path.Char>,
             kind: Kind = .file
         ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) {
-            let wTarget = UnsafeRawPointer(target).assumingMemoryBound(to: WCHAR.self)
-            let wLink = UnsafeRawPointer(linkPath).assumingMemoryBound(to: WCHAR.self)
+            let wTarget = unsafe UnsafeRawPointer(target).assumingMemoryBound(to: WCHAR.self)
+            let wLink = unsafe UnsafeRawPointer(linkPath).assumingMemoryBound(to: WCHAR.self)
 
             var flags: DWORD = DWORD(SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE)
             if kind == .directory {
                 flags |= DWORD(SYMBOLIC_LINK_FLAG_DIRECTORY)
             }
 
-            guard CreateSymbolicLinkW(wLink, wTarget, flags) != 0 else {
+            guard unsafe CreateSymbolicLinkW(wLink, wTarget, flags) != 0 else {
                 throw .current()
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func readTarget(
             path: borrowing Path,
             into buffer: UnsafeMutableBufferPointer<UInt16>
         ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> Cardinal {
             try unsafe path.view.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
-                try readTarget(unsafePath: ptr, into: buffer)
+                unsafe try readTarget(unsafePath: ptr, into: buffer)
             }
         }
 
-        /// Writes the link's target into `buffer` and returns the number of UTF-16 units written.
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func readTarget(
             unsafePath: UnsafePointer<Path.Char>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
@@ -61,9 +66,9 @@
             unsafePath: UnsafePointer<Path.Char>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
         ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> Int {
-            let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
+            let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
 
-            let handle = CreateFileW(
+            let handle = unsafe CreateFileW(
                 wpath,
                 0,
                 DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
@@ -73,22 +78,22 @@
                 nil
             )
 
-            guard handle != INVALID_HANDLE_VALUE else {
+            guard unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .current()
             }
-            defer { _ = CloseHandle(handle) }
+            defer { _ = unsafe CloseHandle(handle) }
 
             let capacity = 16 * 1024
             let reparse = UnsafeMutableRawPointer.allocate(
                 byteCount: capacity,
                 alignment: MemoryLayout<UInt32>.alignment
             )
-            defer { reparse.deallocate() }
+            defer { unsafe reparse.deallocate() }
 
             let control: DWORD = 0x0009_00A8
             var returned: DWORD = 0
             guard
-                DeviceIoControl(
+                unsafe DeviceIoControl(
                     handle,
                     control,
                     nil,
@@ -109,7 +114,7 @@
                 throw .notSymbolicLink
             }
             let pathBuffer: Int
-            switch reparse.load(as: UInt32.self) {
+            switch unsafe reparse.load(as: UInt32.self) {
             case symbolicTag:
                 pathBuffer = 20
 
@@ -120,10 +125,10 @@
                 throw .notSymbolicLink
             }
 
-            let substituteOffset = Int(reparse.load(fromByteOffset: 8, as: UInt16.self))
-            let substituteLength = Int(reparse.load(fromByteOffset: 10, as: UInt16.self))
-            let printOffset = Int(reparse.load(fromByteOffset: 12, as: UInt16.self))
-            let printLength = Int(reparse.load(fromByteOffset: 14, as: UInt16.self))
+            let substituteOffset = unsafe Int(reparse.load(fromByteOffset: 8, as: UInt16.self))
+            let substituteLength = unsafe Int(reparse.load(fromByteOffset: 10, as: UInt16.self))
+            let printOffset = unsafe Int(reparse.load(fromByteOffset: 12, as: UInt16.self))
+            let printLength = unsafe Int(reparse.load(fromByteOffset: 14, as: UInt16.self))
 
             var start = pathBuffer + printOffset
             var length = printLength
@@ -132,10 +137,10 @@
                 length = substituteLength
                 if length >= 8,
                     start + 8 <= available,
-                    reparse.load(fromByteOffset: start, as: UInt16.self) == 0x5C,
-                    reparse.load(fromByteOffset: start + 2, as: UInt16.self) == 0x3F,
-                    reparse.load(fromByteOffset: start + 4, as: UInt16.self) == 0x3F,
-                    reparse.load(fromByteOffset: start + 6, as: UInt16.self) == 0x5C
+                    unsafe reparse.load(fromByteOffset: start, as: UInt16.self) == 0x5C,
+                    unsafe reparse.load(fromByteOffset: start + 2, as: UInt16.self) == 0x3F,
+                    unsafe reparse.load(fromByteOffset: start + 4, as: UInt16.self) == 0x3F,
+                    unsafe reparse.load(fromByteOffset: start + 6, as: UInt16.self) == 0x5C
                 {
                     start += 8
                     length -= 8
@@ -151,13 +156,13 @@
                 throw .bufferTooSmall
             }
             if count > 0 {
-                UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).copyMemory(
+                unsafe UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).copyMemory(
                     from: reparse + start,
                     byteCount: count * MemoryLayout<UInt16>.size
                 )
             }
             if count < buffer.count {
-                buffer[count] = 0
+                unsafe buffer[count] = 0
             }
 
             return count

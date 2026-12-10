@@ -1,15 +1,17 @@
 #if Kernel && os(Windows)
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Directory.Working {
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func get(
             into buffer: UnsafeMutableBufferPointer<UInt16>
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> Cardinal {
-            let wbuffer = UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
+            let wbuffer = unsafe UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
                 to: WCHAR.self
             )
-            let result = GetCurrentDirectoryW(DWORD(buffer.count), wbuffer)
+            let result = unsafe GetCurrentDirectoryW(DWORD(buffer.count), wbuffer)
 
             guard result != 0 else {
                 throw .current()
@@ -33,7 +35,7 @@
 
             var buffer = [UInt16](repeating: 0, count: Int(requiredSize))
 
-            let written = GetCurrentDirectoryW(requiredSize, &buffer)
+            let written = unsafe GetCurrentDirectoryW(requiredSize, &buffer)
             guard written > 0, written < requiredSize else {
                 throw .current()
             }
@@ -46,15 +48,17 @@
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) {
             try unsafe path.view.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) in
-                try set(unsafePath: ptr)
+                unsafe try set(unsafePath: ptr)
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func set(
             unsafePath: UnsafePointer<Path.Char>
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) {
-            let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
-            guard SetCurrentDirectoryW(wpath) else {
+            let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
+            guard unsafe SetCurrentDirectoryW(wpath) else {
                 throw .current()
             }
         }

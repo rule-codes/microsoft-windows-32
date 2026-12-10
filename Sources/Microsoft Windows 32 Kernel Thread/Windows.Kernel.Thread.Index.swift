@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
-    public import Error
-    public import WinSDK
+    internal import Error
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Thread {
 
@@ -26,12 +26,14 @@
     extension Microsoft.Windows.`32`.Kernel.Thread.Index {
 
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public var value: UnsafeMutableRawPointer? {
             get {
-                TlsGetValue(index)
+                unsafe TlsGetValue(index)
             }
             set {
-                _ = TlsSetValue(index, newValue)
+                _ = unsafe TlsSetValue(index, newValue)
             }
         }
     }

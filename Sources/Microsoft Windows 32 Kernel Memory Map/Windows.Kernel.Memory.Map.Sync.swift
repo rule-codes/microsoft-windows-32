@@ -1,7 +1,7 @@
 #if MemoryMap && os(Windows)
-    public import Error
+    internal import Error
     public import Memory
-    public import WinSDK
+    internal import WinSDK
 
     extension Memory.Map {
 
@@ -14,6 +14,8 @@
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func sync(
             _ buffer: UnsafeRawBufferPointer
         ) throws(Memory.Map.Error) {
@@ -23,6 +25,8 @@
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func sync(
             _ buffer: UnsafeMutableRawBufferPointer
         ) throws(Memory.Map.Error) {

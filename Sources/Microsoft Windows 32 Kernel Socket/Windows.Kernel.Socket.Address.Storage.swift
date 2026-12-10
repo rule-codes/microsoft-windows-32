@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Socket.Address {
 
-        public struct Storage: Sendable {
+        @frozen public struct Storage: Sendable {
             internal var value: sockaddr_storage
             internal var length: Int32
 
@@ -23,7 +23,7 @@
         internal func withUnsafeAddress<Result, Failure: Swift.Error>(
             _ body: (UnsafePointer<sockaddr>, Int32) throws(Failure) -> Result
         ) throws(Failure) -> Result {
-            try unsafe Swift.withUnsafePointer(to: value) { pointer throws(Failure) in
+            try Swift.withUnsafePointer(to: value) { pointer throws(Failure) in
                 try unsafe pointer.withMemoryRebound(to: sockaddr.self, capacity: 1) { address throws(Failure) in
                     try unsafe body(address, length)
                 }
@@ -34,7 +34,7 @@
             _ body: (UnsafeMutablePointer<sockaddr>, UnsafeMutablePointer<Int32>) throws(Failure) ->
                 Result
         ) throws(Failure) -> Result {
-            try unsafe Swift.withUnsafeMutablePointer(to: &value) { pointer throws(Failure) in
+            try Swift.withUnsafeMutablePointer(to: &value) { pointer throws(Failure) in
                 try unsafe pointer.withMemoryRebound(to: sockaddr.self, capacity: 1) { address throws(Failure) in
                     try unsafe body(address, &length)
                 }

@@ -1,11 +1,11 @@
 #if StandardLibraryExtensions && os(Windows)
-    public import Error
+    internal import Error
     public import Standard_Library_Extensions_Span
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
-        public struct ReceiveOptions: OptionSet, Sendable {
+        @frozen public struct ReceiveOptions: OptionSet, Sendable {
             public let rawValue: Int32
 
             public init(rawValue: Int32) {
@@ -22,7 +22,7 @@
 
         public static let waitAll = Self(rawValue: MSG_WAITALL)
 
-        public static let none = Self(rawValue: 0)
+        public static let none: Self = []
     }
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
@@ -33,7 +33,7 @@
             length: Int,
             flags: ReceiveOptions = .none
         ) throws(Error) -> Int {
-            try receive(socket._rawValue, buffer: buffer, length: length, flags: flags)
+            unsafe try receive(socket._rawValue, buffer: buffer, length: length, flags: flags)
         }
 
         package static func receive(
@@ -42,7 +42,7 @@
             length: Int,
             flags: ReceiveOptions = .none
         ) throws(Error) -> Int {
-            let result = WinSDK.recv(
+            let result = unsafe WinSDK.recv(
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
                 Int32(length),
@@ -62,7 +62,7 @@
             guard let baseAddress = buffer.baseAddress else {
                 return 0
             }
-            return try receive(socket, buffer: baseAddress, length: buffer.count, flags: flags)
+            return unsafe try receive(socket, buffer: baseAddress, length: buffer.count, flags: flags)
         }
 
         package static func receiveFrom(
@@ -73,7 +73,7 @@
             srcAddrLength: UnsafeMutablePointer<Int32>,
             flags: ReceiveOptions = .none
         ) throws(Error) -> Int {
-            try receiveFrom(
+            unsafe try receiveFrom(
                 socket._rawValue,
                 buffer: buffer,
                 length: length,
@@ -91,7 +91,7 @@
             srcAddrLength: UnsafeMutablePointer<Int32>,
             flags: ReceiveOptions = .none
         ) throws(Error) -> Int {
-            let result = WinSDK.recvfrom(
+            let result = unsafe WinSDK.recvfrom(
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
                 Int32(length),
@@ -113,13 +113,13 @@
             into span: inout Span<UInt8>.Mutable,
             flags: ReceiveOptions = .none
         ) throws(Error) -> (count: Cardinal, address: Microsoft.Windows.`32`.Kernel.Socket.Address.Storage) {
-            try unsafe span.withUnsafeMutableBytes { buffer throws(Error) in
+            try span.withUnsafeMutableBytes { buffer throws(Error) in
                 var address = Microsoft.Windows.`32`.Kernel.Socket.Address.Storage()
                 var zero: UInt8 = 0
-                let count = try unsafe Swift.withUnsafeMutablePointer(to: &zero) {
+                let count = try Swift.withUnsafeMutablePointer(to: &zero) {
                     fallback throws(Error) in
-                    try address.withUnsafeMutableAddress { pointer, length throws(Error) in
-                        try receiveFrom(
+                    unsafe try address.withUnsafeMutableAddress { pointer, length throws(Error) in
+                        unsafe try receiveFrom(
                             socket._rawValue,
                             buffer: buffer.baseAddress ?? UnsafeMutableRawPointer(fallback),
                             length: buffer.count,

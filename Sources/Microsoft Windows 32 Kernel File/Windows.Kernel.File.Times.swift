@@ -9,10 +9,10 @@
             modification lastWriteTime: FILETIME? = nil,
             on handle: UInt
         ) throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) {
-            let success = creationTime.withOptionalPointer { creationPointer in
-                lastAccessTime.withOptionalPointer { accessPointer in
-                    lastWriteTime.withOptionalPointer { writePointer in
-                        SetFileTime(
+            let success = unsafe creationTime.withOptionalPointer { creationPointer in
+                unsafe lastAccessTime.withOptionalPointer { accessPointer in
+                    unsafe lastWriteTime.withOptionalPointer { writePointer in
+                        unsafe SetFileTime(
                             Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                             creationPointer,
                             accessPointer,
@@ -37,7 +37,7 @@
             modification lastWriteTime: UnsafePointer<FILETIME>?,
             on handle: UInt
         ) -> Bool {
-            SetFileTime(
+            unsafe SetFileTime(
                 Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 creationTime,
                 lastAccessTime,
@@ -53,7 +53,7 @@
             var write = FILETIME()
 
             guard
-                GetFileTime(
+                unsafe GetFileTime(
                     Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                     &creation,
                     &access,
@@ -76,7 +76,7 @@
                 return body(nil)
 
             case .some(let value):
-                return withUnsafePointer(to: value) { body($0) }
+                return withUnsafePointer(to: value) { unsafe body($0) }
             }
         }
     }
@@ -99,13 +99,15 @@
 
         @inlinable
         @discardableResult
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func set(
             creation creationTime: UnsafePointer<FILETIME>?,
             access lastAccessTime: UnsafePointer<FILETIME>?,
             modification lastWriteTime: UnsafePointer<FILETIME>?,
             on descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
         ) -> Bool {
-            set(
+            unsafe set(
                 creation: creationTime,
                 access: lastAccessTime,
                 modification: lastWriteTime,
@@ -127,8 +129,8 @@
             let epochDifference: UInt64 = 116_444_736_000_000_000
 
             let windowsTime =
-                UInt64(time.secondsSinceUnixEpoch) * 10_000_000
-                + UInt64(time.nanosecondFraction) / 100
+                UInt64(time.seconds) * 10_000_000
+                + UInt64(time.nanoseconds) / 100
                 + epochDifference
 
             return FILETIME(
@@ -149,14 +151,14 @@
 
         package static func currentFileTime() -> FILETIME {
             var fileTime = FILETIME()
-            GetSystemTimeAsFileTime(&fileTime)
+            unsafe GetSystemTimeAsFileTime(&fileTime)
             return fileTime
         }
     }
 
     extension Microsoft.Windows.`32`.Kernel.File {
 
-        public struct BasicInfo: Sendable {
+        @frozen public struct BasicInfo: Sendable {
 
             package var creationTime: LARGE_INTEGER
 
@@ -205,7 +207,7 @@
         ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> BasicInfo {
             var info = FILE_BASIC_INFO()
 
-            let success = GetFileInformationByHandleEx(
+            let success = unsafe GetFileInformationByHandleEx(
                 Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 FileBasicInfo,
                 &info,
@@ -227,7 +229,7 @@
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) {
             var fileInfo = info.toFileBasicInfo()
 
-            let success = SetFileInformationByHandle(
+            let success = unsafe SetFileInformationByHandle(
                 Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 FileBasicInfo,
                 &fileInfo,
@@ -260,8 +262,8 @@
 
         package static func touch(_ handle: UInt) -> Bool {
             var now = FILETIME()
-            GetSystemTimeAsFileTime(&now)
-            return SetFileTime(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), nil, &now, &now)
+            unsafe GetSystemTimeAsFileTime(&now)
+            return unsafe SetFileTime(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), nil, &now, &now)
         }
 
         public static func touch(_ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor) -> Bool {

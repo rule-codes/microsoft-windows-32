@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Directory {
 
-        public struct Iterator: ~Copyable {
+        @safe @frozen public struct Iterator: ~Copyable {
             @usableFromInline
             internal var handle: HANDLE
             @usableFromInline
@@ -13,14 +13,14 @@
 
             @usableFromInline
             internal init(handle: HANDLE, findData: WIN32_FIND_DATAW) {
-                self.handle = handle
+                unsafe self.handle = unsafe handle
                 self.findData = findData
                 self.firstEntry = true
             }
 
             deinit {
-                if handle != INVALID_HANDLE_VALUE {
-                    _ = FindClose(handle)
+                if unsafe handle != INVALID_HANDLE_VALUE {
+                    _ = unsafe FindClose(handle)
                 }
             }
         }
@@ -33,22 +33,24 @@
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Self {
             try unsafe path.view.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.Directory.Error) in
-                try open(unsafePath: ptr)
+                unsafe try open(unsafePath: ptr)
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func open(
             unsafePath: UnsafePointer<Path.Char>
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Self {
             var findData = WIN32_FIND_DATAW()
-            let handle = _findFirst(unsafePath: unsafePath, findData: &findData)
+            let handle = unsafe _findFirst(unsafePath: unsafePath, findData: &findData)
 
-            guard let handle, handle != INVALID_HANDLE_VALUE else {
+            guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 let error = GetLastError()
                 throw Microsoft.Windows.`32`.Kernel.Directory.Error(_windowsError: error)
             }
 
-            return Self(handle: handle, findData: findData)
+            return unsafe Self(handle: handle, findData: findData)
         }
 
         internal static func _findFirst(
@@ -56,13 +58,13 @@
             findData: inout WIN32_FIND_DATAW
         ) -> HANDLE? {
 
-            let pathChars = unsafePath
+            let pathChars = unsafe unsafePath
             var length = 0
-            while pathChars[length] != 0 { length += 1 }
+            while unsafe pathChars[length] != 0 { length += 1 }
 
             var pattern = [UInt16](repeating: 0, count: length + 3)
             for i in (0..<length) {
-                pattern[i] = pathChars[i]
+                pattern[i] = unsafe pathChars[i]
             }
 
             let lastChar = length > 0 ? pattern[length - 1] : 0
@@ -76,10 +78,10 @@
             pattern[patternLength] = 0
 
             return pattern.withUnsafeBufferPointer { patternBuffer in
-                let wpath = UnsafeRawPointer(patternBuffer.nonEmptyBaseAddress).assumingMemoryBound(
+                let wpath = unsafe UnsafeRawPointer(patternBuffer.nonEmptyBaseAddress).assumingMemoryBound(
                     to: WCHAR.self
                 )
-                return FindFirstFileW(wpath, &findData)
+                return unsafe FindFirstFileW(wpath, &findData)
             }
         }
 
@@ -91,7 +93,7 @@
                 return entryFromFindData()
             }
 
-            guard FindNextFileW(handle, &findData) else {
+            guard unsafe FindNextFileW(handle, &findData) else {
                 let error = GetLastError()
                 if error == DWORD(ERROR_NO_MORE_FILES) {
                     return nil
@@ -103,10 +105,10 @@
         }
 
         public consuming func close() {
-            if handle != INVALID_HANDLE_VALUE {
-                _ = FindClose(handle)
+            if unsafe handle != INVALID_HANDLE_VALUE {
+                _ = unsafe FindClose(handle)
 
-                handle = INVALID_HANDLE_VALUE
+                unsafe handle = unsafe INVALID_HANDLE_VALUE
             }
         }
 
@@ -120,14 +122,14 @@
         ) -> Microsoft.Windows.`32`.Kernel.Directory.Entry {
 
             var nameChars = withUnsafeBytes(of: findData.cFileName) { buffer in
-                let ptr = buffer.nonEmptyBaseAddress.assumingMemoryBound(to: UInt16.self)
+                let ptr = unsafe buffer.nonEmptyBaseAddress.assumingMemoryBound(to: UInt16.self)
                 let capacity =
                     MemoryLayout.size(ofValue: findData.cFileName) / MemoryLayout<UInt16>.size
                 var length = 0
-                while length < capacity && ptr[length] != 0 {
+                while unsafe length < capacity && ptr[length] != 0 {
                     length += 1
                 }
-                return Array(UnsafeBufferPointer(start: ptr, count: length))
+                return unsafe Array(UnsafeBufferPointer(start: ptr, count: length))
             }
             nameChars.append(0)
 

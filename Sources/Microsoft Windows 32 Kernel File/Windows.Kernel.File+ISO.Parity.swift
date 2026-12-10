@@ -1,5 +1,5 @@
 #if File && os(Windows)
-    public import WinSDK
+    internal import WinSDK
     public import String
 
     extension Microsoft.Windows.`32`.Kernel.File.Stats {
@@ -8,7 +8,7 @@
             path: borrowing Path.Borrowed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> Microsoft.Windows.`32`.Kernel.File.Stats {
             try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) in
-                try _get(unsafePath: ptr, followSymlinks: true)
+                unsafe try _get(unsafePath: ptr, followSymlinks: true)
             }
         }
 
@@ -16,7 +16,7 @@
             path: borrowing Path.Borrowed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> Microsoft.Windows.`32`.Kernel.File.Stats {
             try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) in
-                try _get(unsafePath: ptr, followSymlinks: false)
+                unsafe try _get(unsafePath: ptr, followSymlinks: false)
             }
         }
 
@@ -30,12 +30,12 @@
             unsafePath: UnsafePointer<Path.Char>,
             followSymlinks: Bool
         ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> Microsoft.Windows.`32`.Kernel.File.Stats {
-            let wpath = UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
+            let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
             var flags = DWORD(FILE_FLAG_BACKUP_SEMANTICS)
             if !followSymlinks {
                 flags |= DWORD(FILE_FLAG_OPEN_REPARSE_POINT)
             }
-            let handle = CreateFileW(
+            let handle = unsafe CreateFileW(
                 wpath,
                 DWORD(FILE_READ_ATTRIBUTES),
                 DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
@@ -44,15 +44,15 @@
                 flags,
                 nil
             )
-            guard let handle, handle != INVALID_HANDLE_VALUE else {
+            guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .platform(
                     Error::Error(code: Error::Error.captureLastError())
                 )
             }
-            defer { CloseHandle(handle) }
+            defer { unsafe CloseHandle(handle) }
 
             var info = BY_HANDLE_FILE_INFORMATION()
-            guard GetFileInformationByHandle(handle, &info) else {
+            guard unsafe GetFileInformationByHandle(handle, &info) else {
                 throw .platform(
                     Error::Error(code: Error::Error.captureLastError())
                 )
@@ -67,7 +67,7 @@
             _ path: borrowing Path.Borrowed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Delete.Error) {
             try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows.`32`.Kernel.File.Delete.Error) in
-                try delete(unsafePath: ptr)
+                unsafe try delete(unsafePath: ptr)
             }
         }
     }
@@ -81,7 +81,7 @@
             options: Microsoft.Windows.`32`.Kernel.File.Open.Options
         ) throws(Microsoft.Windows.`32`.Kernel.File.Open.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
             try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows.`32`.Kernel.File.Open.Error) in
-                try open(unsafePath: ptr, mode: mode, permissions: permissions, options: options)
+                unsafe try open(unsafePath: ptr, mode: mode, permissions: permissions, options: options)
             }
         }
     }
@@ -95,12 +95,12 @@
             symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
         ) throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) {
             try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) in
-                let wpath = UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
+                let wpath = unsafe UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
                 var flags = DWORD(FILE_FLAG_BACKUP_SEMANTICS)
                 if symbolicLink == .unfollowed {
                     flags |= DWORD(FILE_FLAG_OPEN_REPARSE_POINT)
                 }
-                let handle = CreateFileW(
+                let handle = unsafe CreateFileW(
                     wpath,
                     DWORD(FILE_WRITE_ATTRIBUTES),
                     DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
@@ -109,16 +109,16 @@
                     flags,
                     nil
                 )
-                guard let handle, handle != INVALID_HANDLE_VALUE else {
+                guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                     throw .platform(
                         Error::Error(code: Error::Error.captureLastError())
                     )
                 }
-                defer { CloseHandle(handle) }
+                defer { unsafe CloseHandle(handle) }
 
                 var access = FILETIME(_from: accessTime)
                 var write = FILETIME(_from: modificationTime)
-                guard SetFileTime(handle, nil, &access, &write) else {
+                guard unsafe SetFileTime(handle, nil, &access, &write) else {
                     throw .platform(
                         Error::Error(code: Error::Error.captureLastError())
                     )
@@ -135,8 +135,8 @@
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) {
             try unsafe path.withUnsafePointer {
                 ptr throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) in
-                let wpath = UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
-                let current = GetFileAttributesW(wpath)
+                let wpath = unsafe UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
+                let current = unsafe GetFileAttributesW(wpath)
                 guard current != INVALID_FILE_ATTRIBUTES else {
                     throw .platform(
                         Error::Error(code: Error::Error.captureLastError())
@@ -148,7 +148,7 @@
                 } else {
                     updated &= ~DWORD(FILE_ATTRIBUTE_READONLY)
                 }
-                guard updated == current || WinSDK.SetFileAttributesW(wpath, updated) else {
+                guard unsafe updated == current || WinSDK.SetFileAttributesW(wpath, updated) else {
                     throw .platform(
                         Error::Error(code: Error::Error.captureLastError())
                     )
@@ -167,7 +167,7 @@
                 oldPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
                 try unsafe newPath.withUnsafePointer {
                     newPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
-                    try move(from: oldPtr, to: newPtr, options: .replaceExisting)
+                    unsafe try move(from: oldPtr, to: newPtr, options: .replaceExisting)
                 }
             }
         }
@@ -182,8 +182,8 @@
         ) throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) {
             var access = FILETIME(_from: accessTime)
             var write = FILETIME(_from: modificationTime)
-            let handle = UnsafeMutableRawPointer(bitPattern: descriptor._rawValue)
-            guard SetFileTime(handle, nil, &access, &write) else {
+            let handle = unsafe UnsafeMutableRawPointer(bitPattern: descriptor._rawValue)
+            guard unsafe SetFileTime(handle, nil, &access, &write) else {
                 throw .platform(
                     Error::Error(code: Error::Error.captureLastError())
                 )
@@ -215,7 +215,7 @@
                 sourcePtr throws(Microsoft.Windows.`32`.Kernel.Link.Error) in
                 try unsafe linkPath.withUnsafePointer {
                     linkPtr throws(Microsoft.Windows.`32`.Kernel.Link.Error) in
-                    try create(source: sourcePtr, linkPath: linkPtr)
+                    unsafe try create(source: sourcePtr, linkPath: linkPtr)
                 }
             }
         }
@@ -227,10 +227,10 @@
             _ permissions: Microsoft.Windows.`32`.Kernel.File.Permissions,
             on descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
         ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) {
-            let handle = UnsafeMutableRawPointer(bitPattern: descriptor._rawValue)
+            let handle = unsafe UnsafeMutableRawPointer(bitPattern: descriptor._rawValue)
             var info = FILE_BASIC_INFO()
             guard
-                GetFileInformationByHandleEx(
+                unsafe GetFileInformationByHandleEx(
                     handle,
                     FileBasicInfo,
                     &info,
@@ -251,12 +251,12 @@
             guard updated != current else { return }
             info.FileAttributes = updated
 
-            info.CreationTime.QuadPart = 0
-            info.LastAccessTime.QuadPart = 0
-            info.LastWriteTime.QuadPart = 0
-            info.ChangeTime.QuadPart = 0
+            unsafe info.CreationTime.QuadPart = 0
+            unsafe info.LastAccessTime.QuadPart = 0
+            unsafe info.LastWriteTime.QuadPart = 0
+            unsafe info.ChangeTime.QuadPart = 0
             guard
-                SetFileInformationByHandle(
+                unsafe SetFileInformationByHandle(
                     handle,
                     FileBasicInfo,
                     &info,
@@ -281,13 +281,13 @@
                 try unsafe linkPath.withUnsafePointer {
                     linkPtr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
 
-                    let wTarget = UnsafeRawPointer(targetPtr).assumingMemoryBound(to: WCHAR.self)
-                    let attributes = GetFileAttributesW(wTarget)
+                    let wTarget = unsafe UnsafeRawPointer(targetPtr).assumingMemoryBound(to: WCHAR.self)
+                    let attributes = unsafe GetFileAttributesW(wTarget)
                     let kind: Kind =
                         attributes != INVALID_FILE_ATTRIBUTES
                             && (attributes & DWORD(FILE_ATTRIBUTE_DIRECTORY)) != 0
                         ? .directory : .file
-                    try create(target: targetPtr, linkPath: linkPtr, kind: kind)
+                    unsafe try create(target: targetPtr, linkPath: linkPtr, kind: kind)
                 }
             }
         }
@@ -296,7 +296,7 @@
             at path: borrowing Path.Borrowed,
             _ body: (Swift.Span<Path.Char>) -> R
         ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> R {
-            try withTargetUnits(at: path) { pointer, count in
+            unsafe try withTargetUnits(at: path) { pointer, count in
                 let span = unsafe Swift.Span(_unsafeStart: pointer, count: count)
                 return body(span)
             }
@@ -306,7 +306,7 @@
             at path: borrowing Path.Borrowed,
             _ body: (borrowing String::String.Borrowed) -> R
         ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> R {
-            try withTargetUnits(at: path) { pointer, count in
+            unsafe try withTargetUnits(at: path) { pointer, count in
                 let view = unsafe String::String.Borrowed(pointer, count: Cardinal(UInt(count)))
                 return body(view)
             }
@@ -335,7 +335,7 @@
                 try unsafe _readTarget(unsafePath: ptr, into: buf)
             }
 
-            var start = raw
+            var start = unsafe raw
             var count = length
             if length >= 4,
                 unsafe raw[0] == 0x5C, unsafe raw[1] == 0x5C,
@@ -343,7 +343,7 @@
             {
                 // SAFETY: the four units checked above are inside the buffer, so `start` stays
                 // within the `length` units that the reader wrote.
-                start = unsafe raw.advanced(by: 4)
+                unsafe start = unsafe raw.advanced(by: 4)
                 count = length - 4
             }
             return unsafe body(UnsafePointer(start), count)
@@ -355,8 +355,8 @@
         internal init(_from instant: Time::Time.Instant) {
             let epochOffset: Int64 = 116_444_736_000_000_000
             let intervals =
-                instant.secondsSinceUnixEpoch * 10_000_000
-                + Int64(instant.nanosecondFraction) / 100
+                instant.seconds * 10_000_000
+                + Int64(instant.nanoseconds) / 100
                 + epochOffset
             self.init(
                 dwLowDateTime: DWORD(truncatingIfNeeded: intervals),

@@ -7,11 +7,11 @@
         public static var now: Clock.Continuous.Instant {
             var counter = LARGE_INTEGER()
             var frequency = LARGE_INTEGER()
-            QueryPerformanceCounter(&counter)
-            QueryPerformanceFrequency(&frequency)
+            unsafe QueryPerformanceCounter(&counter)
+            unsafe QueryPerformanceFrequency(&frequency)
 
-            let counterValue = UInt64(bitPattern: counter.QuadPart)
-            let frequencyValue = UInt64(bitPattern: frequency.QuadPart)
+            let counterValue = unsafe UInt64(bitPattern: counter.QuadPart)
+            let frequencyValue = unsafe UInt64(bitPattern: frequency.QuadPart)
 
             let seconds = counterValue / frequencyValue
             let remainder = counterValue % frequencyValue
@@ -26,7 +26,7 @@
         @inlinable
         public static var now: Clock.Suspending.Instant {
             var unbiasedTime: ULONGLONG = 0
-            QueryUnbiasedInterruptTime(&unbiasedTime)
+            unsafe QueryUnbiasedInterruptTime(&unbiasedTime)
 
             let ns = UInt64(unbiasedTime) * 100
             return Clock.Suspending.Instant(offset: .nanoseconds(ns))

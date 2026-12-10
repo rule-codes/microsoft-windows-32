@@ -3,9 +3,8 @@
 
     extension Microsoft.Windows.`32`.Kernel.Thread {
 
-        /// Suspends the calling thread for `duration`, rounded down to milliseconds, `Sleep`.
         @inlinable
-        public static func sleep(_ duration: Duration) {
+        public static func sleep(_ duration: Swift.Duration) {
             guard duration > .zero else {
                 Sleep(0)
                 return

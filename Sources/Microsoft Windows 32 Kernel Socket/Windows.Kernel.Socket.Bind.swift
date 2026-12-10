@@ -1,6 +1,6 @@
 #if StandardLibraryExtensions && os(Windows)
-    public import Error
-    public import WinSDK
+    internal import Error
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
@@ -9,15 +9,15 @@
             address: UnsafePointer<sockaddr>,
             addressLength: Int32
         ) throws(Error) {
-            try bind(socket._rawValue, address: address, addressLength: addressLength)
+            unsafe try bind(socket._rawValue, address: address, addressLength: addressLength)
         }
 
         public static func bind(
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             address: Microsoft.Windows.`32`.Kernel.Socket.Address.Storage
         ) throws(Error) {
-            try address.withUnsafeAddress { pointer, length throws(Error) in
-                try bind(socket._rawValue, address: pointer, addressLength: length)
+            unsafe try address.withUnsafeAddress { pointer, length throws(Error) in
+                unsafe try bind(socket._rawValue, address: pointer, addressLength: length)
             }
         }
 
@@ -26,7 +26,7 @@
             address: UnsafePointer<sockaddr>,
             addressLength: Int32
         ) throws(Error) {
-            let result = WinSDK.bind(SOCKET(socket), address, addressLength)
+            let result = unsafe WinSDK.bind(SOCKET(socket), address, addressLength)
             guard result == 0 else {
                 throw .platform(Error::Error(code: captureLastSocketError()))
             }

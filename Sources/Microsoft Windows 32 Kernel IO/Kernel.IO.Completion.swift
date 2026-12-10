@@ -1,9 +1,9 @@
 #if IO && os(Windows)
-    public import Error
+    internal import Error
 
     extension Microsoft.Windows.`32`.Kernel.IO {
 
-        public enum Completion {}
+        @frozen public enum Completion {}
     }
 
 #endif

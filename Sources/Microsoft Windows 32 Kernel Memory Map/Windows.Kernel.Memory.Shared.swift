@@ -1,5 +1,5 @@
 #if MemoryMap && os(Windows)
-    public import Error
+    internal import Error
     public import Memory
     public import WinSDK
 
@@ -13,7 +13,7 @@
             let sizeHigh = DWORD(size >> 32)
             let sizeLow = DWORD(size & 0xFFFF_FFFF)
 
-            let handle = CreateFileMappingW(
+            let handle = unsafe CreateFileMappingW(
                 INVALID_HANDLE_VALUE,
                 nil,
                 protection.windowsFileMapProtect,
@@ -22,33 +22,33 @@
                 unsafeName
             )
 
-            guard let handle, handle != INVALID_HANDLE_VALUE else {
+            guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .open(Error::Error.captureLastError())
             }
 
-            return handle
+            return unsafe handle
         }
 
         package static func open(
             unsafeName: UnsafePointer<WCHAR>,
             access: DWORD
         ) throws(Memory.Shared.Error) -> HANDLE {
-            let handle = OpenFileMappingW(
+            let handle = unsafe OpenFileMappingW(
                 access,
                 false,
                 unsafeName
             )
 
-            guard let handle, handle != INVALID_HANDLE_VALUE else {
+            guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .open(Error::Error.captureLastError())
             }
 
-            return handle
+            return unsafe handle
         }
 
         @inlinable
         package static func close(_ handle: HANDLE) {
-            _ = CloseHandle(handle)
+            _ = unsafe CloseHandle(handle)
         }
     }
 
@@ -71,7 +71,7 @@
             var openError: Memory.Shared.Error?
             wideName.withUnsafeBufferPointer { buffer in
                 do throws(Self.Error) {
-                    handle = try create(
+                    unsafe handle = unsafe try create(
                         unsafeName: UnsafeRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
                             to: WCHAR.self
                         ),
@@ -83,10 +83,10 @@
                 }
             }
 
-            if let handle {
+            if let handle = unsafe handle {
                 let error = Error::Error.captureLastError()
                 if options.contains(.exclusive), GetLastError() == DWORD(ERROR_ALREADY_EXISTS) {
-                    _ = CloseHandle(handle)
+                    _ = unsafe CloseHandle(handle)
                     throw .open(error)
                 }
                 return Microsoft.Windows.`32`.Kernel.Descriptor(_rawValue: UInt(bitPattern: handle))
@@ -108,7 +108,7 @@
             var openError: Memory.Shared.Error?
             wideName.withUnsafeBufferPointer { buffer in
                 do throws(Self.Error) {
-                    handle = try open(
+                    unsafe handle = unsafe try open(
                         unsafeName: UnsafeRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
                             to: WCHAR.self
                         ),
@@ -119,7 +119,7 @@
                 }
             }
 
-            if let handle {
+            if let handle = unsafe handle {
                 return Microsoft.Windows.`32`.Kernel.Descriptor(_rawValue: UInt(bitPattern: handle))
             }
             if let openError {
@@ -142,7 +142,7 @@
             let offsetLow = DWORD(offset & 0xFFFF_FFFF)
 
             guard
-                let ptr = MapViewOfFile(
+                let ptr = unsafe MapViewOfFile(
                     handle,
                     access,
                     offsetHigh,
@@ -153,19 +153,20 @@
                 throw .open(Error::Error.captureLastError())
             }
 
-            return ptr
+            return unsafe ptr
         }
 
         @inlinable
         @discardableResult
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func unmap(_ address: UnsafeMutableRawPointer) -> Bool {
-            UnmapViewOfFile(address)
+            unsafe UnmapViewOfFile(address)
         }
     }
 
     extension Memory.Shared.Access {
 
-        /// The `FILE_MAP_*` access a view of the object is opened with.
         @usableFromInline
         internal var fileMapAccess: DWORD {
             (read ? DWORD(FILE_MAP_READ) : 0) | (write ? DWORD(FILE_MAP_WRITE) : 0)

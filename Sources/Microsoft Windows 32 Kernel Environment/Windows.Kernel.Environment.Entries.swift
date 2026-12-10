@@ -3,40 +3,40 @@
 
     extension Microsoft.Windows.`32`.Kernel.Environment {
 
-        public struct Entries: ~Copyable {
+        @safe @frozen public struct Entries: ~Copyable {
             private let block: LPWCH
 
             private var current: LPWCH
 
             public init?() {
-                guard let block = GetEnvironmentStringsW() else {
+                guard let block = unsafe GetEnvironmentStringsW() else {
                     return nil
                 }
-                self.block = block
-                self.current = block
+                unsafe self.block = unsafe block
+                unsafe self.current = unsafe block
             }
 
             deinit {
-                FreeEnvironmentStringsW(block)
+                unsafe FreeEnvironmentStringsW(block)
             }
         }
     }
 
     extension Microsoft.Windows.`32`.Kernel.Environment.Entries {
         public func makeIterator() -> Iterator {
-            Iterator(current: block)
+            unsafe Iterator(current: block)
         }
 
         public mutating func next() -> Entry? {
-            var iterator = Iterator(current: current)
+            var iterator = unsafe Iterator(current: current)
             while let entry = iterator.next() {
-                current = iterator.position
+                unsafe current = unsafe iterator.position
                 if entry.raw.first == 0x003D {
                     continue
                 }
                 return entry
             }
-            current = iterator.position
+            unsafe current = unsafe iterator.position
             return nil
         }
     }

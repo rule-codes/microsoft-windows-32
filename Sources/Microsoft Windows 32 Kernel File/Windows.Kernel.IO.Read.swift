@@ -1,8 +1,8 @@
 #if File && os(Windows)
     public import Byte
-    public import Error
+    internal import Error
     public import Standard_Library_Extensions_Span
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.IO.Read {
 
@@ -13,12 +13,12 @@
             guard let baseAddress = buffer.baseAddress else {
                 return 0
             }
-            guard let pointer = UnsafeMutableRawPointer(bitPattern: handle) else {
+            guard let pointer = unsafe UnsafeMutableRawPointer(bitPattern: handle) else {
                 throw .handle(.invalid)
             }
 
             var bytesRead: DWORD = 0
-            let success = ReadFile(
+            let success = unsafe ReadFile(
                 pointer,
                 baseAddress,
                 DWORD(buffer.count),
@@ -46,25 +46,25 @@
             guard let baseAddress = buffer.baseAddress else {
                 return 0
             }
-            guard let pointer = UnsafeMutableRawPointer(bitPattern: handle) else {
+            guard let pointer = unsafe UnsafeMutableRawPointer(bitPattern: handle) else {
                 throw .handle(.invalid)
             }
 
             var currentPos: LARGE_INTEGER = LARGE_INTEGER()
             var zero: LARGE_INTEGER = LARGE_INTEGER()
-            zero.QuadPart = 0
-            guard SetFilePointerEx(pointer, zero, &currentPos, DWORD(FILE_CURRENT)) else {
+            unsafe zero.QuadPart = 0
+            guard unsafe SetFilePointerEx(pointer, zero, &currentPos, DWORD(FILE_CURRENT)) else {
                 throw .current()
             }
 
             var targetPos: LARGE_INTEGER = LARGE_INTEGER()
-            targetPos.QuadPart = offset.underlying
-            guard SetFilePointerEx(pointer, targetPos, nil, DWORD(FILE_BEGIN)) else {
+            unsafe targetPos.QuadPart = offset.underlying
+            guard unsafe SetFilePointerEx(pointer, targetPos, nil, DWORD(FILE_BEGIN)) else {
                 throw .current()
             }
 
             var bytesRead: DWORD = 0
-            let readSuccess = ReadFile(
+            let readSuccess = unsafe ReadFile(
                 pointer,
                 baseAddress,
                 DWORD(buffer.count),
@@ -72,7 +72,7 @@
                 nil
             )
 
-            _ = SetFilePointerEx(pointer, currentPos, nil, DWORD(FILE_BEGIN))
+            _ = unsafe SetFilePointerEx(pointer, currentPos, nil, DWORD(FILE_BEGIN))
 
             if !readSuccess {
                 let error = GetLastError()
@@ -97,7 +97,7 @@
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return Cardinal(UInt(try read(descriptor._rawValue, into: buffer)))
+            return unsafe Cardinal(UInt(try read(descriptor._rawValue, into: buffer)))
         }
 
         // swift-linter:disable:next unsafe pointer in public signature
@@ -110,7 +110,7 @@
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return Cardinal(UInt(try pread(descriptor._rawValue, into: buffer, at: offset)))
+            return unsafe Cardinal(UInt(try pread(descriptor._rawValue, into: buffer, at: offset)))
         }
     }
 
@@ -125,7 +125,7 @@
                 initializedCount throws(Error) -> Int in
                 guard initializedCount < buffer.count else { return 0 }
 
-                let bytes = unsafe UnsafeMutableRawBufferPointer(buffer)
+                let bytes = UnsafeMutableRawBufferPointer(buffer)
                 let offset = initializedCount * MemoryLayout<Byte>.stride
                 let free = unsafe UnsafeMutableRawBufferPointer(
                     rebasing: bytes[offset..<bytes.count]
@@ -144,7 +144,7 @@
         ) throws(Error) -> Cardinal {
             try span.withUnsafeMutableBytes {
                 (buffer: UnsafeMutableRawBufferPointer) throws(Error) -> Cardinal in
-                try read(descriptor, into: buffer)
+                unsafe try read(descriptor, into: buffer)
             }
         }
 
@@ -156,7 +156,7 @@
         ) throws(Error) -> Cardinal {
             try span.withUnsafeMutableBytes {
                 (buffer: UnsafeMutableRawBufferPointer) throws(Error) -> Cardinal in
-                try pread(descriptor, into: buffer, at: offset)
+                unsafe try pread(descriptor, into: buffer, at: offset)
             }
         }
     }

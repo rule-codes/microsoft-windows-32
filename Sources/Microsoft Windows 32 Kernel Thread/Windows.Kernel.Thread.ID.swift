@@ -1,10 +1,10 @@
 #if Kernel && os(Windows)
 
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Thread {
 
-        public struct ID: Hashable, Sendable, RawRepresentable, CustomStringConvertible {
+        @frozen public struct ID: Hashable, Sendable, RawRepresentable, CustomStringConvertible {
 
             public let rawValue: UInt32
 
@@ -21,7 +21,7 @@
     extension Microsoft.Windows.`32`.Kernel.Thread.ID {
 
         public static var current: Self {
-            .init(rawValue: UInt32(unsafe GetCurrentThreadId()))
+            .init(rawValue: UInt32(GetCurrentThreadId()))
         }
     }
 

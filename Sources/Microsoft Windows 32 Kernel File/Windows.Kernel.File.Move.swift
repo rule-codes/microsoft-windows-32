@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.File.Move {
 
-        public struct Options: OptionSet, Sendable {
+        @frozen public struct Options: OptionSet, Sendable {
             public let rawValue: DWORD
 
             public init(rawValue: DWORD) {
@@ -34,7 +34,7 @@
                 oldPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
                 try unsafe newPath.view.withUnsafePointer {
                     newPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
-                    try move(
+                    unsafe try move(
                         from: oldPtr,
                         to: newPtr,
                         options: options
@@ -43,15 +43,17 @@
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func move(
             from oldPath: UnsafePointer<Path.Char>,
             to newPath: UnsafePointer<Path.Char>,
             options: Options = []
         ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
-            let wOldPath = UnsafeRawPointer(oldPath).assumingMemoryBound(to: WCHAR.self)
-            let wNewPath = UnsafeRawPointer(newPath).assumingMemoryBound(to: WCHAR.self)
+            let wOldPath = unsafe UnsafeRawPointer(oldPath).assumingMemoryBound(to: WCHAR.self)
+            let wNewPath = unsafe UnsafeRawPointer(newPath).assumingMemoryBound(to: WCHAR.self)
 
-            guard WinSDK.MoveFileExW(wOldPath, wNewPath, options.rawValue) else {
+            guard unsafe WinSDK.MoveFileExW(wOldPath, wNewPath, options.rawValue) else {
                 throw .current()
             }
         }

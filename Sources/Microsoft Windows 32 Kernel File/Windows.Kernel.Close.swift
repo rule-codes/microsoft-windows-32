@@ -7,10 +7,10 @@
 
         internal static func close(_ handle: UInt) -> Bool {
             #if os(Windows)
-                guard let pointer = UnsafeMutableRawPointer(bitPattern: handle) else {
+                guard let pointer = unsafe UnsafeMutableRawPointer(bitPattern: handle) else {
                     return false
                 }
-                return CloseHandle(pointer)
+                return unsafe CloseHandle(pointer)
             #else
                 return false
             #endif

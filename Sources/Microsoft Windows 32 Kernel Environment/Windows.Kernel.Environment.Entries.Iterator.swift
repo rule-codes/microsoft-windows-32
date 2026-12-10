@@ -3,41 +3,41 @@
 
     extension Microsoft.Windows.`32`.Kernel.Environment.Entries {
 
-        public struct Iterator: IteratorProtocol {
+        @safe @frozen public struct Iterator: IteratorProtocol {
             private var current: LPWCH
 
             init(current: LPWCH) {
-                self.current = current
+                unsafe self.current = unsafe current
             }
         }
     }
 
     extension Microsoft.Windows.`32`.Kernel.Environment.Entries.Iterator {
 
-        internal var position: LPWCH { current }
+        internal var position: LPWCH { unsafe current }
 
         public mutating func next() -> Microsoft.Windows.`32`.Kernel.Environment.Entries.Entry? {
 
-            guard current.pointee != 0 else {
+            guard unsafe current.pointee != 0 else {
                 return nil
             }
 
-            var end = current
-            while end.pointee != 0 {
-                end = end.advanced(by: 1)
+            var end = unsafe current
+            while unsafe end.pointee != 0 {
+                unsafe end = unsafe end.advanced(by: 1)
             }
 
-            let length = current.distance(to: end)
+            let length = unsafe current.distance(to: end)
             guard length > 0 else {
                 return nil
             }
 
             var chars = [UInt16](repeating: 0, count: length)
             for i in (0..<length) {
-                chars[i] = current.advanced(by: i).pointee
+                chars[i] = unsafe current.advanced(by: i).pointee
             }
 
-            current = end.advanced(by: 1)
+            unsafe current = unsafe end.advanced(by: 1)
 
             return Microsoft.Windows.`32`.Kernel.Environment.Entries.Entry(raw: chars)
         }

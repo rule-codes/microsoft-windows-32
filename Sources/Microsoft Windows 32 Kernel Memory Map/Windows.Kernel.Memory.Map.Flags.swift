@@ -1,7 +1,7 @@
 #if MemoryMap && os(Windows)
-    public import Error
+    internal import Error
     public import Memory
-    public import WinSDK
+    internal import WinSDK
 
     extension Memory.Map.Options {
 

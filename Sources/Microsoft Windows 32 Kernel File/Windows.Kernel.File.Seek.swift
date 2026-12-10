@@ -10,10 +10,10 @@
             origin: Origin
         ) throws(Error) -> Int64 {
             var distance: LARGE_INTEGER = LARGE_INTEGER()
-            distance.QuadPart = offset
+            unsafe distance.QuadPart = offset
 
             var newPosition: LARGE_INTEGER = LARGE_INTEGER()
-            let success = SetFilePointerEx(
+            let success = unsafe SetFilePointerEx(
                 Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 distance,
                 &newPosition,
@@ -24,7 +24,7 @@
                 throw Error.current()
             }
 
-            return newPosition.QuadPart
+            return unsafe newPosition.QuadPart
         }
 
         package static func tell(_ handle: UInt) throws(Error) -> Int64 {

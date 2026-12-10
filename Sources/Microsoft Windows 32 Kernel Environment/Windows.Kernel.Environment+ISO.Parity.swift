@@ -1,5 +1,5 @@
 #if Environment && os(Windows)
-    public import WinSDK
+    internal import WinSDK
     public import String
 
     extension Microsoft.Windows.`32`.Kernel.Environment {
@@ -9,10 +9,10 @@
             wname.append(0)
             guard
                 let units = wname.withUnsafeBufferPointer({ buf -> [UInt16]? in
-                    let wptr = UnsafeRawPointer(buf.nonEmptyBaseAddress).assumingMemoryBound(
+                    let wptr = unsafe UnsafeRawPointer(buf.nonEmptyBaseAddress).assumingMemoryBound(
                         to: WCHAR.self
                     )
-                    return get(name: wptr)
+                    return unsafe get(name: wptr)
                 })
             else {
                 return nil
@@ -32,10 +32,10 @@
             wvalue.append(0)
             if existing == .kept {
                 let exists = wname.withUnsafeBufferPointer { buf in
-                    let wptr = UnsafeRawPointer(buf.nonEmptyBaseAddress).assumingMemoryBound(
+                    let wptr = unsafe UnsafeRawPointer(buf.nonEmptyBaseAddress).assumingMemoryBound(
                         to: WCHAR.self
                     )
-                    return GetEnvironmentVariableW(wptr, nil, 0) != 0
+                    return unsafe GetEnvironmentVariableW(wptr, nil, 0) != 0
                 }
                 if exists {
                     return
@@ -43,7 +43,7 @@
             }
             let ok = wname.withUnsafeBufferPointer { nameBuf in
                 wvalue.withUnsafeBufferPointer { valueBuf in
-                    SetEnvironmentVariableW(
+                    unsafe SetEnvironmentVariableW(
                         UnsafeRawPointer(nameBuf.nonEmptyBaseAddress).assumingMemoryBound(to: WCHAR.self),
                         UnsafeRawPointer(valueBuf.nonEmptyBaseAddress).assumingMemoryBound(to: WCHAR.self)
                     )
@@ -58,8 +58,8 @@
             var wname = Array(name.utf16)
             wname.append(0)
             let ok = wname.withUnsafeBufferPointer { buf in
-                let wptr = UnsafeRawPointer(buf.nonEmptyBaseAddress).assumingMemoryBound(to: WCHAR.self)
-                return SetEnvironmentVariableW(wptr, nil)
+                let wptr = unsafe UnsafeRawPointer(buf.nonEmptyBaseAddress).assumingMemoryBound(to: WCHAR.self)
+                return unsafe SetEnvironmentVariableW(wptr, nil)
             }
             if !ok {
                 if GetLastError() == DWORD(ERROR_ENVVAR_NOT_FOUND) {
@@ -79,7 +79,7 @@
         public var name: String::String.Borrowed {
             @_lifetime(borrow self)
             borrowing get {
-                let ptr = unsafe _name.withUnsafeBufferPointer { $0.nonEmptyBaseAddress }
+                let ptr = _name.withUnsafeBufferPointer { unsafe $0.nonEmptyBaseAddress }
                 // swift-linter:disable:next count minus one
                 // REASON: the buffer holds the C text with its NUL terminator, as GetEnvironmentStringsW gives it; the view is the text without the terminator.
                 let view = unsafe String::String.Borrowed(ptr, count: Cardinal(UInt(_name.count - 1)))
@@ -90,7 +90,7 @@
         public var value: String::String.Borrowed {
             @_lifetime(borrow self)
             borrowing get {
-                let ptr = unsafe _value.withUnsafeBufferPointer { $0.nonEmptyBaseAddress }
+                let ptr = _value.withUnsafeBufferPointer { unsafe $0.nonEmptyBaseAddress }
                 // swift-linter:disable:next count minus one
                 // REASON: the buffer holds the C text with its NUL terminator, as GetEnvironmentStringsW gives it; the view is the text without the terminator.
                 let view = unsafe String::String.Borrowed(ptr, count: Cardinal(UInt(_value.count - 1)))

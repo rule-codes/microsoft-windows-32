@@ -1,6 +1,6 @@
 #if StandardLibraryExtensions && os(Windows)
-    public import Error
-    public import WinSDK
+    internal import Error
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
@@ -19,7 +19,7 @@
             address: UnsafeMutablePointer<sockaddr>,
             addressLength: UnsafeMutablePointer<Int32>
         ) throws(Error) -> UInt {
-            let clientSocket = WinSDK.accept(SOCKET(socket), address, addressLength)
+            let clientSocket = unsafe WinSDK.accept(SOCKET(socket), address, addressLength)
             guard clientSocket != INVALID_SOCKET else {
                 throw .platform(Error::Error(code: captureLastSocketError()))
             }
@@ -38,7 +38,7 @@
             address: UnsafeMutablePointer<sockaddr>,
             addressLength: UnsafeMutablePointer<Int32>
         ) throws(Error) -> Microsoft.Windows.`32`.Kernel.Socket.Descriptor {
-            let raw = try accept(socket._rawValue, address: address, addressLength: addressLength)
+            let raw = unsafe try accept(socket._rawValue, address: address, addressLength: addressLength)
             return Microsoft.Windows.`32`.Kernel.Socket.Descriptor(_rawValue: raw)
         }
     }

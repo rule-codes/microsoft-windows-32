@@ -3,16 +3,12 @@
 
     extension Microsoft.Windows.`32`.Kernel {
 
-        /// The running system's identification: the product, its version and the native architecture.
-        public struct Name: Sendable, Hashable {
+        @frozen public struct Name: Sendable, Hashable {
 
-            /// Always `Windows`.
             public var system: Swift.String
 
-            /// `major.minor.build` from `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion`.
             public var release: Swift.String
 
-            /// The native processor architecture, `GetNativeSystemInfo`.
             public var machine: Swift.String
 
             public init(system: Swift.String, release: Swift.String, machine: Swift.String) {
@@ -25,7 +21,6 @@
 
     extension Microsoft.Windows.`32`.Kernel.Name {
 
-        /// The running system's name, or `nil` when the registry holds no build number.
         public static var current: Self? {
             let key = "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion"
             guard let build = registryString(key, "CurrentBuildNumber") else { return nil }
@@ -42,9 +37,9 @@
         }
 
         private static var machine: Swift.String {
-            var info = SYSTEM_INFO()
-            GetNativeSystemInfo(&info)
-            switch Int32(info.wProcessorArchitecture) {
+            var info = unsafe SYSTEM_INFO()
+            unsafe GetNativeSystemInfo(&info)
+            switch unsafe Int32(info.wProcessorArchitecture) {
             case PROCESSOR_ARCHITECTURE_AMD64: return "x86_64"
             case PROCESSOR_ARCHITECTURE_ARM64: return "arm64"
             case PROCESSOR_ARCHITECTURE_INTEL: return "i386"
@@ -55,16 +50,16 @@
 
         private static func registryString(_ key: Swift.String, _ value: Swift.String) -> Swift.String? {
             var size: DWORD = 0
-            let measured = unsafe key.withCString(encodedAs: UTF16.self) { key in
-                unsafe value.withCString(encodedAs: UTF16.self) { value in
+            let measured = key.withCString(encodedAs: UTF16.self) { key in
+                value.withCString(encodedAs: UTF16.self) { value in
                     unsafe RegGetValueW(HKEY_LOCAL_MACHINE, key, value, DWORD(RRF_RT_REG_SZ), nil, nil, &size)
                 }
             }
             guard measured == 0, size > 0 else { return nil }
             var buffer = [WCHAR](repeating: 0, count: Int(size) / MemoryLayout<WCHAR>.size + 1)
-            let read = unsafe key.withCString(encodedAs: UTF16.self) { key in
-                unsafe value.withCString(encodedAs: UTF16.self) { value in
-                    unsafe buffer.withUnsafeMutableBytes { bytes in
+            let read = key.withCString(encodedAs: UTF16.self) { key in
+                value.withCString(encodedAs: UTF16.self) { value in
+                    buffer.withUnsafeMutableBytes { bytes in
                         unsafe RegGetValueW(
                             HKEY_LOCAL_MACHINE,
                             key,
@@ -84,9 +79,9 @@
         private static func registryNumber(_ key: Swift.String, _ value: Swift.String) -> DWORD? {
             var number: DWORD = 0
             var size = DWORD(MemoryLayout<DWORD>.size)
-            let read = unsafe key.withCString(encodedAs: UTF16.self) { key in
-                unsafe value.withCString(encodedAs: UTF16.self) { value in
-                    unsafe withUnsafeMutableBytes(of: &number) { bytes in
+            let read = key.withCString(encodedAs: UTF16.self) { key in
+                value.withCString(encodedAs: UTF16.self) { value in
+                    withUnsafeMutableBytes(of: &number) { bytes in
                         unsafe RegGetValueW(
                             HKEY_LOCAL_MACHINE,
                             key,

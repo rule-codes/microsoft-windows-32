@@ -1,5 +1,5 @@
 #if Kernel && os(Windows)
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Directory {
 
@@ -10,14 +10,14 @@
             private var firstEntry: Bool
 
             fileprivate init(handle: HANDLE, findData: WIN32_FIND_DATAW) {
-                self.handle = handle
+                unsafe self.handle = unsafe handle
                 self.findData = findData
                 self.firstEntry = true
             }
 
             deinit {
-                if let h = handle {
-                    _ = FindClose(h)
+                if let h = unsafe handle {
+                    _ = unsafe FindClose(h)
                 }
             }
         }
@@ -38,33 +38,33 @@
         ) throws(Error) -> Stream {
             var findData = WIN32_FIND_DATAW()
             let handle = unsafe Iterator._findFirst(unsafePath: path, findData: &findData)
-            guard let handle, handle != INVALID_HANDLE_VALUE else {
+            guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 throw Error(_windowsError: GetLastError())
             }
-            return Stream(handle: handle, findData: findData)
+            return unsafe Stream(handle: handle, findData: findData)
         }
     }
 
     extension Microsoft.Windows.`32`.Kernel.Directory.Stream {
 
         public func close() {
-            if let h = handle {
-                _ = FindClose(h)
-                handle = nil
+            if let h = unsafe handle {
+                _ = unsafe FindClose(h)
+                unsafe handle = nil
             }
         }
 
         public func next() throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Microsoft.Windows.`32`.Kernel
             .Directory.Entry?
         {
-            guard let h = handle else {
+            guard let h = unsafe handle else {
                 throw .closed
             }
             if firstEntry {
                 firstEntry = false
                 return Microsoft.Windows.`32`.Kernel.Directory.Iterator._entry(from: findData)
             }
-            guard FindNextFileW(h, &findData) else {
+            guard unsafe FindNextFileW(h, &findData) else {
                 let error = GetLastError()
                 if error == DWORD(ERROR_NO_MORE_FILES) {
                     return nil

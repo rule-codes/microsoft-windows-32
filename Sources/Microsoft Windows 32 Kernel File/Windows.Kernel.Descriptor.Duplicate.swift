@@ -1,14 +1,14 @@
 #if File && os(Windows)
     @_spi(Syscall) import Microsoft_Windows_32_Kernel
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Descriptor.Duplicate {
 
         package static func duplicate(_ handle: UInt) throws(Error) -> UInt {
-            let currentProcess = GetCurrentProcess()
+            let currentProcess = unsafe GetCurrentProcess()
             var newHandle: HANDLE? = nil
 
-            let success = DuplicateHandle(
+            let success = unsafe DuplicateHandle(
                 currentProcess,
                 Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
                 currentProcess,
@@ -18,7 +18,7 @@
                 DWORD(DUPLICATE_SAME_ACCESS)
             )
 
-            guard success, let newHandle else {
+            guard success, let newHandle = unsafe newHandle else {
                 throw .current()
             }
 

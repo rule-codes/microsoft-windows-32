@@ -1,7 +1,7 @@
 #if File && os(Windows)
     public import Byte
-    public import Error
-    public import WinSDK
+    internal import Error
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.IO.Write {
 
@@ -12,12 +12,12 @@
             guard let baseAddress = buffer.baseAddress else {
                 return 0
             }
-            guard let pointer = UnsafeMutableRawPointer(bitPattern: handle) else {
+            guard let pointer = unsafe UnsafeMutableRawPointer(bitPattern: handle) else {
                 throw .handle(.invalid)
             }
 
             var bytesWritten: DWORD = 0
-            let success = WriteFile(
+            let success = unsafe WriteFile(
                 pointer,
                 baseAddress,
                 DWORD(buffer.count),
@@ -40,25 +40,25 @@
             guard let baseAddress = buffer.baseAddress else {
                 return 0
             }
-            guard let pointer = UnsafeMutableRawPointer(bitPattern: handle) else {
+            guard let pointer = unsafe UnsafeMutableRawPointer(bitPattern: handle) else {
                 throw .handle(.invalid)
             }
 
             var currentPos: LARGE_INTEGER = LARGE_INTEGER()
             var zero: LARGE_INTEGER = LARGE_INTEGER()
-            zero.QuadPart = 0
-            guard SetFilePointerEx(pointer, zero, &currentPos, DWORD(FILE_CURRENT)) else {
+            unsafe zero.QuadPart = 0
+            guard unsafe SetFilePointerEx(pointer, zero, &currentPos, DWORD(FILE_CURRENT)) else {
                 throw .current()
             }
 
             var targetPos: LARGE_INTEGER = LARGE_INTEGER()
-            targetPos.QuadPart = offset.underlying
-            guard SetFilePointerEx(pointer, targetPos, nil, DWORD(FILE_BEGIN)) else {
+            unsafe targetPos.QuadPart = offset.underlying
+            guard unsafe SetFilePointerEx(pointer, targetPos, nil, DWORD(FILE_BEGIN)) else {
                 throw .current()
             }
 
             var bytesWritten: DWORD = 0
-            let writeSuccess = WriteFile(
+            let writeSuccess = unsafe WriteFile(
                 pointer,
                 baseAddress,
                 DWORD(buffer.count),
@@ -66,7 +66,7 @@
                 nil
             )
 
-            _ = SetFilePointerEx(pointer, currentPos, nil, DWORD(FILE_BEGIN))
+            _ = unsafe SetFilePointerEx(pointer, currentPos, nil, DWORD(FILE_BEGIN))
 
             guard writeSuccess else {
                 throw .current()
@@ -87,7 +87,7 @@
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return Cardinal(UInt(try write(descriptor._rawValue, from: buffer)))
+            return unsafe Cardinal(UInt(try write(descriptor._rawValue, from: buffer)))
         }
 
         // swift-linter:disable:next unsafe pointer in public signature
@@ -100,7 +100,7 @@
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return Cardinal(UInt(try pwrite(descriptor._rawValue, from: buffer, at: offset)))
+            return unsafe Cardinal(UInt(try pwrite(descriptor._rawValue, from: buffer, at: offset)))
         }
     }
 
@@ -110,7 +110,7 @@
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from span: borrowing Swift.Span<Byte>
         ) throws(Error) -> Cardinal {
-            try unsafe span.withUnsafeBytes {
+            try span.withUnsafeBytes {
                 (buffer: UnsafeRawBufferPointer) throws(Error) -> Cardinal in
                 try unsafe write(descriptor, from: buffer)
             }
@@ -122,7 +122,7 @@
             from span: Swift.Span<UInt8>
         ) throws(Error) -> Cardinal {
             try span.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) throws(Error) -> Cardinal in
-                try write(descriptor, from: buffer)
+                unsafe try write(descriptor, from: buffer)
             }
         }
 
@@ -133,7 +133,7 @@
             at offset: Microsoft.Windows.`32`.Kernel.File.Offset
         ) throws(Error) -> Cardinal {
             try span.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) throws(Error) -> Cardinal in
-                try pwrite(descriptor, from: buffer, at: offset)
+                unsafe try pwrite(descriptor, from: buffer, at: offset)
             }
         }
     }

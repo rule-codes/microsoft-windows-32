@@ -1,16 +1,16 @@
 #if Kernel && os(Windows)
-    public import WinSDK
+    internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Thread {
 
         // swift-linter:disable:next unchecked sendable without reason
         // REASON: the only stored state is an SRWLOCK, which Windows reads and writes atomically from any thread.
-        public final class Mutex: @unchecked Sendable {
+        @safe public final class Mutex: @unchecked Sendable {
             private var srwlock: SRWLOCK
 
             public init() {
-                self.srwlock = SRWLOCK()
-                InitializeSRWLock(&self.srwlock)
+                unsafe self.srwlock = unsafe SRWLOCK()
+                unsafe InitializeSRWLock(&self.srwlock)
             }
 
         }
@@ -19,7 +19,7 @@
     extension Microsoft.Windows.`32`.Kernel.Thread.Mutex {
 
         public func unlock() {
-            ReleaseSRWLockExclusive(&srwlock)
+            unsafe ReleaseSRWLockExclusive(&srwlock)
         }
 
         public var lock: Lock { Lock(mutex: self) }
