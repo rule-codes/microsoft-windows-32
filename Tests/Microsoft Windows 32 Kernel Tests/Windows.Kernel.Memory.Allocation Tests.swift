@@ -124,10 +124,10 @@
     extension Memory.Allocation.Test.Integration {
         @Test
         func `allocateAligned above the allocation granularity succeeds and is aligned`() throws {
-            var info = SYSTEM_INFO()
-            GetSystemInfo(&info)
-            let alignment = Int(info.dwAllocationGranularity) * 2
-            let size = Int(info.dwPageSize)
+            var info = unsafe SYSTEM_INFO()
+            unsafe GetSystemInfo(&info)
+            let alignment = unsafe Int(info.dwAllocationGranularity) * 2
+            let size = unsafe Int(info.dwPageSize)
 
             for _ in 0..<32 {
                 let address = try Memory.Allocation.allocateAligned(
@@ -135,7 +135,7 @@
                     alignment: try Memory.Alignment(Cardinal(UInt(alignment))),
                     protection: .readWrite
                 )
-                #expect(Int(bitPattern: address.pointer) % alignment == 0)
+                unsafe #expect(Int(bitPattern: address.pointer) % alignment == 0)
                 try Memory.Allocation.free(addr: address)
             }
         }

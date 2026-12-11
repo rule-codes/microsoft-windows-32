@@ -75,11 +75,11 @@
         func `read with empty buffer returns zero`() throws {
 
             let tempPath = "test_read_empty_\(GetCurrentProcessId()).tmp"
-            defer { _ = tempPath.withCString(encodedAs: UTF16.self) { DeleteFileW($0) } }
+            defer { _ = tempPath.withCString(encodedAs: UTF16.self) { unsafe DeleteFileW($0) } }
 
             var utf16Path = Array(tempPath.utf16) + [0]
             let handle = utf16Path.withUnsafeMutableBufferPointer { pathPtr in
-                CreateFileW(
+                unsafe CreateFileW(
                     pathPtr.baseAddress,
                     DWORD(GENERIC_READ) | DWORD(GENERIC_WRITE),
                     0,
@@ -89,13 +89,13 @@
                     nil
                 )
             }
-            guard let handle, handle != INVALID_HANDLE_VALUE else { return }
+            guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else { return }
 
             let descriptor = Kernel.Descriptor(_raw: UInt(bitPattern: handle))
 
             var emptyBuffer: [UInt8] = []
             let bytesRead = try emptyBuffer.withUnsafeMutableBytes { bufferPtr in
-                try Microsoft.Windows.`32`.Kernel.IO.Read.read(descriptor, into: bufferPtr)
+                unsafe try Microsoft.Windows.`32`.Kernel.IO.Read.read(descriptor, into: bufferPtr)
             }
 
             #expect(bytesRead == 0)

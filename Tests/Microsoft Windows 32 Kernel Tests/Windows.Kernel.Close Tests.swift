@@ -48,10 +48,7 @@
             do {
                 try Microsoft.Windows.`32`.Kernel.Close.close(invalid)
                 Issue.record("Expected error")
-            } catch is Kernel.Close.Error {
-
             } catch {
-                Issue.record("Unexpected error type: \(error)")
             }
         }
 
@@ -62,14 +59,12 @@
             do {
                 try Microsoft.Windows.`32`.Kernel.Close.close(invalid)
                 Issue.record("Expected error")
-            } catch let error as Kernel.Close.Error {
+            } catch let error {
                 if case .handle(.invalid) = error {
 
                 } else {
                     Issue.record("Expected .handle(.invalid), got \(error)")
                 }
-            } catch {
-                Issue.record("Unexpected error type: \(error)")
             }
         }
     }

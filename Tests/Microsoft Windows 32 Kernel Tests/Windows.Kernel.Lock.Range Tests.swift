@@ -37,7 +37,7 @@
                 granularity: granularity
             )
 
-            let end = Microsoft.Windows.`32`.Kernel.File.Offset(granularity.underlying.alignUp(Int64(65_537)))
+            let end = Microsoft.Windows.`32`.Kernel.File.Offset(granularity.underlying.align(up: Int64(65_537)))
             #expect(range == .bytes(start: offset, end: end))
         }
     }

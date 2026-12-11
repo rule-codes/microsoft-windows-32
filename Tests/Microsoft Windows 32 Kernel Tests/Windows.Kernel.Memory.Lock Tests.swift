@@ -47,8 +47,8 @@
         @Test
         func `lock with invalid address throws`() {
 
-            _ = Memory.Lock.lock
-            _ = Memory.Lock.unlock
+            _ = unsafe Memory.Lock.lock
+            _ = unsafe Memory.Lock.unlock
         }
     }
 

@@ -75,11 +75,11 @@
         func `write with empty buffer returns zero`() throws {
 
             let tempPath = "test_write_empty_\(GetCurrentProcessId()).tmp"
-            defer { _ = tempPath.withCString(encodedAs: UTF16.self) { DeleteFileW($0) } }
+            defer { _ = tempPath.withCString(encodedAs: UTF16.self) { unsafe DeleteFileW($0) } }
 
             var utf16Path = Array(tempPath.utf16) + [0]
             let handle = utf16Path.withUnsafeMutableBufferPointer { pathPtr in
-                CreateFileW(
+                unsafe CreateFileW(
                     pathPtr.baseAddress,
                     DWORD(GENERIC_READ) | DWORD(GENERIC_WRITE),
                     0,
@@ -89,13 +89,13 @@
                     nil
                 )
             }
-            guard let handle, handle != INVALID_HANDLE_VALUE else { return }
+            guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else { return }
 
             let descriptor = Kernel.Descriptor(_raw: UInt(bitPattern: handle))
 
             let emptyData: [UInt8] = []
             let bytesWritten = try emptyData.withUnsafeBytes { bufferPtr in
-                try Microsoft.Windows.`32`.Kernel.IO.Write.write(descriptor, from: bufferPtr)
+                unsafe try Microsoft.Windows.`32`.Kernel.IO.Write.write(descriptor, from: bufferPtr)
             }
 
             #expect(bytesWritten == 0)

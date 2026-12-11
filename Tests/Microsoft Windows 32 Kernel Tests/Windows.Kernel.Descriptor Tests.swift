@@ -32,7 +32,7 @@
         @Test
         func `owning(handle:) exists and constructs a descriptor from a raw HANDLE`() {
 
-            let descriptor = Microsoft.Windows.`32`.Kernel.Descriptor.owning(handle: INVALID_HANDLE_VALUE)
+            let descriptor = unsafe Microsoft.Windows.`32`.Kernel.Descriptor.owning(handle: INVALID_HANDLE_VALUE)
             let isValid = descriptor.isValid
             #expect(!isValid)
         }
@@ -40,13 +40,13 @@
         @Test
         func `owning(handle:) round-trips the same raw HANDLE bit pattern`() {
             let invalid = Kernel.Descriptor.invalid
-            let originalHandle = invalid.handle
+            let originalHandle = unsafe invalid.handle
 
-            let descriptor = Microsoft.Windows.`32`.Kernel.Descriptor.owning(handle: originalHandle)
-            let actualHandle = descriptor.handle
+            let descriptor = unsafe Microsoft.Windows.`32`.Kernel.Descriptor.owning(handle: originalHandle)
+            let actualHandle = unsafe descriptor.handle
             let actualRawValue = descriptor._rawValue
             let expectedRawValue = invalid._rawValue
-            #expect(actualHandle == originalHandle)
+            unsafe #expect(actualHandle == originalHandle)
             #expect(actualRawValue == expectedRawValue)
         }
     }

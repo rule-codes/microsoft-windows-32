@@ -46,7 +46,7 @@
         func `bCryptGenRandom fills buffer without throwing`() throws(Random.Error) {
             var buffer: (UInt64, UInt64, UInt64, UInt64) = (0, 0, 0, 0)
             try withUnsafeMutableBytes(of: &buffer) { raw throws(Random.Error) in
-                try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(raw)
+                unsafe try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(raw)
             }
         }
 
@@ -54,7 +54,7 @@
         func `bCryptGenRandom produces non-zero bytes`() throws(Random.Error) {
             var buffer: (UInt64, UInt64, UInt64, UInt64) = (0, 0, 0, 0)
             try withUnsafeMutableBytes(of: &buffer) { raw throws(Random.Error) in
-                try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(raw)
+                unsafe try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(raw)
             }
 
             #expect(buffer != (0, 0, 0, 0))
@@ -62,8 +62,8 @@
 
         @Test
         func `bCryptGenRandom with empty buffer is a no-op`() throws(Random.Error) {
-            let buffer = UnsafeMutableRawBufferPointer(start: nil, count: 0)
-            try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(buffer)
+            let buffer = unsafe UnsafeMutableRawBufferPointer(start: nil, count: 0)
+            unsafe try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(buffer)
         }
     }
 
@@ -111,9 +111,9 @@
                 byteCount: 1024 * 1024,
                 alignment: 1
             )
-            defer { buffer.deallocate() }
-            buffer.initializeMemory(as: UInt8.self, repeating: 0)
-            try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(buffer)
+            defer { unsafe buffer.deallocate() }
+            unsafe buffer.initializeMemory(as: UInt8.self, repeating: 0)
+            unsafe try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(buffer)
         }
 
         @Test
@@ -122,10 +122,10 @@
             var second: (UInt64, UInt64, UInt64, UInt64) = (0, 0, 0, 0)
 
             try withUnsafeMutableBytes(of: &first) { raw throws(Random.Error) in
-                try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(raw)
+                unsafe try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(raw)
             }
             try withUnsafeMutableBytes(of: &second) { raw throws(Random.Error) in
-                try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(raw)
+                unsafe try Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(raw)
             }
 
             #expect(first != second)

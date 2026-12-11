@@ -55,13 +55,13 @@
             let ov = UnsafeMutablePointer<Kernel.IO.Completion.Port.Overlapped>.allocate(
                 capacity: 1
             )
-            ov.initialize(to: .init())
+            unsafe ov.initialize(to: .init())
             defer {
-                ov.deinitialize(count: 1)
-                ov.deallocate()
+                unsafe ov.deinitialize(count: 1)
+                unsafe ov.deallocate()
             }
 
-            let item = Kernel.IO.Completion.Port.Dequeue.Item(
+            let item = unsafe Kernel.IO.Completion.Port.Dequeue.Item(
                 bytes: 42,
                 key: .init(rawValue: 0xBEEF),
                 overlapped: ov,
@@ -70,14 +70,14 @@
 
             #expect(item.bytes == 42)
             #expect(item.key == .init(rawValue: 0xBEEF))
-            #expect(item.overlapped != nil)
+            unsafe #expect(item.overlapped != nil)
             #expect(unsafe item.overlapped == ov)
             #expect(item.status == .ok)
         }
 
         @Test
         func `Item can have nil overlapped`() {
-            let item = Kernel.IO.Completion.Port.Dequeue.Item(
+            let item = unsafe Kernel.IO.Completion.Port.Dequeue.Item(
                 bytes: 0,
                 key: .init(rawValue: 0),
                 overlapped: nil,
@@ -93,13 +93,13 @@
             let ov = UnsafeMutablePointer<Kernel.IO.Completion.Port.Overlapped>.allocate(
                 capacity: 1
             )
-            ov.initialize(to: .init())
+            unsafe ov.initialize(to: .init())
             defer {
-                ov.deinitialize(count: 1)
-                ov.deallocate()
+                unsafe ov.deinitialize(count: 1)
+                unsafe ov.deallocate()
             }
 
-            let item = Kernel.IO.Completion.Port.Dequeue.Item(
+            let item = unsafe Kernel.IO.Completion.Port.Dequeue.Item(
                 bytes: 0,
                 key: .init(rawValue: 0),
                 overlapped: ov,
@@ -120,7 +120,7 @@
             do {
                 _ = try Kernel.IO.Completion.Port.Dequeue.single(port, timeout: 0)
                 #expect(Bool(false), "Expected .timeout")
-            } catch let e as Kernel.IO.Completion.Port.Error {
+            } catch let e {
                 #expect(e == .timeout)
             }
         }
@@ -132,10 +132,10 @@
             let ov = UnsafeMutablePointer<Kernel.IO.Completion.Port.Overlapped>.allocate(
                 capacity: 1
             )
-            ov.initialize(to: .init())
+            unsafe ov.initialize(to: .init())
             defer {
-                ov.deinitialize(count: 1)
-                ov.deallocate()
+                unsafe ov.deinitialize(count: 1)
+                unsafe ov.deallocate()
             }
 
             try unsafe Kernel.IO.Completion.Port.post(
@@ -156,7 +156,7 @@
         func `single returns .ok for posted completion without overlapped`() throws {
             let port = try Kernel.IO.Completion.Port.create()
 
-            try Kernel.IO.Completion.Port.post(port, bytes: 42, key: .init(rawValue: 123))
+            unsafe try Kernel.IO.Completion.Port.post(port, bytes: 42, key: .init(rawValue: 123))
 
             let item = try Kernel.IO.Completion.Port.Dequeue.single(port, timeout: 1_000)
             #expect(item.bytes == 42)

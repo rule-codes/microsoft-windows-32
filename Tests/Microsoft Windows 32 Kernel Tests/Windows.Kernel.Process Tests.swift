@@ -66,8 +66,8 @@
 
         @Test
         func `getCurrentHandle returns non-nil`() {
-            let handle = Microsoft.Windows.`32`.Kernel.Process.getCurrentHandle()
-            #expect(handle != nil)
+            let handle = unsafe Microsoft.Windows.`32`.Kernel.Process.getCurrentHandle()
+            _ = handle
         }
     }
 
@@ -111,8 +111,8 @@
             let executable: [WCHAR] = Array(#"C:\Windows\System32\cmd.exe"#.utf16) + [0]
 
             var spawned: Microsoft.Windows.`32`.Kernel.Process.Spawn.Result?
-            try unsafe executable.withUnsafeBufferPointer { exePtr in
-                try unsafe commandLine.withUnsafeMutableBufferPointer { cmdPtr in
+            try executable.withUnsafeBufferPointer { exePtr in
+                try commandLine.withUnsafeMutableBufferPointer { cmdPtr in
                     spawned = try unsafe Microsoft.Windows.`32`.Kernel.Process.Spawn.spawn(
                         executable: exePtr.baseAddress,
                         commandLine: cmdPtr.baseAddress!,
@@ -131,8 +131,8 @@
             let processHandle = unsafe UnsafeMutableRawPointer(
                 bitPattern: result.processHandle._rawValue
             )
-            #expect(processHandle != nil)
-            if let processHandle {
+            unsafe #expect(processHandle != nil)
+            if let processHandle = unsafe processHandle {
                 let waited = unsafe WaitForSingleObject(processHandle, 10_000)
                 #expect(waited == WAIT_OBJECT_0)
             }
@@ -150,8 +150,8 @@
             let executable: [WCHAR] = Array(#"C:\Windows\System32\cmd.exe"#.utf16) + [0]
 
             var spawned: Microsoft.Windows.`32`.Kernel.Process.Spawn.Result?
-            try unsafe executable.withUnsafeBufferPointer { exePtr in
-                try unsafe commandLine.withUnsafeMutableBufferPointer { cmdPtr in
+            try executable.withUnsafeBufferPointer { exePtr in
+                try commandLine.withUnsafeMutableBufferPointer { cmdPtr in
                     spawned = try unsafe Microsoft.Windows.`32`.Kernel.Process.Spawn.spawn(
                         executable: exePtr.baseAddress,
                         commandLine: cmdPtr.baseAddress!,
@@ -167,12 +167,12 @@
                 return
             }
 
-            let processHandle = try #require(
+            let processHandle = unsafe try #require(
                 unsafe UnsafeMutableRawPointer(bitPattern: result.processHandle._rawValue)
             )
             let waited = unsafe WaitForSingleObject(processHandle, 10_000)
             #expect(waited == WAIT_OBJECT_0)
-            #expect(Microsoft.Windows.`32`.Kernel.Process.getExitCode(handle: processHandle) == 259)
+            unsafe #expect(Microsoft.Windows.`32`.Kernel.Process.getExitCode(handle: processHandle) == 259)
         }
     }
 
@@ -187,8 +187,8 @@
         @Test
         func `Info has expected properties`() {
 
-            _ = \Microsoft.Windows.`32`.Kernel.Process.Info.processHandle
-            _ = \Microsoft.Windows.`32`.Kernel.Process.Info.threadHandle
+            _ = unsafe \Microsoft.Windows.`32`.Kernel.Process.Info.processHandle
+            _ = unsafe \Microsoft.Windows.`32`.Kernel.Process.Info.threadHandle
             _ = \Microsoft.Windows.`32`.Kernel.Process.Info.processId
             _ = \Microsoft.Windows.`32`.Kernel.Process.Info.threadId
         }

@@ -40,7 +40,7 @@
 
         @Test
         func `concurrent captures reach end of file while bystanders run`() throws {
-            let started = unsafe GetTickCount64()
+            let started = GetTickCount64()
             let workers = (0..<4).map { _ in Inheritance.Worker() }
             var threads: [Microsoft.Windows.`32`.Kernel.Thread.Handle] = []
             for worker in workers {
@@ -59,11 +59,11 @@
                         actions: Microsoft.Windows.`32`.Kernel.Process.Spawn.Actions()
                     )
                 )
-                unsafe Sleep(100)
+                Sleep(100)
             }
 
             for thread in threads { try thread.join() }
-            let elapsed = unsafe GetTickCount64() - started
+            let elapsed = GetTickCount64() - started
             for bystander in bystanders { Inheritance.terminate(bystander) }
 
             #expect(workers.allSatisfy { $0.completed == 5 })
@@ -115,8 +115,8 @@
             let executable: [WCHAR] = Array(#"C:\Windows\System32\cmd.exe"#.utf16) + [0]
 
             var spawned: Microsoft.Windows.`32`.Kernel.Process.Spawn.Result?
-            try unsafe executable.withUnsafeBufferPointer { exePtr throws(Microsoft.Windows.`32`.Kernel.Process.Error) in
-                try unsafe commandLine.withUnsafeMutableBufferPointer { cmdPtr throws(Microsoft.Windows.`32`.Kernel.Process.Error) in
+            try executable.withUnsafeBufferPointer { exePtr throws(Microsoft.Windows.`32`.Kernel.Process.Error) in
+                try commandLine.withUnsafeMutableBufferPointer { cmdPtr throws(Microsoft.Windows.`32`.Kernel.Process.Error) in
                     spawned = try unsafe Microsoft.Windows.`32`.Kernel.Process.Spawn.spawn(
                         executable: exePtr.baseAddress,
                         commandLine: cmdPtr.baseAddress!,
@@ -129,7 +129,7 @@
             guard let result = consume spawned else {
                 fatalError("spawn returned without a result or an error")
             }
-            let process = unsafe duplicate(result.processHandle._rawValue)
+            let process = duplicate(result.processHandle._rawValue)
             _ = consume result
             return process
         }
@@ -140,7 +140,7 @@
             }
             var available: DWORD = 0
             let peeked = unsafe PeekNamedPipe(handle, nil, 0, nil, &available, nil)
-            return unsafe !peeked && GetLastError() == ERROR_BROKEN_PIPE
+            return !peeked && GetLastError() == ERROR_BROKEN_PIPE
         }
 
         static func drain(_ readHandle: UInt) -> [UInt8] {
@@ -151,8 +151,8 @@
             var chunk = [UInt8](repeating: 0, count: 4096)
             while true {
                 var bytesRead: DWORD = 0
-                let success = unsafe chunk.withUnsafeMutableBufferPointer { ptr in
-                    ReadFile(handle, ptr.baseAddress, DWORD(ptr.count), &bytesRead, nil)
+                let success = chunk.withUnsafeMutableBufferPointer { ptr in
+                    unsafe ReadFile(handle, ptr.baseAddress, DWORD(ptr.count), &bytesRead, nil)
                 }
                 guard success, bytesRead > 0 else { break }
                 buffer.append(contentsOf: chunk.prefix(Int(bytesRead)))

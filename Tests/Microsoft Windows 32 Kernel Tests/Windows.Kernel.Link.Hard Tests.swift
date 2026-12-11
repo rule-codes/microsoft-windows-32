@@ -102,8 +102,8 @@
             let sourcePath = "C:\\nonexistent_source_\(GetCurrentProcessId()).tmp"
             let linkPath = "C:\\link_\(GetCurrentProcessId()).tmp"
 
-            var source = Array(sourcePath.utf16) + [0]
-            var link = Array(linkPath.utf16) + [0]
+            let source = Array(sourcePath.utf16) + [0]
+            let link = Array(linkPath.utf16) + [0]
 
             #expect(throws: Kernel.Link.Error.self) {
                 try source.withUnsafeBufferPointer { sourcePtr in

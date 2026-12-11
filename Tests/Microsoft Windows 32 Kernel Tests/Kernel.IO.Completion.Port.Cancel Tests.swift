@@ -58,7 +58,7 @@
         @Test
         func `all.status returns Bool`() {
             let result = Kernel.IO.Completion.Port.Cancel.all(Kernel.Descriptor.invalid).status
-            #expect(result is Bool)
+            _ = result
         }
 
         @Test
@@ -99,7 +99,7 @@
                 Kernel.Descriptor.invalid,
                 overlapped: &overlapped
             ).status
-            #expect(result is Bool)
+            _ = result
         }
 
         @Test

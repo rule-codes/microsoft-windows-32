@@ -104,8 +104,8 @@
             let oldPath = "C:\\nonexistent_rename_\(GetCurrentProcessId()).tmp"
             let newPath = "C:\\renamed_\(GetCurrentProcessId()).tmp"
 
-            var old = Array(oldPath.utf16) + [0]
-            var new = Array(newPath.utf16) + [0]
+            let old = Array(oldPath.utf16) + [0]
+            let new = Array(newPath.utf16) + [0]
 
             #expect(throws: Kernel.File.Move.Error.self) {
                 try old.withUnsafeBufferPointer { oldPtr in

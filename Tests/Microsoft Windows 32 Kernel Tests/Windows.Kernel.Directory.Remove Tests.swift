@@ -106,7 +106,7 @@
         @Test
         func `rmdir on nonexistent path throws notFound`() {
             let fakePath = "C:\\nonexistent_dir_12345_\(GetCurrentProcessId())"
-            var utf16Path = Array(fakePath.utf16) + [0]
+            let utf16Path = Array(fakePath.utf16) + [0]
 
             #expect(throws: Kernel.Directory.Remove.Error.self) {
                 try utf16Path.withUnsafeBufferPointer { pathPtr in

@@ -59,17 +59,17 @@
         @Test
         func `standardInput returns handle`() {
 
-            _ = Microsoft.Windows.`32`.Kernel.Console.standardInput()
+            _ = unsafe Microsoft.Windows.`32`.Kernel.Console.standardInput()
         }
 
         @Test
         func `standardOutput returns handle`() {
-            _ = Microsoft.Windows.`32`.Kernel.Console.standardOutput()
+            _ = unsafe Microsoft.Windows.`32`.Kernel.Console.standardOutput()
         }
 
         @Test
         func `standardError returns handle`() {
-            _ = Microsoft.Windows.`32`.Kernel.Console.standardError()
+            _ = unsafe Microsoft.Windows.`32`.Kernel.Console.standardError()
         }
     }
 
@@ -165,7 +165,7 @@
 
         @Test
         func `isConsole returns bool for invalid handle`() {
-            let result = Microsoft.Windows.`32`.Kernel.Console.isConsole(INVALID_HANDLE_VALUE)
+            let result = unsafe Microsoft.Windows.`32`.Kernel.Console.isConsole(INVALID_HANDLE_VALUE)
             #expect(!result)
         }
     }

@@ -52,16 +52,16 @@
         func `realtime returns reasonable value`() {
             let now = Time::Time.Instant.realtime()
 
-            #expect(now.secondsSinceUnixEpoch > 1_577_836_800)
-            #expect(now.nanosecondFraction >= 0)
-            #expect(now.nanosecondFraction < 1_000_000_000)
+            #expect(now.seconds > 1_577_836_800)
+            #expect(now.nanoseconds >= 0)
+            #expect(now.nanoseconds < 1_000_000_000)
         }
 
         @Test
         func `realtime nanosecond fraction aligned to 100-ns boundary`() {
 
             let now = Time::Time.Instant.realtime()
-            #expect(now.nanosecondFraction % 100 == 0)
+            #expect(now.nanoseconds % 100 == 0)
         }
     }
 

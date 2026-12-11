@@ -73,7 +73,7 @@
         func `post completion to port`() throws {
             let port = try Kernel.IO.Completion.Port.create()
 
-            try Kernel.IO.Completion.Port.post(
+            unsafe try Kernel.IO.Completion.Port.post(
                 port,
                 bytes: 42,
                 key: Kernel.IO.Completion.Port.Key(123)
@@ -87,7 +87,7 @@
             let expected: DWORD = 100
             let expectedKey = Kernel.IO.Completion.Port.Key(456)
 
-            try Kernel.IO.Completion.Port.post(
+            unsafe try Kernel.IO.Completion.Port.post(
                 port,
                 bytes: expected,
                 key: expectedKey
@@ -105,7 +105,7 @@
             let port = try Kernel.IO.Completion.Port.create()
 
             for i in 0..<DWORD(5) {
-                try Kernel.IO.Completion.Port.post(
+                unsafe try Kernel.IO.Completion.Port.post(
                     port,
                     bytes: i * 10,
                     key: Kernel.IO.Completion.Port.Key(ULONG_PTR(i))
@@ -153,7 +153,7 @@
             var entries = [Kernel.IO.Completion.Port.Entry](repeating: .init(), count: 10)
             let count = Int(
                 clamping: try entries.withUnsafeMutableBufferPointer { buffer in
-                    try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 10)
+                    unsafe try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 10)
                 }
             )
 
@@ -167,7 +167,7 @@
             let postCount = 5
 
             for i in (0..<postCount) {
-                try Kernel.IO.Completion.Port.post(
+                unsafe try Kernel.IO.Completion.Port.post(
                     port,
                     bytes: DWORD(i * 10),
                     key: Kernel.IO.Completion.Port.Key(ULONG_PTR(i))
@@ -177,7 +177,7 @@
             var entries = [Kernel.IO.Completion.Port.Entry](repeating: .init(), count: 10)
             let count = Int(
                 clamping: try entries.withUnsafeMutableBufferPointer { buffer in
-                    try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 1000)
+                    unsafe try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 1000)
                 }
             )
 
@@ -194,7 +194,7 @@
             let port = try Kernel.IO.Completion.Port.create()
 
             for i in (0..<10) {
-                try Kernel.IO.Completion.Port.post(
+                unsafe try Kernel.IO.Completion.Port.post(
                     port,
                     bytes: DWORD(i),
                     key: Kernel.IO.Completion.Port.Key(ULONG_PTR(i))
@@ -204,7 +204,7 @@
             var entries = [Kernel.IO.Completion.Port.Entry](repeating: .init(), count: 3)
             let count = Int(
                 clamping: try entries.withUnsafeMutableBufferPointer { buffer in
-                    try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 1000)
+                    unsafe try Kernel.IO.Completion.Port.Dequeue.batch(port, entries: buffer, timeout: 1000)
                 }
             )
 
@@ -219,10 +219,10 @@
             let overlapped = UnsafeMutablePointer<Kernel.IO.Completion.Port.Overlapped>.allocate(
                 capacity: 1
             )
-            overlapped.initialize(to: .init())
+            unsafe overlapped.initialize(to: .init())
             defer {
-                overlapped.deinitialize(count: 1)
-                overlapped.deallocate()
+                unsafe overlapped.deinitialize(count: 1)
+                unsafe overlapped.deallocate()
             }
 
             var buffer = [UInt8](repeating: 0, count: 16)
@@ -243,10 +243,10 @@
             let overlapped = UnsafeMutablePointer<Kernel.IO.Completion.Port.Overlapped>.allocate(
                 capacity: 1
             )
-            overlapped.initialize(to: .init())
+            unsafe overlapped.initialize(to: .init())
             defer {
-                overlapped.deinitialize(count: 1)
-                overlapped.deallocate()
+                unsafe overlapped.deinitialize(count: 1)
+                unsafe overlapped.deallocate()
             }
 
             let buffer: [UInt8] = [1, 2, 3, 4]
@@ -312,7 +312,7 @@
         func `post with zero bytes`() throws {
             let port = try Kernel.IO.Completion.Port.create()
 
-            try Kernel.IO.Completion.Port.post(port, bytes: 0)
+            unsafe try Kernel.IO.Completion.Port.post(port, bytes: 0)
 
             let result = try Kernel.IO.Completion.Port.Dequeue.single(port, timeout: 1000)
             #expect(result.bytes == 0)
@@ -323,7 +323,7 @@
             let port = try Kernel.IO.Completion.Port.create()
 
             let maxKey = Kernel.IO.Completion.Port.Key(rawValue: ULONG_PTR.max)
-            try Kernel.IO.Completion.Port.post(port, key: maxKey)
+            unsafe try Kernel.IO.Completion.Port.post(port, key: maxKey)
 
             let result = try Kernel.IO.Completion.Port.Dequeue.single(port, timeout: 1000)
             #expect(result.key == maxKey)

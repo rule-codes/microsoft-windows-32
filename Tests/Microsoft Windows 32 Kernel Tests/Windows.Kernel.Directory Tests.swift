@@ -103,8 +103,8 @@
             let count = try entry.withName { name in
                 #expect(name.count == 4)
                 return try unsafe name.withUnsafePointer { pointer in
-                    #expect(pointer[0] == 0x006E)
-                    #expect(pointer[3] == 0x0065)
+                    unsafe #expect(pointer[0] == 0x006E)
+                    unsafe #expect(pointer[3] == 0x0065)
                     return name.count
                 }
             }
@@ -120,7 +120,7 @@
             try currentDirectory.withUnsafeBufferPointer { buffer in
                 // swift-linter:disable:next count minus one
                 // REASON: the test appends the C NUL terminator to the path; the view is the path without it.
-                let path = unsafe Path.Borrowed(buffer.baseAddress!, count: buffer.count - 1)
+                let path = unsafe Path.Borrowed(buffer.baseAddress!, count: Cardinal(UInt(buffer.count - 1)))
                 let stream = try Kernel.Directory.open(at: path)
                 stream.close()
 

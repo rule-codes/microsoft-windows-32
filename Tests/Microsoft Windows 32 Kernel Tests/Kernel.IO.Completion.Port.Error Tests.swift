@@ -203,7 +203,7 @@
         @Test
         func `last returns UInt32`() {
             let lastError = Kernel.IO.Completion.Port.Error.last()
-            #expect(lastError is UInt32)
+            _ = lastError
         }
     }
 
@@ -211,31 +211,31 @@
         @Test
         func `Code.IO.pending exists`() {
             let pending = Kernel.IO.Completion.Port.Error.Code.IO.pending
-            #expect(pending is UInt32)
+            _ = pending
         }
 
         @Test
         func `Code.Operation.aborted exists`() {
             let aborted = Kernel.IO.Completion.Port.Error.Code.Operation.aborted
-            #expect(aborted is UInt32)
+            _ = aborted
         }
 
         @Test
         func `Code.Lookup.notFound exists`() {
             let notFound = Kernel.IO.Completion.Port.Error.Code.Lookup.notFound
-            #expect(notFound is UInt32)
+            _ = notFound
         }
 
         @Test
         func `Code.Wait.timeout exists`() {
             let timeout = Kernel.IO.Completion.Port.Error.Code.Wait.timeout
-            #expect(timeout is UInt32)
+            _ = timeout
         }
 
         @Test
         func `Code.Wait.infinite exists`() {
             let infinite = Kernel.IO.Completion.Port.Error.Code.Wait.infinite
-            #expect(infinite is UInt32)
+            _ = infinite
         }
     }
 

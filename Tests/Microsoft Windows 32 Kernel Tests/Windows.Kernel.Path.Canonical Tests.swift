@@ -56,12 +56,12 @@
     extension Path.Canonical.Test.Unit {
         @Test
         func `lexical resolve of current directory succeeds`() throws {
-            var path = Array(".".utf16) + [0]
+            let path = Array(".".utf16) + [0]
             let result = try path.withUnsafeBufferPointer { pathPtr in
-                let wpath = UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
+                let wpath = unsafe UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
                     to: UInt16.self
                 )
-                return try Path.Canonical.resolve(unsafePath: wpath)
+                return unsafe try Path.Canonical.resolve(unsafePath: wpath)
             }
 
             #expect(!result.isEmpty)
@@ -69,15 +69,15 @@
 
         @Test
         func `lexical resolve with buffer succeeds`() throws {
-            var path = Array(".".utf16) + [0]
+            let path = Array(".".utf16) + [0]
             var buffer = [UInt16](repeating: 0, count: 260)
 
             let length = try path.withUnsafeBufferPointer { pathPtr in
                 try buffer.withUnsafeMutableBufferPointer { bufferPtr in
-                    let wpath = UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
+                    let wpath = unsafe UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
                         to: UInt16.self
                     )
-                    return try Path.Canonical.resolve(unsafePath: wpath, into: bufferPtr)
+                    return unsafe try Path.Canonical.resolve(unsafePath: wpath, into: bufferPtr)
                 }
             }
 
@@ -86,12 +86,12 @@
 
         @Test
         func `lexical resolve of absolute path returns same path`() throws {
-            var path = Array("C:\\Windows".utf16) + [0]
+            let path = Array("C:\\Windows".utf16) + [0]
             let result = try path.withUnsafeBufferPointer { pathPtr in
-                let wpath = UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
+                let wpath = unsafe UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
                     to: UInt16.self
                 )
-                return try Path.Canonical.resolve(unsafePath: wpath)
+                return unsafe try Path.Canonical.resolve(unsafePath: wpath)
             }
 
             let resultString = Swift.String(decoding: result, as: UTF16.self)
@@ -100,15 +100,15 @@
 
         @Test
         func `physical canonicalization of existing directory returns the conventional drive form`() throws {
-            var path = Array(".".utf16) + [0]
+            let path = Array(".".utf16) + [0]
             let resultString = try path.withUnsafeBufferPointer { pathPointer in
                 let borrowed = unsafe Path.Borrowed(
                     pathPointer.baseAddress!,
-                    count: pathPointer.indices.dropLast().count
+                    count: Cardinal(UInt(pathPointer.indices.dropLast().count))
                 )
                 let result = try Path.Canonical.canonicalize(borrowed)
                 return unsafe result.withUnsafePointer {
-                    Swift.String(decodingCString: $0, as: UTF16.self)
+                    unsafe Swift.String(decodingCString: $0, as: UTF16.self)
                 }
             }
 
@@ -121,10 +121,10 @@
         func `physical canonicalization resolves an existing file`() throws {
             let name =
                 "swift-windows-32-canonical-file-\(GetCurrentProcessId())-\(GetTickCount64()).tmp"
-            var path = Array(name.utf16) + [0]
+            let path = Array(name.utf16) + [0]
 
             let handle = path.withUnsafeBufferPointer { pathPointer in
-                CreateFileW(
+                unsafe CreateFileW(
                     pathPointer.baseAddress,
                     DWORD(GENERIC_READ) | DWORD(GENERIC_WRITE),
                     DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
@@ -134,25 +134,25 @@
                     nil
                 )
             }
-            guard let handle, handle != INVALID_HANDLE_VALUE else {
+            guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 Issue.record("Could not create canonicalization test file: \(GetLastError())")
                 return
             }
-            _ = CloseHandle(handle)
+            _ = unsafe CloseHandle(handle)
             defer {
                 _ = path.withUnsafeBufferPointer { pathPointer in
-                    DeleteFileW(pathPointer.baseAddress)
+                    unsafe DeleteFileW(pathPointer.baseAddress)
                 }
             }
 
             let resultString = try path.withUnsafeBufferPointer { pathPointer in
                 let borrowed = unsafe Path.Borrowed(
                     pathPointer.baseAddress!,
-                    count: pathPointer.indices.dropLast().count
+                    count: Cardinal(UInt(pathPointer.indices.dropLast().count))
                 )
                 let result = try Path.Canonical.canonicalize(borrowed)
                 return unsafe result.withUnsafePointer {
-                    Swift.String(decodingCString: $0, as: UTF16.self)
+                    unsafe Swift.String(decodingCString: $0, as: UTF16.self)
                 }
             }
 
@@ -166,11 +166,11 @@
             let token = "\(GetCurrentProcessId())-\(GetTickCount64())"
             let targetName = "swift-windows-32-canonical-target-\(token).tmp"
             let linkName = "swift-windows-32-canonical-link-\(token).tmp"
-            var target = Array(targetName.utf16) + [0]
-            var link = Array(linkName.utf16) + [0]
+            let target = Array(targetName.utf16) + [0]
+            let link = Array(linkName.utf16) + [0]
 
             let targetHandle = target.withUnsafeBufferPointer { targetPointer in
-                CreateFileW(
+                unsafe CreateFileW(
                     targetPointer.baseAddress,
                     DWORD(GENERIC_READ) | DWORD(GENERIC_WRITE),
                     DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
@@ -180,20 +180,20 @@
                     nil
                 )
             }
-            guard let targetHandle, targetHandle != INVALID_HANDLE_VALUE else {
+            guard let targetHandle = unsafe targetHandle, unsafe targetHandle != INVALID_HANDLE_VALUE else {
                 Issue.record("Could not create symbolic-link target: \(GetLastError())")
                 return
             }
-            _ = CloseHandle(targetHandle)
+            _ = unsafe CloseHandle(targetHandle)
             defer {
                 _ = target.withUnsafeBufferPointer { targetPointer in
-                    DeleteFileW(targetPointer.baseAddress)
+                    unsafe DeleteFileW(targetPointer.baseAddress)
                 }
             }
 
             let created = link.withUnsafeBufferPointer { linkPointer in
                 target.withUnsafeBufferPointer { targetPointer in
-                    CreateSymbolicLinkW(
+                    unsafe CreateSymbolicLinkW(
                         linkPointer.baseAddress,
                         targetPointer.baseAddress,
                         DWORD(SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE)
@@ -206,28 +206,28 @@
             }
             defer {
                 _ = link.withUnsafeBufferPointer { linkPointer in
-                    DeleteFileW(linkPointer.baseAddress)
+                    unsafe DeleteFileW(linkPointer.baseAddress)
                 }
             }
 
             let targetCanonical = try target.withUnsafeBufferPointer { targetPointer in
                 let borrowed = unsafe Path.Borrowed(
                     targetPointer.baseAddress!,
-                    count: targetPointer.indices.dropLast().count
+                    count: Cardinal(UInt(targetPointer.indices.dropLast().count))
                 )
                 let result = try Path.Canonical.canonicalize(borrowed)
                 return unsafe result.withUnsafePointer {
-                    Swift.String(decodingCString: $0, as: UTF16.self)
+                    unsafe Swift.String(decodingCString: $0, as: UTF16.self)
                 }
             }
             let linkCanonical = try link.withUnsafeBufferPointer { linkPointer in
                 let borrowed = unsafe Path.Borrowed(
                     linkPointer.baseAddress!,
-                    count: linkPointer.indices.dropLast().count
+                    count: Cardinal(UInt(linkPointer.indices.dropLast().count))
                 )
                 let result = try Path.Canonical.canonicalize(borrowed)
                 return unsafe result.withUnsafePointer {
-                    Swift.String(decodingCString: $0, as: UTF16.self)
+                    unsafe Swift.String(decodingCString: $0, as: UTF16.self)
                 }
             }
 
@@ -236,15 +236,15 @@
 
         @Test
         func `physical canonicalization supports an extended path beyond MAX_PATH`() throws {
-            var currentPath = Array(".".utf16) + [0]
+            let currentPath = Array(".".utf16) + [0]
             let current = try currentPath.withUnsafeBufferPointer { pathPointer in
                 let borrowed = unsafe Path.Borrowed(
                     pathPointer.baseAddress!,
-                    count: pathPointer.indices.dropLast().count
+                    count: Cardinal(UInt(pathPointer.indices.dropLast().count))
                 )
                 let result = try Path.Canonical.canonicalize(borrowed)
                 return unsafe result.withUnsafePointer {
-                    Swift.String(decodingCString: $0, as: UTF16.self)
+                    unsafe Swift.String(decodingCString: $0, as: UTF16.self)
                 }
             }
 
@@ -255,10 +255,10 @@
                 + suffix
             let root = current.hasPrefix(#"\\?\"#) ? current : #"\\?\"# + current
             let extendedPath = root + "\\" + component
-            var path = Array(extendedPath.utf16) + [0]
+            let path = Array(extendedPath.utf16) + [0]
 
             let created = path.withUnsafeBufferPointer { pathPointer in
-                CreateDirectoryW(pathPointer.baseAddress, nil)
+                unsafe CreateDirectoryW(pathPointer.baseAddress, nil)
             }
             guard created else {
                 Issue.record("Could not create extended-path test directory: \(GetLastError())")
@@ -266,18 +266,18 @@
             }
             defer {
                 _ = path.withUnsafeBufferPointer { pathPointer in
-                    RemoveDirectoryW(pathPointer.baseAddress)
+                    unsafe RemoveDirectoryW(pathPointer.baseAddress)
                 }
             }
 
             let resultString = try path.withUnsafeBufferPointer { pathPointer in
                 let borrowed = unsafe Path.Borrowed(
                     pathPointer.baseAddress!,
-                    count: pathPointer.indices.dropLast().count
+                    count: Cardinal(UInt(pathPointer.indices.dropLast().count))
                 )
                 let result = try Path.Canonical.canonicalize(borrowed)
                 return unsafe result.withUnsafePointer {
-                    Swift.String(decodingCString: $0, as: UTF16.self)
+                    unsafe Swift.String(decodingCString: $0, as: UTF16.self)
                 }
             }
 
@@ -289,12 +289,12 @@
         func `lexical resolve succeeds where physical canonicalization reports not found`() throws {
             let missing =
                 "C:\\swift-windows-32-canonical-missing-\(GetCurrentProcessId())-\(GetTickCount64())"
-            var path = Array(missing.utf16) + [0]
+            let path = Array(missing.utf16) + [0]
 
             let lexical = try path.withUnsafeBufferPointer { pathPointer in
                 let unsafePath = unsafe UnsafeRawPointer(pathPointer.baseAddress!)
                     .assumingMemoryBound(to: UInt16.self)
-                return try Path.Canonical.resolve(unsafePath: unsafePath)
+                return unsafe try Path.Canonical.resolve(unsafePath: unsafePath)
             }
             #expect(!lexical.isEmpty)
 
@@ -302,7 +302,7 @@
                 _ = try path.withUnsafeBufferPointer { pathPointer in
                     let borrowed = unsafe Path.Borrowed(
                         pathPointer.baseAddress!,
-                        count: pathPointer.indices.dropLast().count
+                        count: Cardinal(UInt(pathPointer.indices.dropLast().count))
                     )
                     _ = try Path.Canonical.canonicalize(borrowed)
                 }
@@ -316,12 +316,12 @@
             let token = "\(GetCurrentProcessId())-\(GetTickCount64())"
             let firstName = "swift-windows-32-canonical-loop-first-\(token)"
             let secondName = "swift-windows-32-canonical-loop-second-\(token)"
-            var first = Array(firstName.utf16) + [0]
-            var second = Array(secondName.utf16) + [0]
+            let first = Array(firstName.utf16) + [0]
+            let second = Array(secondName.utf16) + [0]
 
             let createdFirst = first.withUnsafeBufferPointer { firstPointer in
                 second.withUnsafeBufferPointer { secondPointer in
-                    CreateSymbolicLinkW(
+                    unsafe CreateSymbolicLinkW(
                         firstPointer.baseAddress,
                         secondPointer.baseAddress,
                         DWORD(SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE)
@@ -334,13 +334,13 @@
             }
             defer {
                 _ = first.withUnsafeBufferPointer { firstPointer in
-                    DeleteFileW(firstPointer.baseAddress)
+                    unsafe DeleteFileW(firstPointer.baseAddress)
                 }
             }
 
             let createdSecond = second.withUnsafeBufferPointer { secondPointer in
                 first.withUnsafeBufferPointer { firstPointer in
-                    CreateSymbolicLinkW(
+                    unsafe CreateSymbolicLinkW(
                         secondPointer.baseAddress,
                         firstPointer.baseAddress,
                         DWORD(SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE)
@@ -353,7 +353,7 @@
             }
             defer {
                 _ = second.withUnsafeBufferPointer { secondPointer in
-                    DeleteFileW(secondPointer.baseAddress)
+                    unsafe DeleteFileW(secondPointer.baseAddress)
                 }
             }
 
@@ -361,7 +361,7 @@
                 _ = try first.withUnsafeBufferPointer { firstPointer in
                     let borrowed = unsafe Path.Borrowed(
                         firstPointer.baseAddress!,
-                        count: firstPointer.indices.dropLast().count
+                        count: Cardinal(UInt(firstPointer.indices.dropLast().count))
                     )
                     _ = try Path.Canonical.canonicalize(borrowed)
                 }
@@ -370,7 +370,7 @@
 
         @Test
         func `lexical resolve with small buffer throws`() {
-            var path = Array("C:\\Windows\\System32".utf16) + [0]
+            let path = Array("C:\\Windows\\System32".utf16) + [0]
             var buffer = [UInt16](repeating: 0, count: 5)
 
             #expect(throws: Path.Canonical.Error.self) {

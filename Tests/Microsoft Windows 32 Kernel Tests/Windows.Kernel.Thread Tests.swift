@@ -54,13 +54,13 @@
 
         @Test
         func `currentID returns non-zero`() {
-            let id = Microsoft.Windows.`32`.Kernel.Thread.currentID()
+            let id = Microsoft.Windows.`32`.Kernel.Thread.ID.current
             #expect(id > 0)
         }
 
         @Test
         func `currentID matches GetCurrentThreadId`() {
-            let id = Microsoft.Windows.`32`.Kernel.Thread.currentID()
+            let id = Microsoft.Windows.`32`.Kernel.Thread.ID.current
             let win32Id = GetCurrentThreadId()
             #expect(id == win32Id)
         }
@@ -119,8 +119,8 @@
     extension Microsoft.Windows.`32`.Kernel.Thread.Test.EdgeCase {
         @Test
         func `currentID is consistent within same thread`() {
-            let id1 = Microsoft.Windows.`32`.Kernel.Thread.currentID()
-            let id2 = Microsoft.Windows.`32`.Kernel.Thread.currentID()
+            let id1 = Microsoft.Windows.`32`.Kernel.Thread.ID.current
+            let id2 = Microsoft.Windows.`32`.Kernel.Thread.ID.current
             #expect(id1 == id2)
         }
 

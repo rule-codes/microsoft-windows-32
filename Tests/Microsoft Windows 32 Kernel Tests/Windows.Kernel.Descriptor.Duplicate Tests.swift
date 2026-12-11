@@ -57,14 +57,12 @@
             do {
                 _ = try Microsoft.Windows.`32`.Kernel.Descriptor.Duplicate.duplicate(invalid)
                 Issue.record("Expected error")
-            } catch let error as Kernel.Descriptor.Duplicate.Error {
+            } catch let error {
                 if case .handle(.invalid) = error {
 
                 } else {
                     Issue.record("Expected .handle(.invalid), got \(error)")
                 }
-            } catch {
-                Issue.record("Unexpected error type: \(error)")
             }
         }
     }

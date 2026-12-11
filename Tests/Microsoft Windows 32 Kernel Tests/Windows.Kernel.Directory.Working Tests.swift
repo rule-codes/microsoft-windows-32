@@ -51,7 +51,7 @@
         func `get(into:) works with buffer`() throws {
             var buffer = [UInt16](repeating: 0, count: 260)
             let length = try buffer.withUnsafeMutableBufferPointer { bufferPtr in
-                try Microsoft.Windows.`32`.Kernel.Directory.Working.get(into: bufferPtr)
+                unsafe try Microsoft.Windows.`32`.Kernel.Directory.Working.get(into: bufferPtr)
             }
             #expect(length > 0)
         }
@@ -61,7 +61,7 @@
             let cwd = try Microsoft.Windows.`32`.Kernel.Directory.Working.get()
 
             var buffer = [WCHAR](repeating: 0, count: 260)
-            let length = GetCurrentDirectoryW(DWORD(buffer.count), &buffer)
+            let length = unsafe GetCurrentDirectoryW(DWORD(buffer.count), &buffer)
 
             #expect(length > 0)
             #expect(cwd.count == Int(length))

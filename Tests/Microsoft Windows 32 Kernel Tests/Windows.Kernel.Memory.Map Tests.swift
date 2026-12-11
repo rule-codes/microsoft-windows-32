@@ -212,14 +212,12 @@
                     flags: .shared
                 )
                 Issue.record("Expected error")
-            } catch let error as Memory.Map.Error {
+            } catch let error {
                 if case .invalid(.length) = error {
 
                 } else {
                     Issue.record("Expected .invalid(.length), got \(error)")
                 }
-            } catch {
-                Issue.record("Unexpected error type: \(error)")
             }
         }
     }

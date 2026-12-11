@@ -90,7 +90,7 @@
         @Test
         func `unlink nonexistent file throws notFound`() {
             let filePath = "C:\\nonexistent_file_\(GetCurrentProcessId()).tmp"
-            var path = Array(filePath.utf16) + [0]
+            let path = Array(filePath.utf16) + [0]
 
             #expect(throws: Kernel.File.Delete.Error.self) {
                 try path.withUnsafeBufferPointer { pathPtr in
