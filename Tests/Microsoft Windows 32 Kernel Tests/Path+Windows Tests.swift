@@ -83,9 +83,9 @@
             }
 
             @Test func `text gets backslashes, except in a verbatim path`() throws {
-                #expect(try Path("C:/Users/a").string == #"C:\Users\a"#)
-                #expect(try Path(#"\\?\C:/x"#).string == #"\\?\C:/x"#)
-                #expect(try Path("//server/share").string == #"\\server\share"#)
+                #expect(Path("C:/Users/a").string == #"C:\Users\a"#)
+                #expect(Path(#"\\?\C:/x"#).string == #"\\?\C:/x"#)
+                #expect(Path("//server/share").string == #"\\server\share"#)
             }
         }
     }
