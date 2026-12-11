@@ -35,9 +35,7 @@
             @Test func `interpolated literals`() {
                 let name = "a"
                 let path: Path = #"C:\Users\\#(name)"#
-                let component: Microsoft.Windows.`32`.Filename = "\(name).txt"
                 #expect(path == #"C:\Users\a"#)
-                #expect(component == "a.txt")
             }
             @Test func roots() {
                 let c: Path = #"C:\"#

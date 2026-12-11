@@ -100,7 +100,7 @@
                 type: .regular
             )
 
-            let count = try entry.withName { name in
+            let count = entry.withName { name in
                 #expect(name.count == 4)
                 return unsafe name.withUnsafePointer { pointer in
                     unsafe #expect(pointer[0] == 0x006E)
