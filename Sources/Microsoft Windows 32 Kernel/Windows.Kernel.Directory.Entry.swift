@@ -1,5 +1,8 @@
 #if Kernel
     import Path
+    #if os(Windows)
+        public import String
+    #endif
 
     extension Microsoft.Windows.`32`.Kernel.Directory {
 

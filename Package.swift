@@ -195,6 +195,7 @@ let package = Package(
         .target(
             name: "Microsoft Windows 32 Kernel",
             dependencies: [
+                .product(name: "String", package: "string"),
                 .target(name: "Microsoft Windows 32"),
                 .product(name: "Error", package: "error"),
                 .product(name: "Memory", package: "memory"),

@@ -1,9 +1,10 @@
 #if Kernel
     public import Path
+    public import String
 
     extension Microsoft.Windows.`32`.Kernel.File.Direct {
 
-        public enum Requirements: Sendable, Equatable {
+        @frozen public enum Requirements: Sendable, Equatable {
 
             case known(Alignment)
 
