@@ -379,7 +379,7 @@
                         let wpath = UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
                             to: UInt16.self
                         )
-                        _ = try Path.Canonical.resolve(unsafePath: wpath, into: bufferPtr)
+                        _ = unsafe try Path.Canonical.resolve(unsafePath: wpath, into: bufferPtr)
                     }
                 }
             }
