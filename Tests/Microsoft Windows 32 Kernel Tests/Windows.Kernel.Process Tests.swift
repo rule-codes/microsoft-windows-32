@@ -65,9 +65,9 @@
         }
 
         @Test
-        func `getCurrentHandle returns non-nil`() {
+        func `getCurrentHandle returns the pseudo handle`() {
             let handle = unsafe Microsoft.Windows.`32`.Kernel.Process.getCurrentHandle()
-            _ = handle
+            unsafe #expect(Int(bitPattern: handle) == -1)
         }
     }
 

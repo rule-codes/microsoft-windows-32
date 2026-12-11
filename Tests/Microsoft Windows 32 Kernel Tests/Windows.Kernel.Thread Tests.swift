@@ -55,14 +55,14 @@
         @Test
         func `currentID returns non-zero`() {
             let id = Microsoft.Windows.`32`.Kernel.Thread.ID.current
-            #expect(id > 0)
+            #expect(id.rawValue > 0)
         }
 
         @Test
         func `currentID matches GetCurrentThreadId`() {
             let id = Microsoft.Windows.`32`.Kernel.Thread.ID.current
             let win32Id = GetCurrentThreadId()
-            #expect(id == win32Id)
+            #expect(id.rawValue == win32Id)
         }
     }
 

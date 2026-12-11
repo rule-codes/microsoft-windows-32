@@ -92,8 +92,8 @@
             let varName = "TEST_VAR_\(GetCurrentProcessId())"
             let varValue = "test_value_12345"
 
-            var name = Array(varName.utf16) + [0]
-            var value = Array(varValue.utf16) + [0]
+            let name = Array(varName.utf16) + [0]
+            let value = Array(varValue.utf16) + [0]
 
             try name.withUnsafeBufferPointer { namePtr in
                 try value.withUnsafeBufferPointer { valuePtr in
