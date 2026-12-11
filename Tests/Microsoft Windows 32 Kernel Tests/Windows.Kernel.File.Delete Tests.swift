@@ -94,10 +94,10 @@
 
             #expect(throws: Kernel.File.Delete.Error.self) {
                 try path.withUnsafeBufferPointer { pathPtr in
-                    let wpath = UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
+                    let wpath = unsafe UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
                         to: UInt16.self
                     )
-                    try Microsoft.Windows.`32`.Kernel.File.Delete.delete(unsafePath: wpath)
+                    unsafe try Microsoft.Windows.`32`.Kernel.File.Delete.delete(unsafePath: wpath)
                 }
             }
         }

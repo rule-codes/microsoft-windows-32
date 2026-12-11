@@ -108,13 +108,13 @@
             #expect(throws: Kernel.Link.Error.self) {
                 try source.withUnsafeBufferPointer { sourcePtr in
                     try link.withUnsafeBufferPointer { linkPtr in
-                        let wsource = UnsafeRawPointer(sourcePtr.baseAddress!).assumingMemoryBound(
+                        let wsource = unsafe UnsafeRawPointer(sourcePtr.baseAddress!).assumingMemoryBound(
                             to: UInt16.self
                         )
-                        let wlink = UnsafeRawPointer(linkPtr.baseAddress!).assumingMemoryBound(
+                        let wlink = unsafe UnsafeRawPointer(linkPtr.baseAddress!).assumingMemoryBound(
                             to: UInt16.self
                         )
-                        try Microsoft.Windows.`32`.Kernel.Link.create(source: wsource, linkPath: wlink)
+                        unsafe try Microsoft.Windows.`32`.Kernel.Link.create(source: wsource, linkPath: wlink)
                     }
                 }
             }

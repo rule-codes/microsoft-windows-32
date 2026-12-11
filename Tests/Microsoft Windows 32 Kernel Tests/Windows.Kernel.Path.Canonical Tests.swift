@@ -376,7 +376,7 @@
             #expect(throws: Path.Canonical.Error.self) {
                 try path.withUnsafeBufferPointer { pathPtr in
                     try buffer.withUnsafeMutableBufferPointer { bufferPtr in
-                        let wpath = UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
+                        let wpath = unsafe UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
                             to: UInt16.self
                         )
                         _ = unsafe try Path.Canonical.resolve(unsafePath: wpath, into: bufferPtr)

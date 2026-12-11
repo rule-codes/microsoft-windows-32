@@ -185,10 +185,10 @@
             #expect(throws: Kernel.Environment.Error.self) {
                 try name.withUnsafeBufferPointer { namePtr in
                     try buffer.withUnsafeMutableBufferPointer { bufferPtr in
-                        let wname = UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
+                        let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
                             to: WCHAR.self
                         )
-                        _ = try Microsoft.Windows.`32`.Kernel.Environment.get(name: wname, into: bufferPtr)
+                        _ = unsafe try Microsoft.Windows.`32`.Kernel.Environment.get(name: wname, into: bufferPtr)
                     }
                 }
             }

@@ -110,13 +110,13 @@
             #expect(throws: Kernel.File.Move.Error.self) {
                 try old.withUnsafeBufferPointer { oldPtr in
                     try new.withUnsafeBufferPointer { newPtr in
-                        let wold = UnsafeRawPointer(oldPtr.baseAddress!).assumingMemoryBound(
+                        let wold = unsafe UnsafeRawPointer(oldPtr.baseAddress!).assumingMemoryBound(
                             to: UInt16.self
                         )
-                        let wnew = UnsafeRawPointer(newPtr.baseAddress!).assumingMemoryBound(
+                        let wnew = unsafe UnsafeRawPointer(newPtr.baseAddress!).assumingMemoryBound(
                             to: UInt16.self
                         )
-                        try Microsoft.Windows.`32`.Kernel.File.Move.move(from: wold, to: wnew)
+                        unsafe try Microsoft.Windows.`32`.Kernel.File.Move.move(from: wold, to: wnew)
                     }
                 }
             }

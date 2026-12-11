@@ -110,10 +110,10 @@
 
             #expect(throws: Kernel.Directory.Remove.Error.self) {
                 try utf16Path.withUnsafeBufferPointer { pathPtr in
-                    let ptr = UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
+                    let ptr = unsafe UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
                         to: UInt16.self
                     )
-                    try Microsoft.Windows.`32`.Kernel.Directory.Remove.remove(unsafePath: ptr)
+                    unsafe try Microsoft.Windows.`32`.Kernel.Directory.Remove.remove(unsafePath: ptr)
                 }
             }
         }
