@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
 
-        @frozen public enum Read {}
+        public enum Read {}
     }
 
 #endif

@@ -3,7 +3,8 @@
 
     extension Microsoft.Windows.`32`.Kernel.Environment {
 
-        @safe @frozen public struct Entries: ~Copyable {
+        // UNFROZEN: its fields are the state of a walk over the block, not its meaning.
+        @safe public struct Entries: ~Copyable {
             private let block: LPWCH
 
             private var current: LPWCH

@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
 
-        @frozen public enum Cancel {}
+        public enum Cancel {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel {

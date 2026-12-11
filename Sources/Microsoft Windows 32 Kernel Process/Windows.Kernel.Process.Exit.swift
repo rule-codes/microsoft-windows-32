@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Process {
 
-        @frozen public enum Exit {}
+        public enum Exit {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.Process.Exit {

@@ -9,7 +9,8 @@
 
         extension Microsoft.Windows.`32`.File {
 
-            @frozen public struct Stats: Sendable, Equatable {
+            // UNFROZEN: more Windows-only facts about a file may join.
+            public struct Stats: Sendable, Equatable {
 
                 public let base: Microsoft.Windows.`32`.Kernel.File.Stats
 

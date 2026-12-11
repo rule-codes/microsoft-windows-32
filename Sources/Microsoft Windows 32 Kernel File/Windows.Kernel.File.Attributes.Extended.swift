@@ -5,7 +5,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.File.Attributes {
 
-        @frozen public enum Extended {}
+        public enum Extended {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.File.Attributes.Extended {

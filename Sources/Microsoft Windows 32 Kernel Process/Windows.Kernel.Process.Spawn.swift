@@ -6,7 +6,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Process {
 
-        @frozen public enum Spawn: Sendable {}
+        public enum Spawn: Sendable {}
     }
 
     #if os(Windows)

@@ -45,7 +45,7 @@
 
     extension Microsoft.Windows.`32`.Loader {
 
-        @frozen public enum ErrorCode {}
+        public enum ErrorCode {}
     }
 
     extension Microsoft.Windows.`32`.Loader.ErrorCode {

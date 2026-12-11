@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows.`32`.Identity {
 
-        @frozen public enum UUID {}
+        public enum UUID {}
     }
 
     extension Microsoft.Windows.`32`.Identity.UUID {

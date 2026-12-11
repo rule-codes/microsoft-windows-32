@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.IO {
 
-        @frozen public enum Completion {}
+        public enum Completion {}
     }
 
 #endif

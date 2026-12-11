@@ -3,7 +3,8 @@
 
     extension Microsoft.Windows.`32`.Kernel.Environment.Entries {
 
-        @safe @frozen public struct Iterator: IteratorProtocol {
+        // UNFROZEN: its field is the state of a walk over the block, not its meaning.
+        @safe public struct Iterator: IteratorProtocol {
             private var current: LPWCH
 
             init(current: LPWCH) {

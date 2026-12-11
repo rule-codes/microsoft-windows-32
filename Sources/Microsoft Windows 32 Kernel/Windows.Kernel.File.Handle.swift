@@ -1,7 +1,7 @@
 #if Kernel
     extension Microsoft.Windows.`32`.Kernel.File {
 
-        @frozen
+        // UNFROZEN: more facts about an open file may join.
         public struct Handle: ~Copyable, Sendable {
 
             public let descriptor: Microsoft.Windows.`32`.Kernel.File.Descriptor

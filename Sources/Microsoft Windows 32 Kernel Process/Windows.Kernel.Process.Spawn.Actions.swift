@@ -5,7 +5,8 @@
 
     extension Microsoft.Windows.`32`.Kernel.Process.Spawn {
 
-        @safe @frozen public struct Actions: ~Copyable {
+        // UNFROZEN: more spawn actions may join.
+        @safe public struct Actions: ~Copyable {
             #if os(Windows)
 
                 internal var _attributeListRaw: UnsafeMutableRawPointer?

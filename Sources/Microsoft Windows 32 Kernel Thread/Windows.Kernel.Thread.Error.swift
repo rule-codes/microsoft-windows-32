@@ -4,7 +4,8 @@
 
     extension Microsoft.Windows.`32`.Kernel.Thread {
 
-        @frozen public enum Error: Swift.Error, Sendable, Equatable, Hashable {
+        // UNFROZEN: a new way to fail joins as the package grows.
+        public enum Error: Swift.Error, Sendable, Equatable, Hashable {
 
             case create(Error::Error)
 

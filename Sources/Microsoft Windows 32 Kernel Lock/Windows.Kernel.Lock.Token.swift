@@ -8,11 +8,12 @@
 
     extension Microsoft.Windows.`32`.Kernel.Lock {
 
-        @frozen public struct Token: ~Copyable, Sendable {
+        // UNFROZEN: its fields include bookkeeping of the lock, not only its meaning.
+        public struct Token: ~Copyable, Sendable {
 
-            @usableFromInline internal let descriptor: Microsoft.Windows.`32`.Kernel.Descriptor
-            @usableFromInline internal let range: Microsoft.Windows.`32`.Kernel.Lock.Range
-            @usableFromInline internal var isReleased: Bool
+            internal let descriptor: Microsoft.Windows.`32`.Kernel.Descriptor
+            internal let range: Microsoft.Windows.`32`.Kernel.Lock.Range
+            internal var isReleased: Bool
 
             public init(
                 descriptor: consuming Microsoft.Windows.`32`.Kernel.Descriptor,

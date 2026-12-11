@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel {
 
-        @frozen public enum Thread: Sendable {}
+        public enum Thread: Sendable {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.Thread {

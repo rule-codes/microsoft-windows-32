@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Pipe {
 
-        @frozen public struct Named {
+        public struct Named {
             private init() {}
         }
     }

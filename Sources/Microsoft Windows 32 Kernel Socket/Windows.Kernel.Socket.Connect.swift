@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
-        @frozen public enum Connect: Sendable {}
+        public enum Connect: Sendable {}
 
         package static func connect(
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,

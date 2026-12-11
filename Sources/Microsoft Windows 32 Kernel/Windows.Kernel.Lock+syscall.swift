@@ -89,7 +89,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.Lock {
 
-        @frozen public enum Immediate {}
+        public enum Immediate {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.Lock.Immediate {

@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
 
-        @frozen public enum Dequeue {}
+        public enum Dequeue {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Dequeue {

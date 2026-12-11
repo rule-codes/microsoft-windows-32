@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.File {
 
-        @frozen public enum Rename {}
+        public enum Rename {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.File.Rename {

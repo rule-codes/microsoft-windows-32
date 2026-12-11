@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.File {
 
-        @frozen public enum Copy {}
+        public enum Copy {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.File.Copy {

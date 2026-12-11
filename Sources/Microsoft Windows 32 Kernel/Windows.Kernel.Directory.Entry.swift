@@ -6,7 +6,8 @@
 
     extension Microsoft.Windows.`32`.Kernel.Directory {
 
-        @frozen public struct Entry: Sendable {
+        // UNFROZEN: more facts from the find data, such as size or times, may join.
+        public struct Entry: Sendable {
 
             public let rawName: [UInt16]
 

@@ -3,7 +3,8 @@
 
     extension Microsoft.Windows.`32`.Kernel {
 
-        @frozen public struct Name: Sendable, Hashable {
+        // UNFROZEN: more facts about the system, such as its version or host name, may join.
+        public struct Name: Sendable, Hashable {
 
             public var system: Swift.String
 

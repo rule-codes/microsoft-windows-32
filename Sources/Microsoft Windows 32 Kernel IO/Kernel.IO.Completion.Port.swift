@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion {
 
-        @frozen public enum Port {
+        public enum Port {
 
         }
     }

@@ -3,15 +3,12 @@
 
     extension Microsoft.Windows.`32`.Kernel.Directory {
 
-        @safe @frozen public struct Iterator: ~Copyable {
-            @usableFromInline
+        // UNFROZEN: its fields are the state of a walk over the directory, not its meaning.
+        @safe public struct Iterator: ~Copyable {
             internal var handle: HANDLE
-            @usableFromInline
             internal var findData: WIN32_FIND_DATAW
-            @usableFromInline
             internal var firstEntry: Bool
 
-            @usableFromInline
             internal init(handle: HANDLE, findData: WIN32_FIND_DATAW) {
                 unsafe self.handle = unsafe handle
                 self.findData = findData

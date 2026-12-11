@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows.`32`.Kernel.File {
 
-        @frozen public enum Find: Sendable {}
+        public enum Find: Sendable {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.File.Find {

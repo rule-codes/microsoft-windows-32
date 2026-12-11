@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows.`32`.Kernel {
 
-        @frozen public enum Console {}
+        public enum Console {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.Console {

@@ -5,7 +5,7 @@
 
     extension Microsoft.Windows.`32`.Kernel {
 
-        @frozen public enum Close: Sendable {}
+        public enum Close: Sendable {}
     }
 
     extension Microsoft.Windows.`32`.Kernel.Close {
