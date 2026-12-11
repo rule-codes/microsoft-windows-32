@@ -48,7 +48,7 @@
 
             #expect(throws: Kernel.IO.Read.Error.self) {
                 try buffer.withUnsafeMutableBytes { bufferPtr in
-                    _ = try Microsoft.Windows.`32`.Kernel.IO.Read.read(invalid, into: bufferPtr)
+                    _ = unsafe try Microsoft.Windows.`32`.Kernel.IO.Read.read(invalid, into: bufferPtr)
                 }
             }
         }

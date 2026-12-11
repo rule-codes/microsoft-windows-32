@@ -48,7 +48,7 @@
 
             #expect(throws: Kernel.IO.Write.Error.self) {
                 try data.withUnsafeBytes { bufferPtr in
-                    _ = try Microsoft.Windows.`32`.Kernel.IO.Write.write(invalid, from: bufferPtr)
+                    _ = unsafe try Microsoft.Windows.`32`.Kernel.IO.Write.write(invalid, from: bufferPtr)
                 }
             }
         }

@@ -75,7 +75,7 @@
 
             #expect(throws: Kernel.Directory.Working.Error.self) {
                 try buffer.withUnsafeMutableBufferPointer { bufferPtr in
-                    _ = try Microsoft.Windows.`32`.Kernel.Directory.Working.get(into: bufferPtr)
+                    _ = unsafe try Microsoft.Windows.`32`.Kernel.Directory.Working.get(into: bufferPtr)
                 }
             }
         }
