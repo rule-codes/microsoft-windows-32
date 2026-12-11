@@ -54,7 +54,7 @@
             @Test func components() {
                 let p: Path = #"C:\Users\\a/b\"#
                 #expect(p.components.map(\.string) == ["C:", "Users", "a", "b"])
-                #expect(p.lastComponent == "b")
+                #expect(p.lastComponent?.string == "b")
             }
             @Test func appending() {
                 let p: Path = #"C:\Users"#
