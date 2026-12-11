@@ -47,12 +47,14 @@
             }
 
             let descriptor = Kernel.Descriptor(_raw: UInt(bitPattern: handle))
-            let before = #require(Kernel.File.Times.getTimes(descriptor))
+            let timesBefore = Kernel.File.Times.getTimes(descriptor)
+            let before = try #require(timesBefore)
 
             let modification = FILETIME(dwLowDateTime: 0x1234_5600, dwHighDateTime: 0x01D0_0000)
             try Kernel.File.Times.set(modification: modification, on: descriptor)
 
-            let after = #require(Kernel.File.Times.getTimes(descriptor))
+            let timesAfter = Kernel.File.Times.getTimes(descriptor)
+            let after = try #require(timesAfter)
             #expect(after.write.dwLowDateTime == modification.dwLowDateTime)
             #expect(after.write.dwHighDateTime == modification.dwHighDateTime)
             #expect(after.creation.dwLowDateTime == before.creation.dwLowDateTime)

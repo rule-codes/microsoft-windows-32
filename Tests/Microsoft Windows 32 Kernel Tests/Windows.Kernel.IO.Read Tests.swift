@@ -60,7 +60,7 @@
 
             #expect(throws: Kernel.IO.Read.Error.self) {
                 try buffer.withUnsafeMutableBytes { bufferPtr in
-                    _ = try Microsoft.Windows.`32`.Kernel.IO.Read.pread(
+                    _ = unsafe try Microsoft.Windows.`32`.Kernel.IO.Read.pread(
                         invalid,
                         into: bufferPtr,
                         at: Kernel.File.Offset(0)

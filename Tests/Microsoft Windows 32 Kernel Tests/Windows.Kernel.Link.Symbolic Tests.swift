@@ -201,7 +201,7 @@
                 }
             }
 
-            #expect(Swift.String(decoding: buffer[..<Int(count)], as: UTF16.self) == middleName)
+            #expect(Swift.String(decoding: buffer[..<Int(clamping: count)], as: UTF16.self) == middleName)
         }
 
         @Test
@@ -231,7 +231,7 @@
             #expect(throws: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error.notSymbolicLink) {
                 try name.withUnsafeBufferPointer { namePointer in
                     try buffer.withUnsafeMutableBufferPointer { bufferPointer in
-                        try Microsoft.Windows.`32`.Kernel.Link.Symbolic.readTarget(
+                        unsafe try Microsoft.Windows.`32`.Kernel.Link.Symbolic.readTarget(
                             unsafePath: namePointer.baseAddress!,
                             into: bufferPointer
                         )
