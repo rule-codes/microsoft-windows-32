@@ -1,6 +1,6 @@
 #if File
     #if os(Windows)
-        internal import WinSDK
+        public import WinSDK
     #endif
 
     extension Microsoft.Windows.`32`.Kernel.Process.Spawn {
