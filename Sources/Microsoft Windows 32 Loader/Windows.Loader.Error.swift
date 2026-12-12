@@ -39,6 +39,7 @@
         while count > 0, unsafe (buffer[count - 1] == 0x000D || buffer[count - 1] == 0x000A) {
             count -= 1
         }
+        unsafe buffer[count] = 0
         let view = unsafe String::String.Borrowed(UnsafePointer(buffer), count: Cardinal(UInt(count)))
         return unsafe Loader.Message(copying: view)
     }

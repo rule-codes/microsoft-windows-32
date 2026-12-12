@@ -18,6 +18,11 @@
         }
     }
 
+    extension Microsoft.Windows.`32`.Kernel.Process.ID: CustomStringConvertible {
+
+        public var description: Swift.String { "\(rawValue)" }
+    }
+
     #if os(Windows)
         extension Microsoft.Windows.`32`.Kernel.Process.ID {
 
