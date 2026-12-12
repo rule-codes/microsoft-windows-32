@@ -343,6 +343,9 @@ let package = Package(
             name: "Microsoft Windows 32 Identity",
             dependencies: [
                 .target(name: "Microsoft Windows 32")
+            ],
+            linkerSettings: [
+                .linkedLibrary("Advapi32", .when(platforms: [.windows]))
             ]
         ),
 
