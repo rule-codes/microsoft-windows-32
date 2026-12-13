@@ -1,4 +1,5 @@
 #if Kernel && os(Windows)
+    public import Memory
     public import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel {
@@ -10,8 +11,11 @@
 
         @inlinable
         public static func create(
+            stack size: Memory.Address.Count? = nil,
             _ body: @escaping @Sendable () -> Void
         ) throws(Microsoft.Windows.`32`.Kernel.Thread.Error) -> Microsoft.Windows.`32`.Kernel.Thread.Handle {
+            let reserved = size.map { UInt($0) } ?? 0
+
             let context = UnsafeMutablePointer<(@Sendable () -> Void)>.allocate(capacity: 1)
             unsafe context.initialize(to: body)
 
@@ -26,10 +30,10 @@
 
             let handle = unsafe CreateThread(
                 nil,
-                0,
+                SIZE_T(reserved),
                 threadProc,
                 context,
-                0,
+                reserved == 0 ? 0 : DWORD(STACK_SIZE_PARAM_IS_A_RESERVATION),
                 nil
             )
 

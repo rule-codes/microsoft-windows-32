@@ -12,6 +12,10 @@
             case index(Error::Error)
 
             case join(Error::Error)
+
+            case description(Error::Error)
+
+            case priority(Error::Error)
         }
     }
 
@@ -26,6 +30,12 @@
 
             case .join(let error):
                 return "thread join failed: \(error)"
+
+            case .description(let error):
+                return "thread description failed: \(error)"
+
+            case .priority(let error):
+                return "thread priority failed: \(error)"
             }
         }
     }
