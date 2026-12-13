@@ -21,11 +21,11 @@
 
         public static let lowest = Self(rawValue: Int32(THREAD_PRIORITY_LOWEST))
 
-        public static let low = Self(rawValue: Int32(THREAD_PRIORITY_BELOW_NORMAL))
+        public static let low = Self(rawValue: Int32(THREAD_PRIORITY_LOWEST) + 1)
 
         public static let normal = Self(rawValue: Int32(THREAD_PRIORITY_NORMAL))
 
-        public static let high = Self(rawValue: Int32(THREAD_PRIORITY_ABOVE_NORMAL))
+        public static let high = Self(rawValue: Int32(THREAD_PRIORITY_HIGHEST) - 1)
 
         public static let highest = Self(rawValue: Int32(THREAD_PRIORITY_HIGHEST))
 
