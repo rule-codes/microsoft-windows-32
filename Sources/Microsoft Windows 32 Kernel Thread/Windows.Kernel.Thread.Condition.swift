@@ -6,6 +6,8 @@
         // swift-linter:disable:next unchecked sendable without reason
         // REASON: the only stored state is a CONDITION_VARIABLE, which Windows reads and writes atomically from any thread.
         @safe public final class Condition: @unchecked Sendable {
+            // swift-linter:disable:next lock without reason
+            // REASON: this type is the primitive itself, the binding of Windows' CONDITION_VARIABLE, on which a thread parks until another signals it; an actor or an atomic cannot park a thread.
             private var cond: CONDITION_VARIABLE
 
             public init() {

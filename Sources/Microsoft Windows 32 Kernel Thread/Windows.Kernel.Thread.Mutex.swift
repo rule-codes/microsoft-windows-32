@@ -6,6 +6,8 @@
         // swift-linter:disable:next unchecked sendable without reason
         // REASON: the only stored state is an SRWLOCK, which Windows reads and writes atomically from any thread.
         @safe public final class Mutex: @unchecked Sendable {
+            // swift-linter:disable:next lock without reason
+            // REASON: this type is the lock primitive itself, the binding of Windows' SRWLOCK; a condition wait needs this lock and no actor, atomic or Mutex can stand in for it.
             private var srwlock: SRWLOCK
 
             public init() {
