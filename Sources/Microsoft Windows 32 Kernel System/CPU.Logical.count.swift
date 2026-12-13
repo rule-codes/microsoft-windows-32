@@ -6,8 +6,6 @@
 
         extension CPU.Logical {
 
-            /// The active logical processors in every processor group,
-            /// `GetActiveProcessorCount(ALL_PROCESSOR_GROUPS)`. A failed call reports one processor.
             public static var count: Count {
                 let value = GetActiveProcessorCount(WORD(ALL_PROCESSOR_GROUPS))
                 guard value > 0, let count = UInt(exactly: value) else {

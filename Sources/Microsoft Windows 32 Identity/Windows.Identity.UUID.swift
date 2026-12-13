@@ -39,7 +39,7 @@
             )
         }
 
-        public static func unparse(_ bytes: Bytes, letters: Letters = .lowercase) -> String {
+        public static func unparse(_ bytes: Bytes, letters: Letters = .lower) -> String {
 
             var winUUID = WinSDK.UUID(
                 Data1: (UInt32(bytes.0) << 24) | (UInt32(bytes.1) << 16) | (UInt32(bytes.2) << 8)
@@ -62,12 +62,12 @@
             defer { unsafe RpcStringFreeA(&stringPtr) }
 
             let result = unsafe String(cString: ptr)
-            return letters == .uppercase ? result.uppercased() : result.lowercased()
+            return letters == .upper ? result.uppercased() : result.lowercased()
         }
 
         private static func formatManually(_ bytes: Bytes, letters: Letters) -> String {
             let hexChars: [Character] =
-                letters == .uppercase
+                letters == .upper
                 ? Array("0123456789ABCDEF")
                 : Array("0123456789abcdef")
 

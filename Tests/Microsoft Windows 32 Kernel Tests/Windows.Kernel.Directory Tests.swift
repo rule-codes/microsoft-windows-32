@@ -1,4 +1,4 @@
-#if Kernel && os(Windows)
+#if Directory && os(Windows)
     import WinSDK
     import Testing
 

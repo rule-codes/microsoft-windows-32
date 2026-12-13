@@ -25,6 +25,7 @@
 
             var end = unsafe current
             while unsafe end.pointee != 0 {
+                // SAFETY: the block of GetEnvironmentStringsW carries no length; each entry ends at its NUL, before the block's final NUL.
                 unsafe end = unsafe end.advanced(by: 1)
             }
 
@@ -33,11 +34,9 @@
                 return nil
             }
 
-            var chars = [UInt16](repeating: 0, count: length)
-            for i in (0..<length) {
-                chars[i] = unsafe current.advanced(by: i).pointee
-            }
+            let chars = unsafe [UInt16](UnsafeBufferPointer(start: current, count: length))
 
+            // SAFETY: `end` is the NUL of this entry; the block's final NUL follows the last entry, so the next character is in the block.
             unsafe current = unsafe end.advanced(by: 1)
 
             return Microsoft.Windows.`32`.Kernel.Environment.Entries.Entry(raw: chars)

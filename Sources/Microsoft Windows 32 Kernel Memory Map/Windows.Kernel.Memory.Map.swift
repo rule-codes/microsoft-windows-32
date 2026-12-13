@@ -54,12 +54,12 @@
                 SIZE_T(length.underlying.rawValue)
             )
 
-            let mapError = Error::Error.captureLastError()
+            let failure = Error::Error.captureLastError()
 
             _ = unsafe CloseHandle(mappingHandle)
 
             guard let baseAddress = unsafe baseAddress else {
-                throw .map(mapError)
+                throw .map(failure)
             }
 
             return unsafe Memory.Address(baseAddress)

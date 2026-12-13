@@ -3,14 +3,11 @@
 
     extension Microsoft.Windows.`32`.Identity.UUID {
 
-        /// The case of the hexadecimal letters `a` to `f` in a UUID's text.
         public enum Letters: Sendable, Equatable {
 
-            /// `a` to `f`.
-            case lowercase
+            case lower
 
-            /// `A` to `F`.
-            case uppercase
+            case upper
         }
     }
 

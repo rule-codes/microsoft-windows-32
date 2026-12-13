@@ -94,7 +94,8 @@ let package = Package(
 
     ],
     traits: [
-        .trait(name: "Kernel", description: "Microsoft Windows 32 Kernel: handles, errors, files, directories, consoles and threads"),
+        .trait(name: "Kernel", description: "Microsoft Windows 32 Kernel: handles, errors, files, consoles and threads"),
+        .trait(name: "Directory", description: "Microsoft Windows 32 Kernel Directory: directories and the working directory", enabledTraits: ["Kernel"]),
         .trait(name: "Clock", description: "Microsoft Windows 32 Kernel Clock, Lock and Time", enabledTraits: ["Kernel"]),
         .trait(name: "File", description: "Microsoft Windows 32 Kernel File and Process: files, their blocking reads and writes, links, pipes and processes", enabledTraits: ["Kernel"]),
         .trait(name: "Environment", description: "Microsoft Windows 32 Kernel Environment", enabledTraits: ["Kernel"]),

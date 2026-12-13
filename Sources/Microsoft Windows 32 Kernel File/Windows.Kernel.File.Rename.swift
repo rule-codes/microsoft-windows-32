@@ -85,6 +85,7 @@
             unsafe info.pointee.RootDirectory = nil
             unsafe info.pointee.FileNameLength = DWORD(nameByteCount - MemoryLayout<WCHAR>.size)
 
+            // SAFETY: FILE_RENAME_INFO ends in a C flexible array; its name starts at fileNameOffset within the totalSize bytes allocated above.
             let fileNamePtr = unsafe buffer.advanced(by: fileNameOffset).assumingMemoryBound(
                 to: WCHAR.self
             )

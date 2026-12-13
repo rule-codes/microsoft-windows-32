@@ -3,7 +3,7 @@
 
         public enum Error: Swift.Error, Sendable, Equatable, Hashable {
 
-            case denied
+            case forbidden
 
             case notPermitted
 
@@ -14,7 +14,7 @@
     extension Microsoft.Windows.`32`.Kernel.Permission.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
-            case .denied:
+            case .forbidden:
                 return "permission denied"
 
             case .notPermitted:

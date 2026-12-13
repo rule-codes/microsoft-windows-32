@@ -6,7 +6,7 @@
         public init?(code: Error::Error.Code) {
             switch code {
             case .ERROR_ACCESS_DENIED:
-                self = .denied
+                self = .forbidden
 
             case .ERROR_WRITE_PROTECT:
                 self = .readOnlyFilesystem

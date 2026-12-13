@@ -1,4 +1,4 @@
-#if Kernel && os(Windows)
+#if Directory && os(Windows)
     public import String
     internal import WinSDK
 
