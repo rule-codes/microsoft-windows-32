@@ -106,7 +106,7 @@ let package = Package(
         .trait(name: "IO", description: "Microsoft Windows 32 Kernel IO: completion ports", enabledTraits: ["Kernel"]),
         .trait(name: "Terminal", description: "Microsoft Windows 32 Kernel Terminal", enabledTraits: ["Kernel", "File"]),
         .trait(name: "MemoryMap", description: "Microsoft Windows 32 Kernel Memory Map", enabledTraits: ["Kernel"]),
-        .trait(name: "StandardLibraryExtensions", description: "Microsoft Windows 32 Kernel Socket", enabledTraits: ["Kernel"]),
+        .trait(name: "StandardLibraryExtensions", description: "Microsoft Windows 32 Kernel Socket; with IO also its overlapped calls through a completion port", enabledTraits: ["Kernel"]),
         .trait(name: "System", description: "Microsoft Windows 32 Kernel System", enabledTraits: ["Kernel"]),
         .trait(name: "LoaderVocabulary", description: "Microsoft Windows 32 Loader"),
         .trait(name: "Message", description: "Microsoft Windows 32 Message: a thread's message queue and its loop", enabledTraits: ["Kernel"]),
@@ -315,6 +315,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .target(name: "Microsoft Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel IO"),
             ]
         ),
 

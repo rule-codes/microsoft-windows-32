@@ -16,6 +16,20 @@
 
     extension Microsoft.Windows.`32`.Kernel.Socket.Address.Storage {
 
+        @unsafe
+        internal init(copying address: UnsafePointer<sockaddr>?, length: Int32) {
+            self.init()
+            guard let address = unsafe address, length > 0 else {
+                self.length = 0
+                return
+            }
+            let count = min(Int(length), MemoryLayout<sockaddr_storage>.size)
+            Swift.withUnsafeMutableBytes(of: &value) { storage in
+                unsafe storage.copyMemory(from: UnsafeRawBufferPointer(start: address, count: count))
+            }
+            self.length = Int32(count)
+        }
+
         public var family: Microsoft.Windows.`32`.Kernel.Socket.Family {
             Microsoft.Windows.`32`.Kernel.Socket.Family(rawValue: Int32(value.ss_family))
         }

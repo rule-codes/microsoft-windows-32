@@ -20,6 +20,8 @@
 
             case result(Error::Error.Code)
 
+            case notification(Error::Error.Code)
+
             case timeout
         }
     }
@@ -47,6 +49,9 @@
 
             case .result(let code):
                 return "GetOverlappedResult failed (\(code))"
+
+            case .notification(let code):
+                return "SetFileCompletionNotificationModes failed (\(code))"
 
             case .timeout:
                 return "operation timed out"

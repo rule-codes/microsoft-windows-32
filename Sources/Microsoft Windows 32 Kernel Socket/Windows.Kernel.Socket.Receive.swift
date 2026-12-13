@@ -3,6 +3,13 @@
     public import Standard_Library_Extensions_Span
     package import WinSDK
 
+    extension UInt32 {
+
+        package init(_ options: Microsoft.Windows.`32`.Kernel.Socket.ReceiveOptions) {
+            self.init(bitPattern: options.rawValue)
+        }
+    }
+
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
         @frozen public struct ReceiveOptions: OptionSet, Sendable {

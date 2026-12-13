@@ -39,6 +39,10 @@
         public static let tcpNoDelay = Self(rawValue: TCP_NODELAY)
 
         public static let ipv6Only = Self(rawValue: IPV6_V6ONLY)
+
+        package static let updateAcceptContext = Self(rawValue: 0x700B)
+
+        package static let updateConnectContext = Self(rawValue: 0x7010)
     }
 
 #endif

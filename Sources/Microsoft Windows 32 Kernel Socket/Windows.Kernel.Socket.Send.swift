@@ -2,6 +2,13 @@
     internal import Error
     package import WinSDK
 
+    extension UInt32 {
+
+        package init(_ options: Microsoft.Windows.`32`.Kernel.Socket.SendOptions) {
+            self.init(bitPattern: options.rawValue)
+        }
+    }
+
     extension Microsoft.Windows.`32`.Kernel.Socket {
 
         @frozen public struct SendOptions: OptionSet, Sendable {
