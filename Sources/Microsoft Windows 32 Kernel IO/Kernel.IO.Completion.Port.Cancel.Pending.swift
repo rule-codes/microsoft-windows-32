@@ -12,7 +12,7 @@
             let overlappedPtr: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>
 
             @unsafe
-            init(
+            package init(
                 _ handle: UInt,
                 overlapped: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>
             ) {

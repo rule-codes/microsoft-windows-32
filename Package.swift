@@ -278,6 +278,9 @@ let package = Package(
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "Byte", package: "byte"),
+            ],
+            linkerSettings: [
+                .linkedLibrary("ntdll", .when(platforms: [.windows]))
             ]
         ),
 

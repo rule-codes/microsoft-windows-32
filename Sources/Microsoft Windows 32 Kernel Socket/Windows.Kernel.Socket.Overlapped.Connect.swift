@@ -12,6 +12,12 @@
         public static func finish(
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor
         ) throws(Microsoft.Windows.`32`.Kernel.Socket.Error) {
+            try finish(Microsoft.Windows.`32`.Kernel.Socket.Overlapped.Handle(socket))
+        }
+
+        public static func finish(
+            _ socket: Microsoft.Windows.`32`.Kernel.Socket.Overlapped.Handle
+        ) throws(Microsoft.Windows.`32`.Kernel.Socket.Error) {
             let result = WinSDK.setsockopt(
                 SOCKET(socket._rawValue),
                 SOL_SOCKET,

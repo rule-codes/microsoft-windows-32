@@ -17,6 +17,13 @@
             _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
             listener: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor
         ) throws(Microsoft.Windows.`32`.Kernel.Socket.Error) {
+            try finish(socket, listener: Microsoft.Windows.`32`.Kernel.Socket.Overlapped.Handle(listener))
+        }
+
+        public static func finish(
+            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            listener: Microsoft.Windows.`32`.Kernel.Socket.Overlapped.Handle
+        ) throws(Microsoft.Windows.`32`.Kernel.Socket.Error) {
             var listening = SOCKET(listener._rawValue)
             unsafe try Microsoft.Windows.`32`.Kernel.Socket.setOption(
                 socket._rawValue,
