@@ -1,5 +1,5 @@
 #if LoaderVocabulary && os(Windows)
-    public import Loader_Vocabulary
+    public import Loader
     internal import WinSDK
 
     extension Microsoft.Windows.`32`.Loader.Symbol {

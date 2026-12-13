@@ -123,7 +123,7 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/loader-vocabulary",
+            url: "https://github.com/rule-codes/loader",
             branch: "main"
         ),
         .package(
@@ -367,7 +367,7 @@ let package = Package(
             name: "Microsoft Windows 32 Loader",
             dependencies: [
                 .target(name: "Microsoft Windows 32"),
-                .product(name: "Loader Vocabulary", package: "loader-vocabulary"),
+                .product(name: "Loader", package: "loader"),
             ]
         ),
 

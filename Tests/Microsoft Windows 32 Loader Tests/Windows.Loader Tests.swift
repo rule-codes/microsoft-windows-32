@@ -3,7 +3,7 @@
     import Testing
 
     @testable import Microsoft_Windows_32_Loader
-    import Loader_Vocabulary
+    import Loader
 
     extension Microsoft.Windows.`32`.Loader {
         enum Test {
