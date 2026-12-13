@@ -25,4 +25,12 @@
         }
     }
 
+    extension UInt32 {
+
+        @inlinable
+        public init(_ id: Microsoft.Windows.`32`.Kernel.Thread.ID) {
+            self = id.rawValue
+        }
+    }
+
 #endif

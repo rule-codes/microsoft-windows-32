@@ -91,6 +91,10 @@ let package = Package(
             name: "Microsoft Windows 32 Memory",
             targets: ["Microsoft Windows 32 Memory"]
         ),
+        .library(
+            name: "Microsoft Windows 32 Message",
+            targets: ["Microsoft Windows 32 Message"]
+        ),
 
     ],
     traits: [
@@ -105,6 +109,7 @@ let package = Package(
         .trait(name: "StandardLibraryExtensions", description: "Microsoft Windows 32 Kernel Socket", enabledTraits: ["Kernel"]),
         .trait(name: "System", description: "Microsoft Windows 32 Kernel System", enabledTraits: ["Kernel"]),
         .trait(name: "LoaderVocabulary", description: "Microsoft Windows 32 Loader"),
+        .trait(name: "Message", description: "Microsoft Windows 32 Message: a thread's message queue and its loop", enabledTraits: ["Kernel"]),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/microsoft", branch: "main"),
@@ -403,10 +408,29 @@ let package = Package(
                 .product(name: "Memory", package: "memory", condition: .when(platforms: [.windows])),
             ]
         ),
+        .target(
+            name: "Microsoft Windows 32 Message",
+            dependencies: [
+                .target(name: "Microsoft Windows 32"),
+                .target(name: "Microsoft Windows 32 Kernel"),
+                .target(name: "Microsoft Windows 32 Kernel Thread"),
+                .product(name: "Error", package: "error"),
+            ],
+            linkerSettings: [
+                .linkedLibrary("User32", .when(platforms: [.windows]))
+            ]
+        ),
+
         .testTarget(
             name: "Microsoft Windows 32 Loader Tests",
             dependencies: [
                 .target(name: "Microsoft Windows 32 Loader")
+            ]
+        ),
+        .testTarget(
+            name: "Microsoft Windows 32 Message Tests",
+            dependencies: [
+                .target(name: "Microsoft Windows 32 Message")
             ]
         ),
     ],
