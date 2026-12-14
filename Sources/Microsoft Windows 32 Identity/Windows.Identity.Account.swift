@@ -12,7 +12,7 @@
         public static var name: String? {
             var count = DWORD(UNLEN + 1)
             var buffer = [WCHAR](repeating: 0, count: Int(count))
-            let given = unsafe buffer.withUnsafeMutableBufferPointer { pointer in
+            let given = buffer.withUnsafeMutableBufferPointer { pointer in
                 unsafe GetUserNameW(pointer.baseAddress, &count)
             }
             guard given, count > 1 else { return nil }
