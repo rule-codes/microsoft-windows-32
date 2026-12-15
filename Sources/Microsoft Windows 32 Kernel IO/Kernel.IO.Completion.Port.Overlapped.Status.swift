@@ -1,5 +1,5 @@
 #if IO && os(Windows)
-    public import Error
+    internal import Error
     internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped {
