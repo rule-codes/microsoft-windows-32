@@ -1,4 +1,4 @@
-#if LoaderVocabulary && os(Windows)
+#if Loader && os(Windows)
     public import Loader
     package import WinSDK
     internal import String

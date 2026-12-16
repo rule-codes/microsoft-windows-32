@@ -1,4 +1,4 @@
-#if LoaderVocabulary
+#if Loader
     public import Loader
     public import Microsoft_Windows_32
 

@@ -108,7 +108,7 @@ let package = Package(
         .trait(name: "MemoryMap", description: "Microsoft Windows 32 Kernel Memory Map", enabledTraits: ["Kernel"]),
         .trait(name: "StandardLibraryExtensions", description: "Microsoft Windows 32 Kernel Socket; with IO also its overlapped calls through a completion port", enabledTraits: ["Kernel"]),
         .trait(name: "System", description: "Microsoft Windows 32 Kernel System", enabledTraits: ["Kernel"]),
-        .trait(name: "LoaderVocabulary", description: "Microsoft Windows 32 Loader"),
+        .trait(name: "Loader", description: "Microsoft Windows 32 Loader"),
         .trait(name: "Message", description: "Microsoft Windows 32 Message: a thread's message queue and its loop", enabledTraits: ["Kernel"]),
     ],
     dependencies: [
