@@ -16,7 +16,7 @@
         public static func get(
             window: UInt = 0
         ) throws(Microsoft.Windows.`32`.Message.Error) -> Microsoft.Windows.`32`.Message {
-            var message = MSG()
+            var message = unsafe MSG()
             let unwritten = UInt32.max
             message.message = unwritten
             _ = unsafe GetMessageW(&message, HWND(bitPattern: window), 0, 0)
@@ -38,7 +38,7 @@
 
         @usableFromInline
         package static func peek(window: UInt, flags: UInt32) -> Microsoft.Windows.`32`.Message? {
-            var message = MSG()
+            var message = unsafe MSG()
             guard unsafe PeekMessageW(&message, HWND(bitPattern: window), 0, 0, flags) else {
                 return nil
             }

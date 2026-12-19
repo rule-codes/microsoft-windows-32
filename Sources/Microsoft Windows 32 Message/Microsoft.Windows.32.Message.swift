@@ -42,7 +42,7 @@
 
         @usableFromInline
         package var _message: MSG {
-            var message = MSG()
+            var message = unsafe MSG()
             message.hwnd = unsafe HWND(bitPattern: window)
             message.message = UInt32(kind)
             message.wParam = WPARAM(word)
