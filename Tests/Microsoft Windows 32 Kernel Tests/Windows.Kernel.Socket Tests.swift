@@ -181,14 +181,6 @@
 
     extension Microsoft.Windows.`32`.Kernel.Socket.Test.Unit {
         @Test
-        func `htons converts port correctly`() {
-            let port: UInt16 = 8080
-            let networkOrder = Microsoft.Windows.`32`.Kernel.Socket.htons(port)
-            let hostOrder = Microsoft.Windows.`32`.Kernel.Socket.ntohs(networkOrder)
-            #expect(hostOrder == port)
-        }
-
-        @Test
         func `htonl converts value correctly`() {
             let value: UInt32 = 0x1234_5678
             let networkOrder = Microsoft.Windows.`32`.Kernel.Socket.htonl(value)

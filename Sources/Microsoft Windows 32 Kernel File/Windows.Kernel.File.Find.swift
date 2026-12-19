@@ -1,5 +1,6 @@
 #if File && os(Windows)
     public import Pair
+    public import Path
     internal import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.File {
@@ -14,11 +15,14 @@
 
     extension Microsoft.Windows.`32`.Kernel.File.Find {
 
-        // swift-linter:disable:next raw concept
-        // REASON: Windows system-call text, as FindFirstFileW takes it, wildcards included; looked at Path, which describes a path rather than this search pattern.
-        public static func first(path: Swift.String) throws(Error) -> First {
+        public static func first(in directory: borrowing Path) throws(Error) -> First {
+            var pattern = directory.string
+            if !pattern.hasSuffix("\\") {
+                pattern += "\\"
+            }
+            pattern += "*"
             var findData = WIN32_FIND_DATAW()
-            let handle = unsafe withWideString(path) { wpath in
+            let handle = unsafe withWideString(pattern) { wpath in
                 unsafe FindFirstFileW(wpath, &findData)
             }
             guard let raw = unsafe handle, unsafe raw != INVALID_HANDLE_VALUE else {
@@ -43,17 +47,6 @@
                 name: extractFileName(from: &findData),
                 attributes: findData.dwFileAttributes
             )
-        }
-    }
-
-    extension Microsoft.Windows.`32`.Kernel.File {
-
-        // swift-linter:disable:next raw concept
-        // REASON: Windows system-call text, handed verbatim to GetFileAttributesW, which is a leaf in this package; looked at Path, available in this target, and left the system call taking its own text.
-        public static func pathExists(_ path: Swift.String) -> Bool {
-            unsafe withWideString(path) { wpath in
-                unsafe GetFileAttributesW(wpath) != INVALID_FILE_ATTRIBUTES
-            }
         }
     }
 

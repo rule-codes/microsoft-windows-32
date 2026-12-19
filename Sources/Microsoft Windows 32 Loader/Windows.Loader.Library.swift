@@ -1,15 +1,14 @@
 #if Loader && os(Windows)
     public import Loader
+    public import Path
     package import WinSDK
 
     extension Microsoft.Windows.`32`.Loader.Library {
 
         @unsafe
-        // swift-linter:disable:next raw concept
-        // REASON: Windows system-call text, as LoadLibraryW takes it, which may be a bare module name searched for by the loader; looked at Path, which this target doesn't depend on.
-        public static func open(path: String) throws(Loader.Error) -> Loader.Library.Handle {
-            let handle = path.withCString(encodedAs: UTF16.self) { pathPtr in
-                unsafe LoadLibraryW(pathPtr)
+        public static func open(path: borrowing Path) throws(Loader.Error) -> Loader.Library.Handle {
+            let handle = unsafe path.view.withUnsafePointer { pointer in
+                unsafe LoadLibraryW(UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self))
             }
 
             guard let handle = unsafe handle else {
@@ -21,11 +20,11 @@
 
         @unsafe
         package static func open(
-            path: String,
+            path: borrowing Path,
             flags: DWORD
         ) throws(Loader.Error) -> Loader.Library.Handle {
-            let handle = path.withCString(encodedAs: UTF16.self) { pathPtr in
-                unsafe LoadLibraryExW(pathPtr, nil, flags)
+            let handle = unsafe path.view.withUnsafePointer { pointer in
+                unsafe LoadLibraryExW(UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self), nil, flags)
             }
 
             guard let handle = unsafe handle else {

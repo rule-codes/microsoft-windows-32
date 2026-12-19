@@ -21,7 +21,7 @@
             unsafe address.withUnsafeMutableAddress { pointer, length in
                 unsafe pointer.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { inet in
                     unsafe inet.pointee.sin_family = ADDRESS_FAMILY(AF_INET)
-                    unsafe inet.pointee.sin_port = Socket.htons(port)
+                    unsafe inet.pointee.sin_port = port.bigEndian
                     unsafe inet.pointee.sin_addr.S_un.S_addr = Socket.htonl(0x7F00_0001)
                 }
                 unsafe length.pointee = Int32(MemoryLayout<sockaddr_in>.size)
