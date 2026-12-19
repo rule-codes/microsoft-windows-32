@@ -18,12 +18,12 @@
         ) throws(Microsoft.Windows.`32`.Message.Error) -> Microsoft.Windows.`32`.Message {
             var message = unsafe MSG()
             let unwritten = UInt32.max
-            message.message = unwritten
+            unsafe message.message = unwritten
             _ = unsafe GetMessageW(&message, HWND(bitPattern: window), 0, 0)
-            guard message.message != unwritten else {
+            guard unsafe message.message != unwritten else {
                 throw .get(.win32(GetLastError()))
             }
-            return Microsoft.Windows.`32`.Message(message)
+            return unsafe Microsoft.Windows.`32`.Message(message)
         }
 
         @inlinable
@@ -42,7 +42,7 @@
             guard unsafe PeekMessageW(&message, HWND(bitPattern: window), 0, 0, flags) else {
                 return nil
             }
-            return Microsoft.Windows.`32`.Message(message)
+            return unsafe Microsoft.Windows.`32`.Message(message)
         }
 
         @inlinable

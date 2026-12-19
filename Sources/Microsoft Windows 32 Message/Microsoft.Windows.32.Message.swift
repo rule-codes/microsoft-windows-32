@@ -31,7 +31,7 @@
 
         @usableFromInline
         package init(_ message: MSG) {
-            self.init(
+            unsafe self.init(
                 window: UInt(bitPattern: message.hwnd),
                 kind: Kind(rawValue: message.message),
                 word: UInt(message.wParam),
@@ -43,12 +43,12 @@
         @usableFromInline
         package var _message: MSG {
             var message = unsafe MSG()
-            message.hwnd = unsafe HWND(bitPattern: window)
-            message.message = UInt32(kind)
-            message.wParam = WPARAM(word)
-            message.lParam = LPARAM(long)
-            message.time = DWORD(time)
-            return message
+            unsafe message.hwnd = HWND(bitPattern: window)
+            unsafe message.message = UInt32(kind)
+            unsafe message.wParam = WPARAM(word)
+            unsafe message.lParam = LPARAM(long)
+            unsafe message.time = DWORD(time)
+            return unsafe message
         }
     }
 
@@ -60,14 +60,14 @@
         @inlinable
         @discardableResult
         public func translate() -> Bool {
-            var message = _message
+            var message = unsafe _message
             return unsafe TranslateMessage(&message)
         }
 
         @inlinable
         @discardableResult
         public func dispatch() -> Int {
-            var message = _message
+            var message = unsafe _message
             return Int(unsafe DispatchMessageW(&message))
         }
     }
