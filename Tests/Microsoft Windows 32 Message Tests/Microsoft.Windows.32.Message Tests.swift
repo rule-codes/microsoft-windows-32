@@ -42,7 +42,7 @@
             #expect(Message.Queue.take() == nil)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a wait ends on a posted message and times out on an empty queue`() throws {
             _ = Message.Queue.peek()
             while Message.Queue.take() != nil {}
@@ -56,7 +56,7 @@
             #expect(Message.Queue.take() == nil)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a wait on a signaled wakeup ends as signaled`() throws {
             let handle = try #require(unsafe CreateEventW(nil, true, true, nil))
             let wakeup = Microsoft.Windows.`32`.Kernel.Descriptor(_rawValue: UInt(bitPattern: handle))

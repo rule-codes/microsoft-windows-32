@@ -48,7 +48,7 @@
         typealias Port = Microsoft.Windows.`32`.Kernel.IO.Completion.Port
         typealias Test = Microsoft.Windows.`32`.Kernel.Socket.Overlapped.Test
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `accept, connect, send and receive complete through a port`() throws {
             try Socket.startup()
             defer { Socket.cleanup() }
@@ -113,7 +113,7 @@
             #expect(Array(received.prefix(4)) == message)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `datagram send and receive complete through a port with addresses`() throws {
             try Socket.startup()
             defer { Socket.cleanup() }
@@ -163,7 +163,7 @@
             #expect(unsafe address.pointee.length == source.length)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `skip the port on success`() throws {
             try Socket.startup()
             defer { Socket.cleanup() }

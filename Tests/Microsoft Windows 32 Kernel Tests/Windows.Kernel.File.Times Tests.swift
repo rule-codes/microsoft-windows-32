@@ -25,7 +25,7 @@
     }
 
     extension Microsoft.Windows.`32`.Kernel.File.Times.Test.Unit {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `set modification writes the given time and keeps the others`() throws {
             let tempPath = "test_times_set_\(GetCurrentProcessId()).tmp"
             defer { _ = tempPath.withCString(encodedAs: UTF16.self) { unsafe DeleteFileW($0) } }

@@ -23,7 +23,7 @@
     }
 
     extension Microsoft.Windows.`32`.Kernel.Event.Test.Unit {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a fresh event times out and a signaled event stays signaled`() throws(Microsoft.Windows.`32`
             .Kernel
             .Event.Error)
@@ -38,7 +38,7 @@
             #expect(retained)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `signaling one event leaves another event waiting`() throws(Microsoft.Windows.`32`.Kernel.Event
             .Error)
         {

@@ -82,7 +82,7 @@
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `Error.wait exists`() {
             let error = Microsoft.Windows.`32`.Kernel.Process.Error.wait(.win32(0))
             if case .wait = error {
