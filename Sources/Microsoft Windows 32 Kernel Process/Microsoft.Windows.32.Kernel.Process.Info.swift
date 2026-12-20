@@ -36,6 +36,37 @@
 
     extension Microsoft.Windows.`32`.Kernel.Process {
 
+        public static func wait(
+            _ process: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+        ) throws(Error) {
+            guard let handle = unsafe UnsafeMutableRawPointer(bitPattern: process._rawValue) else {
+                throw .wait(.win32(UInt32(ERROR_INVALID_HANDLE)))
+            }
+            guard wait(handle: handle) == DWORD(WAIT_OBJECT_0) else {
+                throw .wait(.win32(GetLastError()))
+            }
+        }
+
+    }
+
+    extension Microsoft.Windows.`32`.Kernel.Process.Exit {
+
+        public static func code(
+            of process: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+        ) throws(Microsoft.Windows.`32`.Kernel.Process.Error) -> UInt32 {
+            guard let handle = unsafe UnsafeMutableRawPointer(bitPattern: process._rawValue) else {
+                throw .wait(.win32(UInt32(ERROR_INVALID_HANDLE)))
+            }
+            var exitCode: DWORD = 0
+            guard unsafe GetExitCodeProcess(handle, &exitCode) else {
+                throw .wait(.win32(GetLastError()))
+            }
+            return exitCode
+        }
+    }
+
+    extension Microsoft.Windows.`32`.Kernel.Process {
+
         @safe @frozen public struct Info {
 
             package let processHandle: HANDLE

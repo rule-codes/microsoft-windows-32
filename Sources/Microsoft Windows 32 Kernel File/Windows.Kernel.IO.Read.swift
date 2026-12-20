@@ -116,6 +116,41 @@
 
     extension Microsoft.Windows.`32`.Kernel.IO.Read {
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the caller's raw buffer, as ReadFile fills it; the layer above gives the Span forms.
+        public static func pipe(
+            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            into buffer: UnsafeMutableRawBufferPointer
+        ) throws(Error) -> Cardinal {
+            unsafe try pipe(rawValue: descriptor._rawValue, into: buffer)
+        }
+
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the caller's raw buffer, as ReadFile fills it; the layer above gives the Span forms.
+        public static func pipe(
+            rawValue: UInt,
+            into buffer: UnsafeMutableRawBufferPointer
+        ) throws(Error) -> Cardinal {
+            guard let baseAddress = buffer.baseAddress else {
+                return Cardinal(UInt(0))
+            }
+            guard let pointer = unsafe UnsafeMutableRawPointer(bitPattern: rawValue) else {
+                throw .handle(.invalid)
+            }
+            var bytesRead: DWORD = 0
+            let success = unsafe ReadFile(pointer, baseAddress, DWORD(buffer.count), &bytesRead, nil)
+            if !success {
+                if GetLastError() == UInt32(ERROR_BROKEN_PIPE) {
+                    return Cardinal(UInt(0))
+                }
+                throw .current()
+            }
+            return Cardinal(UInt(bytesRead))
+        }
+    }
+
+    extension Microsoft.Windows.`32`.Kernel.IO.Read {
+
         public static func read(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into output: inout Span<Byte>.Output
