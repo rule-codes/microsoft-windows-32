@@ -17,7 +17,7 @@
             case .handle(let handle):
                 procAddress = name.withCString { namePtr in
                     unsafe WinSDK.GetProcAddress(
-                        handle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
+                        handle.address.assumingMemoryBound(to: HINSTANCE__.self),
                         namePtr
                     )
                 }
@@ -28,7 +28,7 @@
                     if let mainHandle = unsafe Microsoft.Windows.`32`.Loader.Library.getHandle(moduleName: nil) {
                         name.withCString { namePtr in
                             unsafe WinSDK.GetProcAddress(
-                                mainHandle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
+                                mainHandle.address.assumingMemoryBound(to: HINSTANCE__.self),
                                 namePtr
                             )
                         }
@@ -60,7 +60,7 @@
 
             let namePtr = unsafe UnsafePointer<CChar>(bitPattern: UInt(ordinal))
             let procAddress = unsafe WinSDK.GetProcAddress(
-                handle.rawValue.assumingMemoryBound(to: HINSTANCE__.self),
+                handle.address.assumingMemoryBound(to: HINSTANCE__.self),
                 namePtr
             )
 

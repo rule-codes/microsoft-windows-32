@@ -12,12 +12,12 @@
 
             public var word: UInt
 
-            public var long: Int
+            public var long: UInt
 
             public var time: UInt32
 
             @inlinable
-            public init(window: UInt = 0, kind: Kind, word: UInt = 0, long: Int = 0, time: UInt32 = 0) {
+            public init(window: UInt = 0, kind: Kind, word: UInt = 0, long: UInt = 0, time: UInt32 = 0) {
                 self.window = window
                 self.kind = kind
                 self.word = word
@@ -35,7 +35,7 @@
                 window: UInt(bitPattern: message.hwnd),
                 kind: Kind(rawValue: message.message),
                 word: UInt(message.wParam),
-                long: Int(message.lParam),
+                long: UInt(bitPattern: message.lParam),
                 time: UInt32(message.time)
             )
         }
@@ -46,7 +46,7 @@
             unsafe message.hwnd = HWND(bitPattern: window)
             unsafe message.message = UInt32(kind)
             unsafe message.wParam = WPARAM(word)
-            unsafe message.lParam = LPARAM(long)
+            unsafe message.lParam = LPARAM(bitPattern: long)
             unsafe message.time = DWORD(time)
             return unsafe message
         }
@@ -66,9 +66,9 @@
 
         @inlinable
         @discardableResult
-        public func dispatch() -> Int {
+        public func dispatch() -> UInt {
             var message = unsafe _message
-            return Int(unsafe DispatchMessageW(&message))
+            return UInt(bitPattern: unsafe DispatchMessageW(&message))
         }
     }
 

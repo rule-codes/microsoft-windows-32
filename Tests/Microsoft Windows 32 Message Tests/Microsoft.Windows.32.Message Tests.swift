@@ -18,7 +18,7 @@
         func `a loop reads a posted message and then the quit message`() throws {
             _ = Message.Queue.peek()
 
-            try Message.Queue.post(.application, word: 7, long: -3)
+            try Message.Queue.post(.application, word: 7, long: UInt(bitPattern: -3))
             Message.Queue.quit(code: 5)
 
             var read: [Message] = []
@@ -36,7 +36,7 @@
 
             #expect(read.map(\.kind) == [.application])
             #expect(read.first?.word == 7)
-            #expect(read.first?.long == -3)
+            #expect(read.first?.long == UInt(bitPattern: -3))
             #expect(read.first?.window == 0)
             #expect(quit?.word == 5)
             #expect(Message.Queue.take() == nil)

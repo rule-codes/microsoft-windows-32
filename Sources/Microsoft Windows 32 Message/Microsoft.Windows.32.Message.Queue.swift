@@ -49,10 +49,10 @@
         public static func post(
             _ kind: Microsoft.Windows.`32`.Message.Kind,
             word: UInt = 0,
-            long: Int = 0,
+            long: UInt = 0,
             to thread: Microsoft.Windows.`32`.Kernel.Thread.ID = .current
         ) throws(Microsoft.Windows.`32`.Message.Error) {
-            guard PostThreadMessageW(DWORD(UInt32(thread)), UInt32(kind), WPARAM(word), LPARAM(long)) else {
+            guard PostThreadMessageW(DWORD(UInt32(thread)), UInt32(kind), WPARAM(word), LPARAM(bitPattern: long)) else {
                 throw .post(.win32(GetLastError()))
             }
         }
