@@ -262,6 +262,7 @@ let package = Package(
             name: "Microsoft Windows 32 Kernel File",
             dependencies: [
                 .target(name: "Microsoft Windows 32 Kernel"),
+                .product(name: "Path", package: "path"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Space", package: "space"),
                 .product(name: "Pair", package: "pair"),
