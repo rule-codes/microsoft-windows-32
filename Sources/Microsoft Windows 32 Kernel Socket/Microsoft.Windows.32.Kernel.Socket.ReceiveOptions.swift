@@ -6,7 +6,7 @@
     extension UInt32 {
 
         package init(_ options: Microsoft.Windows.`32`.Kernel.Socket.ReceiveOptions) {
-            self.init(bitPattern: options.rawValue)
+            self.init(bitPattern: options.flags)
         }
     }
 
@@ -17,6 +17,10 @@
 
             public init(rawValue: Int32) {
                 self.rawValue = rawValue
+            }
+
+            package var flags: Int32 {
+                rawValue
             }
         }
     }
@@ -53,7 +57,7 @@
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
                 Int32(length),
-                flags.rawValue
+                flags.flags
             )
             guard result != SOCKET_ERROR else {
                 throw .platform(Error::Error(code: captureLastSocketError()))
@@ -102,7 +106,7 @@
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
                 Int32(length),
-                flags.rawValue,
+                flags.flags,
                 srcAddr,
                 srcAddrLength
             )
