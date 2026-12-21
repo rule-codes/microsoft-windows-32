@@ -53,13 +53,16 @@
     extension Microsoft.Windows.`32`.Kernel.Thread.Mutex.Test.Unit {
         @Test
         func `Mutex can be created`() {
+            // SAFETY: this lock is what the test exercises, so no actor or atomic can take its place.
             let mutex = Microsoft.Windows.`32`.Kernel.Thread.Mutex()
             _ = mutex
         }
 
         @Test
         func `Multiple mutexes can be created`() {
+            // SAFETY: this lock is what the test exercises, so no actor or atomic can take its place.
             let mutex1 = Microsoft.Windows.`32`.Kernel.Thread.Mutex()
+            // SAFETY: this lock is what the test exercises, so no actor or atomic can take its place.
             let mutex2 = Microsoft.Windows.`32`.Kernel.Thread.Mutex()
             _ = mutex1
             _ = mutex2
@@ -69,6 +72,7 @@
     extension Microsoft.Windows.`32`.Kernel.Thread.Mutex.Test.Unit {
         @Test
         func `lock and unlock succeeds`() {
+            // SAFETY: this lock is what the test exercises, so no actor or atomic can take its place.
             let mutex = Microsoft.Windows.`32`.Kernel.Thread.Mutex()
             mutex.lock()
             mutex.unlock()
@@ -76,12 +80,14 @@
 
         @Test
         func `lock accessor exists`() {
+            // SAFETY: this lock is what the test exercises, so no actor or atomic can take its place.
             let mutex = Microsoft.Windows.`32`.Kernel.Thread.Mutex()
             _ = mutex.lock
         }
 
         @Test
         func `lock.immediate throws on contention`() throws {
+            // SAFETY: this lock is what the test exercises, so no actor or atomic can take its place.
             let mutex = Microsoft.Windows.`32`.Kernel.Thread.Mutex()
             mutex.lock()
             defer { mutex.unlock() }
@@ -93,6 +99,7 @@
     extension Microsoft.Windows.`32`.Kernel.Thread.Mutex.Test.Unit {
         @Test
         func `withLock executes closure`() {
+            // SAFETY: this lock is what the test exercises, so no actor or atomic can take its place.
             let mutex = Microsoft.Windows.`32`.Kernel.Thread.Mutex()
             var executed = false
 
@@ -105,6 +112,7 @@
 
         @Test
         func `withLock returns value`() {
+            // SAFETY: this lock is what the test exercises, so no actor or atomic can take its place.
             let mutex = Microsoft.Windows.`32`.Kernel.Thread.Mutex()
 
             let result = mutex.withLock {
@@ -130,6 +138,7 @@
     extension Microsoft.Windows.`32`.Kernel.Thread.Mutex.Test.EdgeCase {
         @Test
         func `lock and unlock multiple times`() {
+            // SAFETY: this lock is what the test exercises, so no actor or atomic can take its place.
             let mutex = Microsoft.Windows.`32`.Kernel.Thread.Mutex()
 
             for _ in 0..<100 {
@@ -141,6 +150,7 @@
         @Test
         func `withLock with throwing closure propagates error`() {
             struct TestError: Swift.Error {}
+            // SAFETY: this lock is what the test exercises, so no actor or atomic can take its place.
             let mutex = Microsoft.Windows.`32`.Kernel.Thread.Mutex()
 
             #expect(throws: TestError.self) {
