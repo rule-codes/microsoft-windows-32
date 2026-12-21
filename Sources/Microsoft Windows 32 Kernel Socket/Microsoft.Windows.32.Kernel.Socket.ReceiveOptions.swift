@@ -18,14 +18,14 @@
             public init(rawValue: Int32) {
                 self.rawValue = rawValue
             }
-
-            package var flags: Int32 {
-                rawValue
-            }
         }
     }
 
     extension Microsoft.Windows.`32`.Kernel.Socket.ReceiveOptions {
+
+        package var flags: Int32 {
+            rawValue
+        }
 
         public static let peek = Self(rawValue: MSG_PEEK)
 

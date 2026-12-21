@@ -17,14 +17,14 @@
             public init(rawValue: Int32) {
                 self.rawValue = rawValue
             }
-
-            package var flags: Int32 {
-                rawValue
-            }
         }
     }
 
     extension Microsoft.Windows.`32`.Kernel.Socket.SendOptions {
+
+        package var flags: Int32 {
+            rawValue
+        }
 
         public static let outOfBand = Self(rawValue: MSG_OOB)
 
