@@ -222,7 +222,7 @@ let package = Package(
             name: "Microsoft Windows 32 Kernel Clock",
             dependencies: [
                 .target(name: "Microsoft Windows 32 Kernel"),
-                .product(name: "Clock", package: "clock"),
+                .product(name: "Clock", package: "clock", condition: .when(traits: ["Clock"])),
             ]
         ),
 
@@ -245,7 +245,7 @@ let package = Package(
             name: "Microsoft Windows 32 Kernel Directory",
             dependencies: [
                 .target(name: "Microsoft Windows 32 Kernel"),
-                .product(name: "String", package: "string"),
+                .product(name: "String", package: "string", condition: .when(traits: ["Directory"])),
             ]
         ),
 
@@ -253,8 +253,8 @@ let package = Package(
             name: "Microsoft Windows 32 Kernel Environment",
             dependencies: [
                 .target(name: "Microsoft Windows 32 Kernel"),
-                .product(name: "Sequence", package: "sequence"),
-                .product(name: "String", package: "string"),
+                .product(name: "Sequence", package: "sequence", condition: .when(traits: ["Environment"])),
+                .product(name: "String", package: "string", condition: .when(traits: ["Environment"])),
             ]
         ),
 
@@ -276,9 +276,9 @@ let package = Package(
         .target(
             name: "Microsoft Windows 32 Kernel IO",
             dependencies: [
-                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
+                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions", condition: .when(traits: ["IO"])),
                 .target(name: "Microsoft Windows 32 Kernel"),
-                .product(name: "Byte", package: "byte"),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["IO"])),
             ],
             linkerSettings: [
                 .linkedLibrary("ntdll", .when(platforms: [.windows]))
@@ -290,7 +290,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .target(name: "Microsoft Windows 32 Kernel File"),
-                .product(name: "Terminal", package: "terminal"),
+                .product(name: "Terminal", package: "terminal", condition: .when(traits: ["Terminal"])),
             ]
         ),
 
@@ -300,9 +300,10 @@ let package = Package(
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .product(
                     name: "Memory Allocation",
-                    package: "memory"
+                    package: "memory",
+                    condition: .when(traits: ["MemoryMap"])
                 ),
-                .product(name: "Space", package: "space"),
+                .product(name: "Space", package: "space", condition: .when(traits: ["MemoryMap"])),
             ]
         ),
 
@@ -317,7 +318,7 @@ let package = Package(
         .target(
             name: "Microsoft Windows 32 Kernel Socket",
             dependencies: [
-                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
+                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions", condition: .when(traits: ["StandardLibraryExtensions"])),
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .target(name: "Microsoft Windows 32 Kernel IO"),
             ]
@@ -326,12 +327,12 @@ let package = Package(
         .target(
             name: "Microsoft Windows 32 Kernel System",
             dependencies: [
-                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
+                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions", condition: .when(traits: ["System"])),
                 .target(name: "Microsoft Windows 32 Kernel"),
-                .product(name: "CPU", package: "cpu"),
-                .product(name: "Memory", package: "memory"),
-                .product(name: "Random", package: "random"),
-                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "CPU", package: "cpu", condition: .when(traits: ["System"])),
+                .product(name: "Memory", package: "memory", condition: .when(traits: ["System"])),
+                .product(name: "Random", package: "random", condition: .when(traits: ["System"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["System"])),
             ]
         ),
 
@@ -420,7 +421,7 @@ let package = Package(
                 .target(name: "Microsoft Windows 32"),
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .target(name: "Microsoft Windows 32 Kernel Thread"),
-                .product(name: "Error", package: "error"),
+                .product(name: "Error", package: "error", condition: .when(traits: ["Message"])),
             ],
             linkerSettings: [
                 .linkedLibrary("User32", .when(platforms: [.windows]))
