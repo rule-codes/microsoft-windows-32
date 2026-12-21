@@ -5,7 +5,7 @@
     extension Microsoft.Windows.`32` {
 
         @frozen
-        public struct Filename: Hashable, Sendable {
+        public struct Component: Hashable, Sendable {
 
             @usableFromInline
             internal var _units: Path.Small<256>
@@ -17,7 +17,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Filename {
+    extension Microsoft.Windows.`32`.Component {
 
         public static var separator: Path.Char { 0x5C }
 
@@ -30,7 +30,7 @@
         ]
     }
 
-    extension Microsoft.Windows.`32`.Filename {
+    extension Microsoft.Windows.`32`.Component {
 
         @inlinable
         public init(_ string: Swift::String) throws(Error) {
@@ -78,12 +78,12 @@
             do throws(Path.Error) {
                 self.init(_units: try Path.Small<256>(validating: string))
             } catch {
-                preconditionFailure("not a filename: \(string) (\(error))")
+                preconditionFailure("not a component: \(string) (\(error))")
             }
         }
     }
 
-    extension Microsoft.Windows.`32`.Filename {
+    extension Microsoft.Windows.`32`.Component {
 
         @inlinable
         public var string: Swift::String { _units.string }
@@ -104,26 +104,26 @@
     extension Swift::String {
 
         @inlinable
-        public init(_ filename: Microsoft.Windows.`32`.Filename) {
-            self = filename.string
+        public init(_ component: Microsoft.Windows.`32`.Component) {
+            self = component.string
         }
     }
 
-    extension Microsoft.Windows.`32`.Filename: CustomStringConvertible, CustomDebugStringConvertible {
+    extension Microsoft.Windows.`32`.Component: CustomStringConvertible, CustomDebugStringConvertible {
 
         public var description: Swift::String { string }
 
         public var debugDescription: Swift::String { "Path.Component(\"\(string)\")" }
     }
 
-    extension Microsoft.Windows.`32`.Filename: Binary.Serializable {
+    extension Microsoft.Windows.`32`.Component: Binary.Serializable {
 
         @inlinable
         public static func serialize<Buffer: RangeReplaceableCollection>(
-            _ filename: borrowing Self,
+            _ component: borrowing Self,
             into buffer: inout Buffer
         ) where Buffer.Element == Byte {
-            buffer.append(contentsOf: filename.string.utf8.map(Byte.init(bitPattern:)))
+            buffer.append(contentsOf: component.string.utf8.map(Byte.init(bitPattern:)))
         }
     }
 

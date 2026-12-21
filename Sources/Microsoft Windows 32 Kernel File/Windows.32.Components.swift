@@ -21,9 +21,9 @@
         public var endIndex: Int { path.count }
 
         @inlinable
-        public subscript(position: Int) -> Microsoft.Windows.`32`.Filename {
+        public subscript(position: Int) -> Microsoft.Windows.`32`.Component {
             let end = path._firstSeparator(from: position) ?? endIndex
-            return Microsoft.Windows.`32`.Filename(unchecked: path.content.extracting(position..<end))
+            return Microsoft.Windows.`32`.Component(unchecked: path.content.extracting(position..<end))
         }
 
         @inlinable

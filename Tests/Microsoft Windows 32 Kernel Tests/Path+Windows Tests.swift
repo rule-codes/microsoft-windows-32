@@ -72,14 +72,14 @@
             }
             @Test func filenames() {
                 for (text, error) in [
-                    ("CON", Microsoft.Windows.`32`.Filename.Error.reservedName), ("nul.txt", .reservedName),
+                    ("CON", Microsoft.Windows.`32`.Component.Error.reservedName), ("nul.txt", .reservedName),
                     ("a:b", .containsReservedCharacter), ("a.", .trailingDotOrSpace), ("a\\b", .containsPathSeparator),
                     ("", .empty),
                 ] {
-                    #expect(throws: error) { _ = try Microsoft.Windows.`32`.Filename(text) }
+                    #expect(throws: error) { _ = try Microsoft.Windows.`32`.Component(text) }
                 }
-                #expect(throws: Never.self) { _ = try Microsoft.Windows.`32`.Filename("..") }
-                #expect(throws: Never.self) { _ = try Microsoft.Windows.`32`.Filename("console.txt") }
+                #expect(throws: Never.self) { _ = try Microsoft.Windows.`32`.Component("..") }
+                #expect(throws: Never.self) { _ = try Microsoft.Windows.`32`.Component("console.txt") }
             }
 
             @Test func `text gets backslashes, except in a verbatim path`() throws {
