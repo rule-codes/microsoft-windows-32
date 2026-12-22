@@ -63,6 +63,17 @@
             let result = try Message.Queue.wait(on: wakeup, timeout: .zero, wake: .posted)
             #expect(result == .signaled)
         }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `one signal of an automatic event ends one wait`() throws {
+            _ = Message.Queue.peek()
+            while Message.Queue.take() != nil {}
+            let event = try Microsoft.Windows32.Kernel.Event(reset: .automatic)
+            try event.signal()
+
+            #expect(try Message.Queue.wait(on: event, timeout: .zero, wake: .posted) == .signaled)
+            #expect(try Message.Queue.wait(on: event, timeout: .zero, wake: .posted) == .timeout)
+        }
     }
 
     extension Microsoft.Windows32.Message.Test.Unit {

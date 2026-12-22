@@ -92,6 +92,15 @@
             return try outcome(result, count: 1)
         }
 
+        public static func wait(
+            on event: borrowing Microsoft.Windows32.Kernel.Event,
+            timeout: Swift.Duration? = nil,
+            wake: Microsoft.Windows32.Message.Wait.Wake = .all,
+            options: Microsoft.Windows32.Message.Wait.Options = .input
+        ) throws(Microsoft.Windows32.Message.Error) -> Microsoft.Windows32.Message.Wait.Result {
+            try wait(on: event.descriptor, timeout: timeout, wake: wake, options: options)
+        }
+
         @usableFromInline
         package static func milliseconds(_ timeout: Swift.Duration?) -> DWORD {
             guard let timeout else { return INFINITE }

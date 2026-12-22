@@ -3,10 +3,10 @@
 
     extension Microsoft.Windows32.Kernel {
         @frozen public struct Event: ~Copyable, Sendable {
-            private let descriptor: Descriptor
+            package let descriptor: Descriptor
 
-            public init() throws(Microsoft.Windows32.Kernel.Event.Error) {
-                guard let handle = unsafe CreateEventW(nil, true, false, nil) else {
+            public init(reset: Reset = .manual) throws(Microsoft.Windows32.Kernel.Event.Error) {
+                guard let handle = unsafe CreateEventW(nil, reset == .manual, false, nil) else {
                     throw .platform(.win32(GetLastError()))
                 }
                 descriptor = Descriptor(_raw: UInt(bitPattern: handle))
