@@ -20,10 +20,7 @@
                 inode: Microsoft.Windows32.Kernel.Inode? = nil,
                 type: Microsoft.Windows32.Kernel.File.Stats.Kind? = nil
             ) {
-                precondition(
-                    rawName.last == 0,
-                    "Directory.Entry rawName must be a non-empty, null-terminated sequence"
-                )
+                precondition(rawName.last == 0)
                 self.rawName = rawName
                 self.inode = inode
                 self.type = type

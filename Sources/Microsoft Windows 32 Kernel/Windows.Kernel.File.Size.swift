@@ -41,7 +41,7 @@
 
         @inlinable
         public init(_ delta: Microsoft.Windows32.Kernel.File.Delta) {
-            precondition(delta.underlying >= 0, "Delta must be non-negative to convert to Size")
+            precondition(delta.underlying >= 0)
             self.init(delta.underlying)
         }
     }

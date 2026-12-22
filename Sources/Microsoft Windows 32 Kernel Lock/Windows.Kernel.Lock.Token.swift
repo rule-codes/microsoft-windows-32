@@ -135,12 +135,12 @@
             #endif
         }
 
-        private static func sleep(_ duration: Swift.Duration) {
-            #if os(Windows)
+        #if os(Windows)
+            private static func sleep(_ duration: Swift.Duration) {
                 let (seconds, attoseconds) = duration.components
                 let milliseconds = UInt64(seconds) * 1000 + UInt64(attoseconds) / 1_000_000_000_000_000
                 Sleep(DWORD(milliseconds))
-            #endif
-        }
+            }
+        #endif
     }
 #endif

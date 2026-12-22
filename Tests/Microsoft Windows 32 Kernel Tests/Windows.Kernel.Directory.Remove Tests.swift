@@ -120,3 +120,30 @@
     }
 
 #endif
+
+#if Kernel
+    import Microsoft_Windows_32_Kernel
+    import Error
+    import Testing
+
+    @Suite struct `Windows.Kernel.Directory.Remove Tests` {
+        @Test
+        func `describes each case`() {
+            #expect(Microsoft.Windows32.Kernel.Directory.Remove.Error.notFound.description == "directory not found")
+            #expect(Microsoft.Windows32.Kernel.Directory.Remove.Error.permission.description == "permission denied")
+            #expect(Microsoft.Windows32.Kernel.Directory.Remove.Error.notEmpty.description == "directory not empty")
+            #expect(Microsoft.Windows32.Kernel.Directory.Remove.Error.notDirectory.description == "not a directory")
+            #expect(Microsoft.Windows32.Kernel.Directory.Remove.Error.busy.description == "directory busy")
+            #expect(Microsoft.Windows32.Kernel.Directory.Remove.Error.readOnly.description == "read-only filesystem")
+            #expect(Microsoft.Windows32.Kernel.Directory.Remove.Error.loop.description == "too many symbolic links")
+            #expect(Microsoft.Windows32.Kernel.Directory.Remove.Error.nameTooLong.description == "path name too long")
+        }
+
+        @Test
+        func `describes each wrapped error`() {
+            let platform = Error::Error(code: .win32(5))
+            #expect(Microsoft.Windows32.Kernel.Directory.Remove.Error.platform(platform).description == "\(platform)")
+        }
+
+    }
+#endif

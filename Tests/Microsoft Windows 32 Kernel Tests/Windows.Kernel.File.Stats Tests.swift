@@ -71,3 +71,34 @@
     }
 
 #endif
+
+#if Kernel
+    import Microsoft_Windows_32_Kernel
+    import Time
+    import Cardinal
+    import Tagged
+    import Testing
+
+    @Suite struct `Windows.Kernel.File.Stats Tests` {
+        @Test
+        func `equal when every field matches`() throws {
+            let instant = Time.Instant(secondsSinceUnixEpoch: 0)
+            let stats = Microsoft.Windows32.Kernel.File.Stats(
+                size: .kilobyte,
+                type: .regular,
+                permissions: .standard,
+                uid: .root,
+                gid: .root,
+                inode: 1,
+                device: 2,
+                linkCount: .init(_unchecked: 1),
+                accessTime: instant,
+                modificationTime: instant,
+                changeTime: instant
+            )
+            #expect(stats == stats)
+            #expect(stats.size == .kilobyte)
+        }
+
+    }
+#endif

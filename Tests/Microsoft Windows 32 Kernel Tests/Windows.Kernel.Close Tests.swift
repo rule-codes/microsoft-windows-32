@@ -79,3 +79,18 @@
     }
 
 #endif
+
+#if Kernel
+    import Microsoft_Windows_32_Kernel
+    import Testing
+
+    @Suite struct `Windows.Kernel.Close Tests` {
+        @Test
+        func `refuses to close an invalid descriptor on every platform`() throws {
+            #expect(throws: Microsoft.Windows32.Kernel.Close.Error.handle(.invalid)) {
+                try Microsoft.Windows32.Kernel.Close.close(Microsoft.Windows32.Kernel.Descriptor.invalid)
+            }
+        }
+
+    }
+#endif

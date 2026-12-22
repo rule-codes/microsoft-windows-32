@@ -25,3 +25,20 @@
         }
     }
 #endif
+
+#if File
+    import Microsoft_Windows_32_Kernel
+    import Microsoft_Windows_32_Kernel_Process
+    import Testing
+
+    extension `Windows.Kernel.Process.ID Tests` {
+        @Suite struct Portable {
+            @Test
+            func `every initializer keeps the value and describes it`() {
+                #expect(Microsoft.Windows32.Kernel.Process.ID(rawValue: 7) == Microsoft.Windows32.Kernel.Process.ID(7))
+                #expect(Microsoft.Windows32.Kernel.Process.ID(7).description == "7")
+            }
+
+        }
+    }
+#endif

@@ -13,8 +13,8 @@
             range: Microsoft.Windows32.Kernel.Lock.Range,
             kind: Microsoft.Windows32.Kernel.Lock.Kind
         ) throws(Microsoft.Windows32.Kernel.Lock.Error) {
+            guard try validate(range) else { return }
             #if os(Windows)
-                guard try validate(range) else { return }
                 var overlapped = unsafe OVERLAPPED()
                 let (offsetLow, offsetHigh, lengthLow, lengthHigh) = lockParameters(range: range)
                 unsafe overlapped.Offset = offsetLow
@@ -38,8 +38,8 @@
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             range: Microsoft.Windows32.Kernel.Lock.Range
         ) throws(Microsoft.Windows32.Kernel.Lock.Error) {
+            guard try validate(range) else { return }
             #if os(Windows)
-                guard try validate(range) else { return }
                 var overlapped = unsafe OVERLAPPED()
                 let (offsetLow, offsetHigh, lengthLow, lengthHigh) = lockParameters(range: range)
                 unsafe overlapped.Offset = offsetLow
@@ -99,9 +99,8 @@
             range: Microsoft.Windows32.Kernel.Lock.Range,
             kind: Microsoft.Windows32.Kernel.Lock.Kind
         ) throws(Microsoft.Windows32.Kernel.Lock.Error) {
+            guard try Microsoft.Windows32.Kernel.Lock.validate(range) else { return }
             #if os(Windows)
-
-                guard try Microsoft.Windows32.Kernel.Lock.validate(range) else { return }
                 var overlapped = unsafe OVERLAPPED()
                 let (offsetLow, offsetHigh, lengthLow, lengthHigh) = Microsoft.Windows32.Kernel.Lock
                     .lockParameters(range: range)

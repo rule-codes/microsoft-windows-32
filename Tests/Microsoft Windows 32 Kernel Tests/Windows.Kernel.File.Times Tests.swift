@@ -63,3 +63,18 @@
     }
 
 #endif
+
+#if Kernel
+    import Microsoft_Windows_32_Kernel
+    import Error
+    import Testing
+
+    @Suite struct `Windows.Kernel.File.Times Tests` {
+        @Test
+        func `describes a platform failure`() {
+            let platform = Error::Error(code: .win32(5))
+            #expect(Microsoft.Windows32.Kernel.File.Times.Error.platform(platform).description == "file times error: \(platform)")
+        }
+
+    }
+#endif

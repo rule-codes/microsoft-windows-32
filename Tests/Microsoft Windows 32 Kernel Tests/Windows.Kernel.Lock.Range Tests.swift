@@ -58,3 +58,28 @@
         }
     }
 #endif
+
+#if Kernel
+    import Microsoft_Windows_32_Kernel
+    import Memory
+    import Memory_Allocation
+    import Tagged
+    import Testing
+
+    @Suite struct `Windows.Kernel.Lock.Range Tests` {
+        @Test
+        func `a length from a start ends at their sum, capped at the maximum`() {
+            #expect(Microsoft.Windows32.Kernel.Lock.Range.bytes(start: .init(10), length: .kilobyte) == .bytes(start: .init(10), end: .init(1034)))
+            #expect(Microsoft.Windows32.Kernel.Lock.Range.bytes(start: .max, length: .kilobyte) == .bytes(start: .max, end: .max))
+        }
+
+        @Test
+        func `a mapped range rounds its end up to the granularity`() {
+            let range = Microsoft.Windows32.Kernel.Lock.Range(forMappingAt: .init(0), length: .kilobyte, granularity: .init(_unchecked: .`4096`))
+            #expect(range == .bytes(start: .init(0), end: .init(4096)))
+            let capped = Microsoft.Windows32.Kernel.Lock.Range(forMappingAt: .max, length: .kilobyte, granularity: .init(_unchecked: .`4096`))
+            #expect(capped == .bytes(start: .max, end: .max))
+        }
+
+    }
+#endif

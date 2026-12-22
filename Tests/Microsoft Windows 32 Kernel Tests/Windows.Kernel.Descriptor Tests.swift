@@ -52,3 +52,41 @@
     }
 
 #endif
+
+#if Kernel
+    import Microsoft_Windows_32_Kernel
+    import Testing
+
+    @Suite struct `Windows.Kernel.Descriptor Tests` {
+        @Test
+        func `zero and all ones are not valid handles`() {
+            let zero = Microsoft.Windows32.Kernel.Descriptor(_rawValue: 0)
+            let invalid = Microsoft.Windows32.Kernel.Descriptor.invalid
+            let zeroIsValid = zero.isValid
+            let invalidIsValid = invalid.isValid
+            #expect(!zeroIsValid)
+            #expect(!invalidIsValid)
+        }
+
+        #if !os(Windows)
+            @Test
+            func `compares and hashes by the raw handle`() {
+                let first = Microsoft.Windows32.Kernel.Descriptor(_rawValue: 8)
+                let same = Microsoft.Windows32.Kernel.Descriptor(_rawValue: 8)
+                let other = Microsoft.Windows32.Kernel.Descriptor(_rawValue: 12)
+                let equal = first == same
+                let unequal = first == other
+                let raw = first._rawValue
+                #expect(equal)
+                #expect(!unequal)
+                #expect(raw == 8)
+                var hasher = Hasher()
+                first.hash(into: &hasher)
+                var sameHasher = Hasher()
+                same.hash(into: &sameHasher)
+                #expect(hasher.finalize() == sameHasher.finalize())
+            }
+        #endif
+
+    }
+#endif

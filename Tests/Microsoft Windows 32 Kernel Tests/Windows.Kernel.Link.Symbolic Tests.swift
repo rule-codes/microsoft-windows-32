@@ -276,3 +276,32 @@
     }
 
 #endif
+
+#if Kernel
+    import Microsoft_Windows_32_Kernel
+    import Error
+    import Testing
+
+    @Suite struct `Windows.Kernel.Link.Symbolic Tests` {
+        @Test
+        func `describes each case`() {
+            #expect(Microsoft.Windows32.Kernel.Link.Symbolic.Error.notFound.description == "path not found")
+            #expect(Microsoft.Windows32.Kernel.Link.Symbolic.Error.permission.description == "permission denied")
+            #expect(Microsoft.Windows32.Kernel.Link.Symbolic.Error.exists.description == "path already exists")
+            #expect(Microsoft.Windows32.Kernel.Link.Symbolic.Error.notDirectory.description == "path component is not a directory")
+            #expect(Microsoft.Windows32.Kernel.Link.Symbolic.Error.readOnly.description == "read-only filesystem")
+            #expect(Microsoft.Windows32.Kernel.Link.Symbolic.Error.noSpace.description == "no space left on device")
+            #expect(Microsoft.Windows32.Kernel.Link.Symbolic.Error.loop.description == "too many symbolic links")
+            #expect(Microsoft.Windows32.Kernel.Link.Symbolic.Error.nameTooLong.description == "path name too long")
+            #expect(Microsoft.Windows32.Kernel.Link.Symbolic.Error.notSymbolicLink.description == "not a symbolic link")
+            #expect(Microsoft.Windows32.Kernel.Link.Symbolic.Error.bufferTooSmall.description == "buffer too small")
+        }
+
+        @Test
+        func `describes each wrapped error`() {
+            let platform = Error::Error(code: .win32(5))
+            #expect(Microsoft.Windows32.Kernel.Link.Symbolic.Error.platform(platform).description == "\(platform)")
+        }
+
+    }
+#endif

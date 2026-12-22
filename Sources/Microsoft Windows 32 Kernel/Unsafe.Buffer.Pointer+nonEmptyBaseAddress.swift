@@ -4,7 +4,7 @@
         @inlinable
         package var nonEmptyBaseAddress: UnsafePointer<Element> {
             guard let base = baseAddress else {
-                preconditionFailure("Buffer must not be empty")
+                preconditionFailure()
             }
             return unsafe base
         }
@@ -15,7 +15,7 @@
         @inlinable
         package var nonEmptyBaseAddress: UnsafeMutablePointer<Element> {
             guard let base = baseAddress else {
-                preconditionFailure("Buffer must not be empty")
+                preconditionFailure()
             }
             return unsafe base
         }
@@ -26,7 +26,7 @@
         @inlinable
         package var nonEmptyBaseAddress: UnsafeRawPointer {
             guard let base = baseAddress else {
-                preconditionFailure("Buffer must not be empty")
+                preconditionFailure()
             }
             return unsafe base
         }

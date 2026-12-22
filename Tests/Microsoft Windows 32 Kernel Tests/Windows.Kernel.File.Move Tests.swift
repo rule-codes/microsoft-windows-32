@@ -124,3 +124,35 @@
     }
 
 #endif
+
+#if Kernel
+    import Microsoft_Windows_32_Kernel
+    import Error
+    import Testing
+
+    @Suite struct `Windows.Kernel.File.Move Tests` {
+        @Test
+        func `describes each case`() {
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.notFound.description == "source path not found")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.permission.description == "permission denied")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.exists.description == "destination already exists")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.busy.description == "file in use by another process")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.crossDevice.description == "cross-device move not supported")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.notEmpty.description == "destination directory not empty")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.notDirectory.description == "path component is not a directory")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.invalidArgument.description == "invalid argument")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.isDirectory.description == "cannot overwrite directory with file")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.readOnly.description == "read-only filesystem")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.loop.description == "too many symbolic links")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.nameTooLong.description == "path name too long")
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.noSpace.description == "no space left on device")
+        }
+
+        @Test
+        func `describes each wrapped error`() {
+            let platform = Error::Error(code: .win32(5))
+            #expect(Microsoft.Windows32.Kernel.File.Move.Error.platform(platform).description == "\(platform)")
+        }
+
+    }
+#endif

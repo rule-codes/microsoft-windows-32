@@ -127,3 +127,26 @@
     }
 
 #endif
+
+#if Kernel
+    import Microsoft_Windows_32_Kernel
+    import Error
+    import Testing
+
+    @Suite struct `Windows.Kernel.File.Seek Tests` {
+        @Test
+        func `describes each case`() {
+            #expect(Microsoft.Windows32.Kernel.File.Seek.Error.invalidDescriptor.description == "Invalid file descriptor")
+            #expect(Microsoft.Windows32.Kernel.File.Seek.Error.negativeOffset.description == "Resulting offset would be negative")
+            #expect(Microsoft.Windows32.Kernel.File.Seek.Error.notSeekable.description == "File descriptor is not seekable (pipe, socket, or FIFO)")
+            #expect(Microsoft.Windows32.Kernel.File.Seek.Error.overflow.description == "Resulting offset would overflow")
+        }
+
+        @Test
+        func `describes a platform failure`() {
+            let code = Error::Error.Code.win32(5)
+            #expect(Microsoft.Windows32.Kernel.File.Seek.Error.platform(code: code).description.hasPrefix("Seek failed: "))
+        }
+
+    }
+#endif

@@ -67,15 +67,13 @@
         }
     }
 
-    extension Microsoft.Windows32.Kernel.Pipe.Error {
+    #if os(Windows)
+        extension Microsoft.Windows32.Kernel.Pipe.Error {
 
-        @usableFromInline
-        internal static func current() -> Self {
-            #if os(Windows)
-                return Self(code: Error::Error.captureLastError())
-            #else
-                return .platform(Error::Error(code: .win32(0)))
-            #endif
+            @usableFromInline
+            internal static func current() -> Self {
+                Self(code: Error::Error.captureLastError())
+            }
         }
-    }
+    #endif
 #endif

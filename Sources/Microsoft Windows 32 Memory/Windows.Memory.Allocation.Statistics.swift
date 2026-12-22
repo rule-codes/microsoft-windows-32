@@ -37,3 +37,5 @@ extension Microsoft.Windows32.Memory.Allocation.Statistics {
         #endif
     }
 }
+
+extension Microsoft.Windows32.Memory.Allocation.Statistics: Swift.Hashable {}

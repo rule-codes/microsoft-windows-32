@@ -104,3 +104,30 @@
     }
 
 #endif
+
+#if Kernel
+    import Microsoft_Windows_32_Kernel
+    import Error
+    import Testing
+
+    @Suite struct `Windows.Kernel.File.Delete Tests` {
+        @Test
+        func `describes each case`() {
+            #expect(Microsoft.Windows32.Kernel.File.Delete.Error.notFound.description == "file not found")
+            #expect(Microsoft.Windows32.Kernel.File.Delete.Error.permission.description == "permission denied")
+            #expect(Microsoft.Windows32.Kernel.File.Delete.Error.isDirectory.description == "is a directory")
+            #expect(Microsoft.Windows32.Kernel.File.Delete.Error.notDirectory.description == "path component is not a directory")
+            #expect(Microsoft.Windows32.Kernel.File.Delete.Error.readOnly.description == "read-only filesystem")
+            #expect(Microsoft.Windows32.Kernel.File.Delete.Error.busy.description == "file busy")
+            #expect(Microsoft.Windows32.Kernel.File.Delete.Error.loop.description == "too many symbolic links")
+            #expect(Microsoft.Windows32.Kernel.File.Delete.Error.nameTooLong.description == "path name too long")
+        }
+
+        @Test
+        func `describes each wrapped error`() {
+            let platform = Error::Error(code: .win32(5))
+            #expect(Microsoft.Windows32.Kernel.File.Delete.Error.platform(platform).description == "\(platform)")
+        }
+
+    }
+#endif
