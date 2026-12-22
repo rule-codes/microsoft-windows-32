@@ -415,6 +415,7 @@ let package = Package(
                 .product(name: "Random", package: "random", condition: .when(platforms: [.windows])),
                 .product(name: "CPU", package: "cpu", condition: .when(platforms: [.windows])),
                 .product(name: "Memory", package: "memory", condition: .when(platforms: [.windows])),
+                .product(name: "IETF RFC 768", package: "ietf-rfc-768", condition: .when(platforms: [.windows])),
             ]
         ),
         .target(

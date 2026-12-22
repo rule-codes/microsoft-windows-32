@@ -165,8 +165,8 @@
                 stack: Memory.Address.Count(UInt(8 << 20))
             ) {
                 withUnsafeTemporaryAllocation(of: UInt8.self, capacity: 4 << 20) { buffer in
-                    buffer.initialize(repeating: 1)
-                    sum.value = buffer.reduce(0) { $0 + Int($1) }
+                    unsafe buffer.initialize(repeating: 1)
+                    sum.value = unsafe buffer.reduce(0) { $0 + Int($1) }
                 }
             }
 

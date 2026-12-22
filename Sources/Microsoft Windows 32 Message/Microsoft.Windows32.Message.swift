@@ -35,7 +35,7 @@
                 window: UInt(bitPattern: message.hwnd),
                 kind: Kind(rawValue: message.message),
                 word: UInt(message.wParam),
-                long: UInt(bitPattern: message.lParam),
+                long: UInt(bitPattern: Int(message.lParam)),
                 time: UInt32(message.time)
             )
         }
@@ -46,7 +46,7 @@
             unsafe message.hwnd = HWND(bitPattern: window)
             unsafe message.message = UInt32(kind)
             unsafe message.wParam = WPARAM(word)
-            unsafe message.lParam = LPARAM(bitPattern: long)
+            unsafe message.lParam = LPARAM(Int(bitPattern: long))
             unsafe message.time = DWORD(time)
             return unsafe message
         }
@@ -68,7 +68,7 @@
         @discardableResult
         public func dispatch() -> UInt {
             var message = unsafe _message
-            return UInt(bitPattern: unsafe DispatchMessageW(&message))
+            return UInt(bitPattern: Int(unsafe DispatchMessageW(&message)))
         }
     }
 

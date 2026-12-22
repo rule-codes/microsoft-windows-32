@@ -58,7 +58,7 @@
 
         @Test(.timeLimit(.minutes(1)))
         func `a wait on a signaled wakeup ends as signaled`() throws {
-            let handle = try #require(unsafe CreateEventW(nil, true, true, nil))
+            let handle = try unsafe #require(unsafe CreateEventW(nil, true, true, nil))
             let wakeup = Microsoft.Windows32.Kernel.Descriptor(_rawValue: UInt(bitPattern: handle))
             let result = try Message.Queue.wait(on: wakeup, timeout: .zero, wake: .posted)
             #expect(result == .signaled)

@@ -52,7 +52,7 @@
             long: UInt = 0,
             to thread: Microsoft.Windows32.Kernel.Thread.ID = .current
         ) throws(Microsoft.Windows32.Message.Error) {
-            guard PostThreadMessageW(DWORD(UInt32(thread)), UInt32(kind), WPARAM(word), LPARAM(bitPattern: long)) else {
+            guard PostThreadMessageW(DWORD(UInt32(thread)), UInt32(kind), WPARAM(word), LPARAM(Int(bitPattern: long))) else {
                 throw .post(.win32(GetLastError()))
             }
         }
@@ -69,7 +69,7 @@
             options: Microsoft.Windows32.Message.Wait.Options = .input
         ) throws(Microsoft.Windows32.Message.Error) -> Microsoft.Windows32.Message.Wait.Result {
             try outcome(
-                unsafe MsgWaitForMultipleObjectsEx(0, nil, milliseconds(timeout), UInt32(wake), UInt32(options)),
+                MsgWaitForMultipleObjectsEx(0, nil, milliseconds(timeout), UInt32(wake), UInt32(options)),
                 count: 0
             )
         }

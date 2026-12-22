@@ -42,7 +42,7 @@
             guard let handle = unsafe UnsafeMutableRawPointer(bitPattern: process._rawValue) else {
                 throw .wait(.win32(UInt32(ERROR_INVALID_HANDLE)))
             }
-            guard wait(handle: handle) == DWORD(WAIT_OBJECT_0) else {
+            guard unsafe wait(handle: handle) == DWORD(WAIT_OBJECT_0) else {
                 throw .wait(.win32(GetLastError()))
             }
         }
