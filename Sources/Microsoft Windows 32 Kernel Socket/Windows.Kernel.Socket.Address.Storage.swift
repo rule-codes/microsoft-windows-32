@@ -1,4 +1,5 @@
 #if StandardLibraryExtensions && os(Windows)
+    public import IETF_RFC_768
     public import WinSDK
 
     extension Microsoft.Windows.`32`.Kernel.Socket.Address {
@@ -57,7 +58,7 @@
     }
     extension Microsoft.Windows.`32`.Kernel.Socket.Address.Storage {
 
-        public static func loopback(port: UInt16 = 0) -> Self {
+        public static func loopback(port: IETF.RFC.`768`.Port = 0) -> Self {
             var address = Self()
             unsafe address.withUnsafeMutableAddress { pointer, length in
                 unsafe pointer.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { inet in

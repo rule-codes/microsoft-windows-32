@@ -184,6 +184,10 @@ let package = Package(
             url: "https://github.com/rule-codes/string",
             branch: "main"
         ),
+        .package(
+            url: "https://github.com/rule-codes/ietf-rfc-768",
+            branch: "main"
+        ),
     ],
     targets: [
 
@@ -315,6 +319,7 @@ let package = Package(
         .target(
             name: "Microsoft Windows 32 Kernel Socket",
             dependencies: [
+                .product(name: "IETF RFC 768", package: "ietf-rfc-768", condition: .when(traits: ["StandardLibraryExtensions"])),
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions", condition: .when(traits: ["StandardLibraryExtensions"])),
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .target(name: "Microsoft Windows 32 Kernel IO"),
