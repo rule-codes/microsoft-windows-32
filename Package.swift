@@ -264,7 +264,6 @@ let package = Package(
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "Path", package: "path"),
                 .product(name: "Binary", package: "binary"),
-                .product(name: "Space", package: "space"),
                 .product(name: "Pair", package: "pair"),
                 .product(name: "String", package: "string"),
                 .product(name: "Random", package: "random"),
@@ -276,9 +275,7 @@ let package = Package(
         .target(
             name: "Microsoft Windows 32 Kernel IO",
             dependencies: [
-                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions", condition: .when(traits: ["IO"])),
-                .target(name: "Microsoft Windows 32 Kernel"),
-                .product(name: "Byte", package: "byte", condition: .when(traits: ["IO"])),
+                .target(name: "Microsoft Windows 32 Kernel")
             ],
             linkerSettings: [
                 .linkedLibrary("ntdll", .when(platforms: [.windows]))
@@ -332,7 +329,6 @@ let package = Package(
                 .product(name: "CPU", package: "cpu", condition: .when(traits: ["System"])),
                 .product(name: "Memory", package: "memory", condition: .when(traits: ["System"])),
                 .product(name: "Random", package: "random", condition: .when(traits: ["System"])),
-                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["System"])),
             ]
         ),
 
