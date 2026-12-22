@@ -3,7 +3,7 @@
         internal import WinSDK
     #endif
 
-    extension Microsoft.Windows.`32`.Kernel.Process {
+    extension Microsoft.Windows32.Kernel.Process {
 
         public struct ID: RawRepresentable, Sendable, Hashable {
             public let rawValue: Int32
@@ -18,13 +18,13 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Process.ID: CustomStringConvertible {
+    extension Microsoft.Windows32.Kernel.Process.ID: CustomStringConvertible {
 
         public var description: Swift.String { "\(rawValue)" }
     }
 
     #if os(Windows)
-        extension Microsoft.Windows.`32`.Kernel.Process.ID {
+        extension Microsoft.Windows32.Kernel.Process.ID {
 
             public static var current: Self {
                 Self(Int32(bitPattern: GetCurrentProcessId()))

@@ -1,19 +1,19 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.File.Times {
+    extension Microsoft.Windows32.Kernel.File.Times {
 
         package static func set(
             creation creationTime: FILETIME? = nil,
             access lastAccessTime: FILETIME? = nil,
             modification lastWriteTime: FILETIME? = nil,
             on handle: UInt
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) {
+        ) throws(Microsoft.Windows32.Kernel.File.Times.Error) {
             let success = unsafe creationTime.withOptionalPointer { creationPointer in
                 unsafe lastAccessTime.withOptionalPointer { accessPointer in
                     unsafe lastWriteTime.withOptionalPointer { writePointer in
                         unsafe SetFileTime(
-                            Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
+                            Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                             creationPointer,
                             accessPointer,
                             writePointer
@@ -38,7 +38,7 @@
             on handle: UInt
         ) -> Bool {
             unsafe SetFileTime(
-                Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
+                Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                 creationTime,
                 lastAccessTime,
                 lastWriteTime
@@ -54,7 +54,7 @@
 
             guard
                 unsafe GetFileTime(
-                    Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
+                    Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                     &creation,
                     &access,
                     &write
@@ -81,14 +81,14 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Times {
+    extension Microsoft.Windows32.Kernel.File.Times {
 
         public static func set(
             creation creationTime: FILETIME? = nil,
             access lastAccessTime: FILETIME? = nil,
             modification lastWriteTime: FILETIME? = nil,
-            on descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) {
+            on descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor
+        ) throws(Microsoft.Windows32.Kernel.File.Times.Error) {
             try set(
                 creation: creationTime,
                 access: lastAccessTime,
@@ -105,7 +105,7 @@
             creation creationTime: UnsafePointer<FILETIME>?,
             access lastAccessTime: UnsafePointer<FILETIME>?,
             modification lastWriteTime: UnsafePointer<FILETIME>?,
-            on descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+            on descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor
         ) -> Bool {
             unsafe set(
                 creation: creationTime,
@@ -116,13 +116,13 @@
         }
 
         public static func getTimes(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor
         ) -> (creation: FILETIME, access: FILETIME, write: FILETIME)? {
             getTimes(descriptor._rawValue)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         package static func fileTimeFromUnix(_ time: Time::Time.Instant) -> FILETIME {
 
@@ -156,7 +156,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         @frozen public struct BasicInfo: Sendable {
 
@@ -188,7 +188,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.BasicInfo {
+    extension Microsoft.Windows32.Kernel.File.BasicInfo {
         func toFileBasicInfo() -> FILE_BASIC_INFO {
             FILE_BASIC_INFO(
                 CreationTime: creationTime,
@@ -200,15 +200,15 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         package static func getBasicInfo(
             _ handle: UInt
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> BasicInfo {
+        ) throws(Microsoft.Windows32.Kernel.File.Stats.Error) -> BasicInfo {
             var info = FILE_BASIC_INFO()
 
             let success = unsafe GetFileInformationByHandleEx(
-                Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
+                Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                 FileBasicInfo,
                 &info,
                 DWORD(MemoryLayout<FILE_BASIC_INFO>.size)
@@ -226,11 +226,11 @@
         package static func setBasicInfo(
             _ handle: UInt,
             _ info: BasicInfo
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) {
+        ) throws(Microsoft.Windows32.Kernel.File.Attributes.Error) {
             var fileInfo = info.toFileBasicInfo()
 
             let success = unsafe SetFileInformationByHandle(
-                Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
+                Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                 FileBasicInfo,
                 &fileInfo,
                 DWORD(MemoryLayout<FILE_BASIC_INFO>.size)
@@ -244,29 +244,29 @@
         }
 
         public static func getBasicInfo(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> BasicInfo {
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor
+        ) throws(Microsoft.Windows32.Kernel.File.Stats.Error) -> BasicInfo {
             try getBasicInfo(descriptor._rawValue)
         }
 
         public static func setBasicInfo(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             _ info: BasicInfo
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) {
+        ) throws(Microsoft.Windows32.Kernel.File.Attributes.Error) {
             try setBasicInfo(descriptor._rawValue, info)
         }
 
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         package static func touch(_ handle: UInt) -> Bool {
             var now = FILETIME()
             unsafe GetSystemTimeAsFileTime(&now)
-            return unsafe SetFileTime(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), nil, &now, &now)
+            return unsafe SetFileTime(Microsoft.Windows32.Kernel.Descriptor.handle(from: handle), nil, &now, &now)
         }
 
-        public static func touch(_ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor) -> Bool {
+        public static func touch(_ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor) -> Bool {
             touch(descriptor._rawValue)
         }
     }

@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Microsoft.Windows.`32`.Kernel.Directory {
+    extension Microsoft.Windows32.Kernel.Directory {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,27 +33,27 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Directory.Test.Unit {
         @Test
         func `Directory namespace exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.Directory.self
+            _ = Microsoft.Windows32.Kernel.Directory.self
         }
 
         @Test
         func `Directory.Iterator type exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.Directory.Iterator.self
+            _ = Microsoft.Windows32.Kernel.Directory.Iterator.self
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Directory.Test.Unit {
         @Test
         func `Iterator type exists`() {
 
-            _ = Microsoft.Windows.`32`.Kernel.Directory.Iterator.self
+            _ = Microsoft.Windows32.Kernel.Directory.Iterator.self
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Directory.Test.Unit {
         @Test
         func `Error.notFound maps from FILE_NOT_FOUND`() {
             let error = Kernel.Directory.Error(
@@ -91,7 +91,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Test.EdgeCase {
+    extension Microsoft.Windows32.Kernel.Directory.Test.EdgeCase {
         @Test
         func `Entry.withName borrows UTF-16 name without its terminator`() throws {
             let entry = Kernel.Directory.Entry(
@@ -124,7 +124,7 @@
                 let stream = try Kernel.Directory.open(at: path)
                 stream.close()
 
-                do throws(Microsoft.Windows.`32`.Kernel.Directory.Error) {
+                do throws(Microsoft.Windows32.Kernel.Directory.Error) {
                     _ = try stream.next()
                     Issue.record("Expected .closed")
                 } catch {

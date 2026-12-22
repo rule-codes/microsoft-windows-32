@@ -2,10 +2,10 @@
     internal import Error
     package import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows32.Kernel.Socket {
 
         package static func bind(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             address: UnsafePointer<sockaddr>,
             addressLength: Int32
         ) throws(Error) {
@@ -13,8 +13,8 @@
         }
 
         public static func bind(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
-            address: Microsoft.Windows.`32`.Kernel.Socket.Address.Storage
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
+            address: Microsoft.Windows32.Kernel.Socket.Address.Storage
         ) throws(Error) {
             unsafe try address.withUnsafeAddress { pointer, length throws(Error) in
                 unsafe try bind(socket._rawValue, address: pointer, addressLength: length)
@@ -33,7 +33,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows32.Kernel.Socket {
 
         @inlinable
         public static func htonl(_ value: UInt32) -> UInt32 {

@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Affinity {
+    extension Microsoft.Windows32.Kernel.Thread.Affinity {
 
         public enum Support: Sendable, Equatable {
 

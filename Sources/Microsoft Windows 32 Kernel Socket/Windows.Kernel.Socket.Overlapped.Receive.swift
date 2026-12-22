@@ -3,17 +3,17 @@
     public import Microsoft_Windows_32_Kernel_IO
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Overlapped {
+    extension Microsoft.Windows32.Kernel.Socket.Overlapped {
 
         @unsafe
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func receive(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer,
-            overlapped: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>,
-            flags: Microsoft.Windows.`32`.Kernel.Socket.ReceiveOptions = .none
-        ) throws(Microsoft.Windows.`32`.Kernel.Socket.Error) -> Result {
+            overlapped: UnsafeMutablePointer<Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped>,
+            flags: Microsoft.Windows32.Kernel.Socket.ReceiveOptions = .none
+        ) throws(Microsoft.Windows32.Kernel.Socket.Error) -> Result {
             var slice = unsafe WSABUF(
                 len: ULONG(buffer.count),
                 buf: buffer.baseAddress?.assumingMemoryBound(to: CHAR.self)
@@ -36,13 +36,13 @@
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func receive(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer,
-            from address: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.Socket.Address.Storage>,
-            overlapped: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>,
-            flags: Microsoft.Windows.`32`.Kernel.Socket.ReceiveOptions = .none
-        ) throws(Microsoft.Windows.`32`.Kernel.Socket.Error) -> Result {
-            typealias Storage = Microsoft.Windows.`32`.Kernel.Socket.Address.Storage
+            from address: UnsafeMutablePointer<Microsoft.Windows32.Kernel.Socket.Address.Storage>,
+            overlapped: UnsafeMutablePointer<Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped>,
+            flags: Microsoft.Windows32.Kernel.Socket.ReceiveOptions = .none
+        ) throws(Microsoft.Windows32.Kernel.Socket.Error) -> Result {
+            typealias Storage = Microsoft.Windows32.Kernel.Socket.Address.Storage
             unsafe address.pointee = Storage()
             let base = UnsafeMutableRawPointer(address)
             guard

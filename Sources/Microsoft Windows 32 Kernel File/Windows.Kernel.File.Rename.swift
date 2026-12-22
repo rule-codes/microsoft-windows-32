@@ -1,17 +1,17 @@
 #if File && os(Windows)
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         public enum Rename {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Rename {
+    extension Microsoft.Windows32.Kernel.File.Rename {
 
         public static func atomic(
             from source: borrowing Path,
             to destination: borrowing Path,
-            existing: Microsoft.Windows.`32`.Kernel.File.Existing
+            existing: Microsoft.Windows32.Kernel.File.Existing
         ) throws(Error) {
             try unsafe source.view.withUnsafePointer { srcPtr throws(Error) in
                 try unsafe destination.view.withUnsafePointer { dstPtr throws(Error) in
@@ -29,7 +29,7 @@
         public static func atomic(
             from source: UnsafePointer<Path.Char>,
             to destination: UnsafePointer<Path.Char>,
-            existing: Microsoft.Windows.`32`.Kernel.File.Existing
+            existing: Microsoft.Windows32.Kernel.File.Existing
         ) throws(Error) {
             let wSource = unsafe UnsafeRawPointer(source).assumingMemoryBound(to: WCHAR.self)
             let wDest = unsafe UnsafeRawPointer(destination).assumingMemoryBound(to: WCHAR.self)

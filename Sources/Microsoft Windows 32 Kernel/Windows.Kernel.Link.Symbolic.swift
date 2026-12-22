@@ -1,15 +1,15 @@
 #if Kernel
     import Error
 
-    extension Microsoft.Windows.`32`.Kernel.Link {
+    extension Microsoft.Windows32.Kernel.Link {
 
         public enum Symbolic: Sendable {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic {
+    extension Microsoft.Windows32.Kernel.Link.Symbolic {
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error: CustomStringConvertible {
+    extension Microsoft.Windows32.Kernel.Link.Symbolic.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .notFound: return "path not found"

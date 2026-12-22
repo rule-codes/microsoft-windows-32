@@ -1,5 +1,5 @@
 #if Kernel
-    extension Microsoft.Windows.`32`.Kernel.File.Stats {
+    extension Microsoft.Windows32.Kernel.File.Stats {
 
         public enum Kind: Sendable, Equatable, Hashable {
 

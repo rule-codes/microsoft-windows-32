@@ -2,7 +2,7 @@
     public import Terminal
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Write {
+    extension Microsoft.Windows32.Kernel.IO.Write {
 
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.

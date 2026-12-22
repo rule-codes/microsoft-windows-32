@@ -2,7 +2,7 @@
     public import Path
     public import String
 
-    extension Microsoft.Windows.`32`.Kernel.File.Direct {
+    extension Microsoft.Windows32.Kernel.File.Direct {
 
         @frozen public enum Requirements: Sendable, Equatable {
 
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Direct.Requirements {
+    extension Microsoft.Windows32.Kernel.File.Direct.Requirements {
 
         public init(_ path: borrowing Path.Borrowed) {
             self = .unknown(reason: .sectorSizeUndetermined)

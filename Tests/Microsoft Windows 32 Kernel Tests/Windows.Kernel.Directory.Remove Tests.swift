@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Remove {
+    extension Microsoft.Windows32.Kernel.Directory.Remove {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,14 +33,14 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Remove.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Directory.Remove.Test.Unit {
         @Test
         func `Rmdir namespace exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.Directory.Remove.self
+            _ = Microsoft.Windows32.Kernel.Directory.Remove.self
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Remove.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Directory.Remove.Test.Unit {
         @Test
         func `Error.notFound maps from FILE_NOT_FOUND`() {
             let error = Kernel.Directory.Remove.Error.current(
@@ -102,7 +102,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Remove.Test.EdgeCase {
+    extension Microsoft.Windows32.Kernel.Directory.Remove.Test.EdgeCase {
         @Test
         func `rmdir on nonexistent path throws notFound`() {
             let fakePath = "C:\\nonexistent_dir_12345_\(GetCurrentProcessId())"
@@ -113,7 +113,7 @@
                     let ptr = unsafe UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
                         to: UInt16.self
                     )
-                    unsafe try Microsoft.Windows.`32`.Kernel.Directory.Remove.remove(unsafePath: ptr)
+                    unsafe try Microsoft.Windows32.Kernel.Directory.Remove.remove(unsafePath: ptr)
                 }
             }
         }

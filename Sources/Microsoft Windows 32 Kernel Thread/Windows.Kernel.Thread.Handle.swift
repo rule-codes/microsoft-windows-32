@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows32.Kernel.Thread {
 
         public struct Handle: Sendable, RawRepresentable, Hashable {
 

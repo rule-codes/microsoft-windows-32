@@ -1,7 +1,7 @@
 #if IO && os(Windows)
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port.Cancel {
 
         public struct All: Sendable {
             let handle: UInt
@@ -12,18 +12,18 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel.All {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port.Cancel.All {
 
         public func callAsFunction() {
-            _ = Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel.all(handle)
+            _ = Microsoft.Windows32.Kernel.IO.Completion.Port.Cancel.all(handle)
         }
 
         public var status: Bool {
-            if Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Cancel.all(handle) {
+            if Microsoft.Windows32.Kernel.IO.Completion.Port.Cancel.all(handle) {
                 return true
             }
             return GetLastError()
-                != Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error.Code.Lookup.notFound
+                != Microsoft.Windows32.Kernel.IO.Completion.Port.Error.Code.Lookup.notFound
         }
     }
 

@@ -1,16 +1,16 @@
 #if File && os(Windows)
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Link {
+    extension Microsoft.Windows32.Kernel.Link {
 
         public static func create(
             source: borrowing Path,
             linkPath: borrowing Path
-        ) throws(Microsoft.Windows.`32`.Kernel.Link.Error) {
+        ) throws(Microsoft.Windows32.Kernel.Link.Error) {
             try unsafe source.view.withUnsafePointer {
-                sourcePtr throws(Microsoft.Windows.`32`.Kernel.Link.Error) in
+                sourcePtr throws(Microsoft.Windows32.Kernel.Link.Error) in
                 try unsafe linkPath.view.withUnsafePointer {
-                    linkPtr throws(Microsoft.Windows.`32`.Kernel.Link.Error) in
+                    linkPtr throws(Microsoft.Windows32.Kernel.Link.Error) in
                     unsafe try create(source: sourcePtr, linkPath: linkPtr)
                 }
             }
@@ -21,7 +21,7 @@
         public static func create(
             source: UnsafePointer<Path.Char>,
             linkPath: UnsafePointer<Path.Char>
-        ) throws(Microsoft.Windows.`32`.Kernel.Link.Error) {
+        ) throws(Microsoft.Windows32.Kernel.Link.Error) {
             let wSource = unsafe UnsafeRawPointer(source).assumingMemoryBound(to: WCHAR.self)
             let wLink = unsafe UnsafeRawPointer(linkPath).assumingMemoryBound(to: WCHAR.self)
 
@@ -31,7 +31,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Link.Error {
+    extension Microsoft.Windows32.Kernel.Link.Error {
 
         @usableFromInline
         internal static func current() -> Self {

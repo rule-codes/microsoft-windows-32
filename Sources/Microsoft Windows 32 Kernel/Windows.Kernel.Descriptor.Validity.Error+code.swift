@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.Descriptor.Validity.Error {
+    extension Microsoft.Windows32.Kernel.Descriptor.Validity.Error {
 
         @inlinable
         public init?(code: Error::Error.Code) {
@@ -17,7 +17,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Descriptor.Validity.Error {
+    extension Microsoft.Windows32.Kernel.Descriptor.Validity.Error {
 
         @inlinable
         public var code: Error::Error.Code {

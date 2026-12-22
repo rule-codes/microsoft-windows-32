@@ -6,21 +6,21 @@
         internal import Microsoft_Windows_32_Kernel_Clock
     #endif
 
-    extension Microsoft.Windows.`32`.Kernel.Lock {
+    extension Microsoft.Windows32.Kernel.Lock {
 
         // UNFROZEN: its fields include bookkeeping of the lock, not only its meaning.
         public struct Token: ~Copyable, Sendable {
 
-            internal let descriptor: Microsoft.Windows.`32`.Kernel.Descriptor
-            internal let range: Microsoft.Windows.`32`.Kernel.Lock.Range
+            internal let descriptor: Microsoft.Windows32.Kernel.Descriptor
+            internal let range: Microsoft.Windows32.Kernel.Lock.Range
             internal var isReleased: Bool
 
             public init(
-                descriptor: consuming Microsoft.Windows.`32`.Kernel.Descriptor,
-                range: Microsoft.Windows.`32`.Kernel.Lock.Range = .file,
-                kind: Microsoft.Windows.`32`.Kernel.Lock.Kind,
-                acquire: Microsoft.Windows.`32`.Kernel.Lock.Acquire = .wait
-            ) throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
+                descriptor: consuming Microsoft.Windows32.Kernel.Descriptor,
+                range: Microsoft.Windows32.Kernel.Lock.Range = .file,
+                kind: Microsoft.Windows32.Kernel.Lock.Kind,
+                acquire: Microsoft.Windows32.Kernel.Lock.Acquire = .wait
+            ) throws(Microsoft.Windows32.Kernel.Lock.Error) {
 
                 try Self.acquireLock(
                     descriptor: descriptor,
@@ -37,8 +37,8 @@
             deinit {
 
                 guard !isReleased else { return }
-                do throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
-                    try Microsoft.Windows.`32`.Kernel.Lock.unlock(descriptor, range: range)
+                do throws(Microsoft.Windows32.Kernel.Lock.Error) {
+                    try Microsoft.Windows32.Kernel.Lock.unlock(descriptor, range: range)
                 } catch {
 
                 }
@@ -46,29 +46,29 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Lock.Token {
+    extension Microsoft.Windows32.Kernel.Lock.Token {
 
-        public mutating func release() throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
+        public mutating func release() throws(Microsoft.Windows32.Kernel.Lock.Error) {
             guard !isReleased else { return }
-            try Microsoft.Windows.`32`.Kernel.Lock.unlock(descriptor, range: range)
+            try Microsoft.Windows32.Kernel.Lock.unlock(descriptor, range: range)
             isReleased = true
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Lock.Token {
+    extension Microsoft.Windows32.Kernel.Lock.Token {
 
         private static func acquireLock(
-            descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
-            range: Microsoft.Windows.`32`.Kernel.Lock.Range,
-            kind: Microsoft.Windows.`32`.Kernel.Lock.Kind,
-            acquire: Microsoft.Windows.`32`.Kernel.Lock.Acquire
-        ) throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
+            descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
+            range: Microsoft.Windows32.Kernel.Lock.Range,
+            kind: Microsoft.Windows32.Kernel.Lock.Kind,
+            acquire: Microsoft.Windows32.Kernel.Lock.Acquire
+        ) throws(Microsoft.Windows32.Kernel.Lock.Error) {
             switch acquire {
             case .try:
-                try Microsoft.Windows.`32`.Kernel.Lock.Immediate.lock(descriptor, range: range, kind: kind)
+                try Microsoft.Windows32.Kernel.Lock.Immediate.lock(descriptor, range: range, kind: kind)
 
             case .wait:
-                try Microsoft.Windows.`32`.Kernel.Lock.lock(descriptor, range: range, kind: kind)
+                try Microsoft.Windows32.Kernel.Lock.lock(descriptor, range: range, kind: kind)
 
             case .deadline(let deadline):
                 try acquireWithDeadline(
@@ -81,11 +81,11 @@
         }
 
         private static func acquireWithDeadline(
-            descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
-            range: Microsoft.Windows.`32`.Kernel.Lock.Range,
-            kind: Microsoft.Windows.`32`.Kernel.Lock.Kind,
+            descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
+            range: Microsoft.Windows32.Kernel.Lock.Range,
+            kind: Microsoft.Windows32.Kernel.Lock.Kind,
             deadline: Clock.Continuous.Instant
-        ) throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
+        ) throws(Microsoft.Windows32.Kernel.Lock.Error) {
             #if os(Windows)
                 var backoff: Swift.Duration = .milliseconds(1)
                 let maxBackoff: Swift.Duration = .milliseconds(100)
@@ -97,8 +97,8 @@
                         throw .timedOut
                     }
 
-                    do throws(Microsoft.Windows.`32`.Kernel.Lock.Error) {
-                        try Microsoft.Windows.`32`.Kernel.Lock.Immediate.lock(
+                    do throws(Microsoft.Windows32.Kernel.Lock.Error) {
+                        try Microsoft.Windows32.Kernel.Lock.Immediate.lock(
                             descriptor,
                             range: range,
                             kind: kind
@@ -106,8 +106,8 @@
 
                         if Clock.Continuous.now >= deadline {
 
-                            try Microsoft.Windows.`32`.Kernel.Lock.unlock(descriptor, range: range)
-                            throw Microsoft.Windows.`32`.Kernel.Lock.Error.timedOut
+                            try Microsoft.Windows32.Kernel.Lock.unlock(descriptor, range: range)
+                            throw Microsoft.Windows32.Kernel.Lock.Error.timedOut
                         }
                         return
                     } catch {

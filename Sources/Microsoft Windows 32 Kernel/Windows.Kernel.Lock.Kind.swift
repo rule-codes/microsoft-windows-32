@@ -1,5 +1,5 @@
 #if Kernel
-    extension Microsoft.Windows.`32`.Kernel.Lock {
+    extension Microsoft.Windows32.Kernel.Lock {
 
         public enum Kind: Sendable, Equatable, Hashable {
 

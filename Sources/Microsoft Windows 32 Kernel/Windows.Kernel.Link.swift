@@ -2,13 +2,13 @@
     public import Cardinal
     public import Tagged
 
-    extension Microsoft.Windows.`32`.Kernel {
+    extension Microsoft.Windows32.Kernel {
 
         public enum Link {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Link {
+    extension Microsoft.Windows32.Kernel.Link {
 
-        public typealias Count = Tagged<Microsoft.Windows.`32`.Kernel.Link, Cardinal>
+        public typealias Count = Tagged<Microsoft.Windows32.Kernel.Link, Cardinal>
     }
 #endif

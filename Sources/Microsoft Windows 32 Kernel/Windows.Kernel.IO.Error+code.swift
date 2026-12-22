@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Error {
+    extension Microsoft.Windows32.Kernel.IO.Error {
 
         @inlinable
         public init?(code: Error::Error.Code) {

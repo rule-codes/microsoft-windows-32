@@ -2,12 +2,12 @@
     internal import WinSDK
     public import Microsoft_Windows_32
 
-    extension Microsoft.Windows.`32`.Identity {
+    extension Microsoft.Windows32.Identity {
 
         public enum Account {}
     }
 
-    extension Microsoft.Windows.`32`.Identity.Account {
+    extension Microsoft.Windows32.Identity.Account {
 
         public static var name: String? {
             var count = DWORD(UNLEN + 1)

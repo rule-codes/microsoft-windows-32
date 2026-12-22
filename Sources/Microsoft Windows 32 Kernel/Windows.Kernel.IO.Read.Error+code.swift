@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Read.Error {
+    extension Microsoft.Windows32.Kernel.IO.Read.Error {
 
         @inlinable
         public var code: Error::Error.Code {
@@ -12,15 +12,15 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Read.Error {
+    extension Microsoft.Windows32.Kernel.IO.Read.Error {
 
         @inlinable
         public init(code: Error::Error.Code) {
-            if let e = Microsoft.Windows.`32`.Kernel.Descriptor.Validity.Error(code: code) {
+            if let e = Microsoft.Windows32.Kernel.Descriptor.Validity.Error(code: code) {
                 self = .handle(e)
                 return
             }
-            if let e = Microsoft.Windows.`32`.Kernel.IO.Blocking.Error(code: code) {
+            if let e = Microsoft.Windows32.Kernel.IO.Blocking.Error(code: code) {
                 self = .blocking(e)
                 return
             }

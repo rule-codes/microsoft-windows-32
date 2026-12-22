@@ -1,5 +1,5 @@
 #if Kernel
-    extension Microsoft.Windows.`32`.Kernel.Lock {
+    extension Microsoft.Windows32.Kernel.Lock {
 
         public enum Error: Swift.Error, Sendable, Equatable, Hashable {
 
@@ -19,7 +19,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Lock.Error: CustomStringConvertible {
+    extension Microsoft.Windows32.Kernel.Lock.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .contention: return "lock contention"
@@ -36,7 +36,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Lock.Error {
+    extension Microsoft.Windows32.Kernel.Lock.Error {
 
         public static let wouldBlock = Self.contention
     }

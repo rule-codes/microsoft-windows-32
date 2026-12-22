@@ -3,7 +3,7 @@
     internal import WinSDK
     public import Random
 
-    extension Microsoft.Windows.`32`.Kernel.Random {
+    extension Microsoft.Windows32.Kernel.Random {
 
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.

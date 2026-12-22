@@ -1,6 +1,6 @@
 #if File && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic {
+    extension Microsoft.Windows32.Kernel.Link.Symbolic {
 
         public enum Following: Sendable, Equatable {
 

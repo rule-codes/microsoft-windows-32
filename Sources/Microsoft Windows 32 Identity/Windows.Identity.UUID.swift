@@ -2,12 +2,12 @@
     internal import WinSDK
     public import Microsoft_Windows_32
 
-    extension Microsoft.Windows.`32`.Identity {
+    extension Microsoft.Windows32.Identity {
 
         public enum UUID {}
     }
 
-    extension Microsoft.Windows.`32`.Identity.UUID {
+    extension Microsoft.Windows32.Identity.UUID {
 
         public typealias Bytes = (
             UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8,

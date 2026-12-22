@@ -2,7 +2,7 @@
     public import Loader
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Loader.Symbol {
+    extension Microsoft.Windows32.Loader.Symbol {
 
         @unsafe
         // swift-linter:disable:next unsafe pointer in public signature
@@ -25,7 +25,7 @@
             case .default:
 
                 procAddress =
-                    if let mainHandle = unsafe Microsoft.Windows.`32`.Loader.Library.getHandle(moduleName: nil) {
+                    if let mainHandle = unsafe Microsoft.Windows32.Loader.Library.getHandle(moduleName: nil) {
                         name.withCString { namePtr in
                             unsafe WinSDK.GetProcAddress(
                                 mainHandle.address.assumingMemoryBound(to: HINSTANCE__.self),

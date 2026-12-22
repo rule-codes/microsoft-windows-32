@@ -1,15 +1,15 @@
 #if Kernel
     import Error
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         public enum Seek: Sendable {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek {
+    extension Microsoft.Windows32.Kernel.File.Seek {
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek.Error: CustomStringConvertible {
+    extension Microsoft.Windows32.Kernel.File.Seek.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .invalidDescriptor:

@@ -2,7 +2,7 @@
 
     public import Error
 
-    extension Microsoft.Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows32.Kernel.Thread {
 
         // UNFROZEN: a new way to fail joins as the package grows.
         public enum Error: Swift.Error, Sendable, Equatable, Hashable {
@@ -19,7 +19,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Error: CustomStringConvertible {
+    extension Microsoft.Windows32.Kernel.Thread.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .create(let error):

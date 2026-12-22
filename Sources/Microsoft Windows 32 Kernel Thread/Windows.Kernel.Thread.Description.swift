@@ -2,18 +2,18 @@
     public import WinSDK
     public import Error
 
-    extension Microsoft.Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows32.Kernel.Thread {
 
         public enum Description: Sendable {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Description {
+    extension Microsoft.Windows32.Kernel.Thread.Description {
 
         @inlinable
         public static func set(
             _ text: Swift.String,
-            for handle: Microsoft.Windows.`32`.Kernel.Thread.Handle = Microsoft.Windows.`32`.Kernel.Thread.current()
-        ) throws(Microsoft.Windows.`32`.Kernel.Thread.Error) {
+            for handle: Microsoft.Windows32.Kernel.Thread.Handle = Microsoft.Windows32.Kernel.Thread.current()
+        ) throws(Microsoft.Windows32.Kernel.Thread.Error) {
             let result = text.withCString(encodedAs: UTF16.self) { wide in
                 unsafe SetThreadDescription(handle._handle, wide)
             }
@@ -24,8 +24,8 @@
 
         @inlinable
         public static func get(
-            of handle: Microsoft.Windows.`32`.Kernel.Thread.Handle = Microsoft.Windows.`32`.Kernel.Thread.current()
-        ) throws(Microsoft.Windows.`32`.Kernel.Thread.Error) -> Swift.String {
+            of handle: Microsoft.Windows32.Kernel.Thread.Handle = Microsoft.Windows32.Kernel.Thread.current()
+        ) throws(Microsoft.Windows32.Kernel.Thread.Error) -> Swift.String {
             var buffer: PWSTR? = nil
             let result = unsafe GetThreadDescription(handle._handle, &buffer)
             guard result >= 0 else {

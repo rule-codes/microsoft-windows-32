@@ -1,7 +1,7 @@
 #if File && os(Windows)
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.File.Rename {
+    extension Microsoft.Windows32.Kernel.File.Rename {
 
         public struct Error: Swift.Error, Sendable {
             public let code: Error::Error.Code
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Rename.Error {
+    extension Microsoft.Windows32.Kernel.File.Rename.Error {
 
         public static let destinationExists = Self(
             code: .win32(UInt32(ERROR_ALREADY_EXISTS))

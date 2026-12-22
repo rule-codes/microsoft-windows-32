@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Microsoft.Windows.`32`.Kernel.Environment {
+    extension Microsoft.Windows32.Kernel.Environment {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,14 +33,14 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Environment.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Environment.Test.Unit {
         @Test
         func `Environment namespace exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.Environment.self
+            _ = Microsoft.Windows32.Kernel.Environment.self
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Environment.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Environment.Test.Unit {
         @Test
         func `get PATH returns value`() {
             let name = Array("PATH".utf16) + [0]
@@ -48,7 +48,7 @@
                 let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
                     to: WCHAR.self
                 )
-                return unsafe Microsoft.Windows.`32`.Kernel.Environment.get(name: wname)
+                return unsafe Microsoft.Windows32.Kernel.Environment.get(name: wname)
             }
 
             #expect(result != nil)
@@ -62,7 +62,7 @@
                 let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
                     to: WCHAR.self
                 )
-                return unsafe Microsoft.Windows.`32`.Kernel.Environment.get(name: wname)
+                return unsafe Microsoft.Windows32.Kernel.Environment.get(name: wname)
             }
 
             #expect(result == nil)
@@ -78,7 +78,7 @@
                     let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
                         to: WCHAR.self
                     )
-                    return unsafe try Microsoft.Windows.`32`.Kernel.Environment.get(name: wname, into: bufferPtr)
+                    return unsafe try Microsoft.Windows32.Kernel.Environment.get(name: wname, into: bufferPtr)
                 }
             }
 
@@ -86,7 +86,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Environment.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Environment.Test.Unit {
         @Test
         func `set and get round-trip`() throws {
             let varName = "TEST_VAR_\(GetCurrentProcessId())"
@@ -103,7 +103,7 @@
                     let wvalue = unsafe UnsafeRawPointer(valuePtr.baseAddress!).assumingMemoryBound(
                         to: WCHAR.self
                     )
-                    unsafe try Microsoft.Windows.`32`.Kernel.Environment.set(name: wname, value: wvalue)
+                    unsafe try Microsoft.Windows32.Kernel.Environment.set(name: wname, value: wvalue)
                 }
             }
 
@@ -111,7 +111,7 @@
                 let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
                     to: WCHAR.self
                 )
-                return unsafe Microsoft.Windows.`32`.Kernel.Environment.get(name: wname)
+                return unsafe Microsoft.Windows32.Kernel.Environment.get(name: wname)
             }
 
             #expect(result != nil)
@@ -122,7 +122,7 @@
                 let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
                     to: WCHAR.self
                 )
-                unsafe try Microsoft.Windows.`32`.Kernel.Environment.unset(name: wname)
+                unsafe try Microsoft.Windows32.Kernel.Environment.unset(name: wname)
             }
         }
 
@@ -141,7 +141,7 @@
                     let wvalue = unsafe UnsafeRawPointer(valuePtr.baseAddress!).assumingMemoryBound(
                         to: WCHAR.self
                     )
-                    unsafe try Microsoft.Windows.`32`.Kernel.Environment.set(name: wname, value: wvalue)
+                    unsafe try Microsoft.Windows32.Kernel.Environment.set(name: wname, value: wvalue)
                 }
             }
 
@@ -149,21 +149,21 @@
                 let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
                     to: WCHAR.self
                 )
-                unsafe try Microsoft.Windows.`32`.Kernel.Environment.unset(name: wname)
+                unsafe try Microsoft.Windows32.Kernel.Environment.unset(name: wname)
             }
 
             let result = name.withUnsafeBufferPointer { namePtr in
                 let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
                     to: WCHAR.self
                 )
-                return unsafe Microsoft.Windows.`32`.Kernel.Environment.get(name: wname)
+                return unsafe Microsoft.Windows32.Kernel.Environment.get(name: wname)
             }
 
             #expect(result == nil)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Environment.Test.EdgeCase {
+    extension Microsoft.Windows32.Kernel.Environment.Test.EdgeCase {
         @Test
         func `unset nonexistent variable succeeds`() throws {
             let varName = "NONEXISTENT_UNSET_\(GetCurrentProcessId())"
@@ -173,7 +173,7 @@
                 let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
                     to: WCHAR.self
                 )
-                unsafe try Microsoft.Windows.`32`.Kernel.Environment.unset(name: wname)
+                unsafe try Microsoft.Windows32.Kernel.Environment.unset(name: wname)
             }
         }
 
@@ -188,7 +188,7 @@
                         let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
                             to: WCHAR.self
                         )
-                        _ = unsafe try Microsoft.Windows.`32`.Kernel.Environment.get(name: wname, into: bufferPtr)
+                        _ = unsafe try Microsoft.Windows32.Kernel.Environment.get(name: wname, into: bufferPtr)
                     }
                 }
             }

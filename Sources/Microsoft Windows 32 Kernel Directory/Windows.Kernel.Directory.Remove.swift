@@ -1,22 +1,22 @@
 #if Directory && os(Windows)
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Remove {
+    extension Microsoft.Windows32.Kernel.Directory.Remove {
 
         public static func remove(
             path: borrowing Path
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error) {
+        ) throws(Microsoft.Windows32.Kernel.Directory.Remove.Error) {
             try unsafe path.view.withUnsafePointer {
-                ptr throws(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error) in
+                ptr throws(Microsoft.Windows32.Kernel.Directory.Remove.Error) in
                 unsafe try remove(unsafePath: ptr)
             }
         }
 
         public static func remove(
             _ path: borrowing Path.Borrowed
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error) {
+        ) throws(Microsoft.Windows32.Kernel.Directory.Remove.Error) {
             try unsafe path.withUnsafePointer {
-                ptr throws(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error) in
+                ptr throws(Microsoft.Windows32.Kernel.Directory.Remove.Error) in
                 unsafe try remove(unsafePath: ptr)
             }
         }
@@ -25,7 +25,7 @@
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func remove(
             unsafePath: UnsafePointer<Path.Char>
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error) {
+        ) throws(Microsoft.Windows32.Kernel.Directory.Remove.Error) {
             let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
             guard unsafe RemoveDirectoryW(wpath) else {
                 throw .current()
@@ -33,7 +33,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Remove.Error {
+    extension Microsoft.Windows32.Kernel.Directory.Remove.Error {
 
         @usableFromInline
         internal static func current() -> Self {

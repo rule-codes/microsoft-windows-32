@@ -2,12 +2,12 @@
     public import WinSDK
     public import Microsoft_Windows_32
 
-    extension Microsoft.Windows.`32` {
+    extension Microsoft.Windows32 {
 
         public enum Interop {}
     }
 
-    extension Microsoft.Windows.`32`.Interop {
+    extension Microsoft.Windows32.Interop {
 
         @inline(always)
         package static func dword(_ value: UInt32) -> DWORD { value }
@@ -16,7 +16,7 @@
         package static func dword(_ value: Int32) -> DWORD { DWORD(bitPattern: value) }
     }
 
-    extension Microsoft.Windows.`32`.Interop {
+    extension Microsoft.Windows32.Interop {
 
         @inline(always)
         package static func mask(_ value: UInt32) -> DWORD { value }
@@ -25,7 +25,7 @@
         package static func mask(_ value: Int32) -> DWORD { DWORD(bitPattern: value) }
     }
 
-    extension Microsoft.Windows.`32`.Interop {
+    extension Microsoft.Windows32.Interop {
 
         @inline(always)
         public static func ok(_ value: BOOLEAN) -> Bool { value != 0 }

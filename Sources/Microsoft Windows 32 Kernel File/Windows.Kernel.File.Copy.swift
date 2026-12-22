@@ -1,17 +1,17 @@
 #if File && os(Windows)
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         public enum Copy {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Copy {
+    extension Microsoft.Windows32.Kernel.File.Copy {
 
         public static func copy(
             from source: borrowing Path,
             to destination: borrowing Path,
-            existing: Microsoft.Windows.`32`.Kernel.File.Existing = .kept
+            existing: Microsoft.Windows32.Kernel.File.Existing = .kept
         ) throws(Error) {
             try unsafe source.view.withUnsafePointer { srcPtr throws(Error) in
                 try unsafe destination.view.withUnsafePointer { dstPtr throws(Error) in
@@ -29,7 +29,7 @@
         public static func copy(
             from source: UnsafePointer<Path.Char>,
             to destination: UnsafePointer<Path.Char>,
-            existing: Microsoft.Windows.`32`.Kernel.File.Existing = .kept
+            existing: Microsoft.Windows32.Kernel.File.Existing = .kept
         ) throws(Error) {
             let wSource = unsafe UnsafeRawPointer(source).assumingMemoryBound(to: WCHAR.self)
             let wDest = unsafe UnsafeRawPointer(destination).assumingMemoryBound(to: WCHAR.self)
@@ -44,11 +44,11 @@
         public static func file(
             source: borrowing Path.Borrowed,
             destination: borrowing Path.Borrowed
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Clone.Error.Syscall) {
+        ) throws(Microsoft.Windows32.Kernel.File.Clone.Error.Syscall) {
             try unsafe source.withUnsafePointer {
-                srcPtr throws(Microsoft.Windows.`32`.Kernel.File.Clone.Error.Syscall) in
+                srcPtr throws(Microsoft.Windows32.Kernel.File.Clone.Error.Syscall) in
                 try unsafe destination.withUnsafePointer {
-                    dstPtr throws(Microsoft.Windows.`32`.Kernel.File.Clone.Error.Syscall) in
+                    dstPtr throws(Microsoft.Windows32.Kernel.File.Clone.Error.Syscall) in
                     let wSource = unsafe UnsafeRawPointer(srcPtr).assumingMemoryBound(to: WCHAR.self)
                     let wDest = unsafe UnsafeRawPointer(dstPtr).assumingMemoryBound(to: WCHAR.self)
                     guard unsafe CopyFileW(wSource, wDest, true) else {

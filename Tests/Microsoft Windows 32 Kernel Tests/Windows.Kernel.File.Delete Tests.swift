@@ -20,7 +20,7 @@
     import Error
     import Path
 
-    extension Microsoft.Windows.`32`.Kernel.File.Delete {
+    extension Microsoft.Windows32.Kernel.File.Delete {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -29,14 +29,14 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Delete.Test.Unit {
+    extension Microsoft.Windows32.Kernel.File.Delete.Test.Unit {
         @Test
         func `Unlink namespace exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.File.Delete.self
+            _ = Microsoft.Windows32.Kernel.File.Delete.self
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Delete.Test.Unit {
+    extension Microsoft.Windows32.Kernel.File.Delete.Test.Unit {
         @Test
         func `Error.notFound maps from FILE_NOT_FOUND`() {
             let error = Kernel.File.Delete.Error.current(
@@ -86,7 +86,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Delete.Test.EdgeCase {
+    extension Microsoft.Windows32.Kernel.File.Delete.Test.EdgeCase {
         @Test
         func `unlink nonexistent file throws notFound`() {
             let filePath = "C:\\nonexistent_file_\(GetCurrentProcessId()).tmp"
@@ -97,7 +97,7 @@
                     let wpath = unsafe UnsafeRawPointer(pathPtr.baseAddress!).assumingMemoryBound(
                         to: UInt16.self
                     )
-                    unsafe try Microsoft.Windows.`32`.Kernel.File.Delete.delete(unsafePath: wpath)
+                    unsafe try Microsoft.Windows32.Kernel.File.Delete.delete(unsafePath: wpath)
                 }
             }
         }

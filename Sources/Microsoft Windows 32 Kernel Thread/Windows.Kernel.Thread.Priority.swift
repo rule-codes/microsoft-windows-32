@@ -2,7 +2,7 @@
     public import WinSDK
     public import Error
 
-    extension Microsoft.Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows32.Kernel.Thread {
 
         public struct Priority: Sendable, RawRepresentable, Hashable {
 
@@ -15,7 +15,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Priority {
+    extension Microsoft.Windows32.Kernel.Thread.Priority {
 
         public static let idle = Self(rawValue: Int32(THREAD_PRIORITY_IDLE))
 
@@ -32,13 +32,13 @@
         public static let critical = Self(rawValue: Int32(THREAD_PRIORITY_TIME_CRITICAL))
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Priority {
+    extension Microsoft.Windows32.Kernel.Thread.Priority {
 
         @inlinable
         public static func set(
             _ priority: Self,
-            for handle: Microsoft.Windows.`32`.Kernel.Thread.Handle = Microsoft.Windows.`32`.Kernel.Thread.current()
-        ) throws(Microsoft.Windows.`32`.Kernel.Thread.Error) {
+            for handle: Microsoft.Windows32.Kernel.Thread.Handle = Microsoft.Windows32.Kernel.Thread.current()
+        ) throws(Microsoft.Windows32.Kernel.Thread.Error) {
             guard unsafe SetThreadPriority(handle._handle, priority.rawValue) else {
                 throw .priority(Error::Error(code: .win32(GetLastError())))
             }
@@ -46,8 +46,8 @@
 
         @inlinable
         public static func get(
-            of handle: Microsoft.Windows.`32`.Kernel.Thread.Handle = Microsoft.Windows.`32`.Kernel.Thread.current()
-        ) throws(Microsoft.Windows.`32`.Kernel.Thread.Error) -> Self {
+            of handle: Microsoft.Windows32.Kernel.Thread.Handle = Microsoft.Windows32.Kernel.Thread.current()
+        ) throws(Microsoft.Windows32.Kernel.Thread.Error) -> Self {
             let value = unsafe GetThreadPriority(handle._handle)
             guard value != Int32(THREAD_PRIORITY_ERROR_RETURN) else {
                 throw .priority(Error::Error(code: .win32(GetLastError())))

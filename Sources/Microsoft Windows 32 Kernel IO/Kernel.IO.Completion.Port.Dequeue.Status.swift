@@ -1,5 +1,5 @@
 #if IO && os(Windows)
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port.Dequeue {
 
         @frozen
         public enum Status: Sendable, Equatable {

@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.File.Direct.Error {
+    extension Microsoft.Windows32.Kernel.File.Direct.Error {
 
         @usableFromInline
         internal init(code: Error::Error.Code, operation: Operation) {

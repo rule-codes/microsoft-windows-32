@@ -1,5 +1,5 @@
 #if Kernel
-    extension Microsoft.Windows.`32`.Kernel.File.Direct {
+    extension Microsoft.Windows32.Kernel.File.Direct {
 
         public enum Mode: Sendable, Equatable {
 
@@ -13,11 +13,11 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Direct.Mode {
+    extension Microsoft.Windows32.Kernel.File.Direct.Mode {
 
         public func resolve(
-            given requirements: Microsoft.Windows.`32`.Kernel.File.Direct.Requirements
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Direct.Error) -> Resolved {
+            given requirements: Microsoft.Windows32.Kernel.File.Direct.Requirements
+        ) throws(Microsoft.Windows32.Kernel.File.Direct.Error) -> Resolved {
             switch self {
             case .buffered:
                 return .buffered

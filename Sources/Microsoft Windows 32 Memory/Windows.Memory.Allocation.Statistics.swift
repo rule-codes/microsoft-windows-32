@@ -4,7 +4,7 @@ public import Microsoft_Windows_32
     import Windows_Memory_Shims
 #endif
 
-extension Microsoft.Windows.`32`.Memory.Allocation {
+extension Microsoft.Windows32.Memory.Allocation {
 
     public struct Statistics: Sendable, Equatable {
 
@@ -22,7 +22,7 @@ extension Microsoft.Windows.`32`.Memory.Allocation {
     }
 }
 
-extension Microsoft.Windows.`32`.Memory.Allocation.Statistics {
+extension Microsoft.Windows32.Memory.Allocation.Statistics {
 
     public static func capture() -> Self {
         #if os(Windows)

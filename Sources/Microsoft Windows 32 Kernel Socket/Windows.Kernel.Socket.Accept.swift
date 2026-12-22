@@ -2,7 +2,7 @@
     internal import Error
     package import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows32.Kernel.Socket {
 
         package static func accept(
             _ socket: UInt
@@ -27,19 +27,19 @@
         }
 
         public static func accept(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor
-        ) throws(Error) -> Microsoft.Windows.`32`.Kernel.Socket.Descriptor {
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor
+        ) throws(Error) -> Microsoft.Windows32.Kernel.Socket.Descriptor {
             let raw = try accept(socket._rawValue)
-            return Microsoft.Windows.`32`.Kernel.Socket.Descriptor(_rawValue: raw)
+            return Microsoft.Windows32.Kernel.Socket.Descriptor(_rawValue: raw)
         }
 
         package static func accept(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             address: UnsafeMutablePointer<sockaddr>,
             addressLength: UnsafeMutablePointer<Int32>
-        ) throws(Error) -> Microsoft.Windows.`32`.Kernel.Socket.Descriptor {
+        ) throws(Error) -> Microsoft.Windows32.Kernel.Socket.Descriptor {
             let raw = unsafe try accept(socket._rawValue, address: address, addressLength: addressLength)
-            return Microsoft.Windows.`32`.Kernel.Socket.Descriptor(_rawValue: raw)
+            return Microsoft.Windows32.Kernel.Socket.Descriptor(_rawValue: raw)
         }
     }
 

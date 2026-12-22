@@ -1,5 +1,5 @@
 #if File && os(Windows)
-    extension Microsoft.Windows.`32`.Kernel.File.Copy {
+    extension Microsoft.Windows32.Kernel.File.Copy {
 
         public enum Error: Swift.Error, Sendable, Equatable {
 
@@ -11,23 +11,23 @@
 
             case permissionDenied
 
-            case clone(Microsoft.Windows.`32`.Kernel.File.Clone.Error)
+            case clone(Microsoft.Windows32.Kernel.File.Clone.Error)
 
-            case unlink(Microsoft.Windows.`32`.Kernel.File.Delete.Error)
+            case unlink(Microsoft.Windows32.Kernel.File.Delete.Error)
 
-            case attributes(Microsoft.Windows.`32`.Kernel.File.Attributes.Error)
+            case attributes(Microsoft.Windows32.Kernel.File.Attributes.Error)
 
-            case times(Microsoft.Windows.`32`.Kernel.File.Times.Error)
+            case times(Microsoft.Windows32.Kernel.File.Times.Error)
 
-            case mkdir(Microsoft.Windows.`32`.Kernel.Directory.Create.Error)
+            case mkdir(Microsoft.Windows32.Kernel.Directory.Create.Error)
 
-            case rmdir(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error)
+            case rmdir(Microsoft.Windows32.Kernel.Directory.Remove.Error)
 
             case operation(Swift.String)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Copy.Error {
+    extension Microsoft.Windows32.Kernel.File.Copy.Error {
 
         public var isSourceNotFound: Bool {
             if case .sourceNotFound = self { return true }
@@ -50,7 +50,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Copy.Error: CustomStringConvertible {
+    extension Microsoft.Windows32.Kernel.File.Copy.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .sourceNotFound: return "source not found"
@@ -68,7 +68,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Copy.Error {
+    extension Microsoft.Windows32.Kernel.File.Copy.Error {
 
         internal init(fromLastError code: Error::Error.Code) {
             switch code {

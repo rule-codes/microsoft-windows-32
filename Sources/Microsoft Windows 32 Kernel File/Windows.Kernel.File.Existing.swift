@@ -1,6 +1,6 @@
 #if File && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         public enum Existing: Sendable, Equatable {
 

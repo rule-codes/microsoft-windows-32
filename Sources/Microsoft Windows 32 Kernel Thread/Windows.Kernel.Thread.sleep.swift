@@ -1,7 +1,7 @@
 #if Kernel && os(Windows)
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows32.Kernel.Thread {
 
         @inlinable
         public static func sleep(_ duration: Swift.Duration) {

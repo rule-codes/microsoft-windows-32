@@ -4,7 +4,7 @@
     #if os(Windows)
         public import WinSDK
 
-        extension Microsoft.Windows.`32`.Kernel.Descriptor {
+        extension Microsoft.Windows32.Kernel.Descriptor {
 
             package static func owning(handle: HANDLE) -> Self {
                 Self(_rawValue: UInt(bitPattern: handle))

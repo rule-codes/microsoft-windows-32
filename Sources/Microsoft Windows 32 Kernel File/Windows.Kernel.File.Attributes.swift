@@ -1,7 +1,7 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         @frozen public struct Attributes: OptionSet, Sendable {
             public let rawValue: DWORD
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Attributes {
+    extension Microsoft.Windows32.Kernel.File.Attributes {
 
         public static let readOnly = Self(rawValue: DWORD(FILE_ATTRIBUTE_READONLY))
 
@@ -45,7 +45,7 @@
         public static let encrypted = Self(rawValue: DWORD(FILE_ATTRIBUTE_ENCRYPTED))
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         @inlinable
         @discardableResult
@@ -63,7 +63,7 @@
         public static func setAttributes(
             path: UnsafePointer<UInt16>,
             to attributes: Attributes
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Error) {
+        ) throws(Microsoft.Windows32.Kernel.File.Attributes.Error) {
             guard unsafe WinSDK.SetFileAttributesW(path, attributes.rawValue) else {
                 throw .platform(
                     Error::Error(code: Error::Error.captureLastError())
@@ -100,7 +100,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.

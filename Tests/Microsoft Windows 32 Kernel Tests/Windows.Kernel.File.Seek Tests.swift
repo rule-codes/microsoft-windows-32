@@ -20,7 +20,7 @@
     import Error
     import Path
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek {
+    extension Microsoft.Windows32.Kernel.File.Seek {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -29,24 +29,24 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek.Test.Unit {
+    extension Microsoft.Windows32.Kernel.File.Seek.Test.Unit {
         @Test
         func `Seek namespace exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.File.Seek.self
+            _ = Microsoft.Windows32.Kernel.File.Seek.self
         }
 
         @Test
         func `Seek.Error type alias exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.File.Seek.Error.self
+            _ = Microsoft.Windows32.Kernel.File.Seek.Error.self
         }
 
         @Test
         func `Seek.Origin type alias exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.File.Seek.Origin.self
+            _ = Microsoft.Windows32.Kernel.File.Seek.Origin.self
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek.Test.Unit {
+    extension Microsoft.Windows32.Kernel.File.Seek.Test.Unit {
         @Test
         func `Origin.start exists`() {
             let origin = Kernel.File.Seek.Origin.start
@@ -66,7 +66,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek.Test.Unit {
+    extension Microsoft.Windows32.Kernel.File.Seek.Test.Unit {
         @Test
         func `Origin.start converts to FILE_BEGIN`() {
             let origin = Kernel.File.Seek.Origin.start
@@ -86,13 +86,13 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek.Test.Unit {
+    extension Microsoft.Windows32.Kernel.File.Seek.Test.Unit {
         @Test
         func `seek with invalid descriptor throws`() {
             let invalid = Kernel.Descriptor.invalid
 
             #expect(throws: Kernel.File.Seek.Error.self) {
-                _ = try Microsoft.Windows.`32`.Kernel.File.Seek.seek(invalid, offset: 0, origin: .start)
+                _ = try Microsoft.Windows32.Kernel.File.Seek.seek(invalid, offset: 0, origin: .start)
             }
         }
 
@@ -101,12 +101,12 @@
             let invalid = Kernel.Descriptor.invalid
 
             #expect(throws: Kernel.File.Seek.Error.self) {
-                _ = try Microsoft.Windows.`32`.Kernel.File.Seek.tell(invalid)
+                _ = try Microsoft.Windows32.Kernel.File.Seek.tell(invalid)
             }
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek.Test.EdgeCase {
+    extension Microsoft.Windows32.Kernel.File.Seek.Test.EdgeCase {
         @Test
         func `Error.invalidDescriptor exists`() {
             let error = Kernel.File.Seek.Error.invalidDescriptor

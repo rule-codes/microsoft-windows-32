@@ -4,7 +4,7 @@
     internal import String
     package import WinSDK
 
-    extension Microsoft.Windows.`32`.Loader.Library {
+    extension Microsoft.Windows32.Loader.Library {
 
         @unsafe
         public static func open(path: borrowing Path) throws(Loader.Error) -> Loader.Library.Handle {
@@ -64,7 +64,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Loader.Library {
+    extension Microsoft.Windows32.Loader.Library {
 
         @frozen public struct Options: OptionSet, Sendable {
             public let rawValue: UInt32
@@ -75,7 +75,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Loader.Library.Options {
+    extension Microsoft.Windows32.Loader.Library.Options {
 
         public static let dontResolveDllReferences = Self(
             rawValue: UInt32(DONT_RESOLVE_DLL_REFERENCES)

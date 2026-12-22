@@ -3,12 +3,12 @@
     public import Cardinal
     public import Space
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         public typealias Size = Space::Space.Magnitude<Space>.Value<Int64>
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Size {
+    extension Microsoft.Windows32.Kernel.File.Size {
 
         public static let kilobyte: Self = Self(1024)
 
@@ -22,7 +22,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Size {
+    extension Microsoft.Windows32.Kernel.File.Size {
 
         @inlinable
         public init(pages: Cardinal, pageSize: UInt) {
@@ -40,13 +40,13 @@
         }
 
         @inlinable
-        public init(_ delta: Microsoft.Windows.`32`.Kernel.File.Delta) {
+        public init(_ delta: Microsoft.Windows32.Kernel.File.Delta) {
             precondition(delta.underlying >= 0, "Delta must be non-negative to convert to Size")
             self.init(delta.underlying)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Size {
+    extension Microsoft.Windows32.Kernel.File.Size {
 
         @inlinable
         public var isZero: Bool {
@@ -59,7 +59,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Size {
+    extension Microsoft.Windows32.Kernel.File.Size {
 
         public func isAligned(to alignment: Memory.Alignment) -> Bool {
             let mask: Int64 = alignment.mask()
@@ -80,7 +80,7 @@
     extension Int {
 
         @inlinable
-        public init(_ size: Microsoft.Windows.`32`.Kernel.File.Size) {
+        public init(_ size: Microsoft.Windows32.Kernel.File.Size) {
             self = Int(size.underlying)
         }
     }

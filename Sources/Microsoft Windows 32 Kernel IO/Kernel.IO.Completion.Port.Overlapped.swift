@@ -2,7 +2,7 @@
     internal import Error
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port {
 
         @safe
         // swift-linter:disable:next unchecked sendable without reason
@@ -19,7 +19,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped {
 
         @inlinable
         public var offset: Int64 {

@@ -2,7 +2,7 @@
     public import Error
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port {
 
         public enum Error: Swift.Error, Sendable, Equatable, Hashable {
 
@@ -26,7 +26,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error: CustomStringConvertible {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .create(let code):
@@ -59,7 +59,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Error {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port.Error {
 
         @inlinable
         public static func last() -> UInt32 {

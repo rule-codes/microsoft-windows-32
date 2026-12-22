@@ -1,7 +1,7 @@
 #if Directory && os(Windows)
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Directory {
+    extension Microsoft.Windows32.Kernel.Directory {
 
         // UNFROZEN: its fields are the state of a walk over the directory, not its meaning.
         @safe public struct Iterator: ~Copyable {
@@ -23,13 +23,13 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Iterator {
+    extension Microsoft.Windows32.Kernel.Directory.Iterator {
 
         public static func open(
             path: borrowing Path
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Self {
+        ) throws(Microsoft.Windows32.Kernel.Directory.Error) -> Self {
             try unsafe path.view.withUnsafePointer {
-                ptr throws(Microsoft.Windows.`32`.Kernel.Directory.Error) in
+                ptr throws(Microsoft.Windows32.Kernel.Directory.Error) in
                 unsafe try open(unsafePath: ptr)
             }
         }
@@ -38,13 +38,13 @@
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func open(
             unsafePath: UnsafePointer<Path.Char>
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Self {
+        ) throws(Microsoft.Windows32.Kernel.Directory.Error) -> Self {
             var findData = WIN32_FIND_DATAW()
             let handle = unsafe _findFirst(unsafePath: unsafePath, findData: &findData)
 
             guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 let error = GetLastError()
-                throw Microsoft.Windows.`32`.Kernel.Directory.Error(_windowsError: error)
+                throw Microsoft.Windows32.Kernel.Directory.Error(_windowsError: error)
             }
 
             return unsafe Self(handle: handle, findData: findData)
@@ -82,7 +82,7 @@
             }
         }
 
-        public mutating func next() throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Microsoft.Windows.`32`
+        public mutating func next() throws(Microsoft.Windows32.Kernel.Directory.Error) -> Microsoft.Windows32
             .Kernel.Directory.Entry?
         {
             if firstEntry {
@@ -95,7 +95,7 @@
                 if error == DWORD(ERROR_NO_MORE_FILES) {
                     return nil
                 }
-                throw Microsoft.Windows.`32`.Kernel.Directory.Error(_windowsError: error)
+                throw Microsoft.Windows32.Kernel.Directory.Error(_windowsError: error)
             }
 
             return entryFromFindData()
@@ -110,13 +110,13 @@
         }
 
         @usableFromInline
-        internal func entryFromFindData() -> Microsoft.Windows.`32`.Kernel.Directory.Entry {
+        internal func entryFromFindData() -> Microsoft.Windows32.Kernel.Directory.Entry {
             Self._entry(from: findData)
         }
 
         internal static func _entry(
             from findData: WIN32_FIND_DATAW
-        ) -> Microsoft.Windows.`32`.Kernel.Directory.Entry {
+        ) -> Microsoft.Windows32.Kernel.Directory.Entry {
 
             var nameChars = withUnsafeBytes(of: findData.cFileName) { buffer in
                 let ptr = unsafe buffer.nonEmptyBaseAddress.assumingMemoryBound(to: UInt16.self)
@@ -130,7 +130,7 @@
             }
             nameChars.append(0)
 
-            let type: Microsoft.Windows.`32`.Kernel.File.Stats.Kind?
+            let type: Microsoft.Windows32.Kernel.File.Stats.Kind?
             type =
                 if (findData.dwFileAttributes & DWORD(FILE_ATTRIBUTE_REPARSE_POINT)) != 0 {
                     .link(.symbolic)
@@ -140,11 +140,11 @@
                     .regular
                 }
 
-            return Microsoft.Windows.`32`.Kernel.Directory.Entry(rawName: nameChars, inode: nil, type: type)
+            return Microsoft.Windows32.Kernel.Directory.Entry(rawName: nameChars, inode: nil, type: type)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Error {
+    extension Microsoft.Windows32.Kernel.Directory.Error {
 
         package init(_windowsError error: DWORD) {
             switch error {

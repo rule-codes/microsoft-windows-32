@@ -6,15 +6,15 @@
     import Microsoft_Windows_32_Kernel_IO
     @testable import Microsoft_Windows_32_Kernel_Socket
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Overlapped {
+    extension Microsoft.Windows32.Kernel.Socket.Overlapped {
         enum Test {
             @Suite(.serialized) struct Integration {}
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Overlapped.Test {
-        typealias Socket = Microsoft.Windows.`32`.Kernel.Socket
-        typealias Port = Microsoft.Windows.`32`.Kernel.IO.Completion.Port
+    extension Microsoft.Windows32.Kernel.Socket.Overlapped.Test {
+        typealias Socket = Microsoft.Windows32.Kernel.Socket
+        typealias Port = Microsoft.Windows32.Kernel.IO.Completion.Port
 
         static func loopback(port: UInt16 = 0) -> Socket.Address.Storage {
             var address = Socket.Address.Storage()
@@ -30,7 +30,7 @@
         }
 
         static func dequeue(
-            _ port: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ port: borrowing Microsoft.Windows32.Kernel.Descriptor,
             count: Int
         ) throws -> [Port.Key: UInt32] {
             var completed: [Port.Key: UInt32] = [:]
@@ -43,10 +43,10 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Overlapped.Test.Integration {
-        typealias Socket = Microsoft.Windows.`32`.Kernel.Socket
-        typealias Port = Microsoft.Windows.`32`.Kernel.IO.Completion.Port
-        typealias Test = Microsoft.Windows.`32`.Kernel.Socket.Overlapped.Test
+    extension Microsoft.Windows32.Kernel.Socket.Overlapped.Test.Integration {
+        typealias Socket = Microsoft.Windows32.Kernel.Socket
+        typealias Port = Microsoft.Windows32.Kernel.IO.Completion.Port
+        typealias Test = Microsoft.Windows32.Kernel.Socket.Overlapped.Test
 
         @Test(.timeLimit(.minutes(1)))
         func `accept, connect, send and receive complete through a port`() throws {

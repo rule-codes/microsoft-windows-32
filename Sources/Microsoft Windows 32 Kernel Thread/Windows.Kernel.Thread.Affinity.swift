@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows32.Kernel.Thread {
 
         public struct Affinity: Sendable, Equatable {
 
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Affinity {
+    extension Microsoft.Windows32.Kernel.Thread.Affinity {
 
         public static let any = Self(kind: .any)
 

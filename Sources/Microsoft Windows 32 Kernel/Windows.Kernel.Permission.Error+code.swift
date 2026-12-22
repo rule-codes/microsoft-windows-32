@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.Permission.Error {
+    extension Microsoft.Windows32.Kernel.Permission.Error {
 
         @inlinable
         public init?(code: Error::Error.Code) {

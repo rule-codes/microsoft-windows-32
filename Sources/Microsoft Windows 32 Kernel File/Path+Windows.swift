@@ -15,8 +15,8 @@
                 for index in (0..<count) {
                     let unit = unsafe source[index]
                     unsafe base[index] =
-                        !verbatim && unit == Microsoft.Windows.`32`.Component.alternateSeparator
-                        ? Microsoft.Windows.`32`.Component.separator : unit
+                        !verbatim && unit == Microsoft.Windows32.Component.alternateSeparator
+                        ? Microsoft.Windows32.Component.separator : unit
                 }
             }
         }
@@ -73,26 +73,26 @@
         }
 
         @inlinable
-        public var lastComponent: Microsoft.Windows.`32`.Component? {
+        public var lastComponent: Microsoft.Windows32.Component? {
             let end = _lastNonSeparator(before: view.count)
             guard end > 0 else { return nil }
             let start = _lastSeparator(before: end).map { $0 + 1 } ?? 0
             let span = unsafe Swift::Span<Path.Char>(_unsafeStart: view.pointer + start, count: end - start)
-            return Microsoft.Windows.`32`.Component(unchecked: span)
+            return Microsoft.Windows32.Component(unchecked: span)
         }
 
         @inlinable
-        public borrowing func appending(_ component: Microsoft.Windows.`32`.Component) -> Self {
+        public borrowing func appending(_ component: Microsoft.Windows32.Component) -> Self {
             Self.joining(
                 view,
-                separator: endsWithSeparator ? nil : Microsoft.Windows.`32`.Component.separator,
+                separator: endsWithSeparator ? nil : Microsoft.Windows32.Component.separator,
                 component.view
             )
         }
 
         @inlinable
-        public borrowing func appending(_ string: Swift::String) throws(Microsoft.Windows.`32`.Component.Error) -> Self {
-            appending(try Microsoft.Windows.`32`.Component(string))
+        public borrowing func appending(_ string: Swift::String) throws(Microsoft.Windows32.Component.Error) -> Self {
+            appending(try Microsoft.Windows32.Component(string))
         }
 
         @inlinable
@@ -102,7 +102,7 @@
             }
             return Self.joining(
                 view,
-                separator: endsWithSeparator ? nil : Microsoft.Windows.`32`.Component.separator,
+                separator: endsWithSeparator ? nil : Microsoft.Windows32.Component.separator,
                 other.view
             )
         }
@@ -111,8 +111,8 @@
     extension Path.`Protocol` where Self: ~Copyable {
 
         @inlinable
-        public var components: Microsoft.Windows.`32`.Components {
-            Microsoft.Windows.`32`.Components(Path(copying: view))
+        public var components: Microsoft.Windows32.Components {
+            Microsoft.Windows32.Components(Path(copying: view))
         }
 
         @inlinable
@@ -152,7 +152,7 @@
     extension Path.`Protocol` {
 
         @inlinable
-        public static func / (lhs: Self, rhs: Microsoft.Windows.`32`.Component) -> Self {
+        public static func / (lhs: Self, rhs: Microsoft.Windows32.Component) -> Self {
             lhs.appending(rhs)
         }
 
@@ -176,7 +176,7 @@
         @inlinable
         package borrowing func _isSeparator(at index: Int) -> Bool {
             let unit = unsafe view.pointer[index]
-            return unit == Microsoft.Windows.`32`.Component.separator || unit == Microsoft.Windows.`32`.Component.alternateSeparator
+            return unit == Microsoft.Windows32.Component.separator || unit == Microsoft.Windows32.Component.alternateSeparator
         }
 
         @inlinable

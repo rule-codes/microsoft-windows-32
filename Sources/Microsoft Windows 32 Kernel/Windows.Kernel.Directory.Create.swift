@@ -1,15 +1,15 @@
 #if Kernel
     import Error
 
-    extension Microsoft.Windows.`32`.Kernel.Directory {
+    extension Microsoft.Windows32.Kernel.Directory {
 
         public enum Create: Sendable {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Create {
+    extension Microsoft.Windows32.Kernel.Directory.Create {
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Create.Error: CustomStringConvertible {
+    extension Microsoft.Windows32.Kernel.Directory.Create.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .notFound: return "path component not found"

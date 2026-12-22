@@ -1,6 +1,6 @@
 #if File && os(Windows)
     extension Path {
 
-        public typealias Component = Microsoft.Windows.`32`.Component
+        public typealias Component = Microsoft.Windows32.Component
     }
 #endif

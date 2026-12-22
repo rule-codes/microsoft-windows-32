@@ -3,7 +3,7 @@
         package import WinSDK
     #endif
 
-    extension Microsoft.Windows.`32`.Kernel.File.Open {
+    extension Microsoft.Windows32.Kernel.File.Open {
 
         @frozen public struct Mode: Sendable, Hashable {
 
@@ -19,7 +19,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Open.Mode {
+    extension Microsoft.Windows32.Kernel.File.Open.Mode {
 
         public static let read = Self(read: true, write: false)
 
@@ -30,7 +30,7 @@
 
     #if os(Windows)
 
-        extension Microsoft.Windows.`32`.Kernel.File.Open.Mode {
+        extension Microsoft.Windows32.Kernel.File.Open.Mode {
 
             package var windowsDesiredAccess: DWORD {
                 var access: DWORD = 0

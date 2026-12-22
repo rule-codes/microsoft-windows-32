@@ -1,7 +1,7 @@
 #if Kernel
     public import Error
 
-    extension Microsoft.Windows.`32`.Kernel.Link {
+    extension Microsoft.Windows32.Kernel.Link {
 
         public enum Error: Swift.Error, Sendable, Equatable {
 
@@ -31,7 +31,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Link.Error: CustomStringConvertible {
+    extension Microsoft.Windows32.Kernel.Link.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .notFound: return "source not found"

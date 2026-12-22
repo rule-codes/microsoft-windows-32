@@ -2,7 +2,7 @@
 
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows32.Kernel.Thread {
 
         @frozen public struct ID: Hashable, Sendable, RawRepresentable, CustomStringConvertible {
 
@@ -14,11 +14,11 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.ID {
+    extension Microsoft.Windows32.Kernel.Thread.ID {
         public var description: String { "tid(\(rawValue))" }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.ID {
+    extension Microsoft.Windows32.Kernel.Thread.ID {
 
         public static var current: Self {
             .init(rawValue: UInt32(GetCurrentThreadId()))
@@ -28,7 +28,7 @@
     extension UInt32 {
 
         @inlinable
-        public init(_ id: Microsoft.Windows.`32`.Kernel.Thread.ID) {
+        public init(_ id: Microsoft.Windows32.Kernel.Thread.ID) {
             self = id.rawValue
         }
     }

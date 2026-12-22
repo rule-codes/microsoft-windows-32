@@ -1,7 +1,7 @@
 #if Kernel
     public import Clock
 
-    extension Microsoft.Windows.`32`.Kernel.Lock {
+    extension Microsoft.Windows32.Kernel.Lock {
 
         public enum Acquire: Sendable, Equatable {
 

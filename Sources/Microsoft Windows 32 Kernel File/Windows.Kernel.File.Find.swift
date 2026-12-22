@@ -3,17 +3,17 @@
     public import Path
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         public enum Find: Sendable {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Find {
+    extension Microsoft.Windows32.Kernel.File.Find {
 
         public typealias First = Pair<Handle, Entry>
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Find {
+    extension Microsoft.Windows32.Kernel.File.Find {
 
         public static func first(in directory: borrowing Path) throws(Error) -> First {
             var pattern = directory.string
@@ -36,9 +36,9 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Find.Handle {
+    extension Microsoft.Windows32.Kernel.File.Find.Handle {
 
-        public mutating func next() -> Microsoft.Windows.`32`.Kernel.File.Find.Entry? {
+        public mutating func next() -> Microsoft.Windows32.Kernel.File.Find.Entry? {
             var findData = WIN32_FIND_DATAW()
             guard unsafe FindNextFileW(_raw, &findData) else {
                 return nil

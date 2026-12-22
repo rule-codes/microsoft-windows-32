@@ -1,7 +1,7 @@
 #if System && os(Windows)
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel {
+    extension Microsoft.Windows32.Kernel {
 
         // UNFROZEN: more facts about the system, such as its version or host name, may join.
         public struct Name: Sendable, Hashable {
@@ -20,7 +20,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Name {
+    extension Microsoft.Windows32.Kernel.Name {
 
         public static var current: Self? {
             let key = "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion"

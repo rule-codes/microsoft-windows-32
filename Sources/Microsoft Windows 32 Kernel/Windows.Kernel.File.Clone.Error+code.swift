@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.File.Clone.Error {
+    extension Microsoft.Windows32.Kernel.File.Clone.Error {
 
         public init(from syscall: Syscall) {
             switch syscall {

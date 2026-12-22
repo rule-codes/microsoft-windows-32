@@ -1,7 +1,7 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek {
+    extension Microsoft.Windows32.Kernel.File.Seek {
 
         @discardableResult
         package static func seek(
@@ -14,7 +14,7 @@
 
             var newPosition: LARGE_INTEGER = LARGE_INTEGER()
             let success = unsafe SetFilePointerEx(
-                Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
+                Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                 distance,
                 &newPosition,
                 origin.windowsMoveMethod
@@ -32,11 +32,11 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek {
+    extension Microsoft.Windows32.Kernel.File.Seek {
 
         @discardableResult
         public static func seek(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             offset: Int64,
             origin: Origin
         ) throws(Error) -> Int64 {
@@ -47,7 +47,7 @@
         }
 
         public static func tell(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor
         ) throws(Error) -> Int64 {
             guard descriptor.isValid else {
                 throw .invalidDescriptor
@@ -56,7 +56,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek.Origin {
+    extension Microsoft.Windows32.Kernel.File.Seek.Origin {
 
         @usableFromInline
         package var windowsMoveMethod: DWORD {
@@ -73,12 +73,12 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek {
-        public typealias Error = Microsoft.Windows.`32`.Kernel.File.Seek.Error
-        public typealias Origin = Microsoft.Windows.`32`.Kernel.File.Seek.Origin
+    extension Microsoft.Windows32.Kernel.File.Seek {
+        public typealias Error = Microsoft.Windows32.Kernel.File.Seek.Error
+        public typealias Origin = Microsoft.Windows32.Kernel.File.Seek.Origin
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Seek.Error {
+    extension Microsoft.Windows32.Kernel.File.Seek.Error {
 
         internal static func current() -> Self {
             let code = Error::Error.captureLastError()

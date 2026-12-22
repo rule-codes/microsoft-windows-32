@@ -1,14 +1,14 @@
 #if Environment && os(Windows)
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Environment {
+    extension Microsoft.Windows32.Kernel.Environment {
 
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func get(
             name: UnsafePointer<UInt16>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
-        ) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) -> Cardinal {
+        ) throws(Microsoft.Windows32.Kernel.Environment.Error) -> Cardinal {
             let wbuffer = unsafe UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
                 to: WCHAR.self
             )
@@ -58,7 +58,7 @@
         public static func set(
             name: UnsafePointer<UInt16>,
             value: UnsafePointer<UInt16>
-        ) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) {
+        ) throws(Microsoft.Windows32.Kernel.Environment.Error) {
             guard unsafe SetEnvironmentVariableW(name, value) else {
                 throw .current()
             }
@@ -68,7 +68,7 @@
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func unset(
             name: UnsafePointer<UInt16>
-        ) throws(Microsoft.Windows.`32`.Kernel.Environment.Error) {
+        ) throws(Microsoft.Windows32.Kernel.Environment.Error) {
             guard unsafe SetEnvironmentVariableW(name, nil) else {
                 let error = GetLastError()
                 if error == DWORD(ERROR_ENVVAR_NOT_FOUND) {
@@ -79,7 +79,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Environment.Error {
+    extension Microsoft.Windows32.Kernel.Environment.Error {
 
         @usableFromInline
         internal static func current() -> Self {

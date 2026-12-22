@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.Storage.Error {
+    extension Microsoft.Windows32.Kernel.Storage.Error {
 
         @inlinable
         public init?(code: Error::Error.Code) {

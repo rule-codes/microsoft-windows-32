@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Microsoft.Windows.`32`.Kernel.Link {
+    extension Microsoft.Windows32.Kernel.Link {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,14 +33,14 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Link.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Link.Test.Unit {
         @Test
         func `Link namespace exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.Link.self
+            _ = Microsoft.Windows32.Kernel.Link.self
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Link.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Link.Test.Unit {
         @Test
         func `Error.notFound maps from FILE_NOT_FOUND`() {
             let error = Kernel.Link.Error.current(from: UInt32(ERROR_FILE_NOT_FOUND))
@@ -96,7 +96,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Link.Test.EdgeCase {
+    extension Microsoft.Windows32.Kernel.Link.Test.EdgeCase {
         @Test
         func `link to nonexistent source throws notFound`() {
             let sourcePath = "C:\\nonexistent_source_\(GetCurrentProcessId()).tmp"
@@ -114,7 +114,7 @@
                         let wlink = unsafe UnsafeRawPointer(linkPtr.baseAddress!).assumingMemoryBound(
                             to: UInt16.self
                         )
-                        unsafe try Microsoft.Windows.`32`.Kernel.Link.create(source: wsource, linkPath: wlink)
+                        unsafe try Microsoft.Windows32.Kernel.Link.create(source: wsource, linkPath: wlink)
                     }
                 }
             }

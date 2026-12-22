@@ -1,15 +1,15 @@
 #if Kernel
     import Error
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         public enum Delete: Sendable {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Delete {
+    extension Microsoft.Windows32.Kernel.File.Delete {
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Delete.Error: CustomStringConvertible {
+    extension Microsoft.Windows32.Kernel.File.Delete.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
             case .notFound: return "file not found"

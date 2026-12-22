@@ -1,6 +1,6 @@
 #if Kernel && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Working.Error {
+    extension Microsoft.Windows32.Kernel.Directory.Working.Error {
 
         package init(code: Error::Error.Code) {
             if let e = Path.Resolution.Error(code: code) {

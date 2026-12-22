@@ -7,13 +7,13 @@
     @testable import Microsoft_Windows_32_Kernel_IO
     import Microsoft_Windows_32_Kernel_Socket
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped.Test {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped.Test {
         @Suite(.serialized) struct Status {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped.Test.Status {
-        typealias Socket = Microsoft.Windows.`32`.Kernel.Socket
-        typealias Port = Microsoft.Windows.`32`.Kernel.IO.Completion.Port
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped.Test.Status {
+        typealias Socket = Microsoft.Windows32.Kernel.Socket
+        typealias Port = Microsoft.Windows32.Kernel.IO.Completion.Port
 
         @Test
         func `a fresh overlapped reads as succeeded`() {

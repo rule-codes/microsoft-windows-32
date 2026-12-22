@@ -1,5 +1,5 @@
 #if Environment
-    extension Microsoft.Windows.`32`.Kernel {
+    extension Microsoft.Windows32.Kernel {
 
         public enum Environment {}
     }

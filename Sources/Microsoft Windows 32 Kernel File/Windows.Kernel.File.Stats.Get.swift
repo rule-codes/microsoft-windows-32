@@ -1,12 +1,12 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.File.Stats {
+    extension Microsoft.Windows32.Kernel.File.Stats {
 
         internal init(_from info: BY_HANDLE_FILE_INFORMATION) {
             let size = (Int64(info.nFileSizeHigh) << 32) | Int64(info.nFileSizeLow)
 
-            let type: Microsoft.Windows.`32`.Kernel.File.Stats.Kind
+            let type: Microsoft.Windows32.Kernel.File.Stats.Kind
             type =
                 if (info.dwFileAttributes & DWORD(FILE_ATTRIBUTE_REPARSE_POINT)) != 0 {
                     .link(.symbolic)
@@ -16,27 +16,27 @@
                     .regular
                 }
 
-            var permissions: Microsoft.Windows.`32`.Kernel.File.Permissions = .standard
+            var permissions: Microsoft.Windows32.Kernel.File.Permissions = .standard
             if (info.dwFileAttributes & DWORD(FILE_ATTRIBUTE_READONLY)) != 0 {
 
-                permissions = Microsoft.Windows.`32`.Kernel.File.Permissions(rawValue: 0o444)
+                permissions = Microsoft.Windows32.Kernel.File.Permissions(rawValue: 0o444)
             }
             if (info.dwFileAttributes & DWORD(FILE_ATTRIBUTE_DIRECTORY)) != 0 {
 
-                permissions = permissions | Microsoft.Windows.`32`.Kernel.File.Permissions(rawValue: 0o111)
+                permissions = permissions | Microsoft.Windows32.Kernel.File.Permissions(rawValue: 0o111)
             }
 
             let inode = (UInt64(info.nFileIndexHigh) << 32) | UInt64(info.nFileIndexLow)
 
             self.init(
-                size: Microsoft.Windows.`32`.Kernel.File.Size(size),
+                size: Microsoft.Windows32.Kernel.File.Size(size),
                 type: type,
                 permissions: permissions,
                 uid: .root,
                 gid: .root,
-                inode: Microsoft.Windows.`32`.Kernel.Inode(inode),
-                device: Microsoft.Windows.`32`.Kernel.Device(UInt64(info.dwVolumeSerialNumber)),
-                linkCount: Microsoft.Windows.`32`.Kernel.Link.Count(
+                inode: Microsoft.Windows32.Kernel.Inode(inode),
+                device: Microsoft.Windows32.Kernel.Device(UInt64(info.dwVolumeSerialNumber)),
+                linkCount: Microsoft.Windows32.Kernel.Link.Count(
                     _unchecked: Cardinal(UInt(info.nNumberOfLinks))
                 ),
                 accessTime: Time::Time.Instant(_from: info.ftLastAccessTime),
@@ -46,14 +46,14 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         package static func getStats(
             _ handle: UInt
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> Stats {
+        ) throws(Microsoft.Windows32.Kernel.File.Stats.Error) -> Stats {
             var info = BY_HANDLE_FILE_INFORMATION()
 
-            guard unsafe GetFileInformationByHandle(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), &info)
+            guard unsafe GetFileInformationByHandle(Microsoft.Windows32.Kernel.Descriptor.handle(from: handle), &info)
             else {
                 throw .platform(
                     Error::Error(code: Error::Error.captureLastError())
@@ -76,29 +76,29 @@
             _ handle: UInt
         ) -> UInt64? {
             var size: LARGE_INTEGER = LARGE_INTEGER()
-            guard unsafe GetFileSizeEx(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle), &size) else {
+            guard unsafe GetFileSizeEx(Microsoft.Windows32.Kernel.Descriptor.handle(from: handle), &size) else {
                 return nil
             }
             return unsafe UInt64(bitPattern: size.QuadPart)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         public static func getStats(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Stats.Error) -> Stats {
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor
+        ) throws(Microsoft.Windows32.Kernel.File.Stats.Error) -> Stats {
             try getStats(descriptor._rawValue)
         }
 
         public static func getSize(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor
         ) -> UInt64? {
             getSize(descriptor._rawValue)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         @inlinable
         public static func exists(path: borrowing Path) -> Bool {
@@ -142,7 +142,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File {
+    extension Microsoft.Windows32.Kernel.File {
 
         @frozen public enum Kind: DWORD, Sendable {
 
@@ -159,12 +159,12 @@
         package static func getType(
             _ handle: UInt
         ) -> Kind {
-            let type = unsafe GetFileType(Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle))
+            let type = unsafe GetFileType(Microsoft.Windows32.Kernel.Descriptor.handle(from: handle))
             return Kind(rawValue: type) ?? .unknown
         }
 
         public static func getType(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor
         ) -> Kind {
             getType(descriptor._rawValue)
         }

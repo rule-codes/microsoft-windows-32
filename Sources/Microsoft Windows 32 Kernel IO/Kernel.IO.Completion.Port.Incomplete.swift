@@ -1,6 +1,6 @@
 #if IO && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port {
 
         public enum Incomplete: Sendable, Equatable {
 

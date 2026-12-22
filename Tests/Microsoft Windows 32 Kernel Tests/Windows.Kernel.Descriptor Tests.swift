@@ -19,7 +19,7 @@
     import Microsoft_Windows_32_Kernel_Time
     import Error
 
-    extension Microsoft.Windows.`32`.Kernel.Descriptor {
+    extension Microsoft.Windows32.Kernel.Descriptor {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -28,11 +28,11 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Descriptor.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Descriptor.Test.Unit {
         @Test
         func `owning(handle:) exists and constructs a descriptor from a raw HANDLE`() {
 
-            let descriptor = unsafe Microsoft.Windows.`32`.Kernel.Descriptor.owning(handle: INVALID_HANDLE_VALUE)
+            let descriptor = unsafe Microsoft.Windows32.Kernel.Descriptor.owning(handle: INVALID_HANDLE_VALUE)
             let isValid = descriptor.isValid
             #expect(!isValid)
         }
@@ -42,7 +42,7 @@
             let invalid = Kernel.Descriptor.invalid
             let originalHandle = unsafe invalid.handle
 
-            let descriptor = unsafe Microsoft.Windows.`32`.Kernel.Descriptor.owning(handle: originalHandle)
+            let descriptor = unsafe Microsoft.Windows32.Kernel.Descriptor.owning(handle: originalHandle)
             let actualHandle = unsafe descriptor.handle
             let actualRawValue = descriptor._rawValue
             let expectedRawValue = invalid._rawValue

@@ -20,7 +20,7 @@
     import Error
     import Path
 
-    extension Microsoft.Windows.`32`.Kernel.File.Move {
+    extension Microsoft.Windows32.Kernel.File.Move {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -29,14 +29,14 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Move.Test.Unit {
+    extension Microsoft.Windows32.Kernel.File.Move.Test.Unit {
         @Test
         func `Rename namespace exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.File.Move.self
+            _ = Microsoft.Windows32.Kernel.File.Move.self
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Move.Test.Unit {
+    extension Microsoft.Windows32.Kernel.File.Move.Test.Unit {
         @Test
         func `Error.notFound maps from FILE_NOT_FOUND`() {
             let error = Kernel.File.Move.Error.current(
@@ -98,7 +98,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Move.Test.EdgeCase {
+    extension Microsoft.Windows32.Kernel.File.Move.Test.EdgeCase {
         @Test
         func `rename nonexistent file throws notFound`() {
             let oldPath = "C:\\nonexistent_rename_\(GetCurrentProcessId()).tmp"
@@ -116,7 +116,7 @@
                         let wnew = unsafe UnsafeRawPointer(newPtr.baseAddress!).assumingMemoryBound(
                             to: UInt16.self
                         )
-                        unsafe try Microsoft.Windows.`32`.Kernel.File.Move.move(from: wold, to: wnew)
+                        unsafe try Microsoft.Windows32.Kernel.File.Move.move(from: wold, to: wnew)
                     }
                 }
             }

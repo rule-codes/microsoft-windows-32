@@ -3,14 +3,14 @@
         internal import WinSDK
     #endif
 
-    extension Microsoft.Windows.`32`.Kernel {
+    extension Microsoft.Windows32.Kernel {
 
         public enum Close: Sendable {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Close {
+    extension Microsoft.Windows32.Kernel.Close {
 
-        public static func close(_ descriptor: consuming Microsoft.Windows.`32`.Kernel.Descriptor) throws(Error) {
+        public static func close(_ descriptor: consuming Microsoft.Windows32.Kernel.Descriptor) throws(Error) {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }

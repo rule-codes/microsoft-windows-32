@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Microsoft.Windows.`32`.Kernel.Thread {
+    extension Microsoft.Windows32.Kernel.Thread {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,10 +33,10 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Thread.Test.Unit {
         @Test
         func `Thread namespace exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.Thread.self
+            _ = Microsoft.Windows32.Kernel.Thread.self
         }
 
         @Test
@@ -45,54 +45,54 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Thread.Test.Unit {
         @Test
         func `current returns valid handle`() {
-            let handle = Microsoft.Windows.`32`.Kernel.Thread.current()
+            let handle = Microsoft.Windows32.Kernel.Thread.current()
             #expect(handle.rawValue != 0)
         }
 
         @Test
         func `currentID returns non-zero`() {
-            let id = Microsoft.Windows.`32`.Kernel.Thread.ID.current
+            let id = Microsoft.Windows32.Kernel.Thread.ID.current
             #expect(id.rawValue > 0)
         }
 
         @Test
         func `currentID matches GetCurrentThreadId`() {
-            let id = Microsoft.Windows.`32`.Kernel.Thread.ID.current
+            let id = Microsoft.Windows32.Kernel.Thread.ID.current
             let win32Id = GetCurrentThreadId()
             #expect(id.rawValue == win32Id)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Thread.Test.Unit {
         @Test
         func `yield completes without error`() {
 
-            Microsoft.Windows.`32`.Kernel.Thread.yield()
+            Microsoft.Windows32.Kernel.Thread.yield()
         }
 
         @Test
         func `yield can be called multiple times`() {
             for _ in 0..<10 {
-                Microsoft.Windows.`32`.Kernel.Thread.yield()
+                Microsoft.Windows32.Kernel.Thread.yield()
             }
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Thread.Test.Unit {
         @Test
         func `create and join thread`() throws {
             final class Flag: @unchecked Sendable { var value = false }
             let flag = Flag()
 
-            let handle = try Microsoft.Windows.`32`.Kernel.Thread.create {
+            let handle = try Microsoft.Windows32.Kernel.Thread.create {
                 flag.value = true
             }
 
-            let joined = Microsoft.Windows.`32`.Kernel.Thread.join(handle)
-            Microsoft.Windows.`32`.Kernel.Thread.close(handle)
+            let joined = Microsoft.Windows32.Kernel.Thread.join(handle)
+            Microsoft.Windows32.Kernel.Thread.close(handle)
 
             #expect(joined)
 
@@ -103,56 +103,56 @@
             var handles: [Kernel.Thread.Handle] = []
 
             for _ in 0..<5 {
-                let handle = try Microsoft.Windows.`32`.Kernel.Thread.create {
+                let handle = try Microsoft.Windows32.Kernel.Thread.create {
 
                 }
                 handles.append(handle)
             }
 
             for handle in handles {
-                _ = Microsoft.Windows.`32`.Kernel.Thread.join(handle)
-                Microsoft.Windows.`32`.Kernel.Thread.close(handle)
+                _ = Microsoft.Windows32.Kernel.Thread.join(handle)
+                Microsoft.Windows32.Kernel.Thread.close(handle)
             }
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Test.EdgeCase {
+    extension Microsoft.Windows32.Kernel.Thread.Test.EdgeCase {
         @Test
         func `currentID is consistent within same thread`() {
-            let id1 = Microsoft.Windows.`32`.Kernel.Thread.ID.current
-            let id2 = Microsoft.Windows.`32`.Kernel.Thread.ID.current
+            let id1 = Microsoft.Windows32.Kernel.Thread.ID.current
+            let id2 = Microsoft.Windows32.Kernel.Thread.ID.current
             #expect(id1 == id2)
         }
 
         @Test
         func `join with timeout returns false on timeout`() throws {
 
-            let handle = try Microsoft.Windows.`32`.Kernel.Thread.create {
+            let handle = try Microsoft.Windows32.Kernel.Thread.create {
                 Sleep(5000)
             }
 
-            let joined = Microsoft.Windows.`32`.Kernel.Thread.join(handle, timeout: 1)
+            let joined = Microsoft.Windows32.Kernel.Thread.join(handle, timeout: 1)
             #expect(!joined)
 
-            _ = Microsoft.Windows.`32`.Kernel.Thread.join(handle)
-            Microsoft.Windows.`32`.Kernel.Thread.close(handle)
+            _ = Microsoft.Windows32.Kernel.Thread.join(handle)
+            Microsoft.Windows32.Kernel.Thread.close(handle)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Thread.Test.Unit {
         @Test
         func `create with a stack size runs the body`() throws {
             final class Flag: @unchecked Sendable { var value = false }
             let flag = Flag()
 
-            let handle = try Microsoft.Windows.`32`.Kernel.Thread.create(
+            let handle = try Microsoft.Windows32.Kernel.Thread.create(
                 stack: Memory.Address.Count(UInt(1 << 20))
             ) {
                 flag.value = true
             }
 
-            #expect(Microsoft.Windows.`32`.Kernel.Thread.join(handle))
-            Microsoft.Windows.`32`.Kernel.Thread.close(handle)
+            #expect(Microsoft.Windows32.Kernel.Thread.join(handle))
+            Microsoft.Windows32.Kernel.Thread.close(handle)
             #expect(flag.value)
         }
 
@@ -161,7 +161,7 @@
             final class Sum: @unchecked Sendable { var value = 0 }
             let sum = Sum()
 
-            let handle = try Microsoft.Windows.`32`.Kernel.Thread.create(
+            let handle = try Microsoft.Windows32.Kernel.Thread.create(
                 stack: Memory.Address.Count(UInt(8 << 20))
             ) {
                 withUnsafeTemporaryAllocation(of: UInt8.self, capacity: 4 << 20) { buffer in
@@ -170,68 +170,68 @@
                 }
             }
 
-            #expect(Microsoft.Windows.`32`.Kernel.Thread.join(handle))
-            Microsoft.Windows.`32`.Kernel.Thread.close(handle)
+            #expect(Microsoft.Windows32.Kernel.Thread.join(handle))
+            Microsoft.Windows32.Kernel.Thread.close(handle)
             #expect(sum.value == 4 << 20)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Thread.Test.Unit {
         @Test
         func `description set on the current thread reads back`() throws {
-            let previous = try Microsoft.Windows.`32`.Kernel.Thread.Description.get()
-            try Microsoft.Windows.`32`.Kernel.Thread.Description.set("rule.codes worker")
-            #expect(try Microsoft.Windows.`32`.Kernel.Thread.Description.get() == "rule.codes worker")
-            try Microsoft.Windows.`32`.Kernel.Thread.Description.set(previous)
+            let previous = try Microsoft.Windows32.Kernel.Thread.Description.get()
+            try Microsoft.Windows32.Kernel.Thread.Description.set("rule.codes worker")
+            #expect(try Microsoft.Windows32.Kernel.Thread.Description.get() == "rule.codes worker")
+            try Microsoft.Windows32.Kernel.Thread.Description.set(previous)
         }
 
         @Test
         func `description set on a created thread reads back`() throws {
-            let handle = try Microsoft.Windows.`32`.Kernel.Thread.create {
+            let handle = try Microsoft.Windows32.Kernel.Thread.create {
                 Sleep(200)
             }
 
-            try Microsoft.Windows.`32`.Kernel.Thread.Description.set("spawned é", for: handle)
-            let text = try Microsoft.Windows.`32`.Kernel.Thread.Description.get(of: handle)
+            try Microsoft.Windows32.Kernel.Thread.Description.set("spawned é", for: handle)
+            let text = try Microsoft.Windows32.Kernel.Thread.Description.get(of: handle)
 
-            _ = Microsoft.Windows.`32`.Kernel.Thread.join(handle)
-            Microsoft.Windows.`32`.Kernel.Thread.close(handle)
+            _ = Microsoft.Windows32.Kernel.Thread.join(handle)
+            Microsoft.Windows32.Kernel.Thread.close(handle)
             #expect(text == "spawned é")
         }
 
         @Test
         func `priority set on a created thread reads back`() throws {
-            let handle = try Microsoft.Windows.`32`.Kernel.Thread.create {
+            let handle = try Microsoft.Windows32.Kernel.Thread.create {
                 Sleep(200)
             }
 
-            try Microsoft.Windows.`32`.Kernel.Thread.Priority.set(.low, for: handle)
-            let priority = try Microsoft.Windows.`32`.Kernel.Thread.Priority.get(of: handle)
+            try Microsoft.Windows32.Kernel.Thread.Priority.set(.low, for: handle)
+            let priority = try Microsoft.Windows32.Kernel.Thread.Priority.get(of: handle)
 
-            _ = Microsoft.Windows.`32`.Kernel.Thread.join(handle)
-            Microsoft.Windows.`32`.Kernel.Thread.close(handle)
+            _ = Microsoft.Windows32.Kernel.Thread.join(handle)
+            Microsoft.Windows32.Kernel.Thread.close(handle)
             #expect(priority == .low)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Thread.Test.EdgeCase {
+    extension Microsoft.Windows32.Kernel.Thread.Test.EdgeCase {
         @Test
         func `priority out of range throws a typed error`() {
-            #expect(throws: Microsoft.Windows.`32`.Kernel.Thread.Error.self) {
-                try Microsoft.Windows.`32`.Kernel.Thread.Priority.set(
-                    Microsoft.Windows.`32`.Kernel.Thread.Priority(rawValue: 100)
+            #expect(throws: Microsoft.Windows32.Kernel.Thread.Error.self) {
+                try Microsoft.Windows32.Kernel.Thread.Priority.set(
+                    Microsoft.Windows32.Kernel.Thread.Priority(rawValue: 100)
                 )
             }
         }
 
         @Test
         func `description of a closed handle throws a typed error`() throws {
-            let handle = try Microsoft.Windows.`32`.Kernel.Thread.create {}
-            _ = Microsoft.Windows.`32`.Kernel.Thread.join(handle)
-            Microsoft.Windows.`32`.Kernel.Thread.close(handle)
+            let handle = try Microsoft.Windows32.Kernel.Thread.create {}
+            _ = Microsoft.Windows32.Kernel.Thread.join(handle)
+            Microsoft.Windows32.Kernel.Thread.close(handle)
 
-            #expect(throws: Microsoft.Windows.`32`.Kernel.Thread.Error.self) {
-                try Microsoft.Windows.`32`.Kernel.Thread.Description.set("gone", for: handle)
+            #expect(throws: Microsoft.Windows32.Kernel.Thread.Error.self) {
+                try Microsoft.Windows32.Kernel.Thread.Description.set("gone", for: handle)
             }
         }
     }

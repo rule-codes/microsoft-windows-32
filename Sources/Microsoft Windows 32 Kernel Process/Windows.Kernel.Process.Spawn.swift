@@ -4,14 +4,14 @@
         internal import Path
     #endif
 
-    extension Microsoft.Windows.`32`.Kernel.Process {
+    extension Microsoft.Windows32.Kernel.Process {
 
         public enum Spawn: Sendable {}
     }
 
     #if os(Windows)
 
-        extension Microsoft.Windows.`32`.Kernel.Process.Spawn {
+        extension Microsoft.Windows32.Kernel.Process.Spawn {
 
             @unsafe
             // swift-linter:disable:next unsafe pointer in public signature
@@ -22,7 +22,7 @@
                 environment: UnsafeMutableRawPointer?,
                 workingDirectory: UnsafePointer<UInt16>?,
                 actions: borrowing Actions
-            ) throws(Microsoft.Windows.`32`.Kernel.Process.Error) -> Result {
+            ) throws(Microsoft.Windows32.Kernel.Process.Error) -> Result {
                 try unsafe _spawn(
                     executable: executable,
                     commandLine: commandLine,
@@ -43,8 +43,8 @@
                 environment: UnsafeMutableRawPointer?,
                 workingDirectory: UnsafePointer<UInt16>?,
                 actions: borrowing Actions,
-                job: borrowing Microsoft.Windows.`32`.Kernel.Process.Job
-            ) throws(Microsoft.Windows.`32`.Kernel.Process.Error) -> Result {
+                job: borrowing Microsoft.Windows32.Kernel.Process.Job
+            ) throws(Microsoft.Windows32.Kernel.Process.Error) -> Result {
                 try unsafe _spawn(
                     executable: executable,
                     commandLine: commandLine,
@@ -52,7 +52,7 @@
                     workingDirectory: workingDirectory,
                     actions: actions,
                     suspended: true
-                ) { (result: borrowing Result) throws(Microsoft.Windows.`32`.Kernel.Process.Error) in
+                ) { (result: borrowing Result) throws(Microsoft.Windows32.Kernel.Process.Error) in
                     try job.assign(result.processHandle)
                     let thread = unsafe HANDLE(bitPattern: result.threadHandle._raw)
                     guard unsafe ResumeThread(thread) != UInt32.max else {
@@ -69,8 +69,8 @@
                 workingDirectory: UnsafePointer<WCHAR>?,
                 actions: borrowing Actions,
                 suspended: Bool,
-                preparation: (borrowing Result) throws(Microsoft.Windows.`32`.Kernel.Process.Error) -> Void
-            ) throws(Microsoft.Windows.`32`.Kernel.Process.Error) -> Result {
+                preparation: (borrowing Result) throws(Microsoft.Windows32.Kernel.Process.Error) -> Void
+            ) throws(Microsoft.Windows32.Kernel.Process.Error) -> Result {
                 var startupInfo = unsafe STARTUPINFOEXW()
                 unsafe startupInfo.StartupInfo.cb = unsafe DWORD(MemoryLayout<STARTUPINFOEXW>.size)
 
@@ -127,16 +127,16 @@
                 _ = consume standardInheritance
 
                 let result = unsafe Result(
-                    processHandle: Microsoft.Windows.`32`.Kernel.Descriptor(
+                    processHandle: Microsoft.Windows32.Kernel.Descriptor(
                         _raw: UInt(bitPattern: processInfo.hProcess)
                     ),
-                    threadHandle: Microsoft.Windows.`32`.Kernel.Descriptor(
+                    threadHandle: Microsoft.Windows32.Kernel.Descriptor(
                         _raw: UInt(bitPattern: processInfo.hThread)
                     ),
                     processID: processInfo.dwProcessId,
                     threadID: processInfo.dwThreadId
                 )
-                do throws(Microsoft.Windows.`32`.Kernel.Process.Error) {
+                do throws(Microsoft.Windows32.Kernel.Process.Error) {
                     try preparation(result)
                 } catch {
                     _ = unsafe TerminateProcess(processInfo.hProcess, 1)

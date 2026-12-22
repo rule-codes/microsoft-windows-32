@@ -1,7 +1,7 @@
 #if Environment && os(Windows)
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Environment.Entries {
+    extension Microsoft.Windows32.Kernel.Environment.Entries {
 
         // UNFROZEN: its field is the state of a walk over the block, not its meaning.
         @safe public struct Iterator: IteratorProtocol {
@@ -13,11 +13,11 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Environment.Entries.Iterator {
+    extension Microsoft.Windows32.Kernel.Environment.Entries.Iterator {
 
         internal var position: LPWCH { unsafe current }
 
-        public mutating func next() -> Microsoft.Windows.`32`.Kernel.Environment.Entries.Entry? {
+        public mutating func next() -> Microsoft.Windows32.Kernel.Environment.Entries.Entry? {
 
             guard unsafe current.pointee != 0 else {
                 return nil
@@ -39,7 +39,7 @@
             // SAFETY: `end` is the NUL of this entry; the block's final NUL follows the last entry, so the next character is in the block.
             unsafe current = unsafe end.advanced(by: 1)
 
-            return Microsoft.Windows.`32`.Kernel.Environment.Entries.Entry(raw: chars)
+            return Microsoft.Windows32.Kernel.Environment.Entries.Entry(raw: chars)
         }
     }
 

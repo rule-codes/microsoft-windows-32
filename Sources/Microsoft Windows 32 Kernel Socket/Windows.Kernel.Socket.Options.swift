@@ -2,7 +2,7 @@
     internal import Error
     package import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows32.Kernel.Socket {
 
         @frozen public struct OptionLevel: RawRepresentable, Sendable, Equatable {
             public let rawValue: Int32
@@ -13,7 +13,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.OptionLevel {
+    extension Microsoft.Windows32.Kernel.Socket.OptionLevel {
 
         public static let socket = Self(rawValue: SOL_SOCKET)
 
@@ -24,10 +24,10 @@
         public static let ipv6 = Self(rawValue: IPPROTO_IPV6.rawValue)
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows32.Kernel.Socket {
 
         package static func getOption(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             level: OptionLevel,
             name: OptionName,
             value: UnsafeMutableRawPointer,
@@ -56,7 +56,7 @@
         }
 
         package static func setOption(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             level: OptionLevel,
             name: OptionName,
             value: UnsafeRawPointer,
@@ -85,7 +85,7 @@
         }
 
         public static func getBoolOption(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             level: OptionLevel,
             name: OptionName
         ) throws(Error) -> Bool {
@@ -96,7 +96,7 @@
         }
 
         public static func setOption(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             level: OptionLevel,
             name: OptionName,
             setting: Setting
@@ -112,7 +112,7 @@
         }
 
         public static func getIntOption(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             level: OptionLevel,
             name: OptionName
         ) throws(Error) -> Int32 {
@@ -123,7 +123,7 @@
         }
 
         public static func setIntOption(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             level: OptionLevel,
             name: OptionName,
             value: Int32
@@ -139,51 +139,51 @@
         }
 
         public static func setReuseAddress(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             _ setting: Setting
         ) throws(Error) {
             try setOption(socket, level: .socket, name: .reuseAddr, setting: setting)
         }
 
         public static func setNoDelay(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             _ setting: Setting
         ) throws(Error) {
             try setOption(socket, level: .tcp, name: .tcpNoDelay, setting: setting)
         }
 
         package static func getError(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor
         ) throws(Error) -> Int32 {
             try getIntOption(socket, level: .socket, name: .error)
         }
 
         public static func setReceiveBuffer(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             size: Int32
         ) throws(Error) {
             try setIntOption(socket, level: .socket, name: .receiveBuffer, value: size)
         }
 
         public static func setSendBuffer(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             size: Int32
         ) throws(Error) {
             try setIntOption(socket, level: .socket, name: .sendBuffer, value: size)
         }
 
         public static func setKeepAlive(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             _ setting: Setting
         ) throws(Error) {
             try setOption(socket, level: .socket, name: .keepAlive, setting: setting)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows32.Kernel.Socket {
 
         package static func getSockName(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             address: UnsafeMutablePointer<sockaddr>,
             addressLength: UnsafeMutablePointer<Int32>
         ) throws(Error) {
@@ -202,7 +202,7 @@
         }
 
         package static func getPeerName(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor,
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             address: UnsafeMutablePointer<sockaddr>,
             addressLength: UnsafeMutablePointer<Int32>
         ) throws(Error) {
@@ -221,9 +221,9 @@
         }
 
         public static func localAddress(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor
-        ) throws(Error) -> Microsoft.Windows.`32`.Kernel.Socket.Address.Storage {
-            var address = Microsoft.Windows.`32`.Kernel.Socket.Address.Storage()
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor
+        ) throws(Error) -> Microsoft.Windows32.Kernel.Socket.Address.Storage {
+            var address = Microsoft.Windows32.Kernel.Socket.Address.Storage()
             unsafe try address.withUnsafeMutableAddress { pointer, length throws(Error) in
                 unsafe try getSockName(socket._rawValue, address: pointer, addressLength: length)
             }
@@ -231,9 +231,9 @@
         }
 
         public static func peerAddress(
-            _ socket: borrowing Microsoft.Windows.`32`.Kernel.Socket.Descriptor
-        ) throws(Error) -> Microsoft.Windows.`32`.Kernel.Socket.Address.Storage {
-            var address = Microsoft.Windows.`32`.Kernel.Socket.Address.Storage()
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor
+        ) throws(Error) -> Microsoft.Windows32.Kernel.Socket.Address.Storage {
+            var address = Microsoft.Windows32.Kernel.Socket.Address.Storage()
             unsafe try address.withUnsafeMutableAddress { pointer, length throws(Error) in
                 unsafe try getPeerName(socket._rawValue, address: pointer, addressLength: length)
             }

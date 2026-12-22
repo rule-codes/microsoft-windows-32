@@ -2,7 +2,7 @@
     internal import Error
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port {
 
         @safe
         // swift-linter:disable:next unchecked sendable without reason
@@ -19,25 +19,25 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Entry {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port.Entry {
 
         @unsafe
         @inlinable
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
-        public var overlapped: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>? {
+        public var overlapped: UnsafeMutablePointer<Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped>? {
             guard let rawPtr = unsafe raw.lpOverlapped else { return nil }
             return unsafe UnsafeMutableRawPointer(rawPtr)
-                .assumingMemoryBound(to: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped.self)
+                .assumingMemoryBound(to: Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped.self)
         }
 
         @inlinable
-        public var key: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key {
-            unsafe Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key(rawValue: raw.lpCompletionKey)
+        public var key: Microsoft.Windows32.Kernel.IO.Completion.Port.Key {
+            unsafe Microsoft.Windows32.Kernel.IO.Completion.Port.Key(rawValue: raw.lpCompletionKey)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Entry {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port.Entry {
 
         public var bytes: Bytes { Bytes(entry: self) }
     }

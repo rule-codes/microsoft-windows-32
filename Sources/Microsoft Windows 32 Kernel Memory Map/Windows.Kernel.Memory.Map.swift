@@ -10,7 +10,7 @@
             fd handle: UInt,
             length: Memory.Address.Count,
             protection: Protection,
-            offset: Microsoft.Windows.`32`.Kernel.File.Offset = .zero,
+            offset: Microsoft.Windows32.Kernel.File.Offset = .zero,
             flags: Options
         ) throws(Memory.Map.Error) -> Memory.Address {
             // swift-linter:disable:next raw value access
@@ -26,7 +26,7 @@
                 ? protection.windowsFileMapProtectCopyOnWrite
                 : protection.windowsFileMapProtect
             let mappingHandle = unsafe WinSDK.CreateFileMappingW(
-                Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
+                Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                 nil,
                 fileMappingProtect,
                 // swift-linter:disable:next raw value access
@@ -66,10 +66,10 @@
         }
 
         public static func map(
-            fd: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            fd: borrowing Microsoft.Windows32.Kernel.Descriptor,
             length: Memory.Address.Count,
             protection: Protection,
-            offset: Microsoft.Windows.`32`.Kernel.File.Offset = .zero,
+            offset: Microsoft.Windows32.Kernel.File.Offset = .zero,
             flags: Options
         ) throws(Memory.Map.Error) -> Memory.Address {
             try map(

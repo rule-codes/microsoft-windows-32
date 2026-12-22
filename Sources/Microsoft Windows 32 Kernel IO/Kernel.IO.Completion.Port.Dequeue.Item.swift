@@ -1,5 +1,5 @@
 #if IO && os(Windows)
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Dequeue {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port.Dequeue {
 
         @safe
         @frozen
@@ -9,12 +9,12 @@
 
             public let bytes: UInt32
 
-            public let key: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key
+            public let key: Microsoft.Windows32.Kernel.IO.Completion.Port.Key
 
             @unsafe
             // swift-linter:disable:next unsafe pointer in public signature
             // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
-            public let overlapped: UnsafeMutablePointer<Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped>?
+            public let overlapped: UnsafeMutablePointer<Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped>?
 
             public let status: Status
 
@@ -24,9 +24,9 @@
             // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
             public init(
                 bytes: UInt32,
-                key: Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Key,
+                key: Microsoft.Windows32.Kernel.IO.Completion.Port.Key,
                 overlapped: UnsafeMutablePointer<
-                    Microsoft.Windows.`32`.Kernel.IO.Completion.Port.Overlapped
+                    Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped
                 >?,
                 status: Status
             ) {

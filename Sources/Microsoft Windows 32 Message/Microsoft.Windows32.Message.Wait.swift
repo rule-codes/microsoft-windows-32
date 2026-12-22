@@ -1,0 +1,9 @@
+#if Message && os(Windows)
+    public import Microsoft_Windows_32
+
+    extension Microsoft.Windows32.Message {
+
+        public enum Wait {}
+    }
+
+#endif

@@ -3,7 +3,7 @@
         internal import WinSDK
     #endif
 
-    extension Microsoft.Windows.`32`.Kernel {
+    extension Microsoft.Windows32.Kernel {
 
         @frozen public struct Descriptor: ~Copyable, Sendable {
             @usableFromInline
@@ -24,7 +24,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Descriptor {
+    extension Microsoft.Windows32.Kernel.Descriptor {
 
         public typealias RawValue = UInt
 
@@ -38,7 +38,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Descriptor {
+    extension Microsoft.Windows32.Kernel.Descriptor {
 
         @inlinable
         public init(_rawValue: UInt) {

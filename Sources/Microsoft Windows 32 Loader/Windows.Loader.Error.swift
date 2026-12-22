@@ -44,12 +44,12 @@
         return unsafe Loader.Message(copying: view)
     }
 
-    extension Microsoft.Windows.`32`.Loader {
+    extension Microsoft.Windows32.Loader {
 
         public enum ErrorCode {}
     }
 
-    extension Microsoft.Windows.`32`.Loader.ErrorCode {
+    extension Microsoft.Windows32.Loader.ErrorCode {
 
         package static let moduleNotFound: DWORD = DWORD(ERROR_MOD_NOT_FOUND)
 

@@ -19,23 +19,23 @@
     import Microsoft_Windows_32_Kernel_Time
     import Error
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Error {
+    extension Microsoft.Windows32.Kernel.Socket.Error {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Error.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Socket.Error.Test.Unit {
         @Test
         func `Error type exists`() {
-            let _: Microsoft.Windows.`32`.Kernel.Socket.Error.Type = Microsoft.Windows.`32`.Kernel.Socket.Error.self
+            let _: Microsoft.Windows32.Kernel.Socket.Error.Type = Microsoft.Windows32.Kernel.Socket.Error.self
         }
 
         @Test
         func `platform case exists`() {
             let platformError = Error::Error(code: .win32(999))
-            let error = Microsoft.Windows.`32`.Kernel.Socket.Error.platform(platformError)
+            let error = Microsoft.Windows32.Kernel.Socket.Error.platform(platformError)
             if case .platform(let e) = error {
                 #expect(e == platformError)
             } else {
@@ -44,32 +44,32 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Error.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Socket.Error.Test.Unit {
         @Test
         func `Error conforms to Swift.Error`() {
-            let error: any Swift.Error = Microsoft.Windows.`32`.Kernel.Socket.Error.platform(
+            let error: any Swift.Error = Microsoft.Windows32.Kernel.Socket.Error.platform(
                 Error::Error(code: .win32(1))
             )
-            #expect(error is Microsoft.Windows.`32`.Kernel.Socket.Error)
+            #expect(error is Microsoft.Windows32.Kernel.Socket.Error)
         }
 
         @Test
         func `Error is Sendable`() {
-            let value: any Sendable = Microsoft.Windows.`32`.Kernel.Socket.Error.platform(
+            let value: any Sendable = Microsoft.Windows32.Kernel.Socket.Error.platform(
                 Error::Error(code: .win32(1))
             )
-            #expect(value is Microsoft.Windows.`32`.Kernel.Socket.Error)
+            #expect(value is Microsoft.Windows32.Kernel.Socket.Error)
         }
 
         @Test
         func `Error is Equatable`() {
-            let a = Microsoft.Windows.`32`.Kernel.Socket.Error.platform(
+            let a = Microsoft.Windows32.Kernel.Socket.Error.platform(
                 Error::Error(code: .win32(1))
             )
-            let b = Microsoft.Windows.`32`.Kernel.Socket.Error.platform(
+            let b = Microsoft.Windows32.Kernel.Socket.Error.platform(
                 Error::Error(code: .win32(1))
             )
-            let c = Microsoft.Windows.`32`.Kernel.Socket.Error.platform(
+            let c = Microsoft.Windows32.Kernel.Socket.Error.platform(
                 Error::Error(code: .win32(2))
             )
             #expect(a == b)
@@ -77,31 +77,31 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Error.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Socket.Error.Test.Unit {
         @Test
         func `platform error description is non-empty`() {
-            let error = Microsoft.Windows.`32`.Kernel.Socket.Error.platform(
+            let error = Microsoft.Windows32.Kernel.Socket.Error.platform(
                 Error::Error(code: .win32(42))
             )
             #expect(!error.description.isEmpty)
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Error.Test.EdgeCase {
+    extension Microsoft.Windows32.Kernel.Socket.Error.Test.EdgeCase {
         @Test
         func `Same code platform errors are equal`() {
             let code = Error::Error.Code.win32(42)
             #expect(
-                Microsoft.Windows.`32`.Kernel.Socket.Error.platform(Error::Error(code: code))
-                    == Microsoft.Windows.`32`.Kernel.Socket.Error.platform(Error::Error(code: code))
+                Microsoft.Windows32.Kernel.Socket.Error.platform(Error::Error(code: code))
+                    == Microsoft.Windows32.Kernel.Socket.Error.platform(Error::Error(code: code))
             )
         }
 
         @Test
         func `Different code platform errors are not equal`() {
             #expect(
-                Microsoft.Windows.`32`.Kernel.Socket.Error.platform(Error::Error(code: .win32(1)))
-                    != Microsoft.Windows.`32`.Kernel.Socket.Error.platform(
+                Microsoft.Windows32.Kernel.Socket.Error.platform(Error::Error(code: .win32(1)))
+                    != Microsoft.Windows32.Kernel.Socket.Error.platform(
                         Error::Error(code: .win32(2))
                     )
             )

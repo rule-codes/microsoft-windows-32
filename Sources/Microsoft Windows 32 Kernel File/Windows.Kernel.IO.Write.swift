@@ -3,7 +3,7 @@
     internal import Error
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Write {
+    extension Microsoft.Windows32.Kernel.IO.Write {
 
         package static func write(
             _ handle: UInt,
@@ -35,7 +35,7 @@
         package static func pwrite(
             _ handle: UInt,
             from buffer: UnsafeRawBufferPointer,
-            at offset: Microsoft.Windows.`32`.Kernel.File.Offset
+            at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Error) -> Int {
             guard let baseAddress = buffer.baseAddress else {
                 return 0
@@ -76,12 +76,12 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Write {
+    extension Microsoft.Windows32.Kernel.IO.Write {
 
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the caller's raw buffer, as WriteFile reads it; the layer above gives the Span forms.
         public static func write(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer
         ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
@@ -93,9 +93,9 @@
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the caller's raw buffer, as WriteFile reads it; the layer above gives the Span forms.
         public static func pwrite(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer,
-            at offset: Microsoft.Windows.`32`.Kernel.File.Offset
+            at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
@@ -104,10 +104,10 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Write {
+    extension Microsoft.Windows32.Kernel.IO.Write {
 
         public static func write(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             from span: borrowing Swift.Span<Byte>
         ) throws(Error) -> Cardinal {
             try span.withUnsafeBytes {
@@ -118,7 +118,7 @@
 
         @inlinable
         public static func write(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             from span: Swift.Span<UInt8>
         ) throws(Error) -> Cardinal {
             try span.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) throws(Error) -> Cardinal in
@@ -128,9 +128,9 @@
 
         @inlinable
         public static func pwrite(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             from span: Swift.Span<UInt8>,
-            at offset: Microsoft.Windows.`32`.Kernel.File.Offset
+            at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Error) -> Cardinal {
             try span.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) throws(Error) -> Cardinal in
                 unsafe try pwrite(descriptor, from: buffer, at: offset)
@@ -138,11 +138,11 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Write {
-        public typealias Error = Microsoft.Windows.`32`.Kernel.IO.Write.Error
+    extension Microsoft.Windows32.Kernel.IO.Write {
+        public typealias Error = Microsoft.Windows32.Kernel.IO.Write.Error
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Write.Error {
+    extension Microsoft.Windows32.Kernel.IO.Write.Error {
 
         @usableFromInline
         internal static func current() -> Self {

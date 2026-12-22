@@ -1,7 +1,7 @@
 #if Environment && os(Windows)
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Environment {
+    extension Microsoft.Windows32.Kernel.Environment {
 
         // UNFROZEN: its fields are the state of a walk over the block, not its meaning.
         @safe public struct Entries: ~Copyable {
@@ -23,7 +23,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Environment.Entries {
+    extension Microsoft.Windows32.Kernel.Environment.Entries {
         public func makeIterator() -> Iterator {
             unsafe Iterator(current: block)
         }
@@ -42,7 +42,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Environment {
+    extension Microsoft.Windows32.Kernel.Environment {
 
         public static func all() -> [String: String]? {
             guard let entries = Entries() else { return nil }

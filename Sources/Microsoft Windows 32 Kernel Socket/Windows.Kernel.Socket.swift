@@ -2,7 +2,7 @@
     public import Error
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows32.Kernel.Socket {
 
         public static func startup() throws(Error) {
             var wsaData = unsafe WSADATA()
@@ -20,7 +20,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows32.Kernel.Socket {
 
         @frozen public struct Family: RawRepresentable, Sendable, Equatable {
             public let rawValue: Int32
@@ -31,7 +31,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Family {
+    extension Microsoft.Windows32.Kernel.Socket.Family {
 
         public static let inet = Self(rawValue: AF_INET)
 
@@ -42,21 +42,21 @@
         public static let unspec = Self(rawValue: AF_UNSPEC)
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows32.Kernel.Socket {
 
         public static func create(
             family: Family,
             type: Kind,
             protocol: `Protocol` = .default
-        ) throws(Error) -> Microsoft.Windows.`32`.Kernel.Socket.Descriptor {
+        ) throws(Error) -> Microsoft.Windows32.Kernel.Socket.Descriptor {
             let sock = WinSDK.socket(family.rawValue, type.rawValue, `protocol`.rawValue)
             guard sock != INVALID_SOCKET else {
                 throw .platform(Error::Error(code: captureLastSocketError()))
             }
-            return Microsoft.Windows.`32`.Kernel.Socket.Descriptor(_rawValue: UInt(sock))
+            return Microsoft.Windows32.Kernel.Socket.Descriptor(_rawValue: UInt(sock))
         }
 
-        public static func close(_ socket: consuming Microsoft.Windows.`32`.Kernel.Socket.Descriptor) {
+        public static func close(_ socket: consuming Microsoft.Windows32.Kernel.Socket.Descriptor) {
 
         }
     }

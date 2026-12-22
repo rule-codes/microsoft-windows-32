@@ -1,6 +1,6 @@
 #if File && os(Windows)
 
-    extension Microsoft.Windows.`32`.Kernel.Process {
+    extension Microsoft.Windows32.Kernel.Process {
 
         public enum Handles: Sendable, Equatable {
 

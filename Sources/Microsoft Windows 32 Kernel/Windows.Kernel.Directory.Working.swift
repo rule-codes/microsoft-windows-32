@@ -1,5 +1,5 @@
 #if Kernel
-    extension Microsoft.Windows.`32`.Kernel.Directory {
+    extension Microsoft.Windows32.Kernel.Directory {
 
         public enum Working: Sendable {}
     }

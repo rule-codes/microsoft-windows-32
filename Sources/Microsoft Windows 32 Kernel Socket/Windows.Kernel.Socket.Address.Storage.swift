@@ -2,7 +2,7 @@
     public import IETF_RFC_768
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Address {
+    extension Microsoft.Windows32.Kernel.Socket.Address {
 
         @frozen public struct Storage: Sendable {
             internal var value: sockaddr_storage
@@ -15,7 +15,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Socket.Address.Storage {
+    extension Microsoft.Windows32.Kernel.Socket.Address.Storage {
 
         @unsafe
         internal init(copying address: UnsafePointer<sockaddr>?, length: Int32) {
@@ -31,8 +31,8 @@
             self.length = Int32(count)
         }
 
-        public var family: Microsoft.Windows.`32`.Kernel.Socket.Family {
-            Microsoft.Windows.`32`.Kernel.Socket.Family(rawValue: Int32(value.ss_family))
+        public var family: Microsoft.Windows32.Kernel.Socket.Family {
+            Microsoft.Windows32.Kernel.Socket.Family(rawValue: Int32(value.ss_family))
         }
 
         internal func withUnsafeAddress<Result, Failure: Swift.Error>(
@@ -56,7 +56,7 @@
             }
         }
     }
-    extension Microsoft.Windows.`32`.Kernel.Socket.Address.Storage {
+    extension Microsoft.Windows32.Kernel.Socket.Address.Storage {
 
         public static func loopback(port: IETF.RFC.`768`.Port = 0) -> Self {
             var address = Self()

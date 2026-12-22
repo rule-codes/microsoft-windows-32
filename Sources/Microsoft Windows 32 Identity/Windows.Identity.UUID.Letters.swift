@@ -1,7 +1,7 @@
 #if os(Windows)
     public import Microsoft_Windows_32
 
-    extension Microsoft.Windows.`32`.Identity.UUID {
+    extension Microsoft.Windows32.Identity.UUID {
 
         public enum Letters: Sendable, Equatable {
 

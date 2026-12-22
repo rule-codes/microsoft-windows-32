@@ -1,7 +1,7 @@
 #if Directory && os(Windows)
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Directory {
+    extension Microsoft.Windows32.Kernel.Directory {
 
         @safe
         public final class Stream {
@@ -45,7 +45,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Stream {
+    extension Microsoft.Windows32.Kernel.Directory.Stream {
 
         public func close() {
             if let h = unsafe handle {
@@ -54,7 +54,7 @@
             }
         }
 
-        public func next() throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Microsoft.Windows.`32`.Kernel
+        public func next() throws(Microsoft.Windows32.Kernel.Directory.Error) -> Microsoft.Windows32.Kernel
             .Directory.Entry?
         {
             guard let h = unsafe handle else {
@@ -62,16 +62,16 @@
             }
             if firstEntry {
                 firstEntry = false
-                return Microsoft.Windows.`32`.Kernel.Directory.Iterator._entry(from: findData)
+                return Microsoft.Windows32.Kernel.Directory.Iterator._entry(from: findData)
             }
             guard unsafe FindNextFileW(h, &findData) else {
                 let error = GetLastError()
                 if error == DWORD(ERROR_NO_MORE_FILES) {
                     return nil
                 }
-                throw Microsoft.Windows.`32`.Kernel.Directory.Error(_windowsError: error)
+                throw Microsoft.Windows32.Kernel.Directory.Error(_windowsError: error)
             }
-            return Microsoft.Windows.`32`.Kernel.Directory.Iterator._entry(from: findData)
+            return Microsoft.Windows32.Kernel.Directory.Iterator._entry(from: findData)
         }
     }
 

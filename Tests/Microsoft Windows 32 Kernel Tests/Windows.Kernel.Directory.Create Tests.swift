@@ -24,7 +24,7 @@
     import CPU
     import Memory
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Create {
+    extension Microsoft.Windows32.Kernel.Directory.Create {
         enum Test {
             @Suite struct Unit {}
             @Suite struct EdgeCase {}
@@ -33,14 +33,14 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Create.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Directory.Create.Test.Unit {
         @Test
         func `Mkdir namespace exists`() {
-            _ = Microsoft.Windows.`32`.Kernel.Directory.Create.self
+            _ = Microsoft.Windows32.Kernel.Directory.Create.self
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Create.Test.Unit {
+    extension Microsoft.Windows32.Kernel.Directory.Create.Test.Unit {
         @Test
         func `Error.notFound maps from PATH_NOT_FOUND`() {
             let error = Kernel.Directory.Create.Error.current(
@@ -102,7 +102,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Directory.Create.Test.EdgeCase {
+    extension Microsoft.Windows32.Kernel.Directory.Create.Test.EdgeCase {
         @Test
         func `Permissions.standardDirectory exists`() {
             let perms = Kernel.File.Permissions.standardDirectory

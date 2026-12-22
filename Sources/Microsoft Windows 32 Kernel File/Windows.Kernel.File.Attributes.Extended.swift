@@ -3,12 +3,12 @@
     public import Path
     import Error
 
-    extension Microsoft.Windows.`32`.Kernel.File.Attributes {
+    extension Microsoft.Windows32.Kernel.File.Attributes {
 
         public enum Extended {}
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Attributes.Extended {
+    extension Microsoft.Windows32.Kernel.File.Attributes.Extended {
 
         private static func stream(
             _ name: Swift::String,
@@ -25,7 +25,7 @@
             return base + [WCHAR(UInt8(ascii: ":"))] + Array(name.utf16) + [0]
         }
 
-        private static func requireFile(_ path: borrowing Path.Borrowed) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) {
+        private static func requireFile(_ path: borrowing Path.Borrowed) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) {
             let exists = unsafe path.withUnsafePointer { pointer in
                 unsafe GetFileAttributesW(
                     UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self)
@@ -38,7 +38,7 @@
             _ stream: [WCHAR],
             access: DWORD,
             disposition: DWORD
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) -> HANDLE {
+        ) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) -> HANDLE {
             let handle = stream.withUnsafeBufferPointer { buffer in
                 unsafe CreateFileW(
                     buffer.baseAddress,
@@ -59,12 +59,12 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Attributes.Extended {
+    extension Microsoft.Windows32.Kernel.File.Attributes.Extended {
 
         public static func list(
             path: borrowing Path.Borrowed,
-            symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) -> [Swift::String] {
+            symbolicLink: Microsoft.Windows32.Kernel.Link.Symbolic.Following = .followed
+        ) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) -> [Swift::String] {
             var data = WIN32_FIND_STREAM_DATA()
             let find = unsafe path.withUnsafePointer { pointer in
                 unsafe FindFirstStreamW(
@@ -101,8 +101,8 @@
         public static func get(
             name: Swift::String,
             path: borrowing Path.Borrowed,
-            symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) -> [UInt8] {
+            symbolicLink: Microsoft.Windows32.Kernel.Link.Symbolic.Following = .followed
+        ) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) -> [UInt8] {
             try requireFile(path)
             let handle = unsafe try open(
                 stream(name, of: path),
@@ -141,8 +141,8 @@
             name: Swift::String,
             value: UnsafeRawBufferPointer,
             path: borrowing Path.Borrowed,
-            symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) {
+            symbolicLink: Microsoft.Windows32.Kernel.Link.Symbolic.Following = .followed
+        ) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) {
             try requireFile(path)
             let handle = unsafe try open(
                 stream(name, of: path),
@@ -171,8 +171,8 @@
         public static func remove(
             name: Swift::String,
             path: borrowing Path.Borrowed,
-            symbolicLink: Microsoft.Windows.`32`.Kernel.Link.Symbolic.Following = .followed
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Attributes.Extended.Error) {
+            symbolicLink: Microsoft.Windows32.Kernel.Link.Symbolic.Following = .followed
+        ) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) {
             try requireFile(path)
             let deleted = stream(name, of: path).withUnsafeBufferPointer { buffer in
                 unsafe DeleteFileW(buffer.baseAddress)

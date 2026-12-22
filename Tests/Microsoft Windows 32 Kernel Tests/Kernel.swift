@@ -16,6 +16,6 @@
     import Microsoft_Windows_32_Kernel_Thread
     import Microsoft_Windows_32_Kernel_Time
 
-    typealias Kernel = Microsoft.Windows.`32`.Kernel
+    typealias Kernel = Microsoft.Windows32.Kernel
 
 #endif

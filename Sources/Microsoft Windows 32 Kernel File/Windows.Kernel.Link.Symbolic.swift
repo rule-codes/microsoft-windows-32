@@ -1,17 +1,17 @@
 #if File && os(Windows)
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic {
+    extension Microsoft.Windows32.Kernel.Link.Symbolic {
 
         public static func create(
             target: borrowing Path,
             linkPath: borrowing Path,
             kind: Kind = .file
-        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) {
+        ) throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) {
             try unsafe target.view.withUnsafePointer {
-                targetPtr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
+                targetPtr throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) in
                 try unsafe linkPath.view.withUnsafePointer {
-                    linkPtr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
+                    linkPtr throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) in
                     unsafe try create(
                         target: targetPtr,
                         linkPath: linkPtr,
@@ -27,7 +27,7 @@
             target: UnsafePointer<Path.Char>,
             linkPath: UnsafePointer<Path.Char>,
             kind: Kind = .file
-        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) {
+        ) throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) {
             let wTarget = unsafe UnsafeRawPointer(target).assumingMemoryBound(to: WCHAR.self)
             let wLink = unsafe UnsafeRawPointer(linkPath).assumingMemoryBound(to: WCHAR.self)
 
@@ -46,9 +46,9 @@
         public static func readTarget(
             path: borrowing Path,
             into buffer: UnsafeMutableBufferPointer<UInt16>
-        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> Cardinal {
+        ) throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) -> Cardinal {
             try unsafe path.view.withUnsafePointer {
-                ptr throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) in
+                ptr throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) in
                 unsafe try readTarget(unsafePath: ptr, into: buffer)
             }
         }
@@ -58,14 +58,14 @@
         public static func readTarget(
             unsafePath: UnsafePointer<Path.Char>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
-        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> Cardinal {
+        ) throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) -> Cardinal {
             Cardinal(UInt(try unsafe _readTarget(unsafePath: unsafePath, into: buffer)))
         }
 
         package static func _readTarget(
             unsafePath: UnsafePointer<Path.Char>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
-        ) throws(Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error) -> Int {
+        ) throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) -> Int {
             let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
 
             let handle = unsafe CreateFileW(
@@ -169,7 +169,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.Link.Symbolic.Error {
+    extension Microsoft.Windows32.Kernel.Link.Symbolic.Error {
 
         @usableFromInline
         internal static func current() -> Self {

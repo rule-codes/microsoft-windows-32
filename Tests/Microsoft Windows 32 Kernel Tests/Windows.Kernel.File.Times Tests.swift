@@ -18,13 +18,13 @@
     import Microsoft_Windows_32_Kernel_Thread
     import Microsoft_Windows_32_Kernel_Time
 
-    extension Microsoft.Windows.`32`.Kernel.File.Times {
+    extension Microsoft.Windows32.Kernel.File.Times {
         enum Test {
             @Suite struct Unit {}
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Times.Test.Unit {
+    extension Microsoft.Windows32.Kernel.File.Times.Test.Unit {
         @Test(.timeLimit(.minutes(1)))
         func `set modification writes the given time and keeps the others`() throws {
             let tempPath = "test_times_set_\(GetCurrentProcessId()).tmp"

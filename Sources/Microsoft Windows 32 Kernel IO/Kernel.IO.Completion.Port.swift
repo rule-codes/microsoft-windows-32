@@ -2,19 +2,19 @@
     public import Error
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion {
+    extension Microsoft.Windows32.Kernel.IO.Completion {
 
         public enum Port {
 
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port {
 
         @inlinable
         public static func create(
             threads: UInt32 = 0
-        ) throws(Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
+        ) throws(Error) -> Microsoft.Windows32.Kernel.Descriptor {
             let handle = unsafe WinSDK.CreateIoCompletionPort(
                 INVALID_HANDLE_VALUE,
                 nil,
@@ -24,7 +24,7 @@
             guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .create(Error::Error.captureLastError())
             }
-            return Microsoft.Windows.`32`.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
+            return Microsoft.Windows32.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
         }
 
         @inlinable
@@ -34,8 +34,8 @@
             key: Key
         ) throws(Error) {
             let result = unsafe WinSDK.CreateIoCompletionPort(
-                Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
-                Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: port),
+                Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
+                Microsoft.Windows32.Kernel.Descriptor.handle(from: port),
                 key.rawValue,
                 0
             )
@@ -53,7 +53,7 @@
             overlapped: LPOVERLAPPED? = nil
         ) throws(Error) {
             let result = unsafe WinSDK.PostQueuedCompletionStatus(
-                Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: port),
+                Microsoft.Windows32.Kernel.Descriptor.handle(from: port),
                 bytes,
                 key.rawValue,
                 overlapped
@@ -73,7 +73,7 @@
             var count: DWORD = 0
             let success = unsafe withUnsafeMutablePointer(to: &overlapped.pointee.raw) { rawPtr in
                 unsafe ReadFile(
-                    Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
+                    Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                     buffer.baseAddress,
                     DWORD(buffer.count),
                     &count,
@@ -103,7 +103,7 @@
             var count: DWORD = 0
             let success = unsafe withUnsafeMutablePointer(to: &overlapped.pointee.raw) { rawPtr in
                 unsafe WriteFile(
-                    Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
+                    Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                     buffer.baseAddress,
                     DWORD(buffer.count),
                     &count,
@@ -132,7 +132,7 @@
             var count: DWORD = 0
             let success = unsafe withUnsafeMutablePointer(to: &overlapped.raw) { rawPtr in
                 unsafe GetOverlappedResult(
-                    Microsoft.Windows.`32`.Kernel.Descriptor.handle(from: handle),
+                    Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                     rawPtr,
                     &count,
                     incomplete == .awaited
@@ -147,12 +147,12 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Completion.Port {
+    extension Microsoft.Windows32.Kernel.IO.Completion.Port {
 
         @inlinable
         public static func associate(
-            _ port: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
-            handle: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ port: borrowing Microsoft.Windows32.Kernel.Descriptor,
+            handle: borrowing Microsoft.Windows32.Kernel.Descriptor,
             key: Key
         ) throws(Error) {
             try associate(port._rawValue, handle: handle._rawValue, key: key)
@@ -161,7 +161,7 @@
         @unsafe
         @inlinable
         public static func post(
-            _ port: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ port: borrowing Microsoft.Windows32.Kernel.Descriptor,
             bytes: UInt32 = 0,
             key: Key = .zero,
             overlapped: LPOVERLAPPED? = nil
@@ -169,9 +169,9 @@
             try unsafe post(port._rawValue, bytes: bytes, key: key, overlapped: overlapped)
         }
 
-        public static func close(_ port: consuming Microsoft.Windows.`32`.Kernel.Descriptor) {
-            do throws(Microsoft.Windows.`32`.Kernel.Close.Error) {
-                try Microsoft.Windows.`32`.Kernel.Close.close(port)
+        public static func close(_ port: consuming Microsoft.Windows32.Kernel.Descriptor) {
+            do throws(Microsoft.Windows32.Kernel.Close.Error) {
+                try Microsoft.Windows32.Kernel.Close.close(port)
             } catch {
 
             }
@@ -182,7 +182,7 @@
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func read(
-            _ handle: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ handle: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer,
             overlapped: UnsafeMutablePointer<Overlapped>
         ) throws(Error) -> Read.Result {
@@ -194,7 +194,7 @@
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func write(
-            _ handle: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ handle: borrowing Microsoft.Windows32.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer,
             overlapped: UnsafeMutablePointer<Overlapped>
         ) throws(Error) -> Write.Result {
@@ -203,7 +203,7 @@
 
         @inlinable
         public static func result(
-            _ handle: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ handle: borrowing Microsoft.Windows32.Kernel.Descriptor,
             overlapped: inout Overlapped,
             incomplete: Incomplete = .thrown
         ) throws(Error) -> UInt32 {

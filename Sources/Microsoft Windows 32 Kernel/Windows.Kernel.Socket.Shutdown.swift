@@ -1,5 +1,5 @@
 #if Kernel
-    extension Microsoft.Windows.`32`.Kernel.Socket {
+    extension Microsoft.Windows32.Kernel.Socket {
 
         public enum Shutdown: Sendable {}
     }

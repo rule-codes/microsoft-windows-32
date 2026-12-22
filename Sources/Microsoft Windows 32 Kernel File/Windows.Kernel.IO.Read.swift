@@ -4,7 +4,7 @@
     public import Standard_Library_Extensions_Span
     internal import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Read {
+    extension Microsoft.Windows32.Kernel.IO.Read {
 
         package static func read(
             _ handle: UInt,
@@ -41,7 +41,7 @@
         package static func pread(
             _ handle: UInt,
             into buffer: UnsafeMutableRawBufferPointer,
-            at offset: Microsoft.Windows.`32`.Kernel.File.Offset
+            at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Error) -> Int {
             guard let baseAddress = buffer.baseAddress else {
                 return 0
@@ -86,12 +86,12 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Read {
+    extension Microsoft.Windows32.Kernel.IO.Read {
 
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the caller's raw buffer, as ReadFile fills it; the layer above gives the Span forms.
         public static func read(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer
         ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
@@ -103,9 +103,9 @@
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the caller's raw buffer, as ReadFile fills it; the layer above gives the Span forms.
         public static func pread(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer,
-            at offset: Microsoft.Windows.`32`.Kernel.File.Offset
+            at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
@@ -114,12 +114,12 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Read {
+    extension Microsoft.Windows32.Kernel.IO.Read {
 
         // swift-linter:disable:next unsafe pointer in public signature
         // REASON: the caller's raw buffer, as ReadFile fills it; the layer above gives the Span forms.
         public static func pipe(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer
         ) throws(Error) -> Cardinal {
             unsafe try pipe(rawValue: descriptor._rawValue, into: buffer)
@@ -149,10 +149,10 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Read {
+    extension Microsoft.Windows32.Kernel.IO.Read {
 
         public static func read(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into output: inout Span<Byte>.Output
         ) throws(Error) -> Cardinal {
             let count = try unsafe output.withUnsafeMutableBufferPointer {
@@ -174,7 +174,7 @@
 
         @inlinable
         public static func read(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into span: inout Span<UInt8>.Mutable
         ) throws(Error) -> Cardinal {
             try span.withUnsafeMutableBytes {
@@ -185,9 +185,9 @@
 
         @inlinable
         public static func pread(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into span: inout Span<UInt8>.Mutable,
-            at offset: Microsoft.Windows.`32`.Kernel.File.Offset
+            at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Error) -> Cardinal {
             try span.withUnsafeMutableBytes {
                 (buffer: UnsafeMutableRawBufferPointer) throws(Error) -> Cardinal in
@@ -196,11 +196,11 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Read {
-        public typealias Error = Microsoft.Windows.`32`.Kernel.IO.Read.Error
+    extension Microsoft.Windows32.Kernel.IO.Read {
+        public typealias Error = Microsoft.Windows32.Kernel.IO.Read.Error
     }
 
-    extension Microsoft.Windows.`32`.Kernel.IO.Read.Error {
+    extension Microsoft.Windows32.Kernel.IO.Read.Error {
 
         @usableFromInline
         internal static func current() -> Self {

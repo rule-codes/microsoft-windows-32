@@ -1,7 +1,7 @@
 #if File && os(Windows)
     public import WinSDK
 
-    extension Microsoft.Windows.`32`.Kernel.File.Move {
+    extension Microsoft.Windows32.Kernel.File.Move {
 
         @frozen public struct Options: OptionSet, Sendable {
             public let rawValue: DWORD
@@ -12,7 +12,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Move.Options {
+    extension Microsoft.Windows32.Kernel.File.Move.Options {
 
         public static let replaceExisting = Self(rawValue: DWORD(MOVEFILE_REPLACE_EXISTING))
 
@@ -23,17 +23,17 @@
         public static let delayUntilReboot = Self(rawValue: DWORD(MOVEFILE_DELAY_UNTIL_REBOOT))
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Move {
+    extension Microsoft.Windows32.Kernel.File.Move {
 
         public static func move(
             from oldPath: borrowing Path,
             to newPath: borrowing Path,
             options: Options = []
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
+        ) throws(Microsoft.Windows32.Kernel.File.Move.Error) {
             try unsafe oldPath.view.withUnsafePointer {
-                oldPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
+                oldPtr throws(Microsoft.Windows32.Kernel.File.Move.Error) in
                 try unsafe newPath.view.withUnsafePointer {
-                    newPtr throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) in
+                    newPtr throws(Microsoft.Windows32.Kernel.File.Move.Error) in
                     unsafe try move(
                         from: oldPtr,
                         to: newPtr,
@@ -49,7 +49,7 @@
             from oldPath: UnsafePointer<Path.Char>,
             to newPath: UnsafePointer<Path.Char>,
             options: Options = []
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
+        ) throws(Microsoft.Windows32.Kernel.File.Move.Error) {
             let wOldPath = unsafe UnsafeRawPointer(oldPath).assumingMemoryBound(to: WCHAR.self)
             let wNewPath = unsafe UnsafeRawPointer(newPath).assumingMemoryBound(to: WCHAR.self)
 
@@ -59,7 +59,7 @@
         }
     }
 
-    extension Microsoft.Windows.`32`.Kernel.File.Move.Error {
+    extension Microsoft.Windows32.Kernel.File.Move.Error {
 
         @usableFromInline
         internal static func current() -> Self {
