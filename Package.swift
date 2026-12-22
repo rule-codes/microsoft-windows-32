@@ -370,6 +370,7 @@ let package = Package(
                 .target(name: "Microsoft Windows 32"),
                 .product(name: "Loader", package: "loader", condition: .when(traits: ["Loader"])),
                 .product(name: "Path", package: "path", condition: .when(traits: ["Loader"])),
+                .product(name: "String", package: "string", condition: .when(traits: ["Loader"])),
             ]
         ),
 

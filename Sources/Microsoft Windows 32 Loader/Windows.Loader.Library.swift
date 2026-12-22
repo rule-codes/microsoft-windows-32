@@ -1,6 +1,7 @@
 #if Loader && os(Windows)
     public import Loader
     public import Path
+    internal import String
     package import WinSDK
 
     extension Microsoft.Windows.`32`.Loader.Library {
@@ -45,7 +46,7 @@
         }
 
         @unsafe
-        public static func getHandle(moduleName: String?) -> Loader.Library.Handle? {
+        public static func getHandle(moduleName: Swift.String?) -> Loader.Library.Handle? {
             let handle: HMODULE? =
                 if let moduleName {
                     moduleName.withCString(encodedAs: UTF16.self) { namePtr in
