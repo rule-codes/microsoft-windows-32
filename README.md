@@ -1,31 +1,238 @@
 # microsoft-windows-32
 
-Use this package when your Swift code runs on Windows and needs to call the Win32 kernel directly: files, directories, environment, processes and jobs, threads, sockets, I/O completion ports, memory mapping, file locks, the console and loading DLLs, each with typed errors and handles that close themselves. Start from ``Microsoft.Windows32.Kernel.Descriptor`` and the namespace for your task under ``Microsoft.Windows32.Kernel``, such as ``Microsoft.Windows32.Kernel.File.Open`` or ``Microsoft.Windows32.Kernel.IO.Completion.Port``. Each area is its own product behind its own trait (`Kernel`, `Clock`, `File`, `IO`, `Socket` behind `StandardLibraryExtensions`, the loader behind `Loader`, and so on), so you depend on and switch on only the one you need. For code that must also run on macOS and Linux, use kernel. For a higher-level layer over this package, use windows.
+Use this package when your Swift code runs on Windows and needs to call the Win32 kernel directly: files, directories, environment, processes and jobs, threads, sockets, I/O completion ports, memory mapping, file locks, the console and loading DLLs, each with typed errors and handles that close themselves.
 
-## Laws
+Class: standard.
 
-- Everything that calls Win32 is compiled only when building for Windows. On other platforms the products build but hold only the platform-neutral types.
-- A descriptor owns its handle and closes it when it goes out of scope. A raw value of 0 or of all bits set is invalid, and closing, flushing, reading or writing an invalid descriptor fails without calling the system.
-- ``Microsoft.Windows32.Kernel.File.Open.Options`` chooses how a file is opened. `create` with `exclusive` creates a new file and fails if it exists. `create` with `truncate` always creates or empties it. `create` alone opens or creates. `truncate` alone empties an existing file. No options opens an existing file only.
-- Files are always opened so that other handles may read, write and delete them at the same time. With `append`, every write goes to the end of the file. With `direct`, the system cache is bypassed and writes go through to the disk.
-- A path made from text gets backslashes in place of forward slashes, unless it starts with the verbatim prefix `\\?\`.
-- ``Microsoft.Windows32.Component`` rejects a name whose part before its first dot is a reserved device name, compared without case, so `CON` and `nul.txt` fail while `console.txt` is accepted. It also rejects a name ending in a dot or a space, except `.` and `..`.
-- `Path.Canonical.canonicalize(_:)` resolves the path through links to the file it names. It drops the `\\?\` prefix only when the result stays shorter than 260 characters and every component is an ordinary name, so a reserved name such as `NUL` or a component ending in a dot keeps the prefix. A path that does not exist fails as not found, and a loop of links fails as a loop. `Path.Canonical.resolve(unsafePath:)` works on the text alone and succeeds for a path that does not exist.
-- Reading at end of file returns 0 bytes rather than failing. Reading into or writing from an empty buffer returns 0. ``Microsoft.Windows32.Kernel.IO.Read.pread(_:into:at:)`` and ``Microsoft.Windows32.Kernel.IO.Write.pwrite(_:from:at:)`` move the file position, transfer, and move it back, so they are not safe alongside other I/O on the same handle.
-- File stats imitate POSIX. Owner and group are always root. Permissions are 0o444 for a read-only file and 0o644 otherwise, with the execute bits added for a directory. The change time is the modification time. A reparse point that is not a directory is reported as a symbolic link.
-- ``Microsoft.Windows32.Kernel.File.Attributes.set(_:at:)`` only looks at owner write: without it the file becomes read-only, with it the read-only attribute is cleared. ``Microsoft.Windows32.Kernel.File.Chown`` succeeds without doing anything when owner and group are root, and fails as not permitted otherwise.
-- Times have 100-nanosecond resolution. A time set on a file is truncated to it.
-- Moving between `Path.Borrowed` paths with ``Microsoft.Windows32.Kernel.File.Move.move(from:to:)`` replaces an existing destination. The overloads taking `Path` replace it only when asked.
-- ``Microsoft.Windows32.Kernel.Link.Symbolic.readTarget(at:)`` returns the final path the link resolves to, following every link in the chain, without the `\\?\` prefix. Creating a symbolic link from `Path.Borrowed` paths makes a directory link when the target is an existing directory.
-- ``Microsoft.Windows32.Kernel.File.Attributes.Extended`` stores each attribute as an alternate data stream of the file, and its `followSymlinks` has no effect.
-- ``Microsoft.Windows32.Kernel.File.Flush.flushData(_:)`` flushes everything, the same as ``Microsoft.Windows32.Kernel.File.Flush.flush(_:)``.
-- A file lock range whose end equals its start locks nothing and succeeds. An end before the start fails. A range made for a mapping has its end rounded up to the allocation granularity, and an end that would overflow is clamped to the largest offset. A ``Microsoft.Windows32.Kernel.Lock.Token`` releases its lock when it goes out of scope.
-- ``Microsoft.Windows32.Kernel.File.Direct.Mode`` resolves `uncached` to buffered I/O. Requirements built from a path are always unknown, so `direct` fails as not supported and `auto` falls back or fails as its policy says.
-- A private memory mapping is copy-on-write. `Memory.Map.advise(addr:length:advice:)` does nothing on Windows.
-- ``Microsoft.Windows32.Kernel.Socket.Connect.start(_:address:)`` returns `pending` instead of failing when the connect would block or is in progress. ``Microsoft.Windows32.Kernel.Socket.Connect.finish(_:)`` then throws the error the connect ended with, if any.
-- ``Microsoft.Windows32.Kernel.Event`` starts unsignaled and, once signaled, stays signaled for every waiter.
-- An I/O completion port hands back completions in the order they were posted. Waiting for one completion fails on timeout, while waiting for a batch returns 0. A completion for an I/O that failed comes back as an item with an error status rather than as a thrown error.
-- Listing a directory includes `.` and `..`. An entry with the directory attribute is a directory even when it is a link. Any other reparse point is reported as a symbolic link.
-- Removing an environment variable that does not exist succeeds. Setting one with `overwrite` false leaves an existing value in place. Entries whose name starts with `=` are skipped.
-- A spawned process inherits only the handles its actions list. When they list none, it inherits only the standard handles that are inheritable. Both ends of ``Microsoft.Windows32.Kernel.Pipe.pipe()`` are inheritable, but a child spawned with actions that do not list them does not hold them open. A process spawned into a job starts suspended and is added to the job before it runs. If that fails, it is terminated.
-- Looking up a symbol in the default scope searches only the main executable. The next scope always fails on Windows. Opening the same library twice gives the same handle.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main")`
+- `.product(name: "Microsoft Windows 32", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Clock", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Lock", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Console", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Directory", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Environment", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel IO", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Terminal", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Memory Map", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Process", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Socket", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Thread", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Time", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Identity", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Interop", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Loader", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Memory", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Message", package: "microsoft-windows-32")`
+
+## Products
+
+- `Microsoft Windows 32` (library)
+- `Microsoft Windows 32 Kernel` (library)
+- `Microsoft Windows 32 Kernel Clock` (library)
+- `Microsoft Windows 32 Kernel Lock` (library)
+- `Microsoft Windows 32 Kernel Console` (library)
+- `Microsoft Windows 32 Kernel Directory` (library)
+- `Microsoft Windows 32 Kernel Environment` (library)
+- `Microsoft Windows 32 Kernel File` (library)
+- `Microsoft Windows 32 Kernel IO` (library)
+- `Microsoft Windows 32 Kernel Terminal` (library)
+- `Microsoft Windows 32 Kernel Memory Map` (library)
+- `Microsoft Windows 32 Kernel Process` (library)
+- `Microsoft Windows 32 Kernel Socket` (library)
+- `Microsoft Windows 32 Kernel System` (library)
+- `Microsoft Windows 32 Kernel Thread` (library)
+- `Microsoft Windows 32 Kernel Time` (library)
+- `Microsoft Windows 32 Identity` (library)
+- `Microsoft Windows 32 Interop` (library)
+- `Microsoft Windows 32 Loader` (library)
+- `Microsoft Windows 32 Memory` (library)
+- `Microsoft Windows 32 Message` (library)
+
+## Traits
+
+- `Kernel`
+- `Directory`
+- `Clock`
+- `File`
+- `Environment`
+- `IO`
+- `Terminal`
+- `MemoryMap`
+- `StandardLibraryExtensions`
+- `System`
+- `Loader`
+- `Message`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Microsoft_Windows_32
+
+- `Microsoft.Windows` (enum)
+- `Microsoft.Windows.32` (enum)
+
+### Microsoft_Windows_32_Kernel
+
+- `Microsoft.Windows.32.Kernel` (enum)
+- `Microsoft.Windows.32.Kernel.Close` (enum)
+- `Microsoft.Windows.32.Kernel.Close.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Descriptor` (struct)
+- `Microsoft.Windows.32.Kernel.Descriptor.Duplicate` (enum)
+- `Microsoft.Windows.32.Kernel.Descriptor.Duplicate.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Descriptor.RawValue` (typealias)
+- `Microsoft.Windows.32.Kernel.Descriptor.Validity` (enum)
+- `Microsoft.Windows.32.Kernel.Descriptor.Validity.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Descriptor.Validity.Error.Limit` (enum)
+- `Microsoft.Windows.32.Kernel.Device` (struct)
+- `Microsoft.Windows.32.Kernel.Directory` (enum)
+- `Microsoft.Windows.32.Kernel.Directory.Create` (enum)
+- `Microsoft.Windows.32.Kernel.Directory.Create.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Directory.Entry` (struct)
+- `Microsoft.Windows.32.Kernel.Directory.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Directory.Remove` (enum)
+- `Microsoft.Windows.32.Kernel.Directory.Remove.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Directory.Working` (enum)
+- `Microsoft.Windows.32.Kernel.Directory.Working.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File` (enum)
+- `Microsoft.Windows.32.Kernel.File.Clone` (enum)
+- `Microsoft.Windows.32.Kernel.File.Clone.Behavior` (enum)
+- `Microsoft.Windows.32.Kernel.File.Clone.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Clone.Error.Operation` (enum)
+- `Microsoft.Windows.32.Kernel.File.Clone.Error.Syscall` (enum)
+- `Microsoft.Windows.32.Kernel.File.Clone.Result` (enum)
+- `Microsoft.Windows.32.Kernel.File.Control` (enum)
+- `Microsoft.Windows.32.Kernel.File.Control.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Delete` (enum)
+- `Microsoft.Windows.32.Kernel.File.Delete.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Delta` (typealias)
+- `Microsoft.Windows.32.Kernel.File.Descriptor` (typealias)
+- `Microsoft.Windows.32.Kernel.File.Direct` (enum)
+- `Microsoft.Windows.32.Kernel.File.Direct.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Direct.Error.Operation` (enum)
+- `Microsoft.Windows.32.Kernel.File.Direct.Error.Operation.Cache` (enum)
+- `Microsoft.Windows.32.Kernel.File.Direct.Error.Operation.Sector` (enum)
+- `Microsoft.Windows.32.Kernel.File.Direct.Mode` (enum)
+- `Microsoft.Windows.32.Kernel.File.Direct.Mode.Policy` (enum)
+- `Microsoft.Windows.32.Kernel.File.Direct.Mode.Resolved` (enum)
+- `Microsoft.Windows.32.Kernel.File.Direct.Requirements` (enum)
+- `Microsoft.Windows.32.Kernel.File.Direct.Requirements.Alignment` (struct)
+- `Microsoft.Windows.32.Kernel.File.Direct.Requirements.Reason` (enum)
+- `Microsoft.Windows.32.Kernel.File.Flush` (enum)
+- `Microsoft.Windows.32.Kernel.File.Flush.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Handle` (struct)
+- `Microsoft.Windows.32.Kernel.File.Handle.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Handle.Operation` (enum)
+- `Microsoft.Windows.32.Kernel.File.Move` (enum)
+- `Microsoft.Windows.32.Kernel.File.Move.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Offset` (typealias)
+- `Microsoft.Windows.32.Kernel.File.Open` (struct)
+- `Microsoft.Windows.32.Kernel.File.Open.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Open.Options` (struct)
+- `Microsoft.Windows.32.Kernel.File.Permissions` (struct)
+- `Microsoft.Windows.32.Kernel.File.Seek` (enum)
+- `Microsoft.Windows.32.Kernel.File.Seek.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Seek.Origin` (enum)
+- `Microsoft.Windows.32.Kernel.File.Size` (typealias)
+- `Microsoft.Windows.32.Kernel.File.Space` (enum)
+- `Microsoft.Windows.32.Kernel.File.Stats` (struct)
+- `Microsoft.Windows.32.Kernel.File.Stats.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Stats.Kind` (enum)
+- `Microsoft.Windows.32.Kernel.File.Stats.Kind.Device` (enum)
+- `Microsoft.Windows.32.Kernel.File.Stats.Kind.Link` (enum)
+- `Microsoft.Windows.32.Kernel.File.System` (enum)
+- `Microsoft.Windows.32.Kernel.File.System.Stats` (enum)
+- `Microsoft.Windows.32.Kernel.File.System.Stats.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Times` (enum)
+- `Microsoft.Windows.32.Kernel.File.Times.Error` (enum)
+- `Microsoft.Windows.32.Kernel.File.Times.Error.IO` (enum)
+- `Microsoft.Windows.32.Kernel.File.Times.Error.Path` (enum)
+- `Microsoft.Windows.32.Kernel.File.Times.Error.Permission` (enum)
+- `Microsoft.Windows.32.Kernel.Group` (enum)
+- `Microsoft.Windows.32.Kernel.Group.ID` (typealias)
+- `Microsoft.Windows.32.Kernel.IO` (enum)
+- `Microsoft.Windows.32.Kernel.IO.Blocking` (enum)
+- `Microsoft.Windows.32.Kernel.IO.Blocking.Error` (enum)
+- `Microsoft.Windows.32.Kernel.IO.Error` (enum)
+- `Microsoft.Windows.32.Kernel.IO.Read` (enum)
+- `Microsoft.Windows.32.Kernel.IO.Read.Error` (enum)
+- `Microsoft.Windows.32.Kernel.IO.Write` (enum)
+- `Microsoft.Windows.32.Kernel.IO.Write.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Inode` (struct)
+- `Microsoft.Windows.32.Kernel.Link` (enum)
+- `Microsoft.Windows.32.Kernel.Link.Count` (typealias)
+- `Microsoft.Windows.32.Kernel.Link.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Link.Symbolic` (enum)
+- `Microsoft.Windows.32.Kernel.Link.Symbolic.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Lock` (enum)
+- `Microsoft.Windows.32.Kernel.Lock.Acquire` (enum)
+- `Microsoft.Windows.32.Kernel.Lock.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Lock.Immediate` (enum)
+- `Microsoft.Windows.32.Kernel.Lock.Kind` (enum)
+- `Microsoft.Windows.32.Kernel.Lock.Range` (enum)
+- `Microsoft.Windows.32.Kernel.Permission` (enum)
+- `Microsoft.Windows.32.Kernel.Permission.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Pipe` (enum)
+- `Microsoft.Windows.32.Kernel.Pipe.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Socket` (enum)
+- `Microsoft.Windows.32.Kernel.Socket.Backlog` (struct)
+- `Microsoft.Windows.32.Kernel.Socket.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Socket.Shutdown` (enum)
+- `Microsoft.Windows.32.Kernel.Socket.Shutdown.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Socket.Shutdown.How` (enum)
+- `Microsoft.Windows.32.Kernel.Storage` (enum)
+- `Microsoft.Windows.32.Kernel.Storage.Error` (enum)
+- `Microsoft.Windows.32.Kernel.User` (enum)
+- `Microsoft.Windows.32.Kernel.User.ID` (typealias)
+
+### Microsoft_Windows_32_Kernel_Environment
+
+- `Microsoft.Windows.32.Kernel.Environment` (enum)
+- `Microsoft.Windows.32.Kernel.Environment.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Environment.Error.Invalid` (enum)
+
+### Microsoft_Windows_32_Kernel_File
+
+- `Microsoft.Windows.32.File` (enum)
+- `Microsoft.Windows.32.Kernel.File.Open.Mode` (struct)
+- `Microsoft.Windows.32.Kernel.Pipe.Descriptors` (typealias)
+
+### Microsoft_Windows_32_Kernel_Lock
+
+- `Microsoft.Windows.32.Kernel.Lock.Token` (struct)
+
+### Microsoft_Windows_32_Kernel_Process
+
+- `Microsoft.Windows.32.Kernel.Process` (enum)
+- `Microsoft.Windows.32.Kernel.Process.Error` (enum)
+- `Microsoft.Windows.32.Kernel.Process.ID` (struct)
+- `Microsoft.Windows.32.Kernel.Process.Spawn` (enum)
+- `Microsoft.Windows.32.Kernel.Process.Spawn.Actions` (struct)
+- `Microsoft.Windows.32.Kernel.Process.Spawn.Result` (struct)
+
+### Microsoft_Windows_32_Kernel_System
+
+- `Microsoft.Windows.32.Kernel.Random` (enum)
+
+### Microsoft_Windows_32_Loader
+
+- `Microsoft.Windows.32.Loader` (typealias)
+
+### Microsoft_Windows_32_Memory
+
+- `Microsoft.Windows.32.Memory` (enum)
+- `Microsoft.Windows.32.Memory.Allocation` (enum)
+- `Microsoft.Windows.32.Memory.Allocation.Statistics` (struct)
