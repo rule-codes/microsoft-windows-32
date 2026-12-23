@@ -4,12 +4,10 @@
 
     extension Microsoft.Windows32.Kernel.Directory.Working {
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's buffer, as GetCurrentDirectoryW fills it; the closure forms below need no pointer.
         public static func current(
-            into buffer: UnsafeMutableBufferPointer<Path.Char>
+            into buffer: inout MutableSpan<Path.Char>
         ) throws(Microsoft.Windows32.Kernel.Directory.Working.Error) -> Cardinal {
-            try unsafe get(into: buffer)
+            try get(into: &buffer)
         }
 
         public static func withCurrentBytes<R: ~Copyable>(

@@ -135,11 +135,9 @@
             return Array(bytes.prefix(filled))
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func set(
             name: Swift::String,
-            value: UnsafeRawBufferPointer,
+            value: RawSpan,
             path: borrowing Path.Borrowed,
             symbolicLink: Microsoft.Windows32.Kernel.Link.Symbolic.Following = .followed
         ) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) {
@@ -151,20 +149,23 @@
             )
             defer { _ = unsafe CloseHandle(handle) }
 
-            guard let base = value.baseAddress else { return }
-            var written = 0
-            while written < value.count {
-                var count: DWORD = 0
-                guard
-                    unsafe WriteFile(
-                        handle,
-                        base + written,
-                        DWORD(value.count - written),
-                        &count,
-                        nil
-                    )
-                else { throw .current() }
-                written += Int(count)
+            try value.withUnsafeBytes {
+                (bytes: UnsafeRawBufferPointer) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) in
+                guard let base = bytes.baseAddress else { return }
+                var written = 0
+                while written < bytes.count {
+                    var count: DWORD = 0
+                    guard
+                        unsafe WriteFile(
+                            handle,
+                            base + written,
+                            DWORD(bytes.count - written),
+                            &count,
+                            nil
+                        )
+                    else { throw .current() }
+                    written += Int(count)
+                }
             }
         }
 

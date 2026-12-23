@@ -125,8 +125,6 @@
     extension Microsoft.Windows32.Kernel.Socket.Overlapped.Extension {
 
         @unsafe
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public func accept(
             _ listener: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
@@ -153,8 +151,6 @@
         }
 
         @unsafe
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public func addresses(
             in buffer: UnsafeMutableRawBufferPointer
         ) -> (
@@ -183,8 +179,6 @@
         }
 
         @unsafe
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public func connect(
             _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
             to address: Microsoft.Windows32.Kernel.Socket.Address.Storage,

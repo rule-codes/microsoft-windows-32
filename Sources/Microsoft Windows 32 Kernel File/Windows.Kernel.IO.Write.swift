@@ -78,29 +78,35 @@
 
     extension Microsoft.Windows32.Kernel.IO.Write {
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as WriteFile reads it; the layer above gives the Span forms.
         public static func write(
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
-            from buffer: UnsafeRawBufferPointer
+            from buffer: RawSpan
         ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return unsafe Cardinal(UInt(try write(descriptor._rawValue, from: buffer)))
+            let handle = descriptor._rawValue
+            let count = try buffer.withUnsafeBytes {
+                (bytes: UnsafeRawBufferPointer) throws(Error) -> Int in
+                unsafe try write(handle, from: bytes)
+            }
+            return Cardinal(UInt(count))
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as WriteFile reads it; the layer above gives the Span forms.
         public static func pwrite(
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
-            from buffer: UnsafeRawBufferPointer,
+            from buffer: RawSpan,
             at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return unsafe Cardinal(UInt(try pwrite(descriptor._rawValue, from: buffer, at: offset)))
+            let handle = descriptor._rawValue
+            let count = try buffer.withUnsafeBytes {
+                (bytes: UnsafeRawBufferPointer) throws(Error) -> Int in
+                unsafe try pwrite(handle, from: bytes, at: offset)
+            }
+            return Cardinal(UInt(count))
         }
     }
 
@@ -110,10 +116,7 @@
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             from span: borrowing Swift.Span<Byte>
         ) throws(Error) -> Cardinal {
-            try span.withUnsafeBytes {
-                (buffer: UnsafeRawBufferPointer) throws(Error) -> Cardinal in
-                try unsafe write(descriptor, from: buffer)
-            }
+            try write(descriptor, from: span.bytes)
         }
 
         @inlinable
@@ -121,9 +124,7 @@
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             from span: Swift.Span<UInt8>
         ) throws(Error) -> Cardinal {
-            try span.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) throws(Error) -> Cardinal in
-                unsafe try write(descriptor, from: buffer)
-            }
+            try write(descriptor, from: span.bytes)
         }
 
         @inlinable
@@ -132,9 +133,7 @@
             from span: Swift.Span<UInt8>,
             at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Error) -> Cardinal {
-            try span.withUnsafeBytes { (buffer: UnsafeRawBufferPointer) throws(Error) -> Cardinal in
-                unsafe try pwrite(descriptor, from: buffer, at: offset)
-            }
+            try pwrite(descriptor, from: span.bytes, at: offset)
         }
     }
 

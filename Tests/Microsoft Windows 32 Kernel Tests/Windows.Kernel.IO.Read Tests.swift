@@ -47,9 +47,9 @@
             var buffer = [UInt8](repeating: 0, count: 100)
 
             #expect(throws: Kernel.IO.Read.Error.self) {
-                try buffer.withUnsafeMutableBytes { bufferPtr in
-                    _ = unsafe try Microsoft.Windows32.Kernel.IO.Read.read(invalid, into: bufferPtr)
-                }
+                var span = buffer.mutableSpan
+                var bytes = span.mutableBytes
+                _ = try Microsoft.Windows32.Kernel.IO.Read.read(invalid, into: &bytes)
             }
         }
 
@@ -59,13 +59,13 @@
             var buffer = [UInt8](repeating: 0, count: 100)
 
             #expect(throws: Kernel.IO.Read.Error.self) {
-                try buffer.withUnsafeMutableBytes { bufferPtr in
-                    _ = unsafe try Microsoft.Windows32.Kernel.IO.Read.pread(
-                        invalid,
-                        into: bufferPtr,
-                        at: Kernel.File.Offset(0)
-                    )
-                }
+                var span = buffer.mutableSpan
+                var bytes = span.mutableBytes
+                _ = try Microsoft.Windows32.Kernel.IO.Read.pread(
+                    invalid,
+                    into: &bytes,
+                    at: Kernel.File.Offset(0)
+                )
             }
         }
     }
@@ -94,9 +94,9 @@
             let descriptor = Kernel.Descriptor(_raw: UInt(bitPattern: handle))
 
             var emptyBuffer: [UInt8] = []
-            let bytesRead = try emptyBuffer.withUnsafeMutableBytes { bufferPtr in
-                unsafe try Microsoft.Windows32.Kernel.IO.Read.read(descriptor, into: bufferPtr)
-            }
+            var span = emptyBuffer.mutableSpan
+            var bytes = span.mutableBytes
+            let bytesRead = try Microsoft.Windows32.Kernel.IO.Read.read(descriptor, into: &bytes)
 
             #expect(bytesRead == 0)
         }

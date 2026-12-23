@@ -10,8 +10,7 @@
 
     extension Microsoft.Windows32.Kernel.Pipe.Named {
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func create(
             name: UnsafePointer<UInt16>,
             openMode: OpenMode = .accessDuplex,
@@ -77,8 +76,7 @@
 
     extension Microsoft.Windows32.Kernel.Pipe.Named {
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func open(
             name: UnsafePointer<UInt16>,
             access: Microsoft.Windows32.Kernel.File.Open.Mode = .readWrite
@@ -100,8 +98,7 @@
             return Microsoft.Windows32.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func wait(
             name: UnsafePointer<UInt16>,
             timeout: UInt32 = UInt32(NMPWAIT_WAIT_FOREVER)
@@ -160,13 +157,20 @@
             getInfo(pipe._rawValue)
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        public static func peek(
+            _ pipe: borrowing Microsoft.Windows32.Kernel.Descriptor
+        ) -> (read: UInt32, available: UInt32, leftInMessage: UInt32)? {
+            unsafe peek(pipe._rawValue, into: nil)
+        }
+
         public static func peek(
             _ pipe: borrowing Microsoft.Windows32.Kernel.Descriptor,
-            into buffer: UnsafeMutableRawBufferPointer? = nil
+            into buffer: inout MutableRawSpan
         ) -> (read: UInt32, available: UInt32, leftInMessage: UInt32)? {
-            unsafe peek(pipe._rawValue, into: buffer)
+            let handle = pipe._rawValue
+            return buffer.withUnsafeMutableBytes { bytes in
+                unsafe peek(handle, into: bytes)
+            }
         }
     }
 

@@ -46,7 +46,8 @@
         func `bCryptGenRandom fills buffer without throwing`() throws(Random.Error) {
             var buffer: (UInt64, UInt64, UInt64, UInt64) = (0, 0, 0, 0)
             try withUnsafeMutableBytes(of: &buffer) { raw throws(Random.Error) in
-                unsafe try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(raw)
+                var bytes = unsafe MutableRawSpan(_unsafeBytes: raw)
+                try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(&bytes)
             }
         }
 
@@ -54,7 +55,8 @@
         func `bCryptGenRandom produces non-zero bytes`() throws(Random.Error) {
             var buffer: (UInt64, UInt64, UInt64, UInt64) = (0, 0, 0, 0)
             try withUnsafeMutableBytes(of: &buffer) { raw throws(Random.Error) in
-                unsafe try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(raw)
+                var bytes = unsafe MutableRawSpan(_unsafeBytes: raw)
+                try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(&bytes)
             }
 
             #expect(buffer != (0, 0, 0, 0))
@@ -62,8 +64,10 @@
 
         @Test
         func `bCryptGenRandom with empty buffer is a no-op`() throws(Random.Error) {
-            let buffer = unsafe UnsafeMutableRawBufferPointer(start: nil, count: 0)
-            unsafe try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(buffer)
+            var buffer: [UInt8] = []
+            var span = buffer.mutableSpan
+            var bytes = span.mutableBytes
+            try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(&bytes)
         }
     }
 
@@ -107,13 +111,10 @@
     extension Microsoft.Windows32.Kernel.Random.Test.EdgeCase {
         @Test
         func `bCryptGenRandom fills a one-megabyte buffer`() throws(Random.Error) {
-            let buffer = UnsafeMutableRawBufferPointer.allocate(
-                byteCount: 1024 * 1024,
-                alignment: 1
-            )
-            defer { unsafe buffer.deallocate() }
-            unsafe buffer.initializeMemory(as: UInt8.self, repeating: 0)
-            unsafe try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(buffer)
+            var buffer = [UInt8](repeating: 0, count: 1024 * 1024)
+            var span = buffer.mutableSpan
+            var bytes = span.mutableBytes
+            try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(&bytes)
         }
 
         @Test
@@ -122,10 +123,12 @@
             var second: (UInt64, UInt64, UInt64, UInt64) = (0, 0, 0, 0)
 
             try withUnsafeMutableBytes(of: &first) { raw throws(Random.Error) in
-                unsafe try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(raw)
+                var bytes = unsafe MutableRawSpan(_unsafeBytes: raw)
+                try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(&bytes)
             }
             try withUnsafeMutableBytes(of: &second) { raw throws(Random.Error) in
-                unsafe try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(raw)
+                var bytes = unsafe MutableRawSpan(_unsafeBytes: raw)
+                try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(&bytes)
             }
 
             #expect(first != second)

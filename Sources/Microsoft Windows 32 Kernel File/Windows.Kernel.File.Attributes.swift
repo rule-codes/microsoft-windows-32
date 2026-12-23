@@ -47,10 +47,9 @@
 
     extension Microsoft.Windows32.Kernel.File {
 
+        @unsafe
         @inlinable
         @discardableResult
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func setAttributes(
             path: UnsafePointer<UInt16>,
             attributes: Attributes
@@ -58,8 +57,7 @@
             unsafe WinSDK.SetFileAttributesW(path, attributes.rawValue)
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func setAttributes(
             path: UnsafePointer<UInt16>,
             to attributes: Attributes
@@ -71,9 +69,8 @@
             }
         }
 
+        @unsafe
         @discardableResult
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func insertAttributes(
             path: UnsafePointer<UInt16>,
             _ attributes: Attributes
@@ -85,9 +82,8 @@
             return unsafe WinSDK.SetFileAttributesW(path, current.rawValue)
         }
 
+        @unsafe
         @discardableResult
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func removeAttributes(
             path: UnsafePointer<UInt16>,
             _ attributes: Attributes
@@ -102,8 +98,7 @@
 
     extension Microsoft.Windows32.Kernel.File {
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func getAttributes(
             path: UnsafePointer<UInt16>
         ) -> Attributes? {

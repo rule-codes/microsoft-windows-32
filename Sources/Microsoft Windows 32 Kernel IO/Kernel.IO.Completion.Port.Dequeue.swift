@@ -110,8 +110,6 @@
 
         @unsafe
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func batch(
             _ port: borrowing Microsoft.Windows32.Kernel.Descriptor,
             entries: UnsafeMutableBufferPointer<Microsoft.Windows32.Kernel.IO.Completion.Port.Entry>,

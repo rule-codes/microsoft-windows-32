@@ -47,9 +47,7 @@
             let data: [UInt8] = [1, 2, 3, 4, 5]
 
             #expect(throws: Kernel.IO.Write.Error.self) {
-                try data.withUnsafeBytes { bufferPtr in
-                    _ = unsafe try Microsoft.Windows32.Kernel.IO.Write.write(invalid, from: bufferPtr)
-                }
+                _ = try Microsoft.Windows32.Kernel.IO.Write.write(invalid, from: data.span.bytes)
             }
         }
 
@@ -59,13 +57,11 @@
             let data: [UInt8] = [1, 2, 3, 4, 5]
 
             #expect(throws: Kernel.IO.Write.Error.self) {
-                try data.withUnsafeBytes { bufferPtr in
-                    _ = unsafe try Microsoft.Windows32.Kernel.IO.Write.pwrite(
-                        invalid,
-                        from: bufferPtr,
-                        at: Kernel.File.Offset(0)
-                    )
-                }
+                _ = try Microsoft.Windows32.Kernel.IO.Write.pwrite(
+                    invalid,
+                    from: data.span.bytes,
+                    at: Kernel.File.Offset(0)
+                )
             }
         }
     }
@@ -94,9 +90,7 @@
             let descriptor = Kernel.Descriptor(_raw: UInt(bitPattern: handle))
 
             let emptyData: [UInt8] = []
-            let bytesWritten = try emptyData.withUnsafeBytes { bufferPtr in
-                unsafe try Microsoft.Windows32.Kernel.IO.Write.write(descriptor, from: bufferPtr)
-            }
+            let bytesWritten = try Microsoft.Windows32.Kernel.IO.Write.write(descriptor, from: emptyData.span.bytes)
 
             #expect(bytesWritten == 0)
         }

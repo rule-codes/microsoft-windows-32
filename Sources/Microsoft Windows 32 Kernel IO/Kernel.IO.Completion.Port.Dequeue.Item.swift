@@ -11,16 +11,12 @@
             public let key: Microsoft.Windows32.Kernel.IO.Completion.Port.Key
 
             @unsafe
-            // swift-linter:disable:next unsafe pointer in public signature
-            // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
             public let overlapped: UnsafeMutablePointer<Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped>?
 
             public let status: Status
 
             @unsafe
             @inlinable
-            // swift-linter:disable:next unsafe pointer in public signature
-            // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
             public init(
                 bytes: UInt32,
                 key: Microsoft.Windows32.Kernel.IO.Completion.Port.Key,

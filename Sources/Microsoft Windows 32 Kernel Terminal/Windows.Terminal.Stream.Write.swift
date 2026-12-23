@@ -24,7 +24,10 @@
             var written = 0
             while written < raw.count {
                 let remaining = unsafe UnsafeRawBufferPointer(rebasing: raw[written..<raw.count])
-                let n = try unsafe Microsoft.Windows32.Kernel.IO.Write.write(stream, from: remaining)
+                let n = try Microsoft.Windows32.Kernel.IO.Write.write(
+                    stream,
+                    from: unsafe RawSpan(_unsafeBytes: remaining)
+                )
                 written += Int(clamping: n)
             }
             return written

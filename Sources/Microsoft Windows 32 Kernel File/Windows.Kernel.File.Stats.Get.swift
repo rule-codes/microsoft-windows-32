@@ -63,9 +63,8 @@
             return Stats(_from: info)
         }
 
+        @unsafe
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func getAttributes(
             path: UnsafePointer<UInt16>
         ) -> UInt32 {

@@ -24,8 +24,7 @@
             }
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func copy(
             from source: UnsafePointer<Path.Char>,
             to destination: UnsafePointer<Path.Char>,

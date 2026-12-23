@@ -31,8 +31,6 @@
         }
 
         @unsafe
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the NUL-terminated UTF-16 path, as FindFirstFileW takes it; the Path.Borrowed form above forwards here.
         public static func open(
             at path: UnsafePointer<Path.Char>
         ) throws(Error) -> Stream {

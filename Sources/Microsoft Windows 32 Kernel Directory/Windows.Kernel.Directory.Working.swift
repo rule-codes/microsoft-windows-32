@@ -3,10 +3,20 @@
 
     extension Microsoft.Windows32.Kernel.Directory.Working {
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func get(
-            into buffer: UnsafeMutableBufferPointer<UInt16>
+            into buffer: inout MutableSpan<UInt16>
+        ) throws(Microsoft.Windows32.Kernel.Directory.Working.Error) -> Cardinal {
+            try buffer.withUnsafeMutableBufferPointer {
+                (
+                    units: UnsafeMutableBufferPointer<UInt16>
+                )
+                    throws(Microsoft.Windows32.Kernel.Directory.Working.Error) -> Cardinal in
+                unsafe try fill(units)
+            }
+        }
+
+        private static func fill(
+            _ buffer: UnsafeMutableBufferPointer<UInt16>
         ) throws(Microsoft.Windows32.Kernel.Directory.Working.Error) -> Cardinal {
             let wbuffer = unsafe UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
                 to: WCHAR.self
@@ -52,8 +62,7 @@
             }
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func set(
             unsafePath: UnsafePointer<Path.Char>
         ) throws(Microsoft.Windows32.Kernel.Directory.Working.Error) {
