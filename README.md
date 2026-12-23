@@ -201,6 +201,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### Microsoft_Windows_32_Kernel_Environment
 
 - `Microsoft.Windows.32.Kernel.Environment` (enum)
+- `Microsoft.Windows.32.Kernel.Environment.Folder` (enum)
 - `Microsoft.Windows.32.Kernel.Environment.Error` (enum)
 - `Microsoft.Windows.32.Kernel.Environment.Error.Invalid` (enum)
 

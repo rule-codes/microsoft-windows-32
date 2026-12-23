@@ -259,6 +259,12 @@ let package = Package(
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "Sequence", package: "sequence", condition: .when(traits: ["Environment"])),
                 .product(name: "String", package: "string", condition: .when(traits: ["Environment"])),
+                .product(name: "Path", package: "path", condition: .when(traits: ["Environment"])),
+            ],
+            linkerSettings: [
+                .linkedLibrary("Shell32", .when(platforms: [.windows])),
+                .linkedLibrary("Ole32", .when(platforms: [.windows])),
+                .linkedLibrary("uuid", .when(platforms: [.windows])),
             ]
         ),
 
