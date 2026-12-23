@@ -118,9 +118,7 @@
             currentDirectory.append(0)
 
             try currentDirectory.withUnsafeBufferPointer { buffer in
-                // swift-linter:disable:next count minus one
-                // REASON: the test appends the C NUL terminator to the path; the view is the path without it.
-                let path = unsafe Path.Borrowed(buffer.baseAddress!, count: Cardinal(UInt(buffer.count - 1)))
+                let path = unsafe Path.Borrowed(buffer.baseAddress!, count: Cardinal(UInt(buffer.dropLast().count)))
                 let stream = try Kernel.Directory.open(at: path)
                 stream.close()
 

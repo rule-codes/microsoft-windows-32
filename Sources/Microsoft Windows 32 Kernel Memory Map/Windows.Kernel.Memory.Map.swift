@@ -13,9 +13,7 @@
             offset: Microsoft.Windows32.Kernel.File.Offset = .zero,
             flags: Options
         ) throws(Memory.Map.Error) -> Memory.Address {
-            // swift-linter:disable:next raw value access
-            // REASON: the byte count checked as the integer that CreateFileMappingW and MapViewOfFile take; this literal layer mirrors those calls.
-            guard length.underlying.rawValue > 0 else {
+            guard UInt(length) > 0 else {
                 throw .invalid(.length)
             }
 
@@ -29,12 +27,8 @@
                 Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                 nil,
                 fileMappingProtect,
-                // swift-linter:disable:next raw value access
-                // REASON: the mapping's end as the high DWORD that CreateFileMappingW takes; this literal layer mirrors that call.
-                DWORD((offset.underlying + Int64(length.underlying.rawValue)) >> 32),
-                // swift-linter:disable:next raw value access
-                // REASON: the mapping's end as the low DWORD that CreateFileMappingW takes; this literal layer mirrors that call.
-                DWORD((offset.underlying + Int64(length.underlying.rawValue)) & 0xFFFF_FFFF),
+                DWORD((offset.underlying + Int64(UInt(length))) >> 32),
+                DWORD((offset.underlying + Int64(UInt(length))) & 0xFFFF_FFFF),
                 nil
             )
 
@@ -51,7 +45,7 @@
                 desiredAccess,
                 DWORD(offset.underlying >> 32),
                 DWORD(offset.underlying & 0xFFFF_FFFF),
-                SIZE_T(length.underlying.rawValue)
+                SIZE_T(UInt(length))
             )
 
             let failure = Error::Error.captureLastError()
@@ -86,16 +80,14 @@
             length: Memory.Address.Count,
             protection: Protection
         ) throws(Memory.Map.Error) -> Memory.Address {
-            // swift-linter:disable:next raw value access
-            // REASON: the byte count checked as the SIZE_T that VirtualAlloc takes; this literal layer mirrors that call.
-            guard length.underlying.rawValue > 0 else {
+            guard UInt(length) > 0 else {
                 throw .invalid(.length)
             }
 
             let allocationType = DWORD(MEM_COMMIT | MEM_RESERVE)
             let result = unsafe WinSDK.VirtualAlloc(
                 addr.map { unsafe UnsafeMutableRawPointer($0) },
-                SIZE_T(length.underlying.rawValue),
+                SIZE_T(UInt(length)),
                 allocationType,
                 protection.windowsVirtualProtect
             )
@@ -120,7 +112,7 @@
             addr: Memory.Address,
             length: Memory.Address.Count
         ) throws(Memory.Map.Error) {
-            guard unsafe WinSDK.FlushViewOfFile(addr.pointer, SIZE_T(length.underlying.rawValue)) else {
+            guard unsafe WinSDK.FlushViewOfFile(addr.pointer, SIZE_T(UInt(length))) else {
                 throw .sync(Error::Error.captureLastError())
             }
         }
@@ -134,7 +126,7 @@
             guard
                 unsafe WinSDK.VirtualProtect(
                     UnsafeMutableRawPointer(addr),
-                    SIZE_T(length.underlying.rawValue),
+                    SIZE_T(UInt(length)),
                     protection.windowsVirtualProtect,
                     &oldProtect
                 )

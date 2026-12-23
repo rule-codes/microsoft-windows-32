@@ -3,8 +3,7 @@
 
     extension Microsoft.Windows32.Kernel.File.Find {
 
-        // swift-linter:disable:next unchecked sendable without reason
-        // REASON: a non-copyable owner of one FindFirstFileW handle, so one owner at a time uses it; a find handle is not bound to the thread that opened it.
+        // SAFETY: a non-copyable owner of one FindFirstFileW handle, so one owner at a time uses it; a find handle is not bound to the thread that opened it.
         @safe @frozen public struct Handle: ~Copyable, @unchecked Sendable {
             package var _raw: UnsafeMutableRawPointer
 

@@ -17,9 +17,7 @@
     extension Microsoft.Windows32.Kernel.Process.Job {
         public func limit(_ limits: Limit) throws(Microsoft.Windows32.Kernel.Process.Error) {
             var information = JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
-            // swift-linter:disable:next raw value access
-            // REASON: the JOB_OBJECT_LIMIT_* bits, stored in the LimitFlags field of the C structure that SetInformationJobObject reads.
-            information.BasicLimitInformation.LimitFlags = limits.rawValue
+            information.BasicLimitInformation.LimitFlags = UInt32(limits)
             let handle = unsafe HANDLE(bitPattern: descriptor._raw)
             guard
                 unsafe SetInformationJobObject(

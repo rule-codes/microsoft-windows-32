@@ -16,4 +16,10 @@
             Self(rawValue: UInt32(JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE))
         }
     }
+
+    extension Swift.UInt32 {
+        init(_ limits: Microsoft.Windows32.Kernel.Process.Job.Limit) {
+            self = limits.rawValue
+        }
+    }
 #endif

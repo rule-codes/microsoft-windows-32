@@ -6,9 +6,7 @@
     extension Microsoft.Windows32.Kernel.Socket.Overlapped {
 
         @safe
-        // swift-linter:disable:next unchecked sendable without reason
-        // REASON: it holds only C function pointers into the provider's library, which stay valid and do not change while Winsock is started.
-        public struct Extension: @unchecked Sendable {
+        public struct Extension: Sendable {
 
             internal let acceptEx: AcceptEx
 
