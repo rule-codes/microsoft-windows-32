@@ -50,9 +50,8 @@
         @Test
         func `get(into:) works with buffer`() throws {
             var buffer = [UInt16](repeating: 0, count: 260)
-            let length = try buffer.withUnsafeMutableBufferPointer { bufferPtr in
-                unsafe try Microsoft.Windows32.Kernel.Directory.Working.get(into: bufferPtr)
-            }
+            var span = buffer.mutableSpan
+            let length = try Microsoft.Windows32.Kernel.Directory.Working.get(into: &span)
             #expect(length > 0)
         }
 
@@ -74,9 +73,8 @@
             var buffer = [UInt16](repeating: 0, count: 1)
 
             #expect(throws: Kernel.Directory.Working.Error.self) {
-                try buffer.withUnsafeMutableBufferPointer { bufferPtr in
-                    _ = unsafe try Microsoft.Windows32.Kernel.Directory.Working.get(into: bufferPtr)
-                }
+                var span = buffer.mutableSpan
+                _ = try Microsoft.Windows32.Kernel.Directory.Working.get(into: &span)
             }
         }
     }

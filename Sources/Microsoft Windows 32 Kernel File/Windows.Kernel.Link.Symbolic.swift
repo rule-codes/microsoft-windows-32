@@ -21,8 +21,7 @@
             }
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func create(
             target: UnsafePointer<Path.Char>,
             linkPath: UnsafePointer<Path.Char>,
@@ -41,20 +40,20 @@
             }
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func readTarget(
             path: borrowing Path,
-            into buffer: UnsafeMutableBufferPointer<UInt16>
+            into buffer: inout MutableSpan<UInt16>
         ) throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) -> Cardinal {
             try unsafe path.view.withUnsafePointer {
                 ptr throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) in
-                unsafe try readTarget(unsafePath: ptr, into: buffer)
+                try buffer.withUnsafeMutableBufferPointer {
+                    (units: UnsafeMutableBufferPointer<UInt16>) throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) -> Cardinal in
+                    unsafe try readTarget(unsafePath: ptr, into: units)
+                }
             }
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func readTarget(
             unsafePath: UnsafePointer<Path.Char>,
             into buffer: UnsafeMutableBufferPointer<UInt16>

@@ -4,13 +4,11 @@
 
     extension Microsoft.Windows32.Kernel.IO.Write {
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func write(
             _ stream: Terminal.Stream,
-            from buffer: UnsafeRawBufferPointer
+            from buffer: RawSpan
         ) throws(Error) -> Cardinal {
-            guard unsafe buffer.baseAddress != nil else {
+            guard buffer.byteCount > 0 else {
                 return 0
             }
             let stdHandleId: DWORD
@@ -24,7 +22,12 @@
             else {
                 throw .handle(.invalid)
             }
-            return unsafe Cardinal(UInt(try Self.write(UInt(bitPattern: stdHandle), from: buffer)))
+            let handle = unsafe UInt(bitPattern: stdHandle)
+            let count = try buffer.withUnsafeBytes {
+                (bytes: UnsafeRawBufferPointer) throws(Error) -> Int in
+                unsafe try Self.write(handle, from: bytes)
+            }
+            return Cardinal(UInt(count))
         }
     }
 

@@ -5,8 +5,6 @@
     extension Microsoft.Windows32.Loader.Symbol {
 
         @unsafe
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the symbol's address, as GetProcAddress returns it, is the result.
         public static func lookup(
             name: String,
             in scope: Loader.Symbol.Scope
@@ -51,8 +49,6 @@
         }
 
         @unsafe
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the symbol's address, as GetProcAddress returns it, is the result.
         public static func lookup(
             ordinal: UInt16,
             in handle: Loader.Library.Handle

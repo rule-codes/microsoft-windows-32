@@ -88,48 +88,60 @@
 
     extension Microsoft.Windows32.Kernel.IO.Read {
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as ReadFile fills it; the layer above gives the Span forms.
         public static func read(
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
-            into buffer: UnsafeMutableRawBufferPointer
+            into buffer: inout MutableRawSpan
         ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return unsafe Cardinal(UInt(try read(descriptor._rawValue, into: buffer)))
+            let handle = descriptor._rawValue
+            let count = try buffer.withUnsafeMutableBytes {
+                (bytes: UnsafeMutableRawBufferPointer) throws(Error) -> Int in
+                unsafe try read(handle, into: bytes)
+            }
+            return Cardinal(UInt(count))
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as ReadFile fills it; the layer above gives the Span forms.
         public static func pread(
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
-            into buffer: UnsafeMutableRawBufferPointer,
+            into buffer: inout MutableRawSpan,
             at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Error) -> Cardinal {
             guard descriptor.isValid else {
                 throw .handle(.invalid)
             }
-            return unsafe Cardinal(UInt(try pread(descriptor._rawValue, into: buffer, at: offset)))
+            let handle = descriptor._rawValue
+            let count = try buffer.withUnsafeMutableBytes {
+                (bytes: UnsafeMutableRawBufferPointer) throws(Error) -> Int in
+                unsafe try pread(handle, into: bytes, at: offset)
+            }
+            return Cardinal(UInt(count))
         }
     }
 
     extension Microsoft.Windows32.Kernel.IO.Read {
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as ReadFile fills it; the layer above gives the Span forms.
         public static func pipe(
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
-            into buffer: UnsafeMutableRawBufferPointer
+            into buffer: inout MutableRawSpan
         ) throws(Error) -> Cardinal {
-            unsafe try pipe(rawValue: descriptor._rawValue, into: buffer)
+            try pipe(rawValue: descriptor._rawValue, into: &buffer)
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as ReadFile fills it; the layer above gives the Span forms.
         public static func pipe(
             rawValue: UInt,
-            into buffer: UnsafeMutableRawBufferPointer
+            into buffer: inout MutableRawSpan
+        ) throws(Error) -> Cardinal {
+            try buffer.withUnsafeMutableBytes {
+                (bytes: UnsafeMutableRawBufferPointer) throws(Error) -> Cardinal in
+                unsafe try pipe(rawValue, bytes: bytes)
+            }
+        }
+
+        private static func pipe(
+            _ rawValue: UInt,
+            bytes buffer: UnsafeMutableRawBufferPointer
         ) throws(Error) -> Cardinal {
             guard let baseAddress = buffer.baseAddress else {
                 return Cardinal(UInt(0))
@@ -165,7 +177,8 @@
                 let free = unsafe UnsafeMutableRawBufferPointer(
                     rebasing: bytes[offset..<bytes.count]
                 )
-                let read = Int(clamping: try unsafe read(descriptor, into: free))
+                var target = unsafe MutableRawSpan(_unsafeBytes: free)
+                let read = Int(clamping: try Self.read(descriptor, into: &target))
                 initializedCount += read
                 return read
             }
@@ -177,10 +190,8 @@
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into span: inout Span<UInt8>.Mutable
         ) throws(Error) -> Cardinal {
-            try span.withUnsafeMutableBytes {
-                (buffer: UnsafeMutableRawBufferPointer) throws(Error) -> Cardinal in
-                unsafe try read(descriptor, into: buffer)
-            }
+            var bytes = span.mutableBytes
+            return try read(descriptor, into: &bytes)
         }
 
         @inlinable
@@ -189,10 +200,8 @@
             into span: inout Span<UInt8>.Mutable,
             at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Error) -> Cardinal {
-            try span.withUnsafeMutableBytes {
-                (buffer: UnsafeMutableRawBufferPointer) throws(Error) -> Cardinal in
-                unsafe try pread(descriptor, into: buffer, at: offset)
-            }
+            var bytes = span.mutableBytes
+            return try pread(descriptor, into: &bytes, at: offset)
         }
     }
 

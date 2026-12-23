@@ -23,8 +23,6 @@
 
         @unsafe
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public var overlapped: UnsafeMutablePointer<Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped>? {
             guard let rawPtr = unsafe raw.lpOverlapped else { return nil }
             return unsafe UnsafeMutableRawPointer(rawPtr)

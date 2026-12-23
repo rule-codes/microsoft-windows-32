@@ -3,8 +3,7 @@
 
     extension Microsoft.Windows32.Kernel.Environment {
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func get(
             name: UnsafePointer<UInt16>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
@@ -27,8 +26,7 @@
             return Cardinal(UInt(result))
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func get(
             name: UnsafePointer<UInt16>
         ) -> [UInt16]? {
@@ -53,8 +51,7 @@
             return Array(buffer.prefix(Int(result)))
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func set(
             name: UnsafePointer<UInt16>,
             value: UnsafePointer<UInt16>
@@ -64,8 +61,7 @@
             }
         }
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
+        @unsafe
         public static func unset(
             name: UnsafePointer<UInt16>
         ) throws(Microsoft.Windows32.Kernel.Environment.Error) {

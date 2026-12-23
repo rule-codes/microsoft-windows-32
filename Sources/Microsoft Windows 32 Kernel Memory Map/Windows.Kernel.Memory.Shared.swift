@@ -156,10 +156,9 @@
             return unsafe ptr
         }
 
+        @unsafe
         @inlinable
         @discardableResult
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func unmap(_ address: UnsafeMutableRawPointer) -> Bool {
             unsafe UnmapViewOfFile(address)
         }

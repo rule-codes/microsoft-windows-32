@@ -5,9 +5,16 @@
 
     extension Microsoft.Windows32.Kernel.Random {
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the pointer is the Win32 call's own argument or result; this target is the system-call layer, and the layer above gives the safe forms.
         public static func bCryptGenRandom(
+            _ buffer: inout MutableRawSpan
+        ) throws(Random.Error) {
+            try buffer.withUnsafeMutableBytes {
+                (bytes: UnsafeMutableRawBufferPointer) throws(Random.Error) in
+                unsafe try fill(bytes)
+            }
+        }
+
+        private static func fill(
             _ buffer: UnsafeMutableRawBufferPointer
         ) throws(Random.Error) {
             guard let baseAddress = buffer.baseAddress, buffer.count > 0 else { return }
@@ -28,16 +35,15 @@
         public static func bCryptGenRandom(
             _ span: inout Span<UInt8>.Mutable
         ) throws(Random.Error) {
-            try span.withUnsafeMutableBytes { buffer throws(Random.Error) in
-                unsafe try bCryptGenRandom(buffer)
-            }
+            var bytes = span.mutableBytes
+            try bCryptGenRandom(&bytes)
         }
 
         public static func uint64() -> UInt64? {
             var value: UInt64 = 0
             do {
                 try withUnsafeMutableBytes(of: &value) { buffer throws(Random.Error) in
-                    unsafe try bCryptGenRandom(buffer)
+                    unsafe try fill(buffer)
                 }
                 return value
             } catch {
@@ -49,7 +55,7 @@
             var value: UInt32 = 0
             do {
                 try withUnsafeMutableBytes(of: &value) { buffer throws(Random.Error) in
-                    unsafe try bCryptGenRandom(buffer)
+                    unsafe try fill(buffer)
                 }
                 return value
             } catch {
