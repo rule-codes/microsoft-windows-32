@@ -116,7 +116,7 @@
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             from span: borrowing Swift.Span<Byte>
         ) throws(Error) -> Cardinal {
-            try write(descriptor, from: span.bytes)
+            try unsafe write(descriptor, from: span.bytes)
         }
 
         @inlinable
