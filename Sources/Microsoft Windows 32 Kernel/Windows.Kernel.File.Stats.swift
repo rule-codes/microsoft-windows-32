@@ -53,4 +53,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Stats: Swift.Hashable {}
 #endif

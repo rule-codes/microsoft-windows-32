@@ -1,6 +1,6 @@
 #if Kernel
     extension Microsoft.Windows32.Kernel.Close {
-        public enum Error: Swift.Error, Sendable {
+        public enum Error: Swift.Error {
             case handle(Microsoft.Windows32.Kernel.Descriptor.Validity.Error)
             case platform(Error::Error)
         }
@@ -24,4 +24,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.Close.Error: Swift.Hashable {}
 #endif

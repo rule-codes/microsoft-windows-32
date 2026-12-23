@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows32.Kernel.File.Handle {
 
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
             case invalidHandle
             case endOfFile
             case noSpace
@@ -16,4 +16,6 @@
             case platform(code: Error::Error.Code, operation: Operation)
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Handle.Error: Swift.Hashable {}
 #endif

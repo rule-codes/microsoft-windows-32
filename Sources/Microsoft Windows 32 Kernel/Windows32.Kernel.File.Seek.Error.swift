@@ -2,7 +2,7 @@
     public import Error
 
     extension Microsoft.Windows32.Kernel.File.Seek {
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
 
             case invalidDescriptor
 
@@ -15,4 +15,6 @@
             case platform(code: Error::Error.Code)
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Seek.Error: Swift.Hashable {}
 #endif

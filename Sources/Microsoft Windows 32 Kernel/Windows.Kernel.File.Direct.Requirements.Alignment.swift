@@ -28,4 +28,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Direct.Requirements.Alignment: Swift.Hashable {}
 #endif

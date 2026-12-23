@@ -21,4 +21,7 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Handle: Swift.Equatable {}
+    extension Microsoft.Windows32.Kernel.File.Handle: Swift.Hashable {}
 #endif

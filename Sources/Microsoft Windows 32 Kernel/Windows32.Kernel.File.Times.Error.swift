@@ -2,7 +2,7 @@
     public import Error
 
     extension Microsoft.Windows32.Kernel.File.Times {
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
 
             case path(Path)
 
@@ -13,4 +13,6 @@
             case platform(Error::Error)
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Times.Error: Swift.Hashable {}
 #endif

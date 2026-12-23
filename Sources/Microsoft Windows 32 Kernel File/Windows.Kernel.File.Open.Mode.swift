@@ -5,7 +5,7 @@
 
     extension Microsoft.Windows32.Kernel.File.Open {
 
-        @frozen public struct Mode: Sendable, Hashable {
+        @frozen public struct Mode: Hashable {
 
             public let read: Bool
 

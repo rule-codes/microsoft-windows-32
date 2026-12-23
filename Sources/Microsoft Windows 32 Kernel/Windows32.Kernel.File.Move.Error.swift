@@ -2,7 +2,7 @@
     public import Error
 
     extension Microsoft.Windows32.Kernel.File.Move {
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
 
             case notFound
 
@@ -33,4 +33,6 @@
             case platform(Error::Error)
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Move.Error: Swift.Hashable {}
 #endif

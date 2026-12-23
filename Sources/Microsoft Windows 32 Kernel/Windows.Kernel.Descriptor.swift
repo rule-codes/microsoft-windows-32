@@ -5,7 +5,7 @@
 
     extension Microsoft.Windows32.Kernel {
 
-        @frozen public struct Descriptor: ~Copyable, Sendable {
+        @frozen public struct Descriptor: ~Copyable {
             @usableFromInline
             package var _raw: UInt
 

@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows32.Kernel.Directory {
 
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
 
             case notFound
 
@@ -34,4 +34,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.Directory.Error: Swift.Hashable {}
 #endif

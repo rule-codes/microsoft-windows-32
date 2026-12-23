@@ -1,7 +1,7 @@
 #if Kernel
     extension Microsoft.Windows32.Kernel.Directory.Working {
 
-        public enum Error: Swift.Error, Sendable {
+        public enum Error: Swift.Error {
 
             case path(Path.Resolution.Error)
 
@@ -27,4 +27,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.Directory.Working.Error: Swift.Hashable {}
 #endif

@@ -1,7 +1,7 @@
 #if Kernel
     extension Microsoft.Windows32.Kernel.File.Flush {
 
-        public enum Error: Swift.Error, Sendable {
+        public enum Error: Swift.Error {
 
             case handle(Microsoft.Windows32.Kernel.Descriptor.Validity.Error)
 
@@ -27,4 +27,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Flush.Error: Swift.Hashable {}
 #endif

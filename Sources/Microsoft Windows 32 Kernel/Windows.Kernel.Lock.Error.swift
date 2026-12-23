@@ -1,7 +1,7 @@
 #if Kernel
     extension Microsoft.Windows32.Kernel.Lock {
 
-        public enum Error: Swift.Error, Sendable, Equatable, Hashable {
+        public enum Error: Swift.Error, Equatable, Hashable {
 
             case contention
 

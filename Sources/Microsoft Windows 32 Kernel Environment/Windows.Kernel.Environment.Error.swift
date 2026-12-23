@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows32.Kernel.Environment {
 
-        public enum Error: Swift.Error, Sendable {
+        public enum Error: Swift.Error {
             case permission(Microsoft.Windows32.Kernel.Permission.Error)
             case invalid(Invalid)
             case platform(Error::Error)
@@ -56,4 +56,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.Environment.Error: Swift.Hashable {}
 #endif

@@ -12,4 +12,6 @@
             case deadline(Clock.Continuous.Instant)
         }
     }
+
+    extension Microsoft.Windows32.Kernel.Lock.Acquire: Swift.Hashable {}
 #endif

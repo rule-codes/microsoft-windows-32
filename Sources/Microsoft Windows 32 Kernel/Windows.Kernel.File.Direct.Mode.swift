@@ -46,4 +46,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Direct.Mode: Swift.Hashable {}
 #endif

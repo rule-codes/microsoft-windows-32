@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows32.Kernel.Link {
 
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
 
             case notFound
 
@@ -49,4 +49,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.Link.Error: Swift.Hashable {}
 #endif

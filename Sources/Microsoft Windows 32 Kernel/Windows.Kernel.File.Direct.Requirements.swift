@@ -18,4 +18,6 @@
             self = .unknown(reason: .sectorSizeUndetermined)
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Direct.Requirements: Swift.Hashable {}
 #endif

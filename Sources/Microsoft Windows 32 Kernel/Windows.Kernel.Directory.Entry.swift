@@ -61,4 +61,7 @@
             }
         #endif
     }
+
+    extension Microsoft.Windows32.Kernel.Directory.Entry: Swift.Equatable {}
+    extension Microsoft.Windows32.Kernel.Directory.Entry: Swift.Hashable {}
 #endif

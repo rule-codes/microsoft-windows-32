@@ -1,6 +1,6 @@
 #if Kernel
     extension Microsoft.Windows32.Kernel.File.Open {
-        public enum Error: Swift.Error, Sendable {
+        public enum Error: Swift.Error {
             case path(Path.Resolution.Error)
             case handle(Microsoft.Windows32.Kernel.Descriptor.Validity.Error)
             case platform(Error::Error)
@@ -27,4 +27,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Open.Error: Swift.Hashable {}
 #endif

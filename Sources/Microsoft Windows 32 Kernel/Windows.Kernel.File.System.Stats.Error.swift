@@ -1,7 +1,7 @@
 #if Kernel
     extension Microsoft.Windows32.Kernel.File.System.Stats {
 
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
             case path(Path.Resolution.Error)
             case handle(Microsoft.Windows32.Kernel.Descriptor.Validity.Error)
             case platform(Error::Error)
@@ -17,4 +17,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.System.Stats.Error: Swift.Hashable {}
 #endif

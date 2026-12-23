@@ -25,4 +25,7 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.Process.Spawn.Result: Swift.Equatable {}
+    extension Microsoft.Windows32.Kernel.Process.Spawn.Result: Swift.Hashable {}
 #endif

@@ -1,7 +1,7 @@
 #if Kernel
     extension Microsoft.Windows32.Kernel.File.Direct {
 
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
 
             case notSupported
 
@@ -45,4 +45,6 @@
             }
         }
     }
+
+    extension Microsoft.Windows32.Kernel.File.Direct.Error: Swift.Hashable {}
 #endif

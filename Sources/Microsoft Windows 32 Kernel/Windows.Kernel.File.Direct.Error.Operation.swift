@@ -12,4 +12,6 @@
 
     extension Microsoft.Windows32.Kernel.File.Direct.Error.Operation {
     }
+
+    extension Microsoft.Windows32.Kernel.File.Direct.Error.Operation: Swift.Hashable {}
 #endif
