@@ -98,7 +98,7 @@
 
         @inlinable
         package var _handle: HANDLE {
-            guard let handle = unsafe HANDLE(bitPattern: Int(rawValue)) else {
+            guard let handle = unsafe HANDLE(bitPattern: rawValue) else {
                 preconditionFailure("Thread handle raw value 0 is not a valid HANDLE")
             }
             return unsafe handle
