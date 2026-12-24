@@ -57,7 +57,7 @@
                         }
                         var owner: DWORD = 0
                         _ = unsafe GetWindowThreadProcessId(window, &owner)
-                        if owner == unsafe request.pointee.process, unsafe PostMessageW(window, UINT(WM_CLOSE), 0, 0) {
+                        if unsafe owner == request.pointee.process && PostMessageW(window, UINT(WM_CLOSE), 0, 0) {
                             unsafe request.pointee.posted += 1
                         }
                         return true
