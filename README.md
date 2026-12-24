@@ -10,26 +10,26 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main")`
 - `.product(name: "Microsoft Windows 32", package: "microsoft-windows-32")`
-- `.product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32")`
-- `.product(name: "Microsoft Windows 32 Kernel Clock", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32")`, which needs `traits: ["Kernel"]` on the `.package` line
+- `.product(name: "Microsoft Windows 32 Kernel Clock", package: "microsoft-windows-32")`, which needs `traits: ["Clock"]` on the `.package` line
 - `.product(name: "Microsoft Windows 32 Kernel Lock", package: "microsoft-windows-32")`
 - `.product(name: "Microsoft Windows 32 Kernel Console", package: "microsoft-windows-32")`
-- `.product(name: "Microsoft Windows 32 Kernel Directory", package: "microsoft-windows-32")`
-- `.product(name: "Microsoft Windows 32 Kernel Environment", package: "microsoft-windows-32")`
-- `.product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32")`
-- `.product(name: "Microsoft Windows 32 Kernel IO", package: "microsoft-windows-32")`
-- `.product(name: "Microsoft Windows 32 Kernel Terminal", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Directory", package: "microsoft-windows-32")`, which needs `traits: ["Directory"]` on the `.package` line
+- `.product(name: "Microsoft Windows 32 Kernel Environment", package: "microsoft-windows-32")`, which needs `traits: ["Environment"]` on the `.package` line
+- `.product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32")`, which needs `traits: ["File"]` on the `.package` line
+- `.product(name: "Microsoft Windows 32 Kernel IO", package: "microsoft-windows-32")`, which needs `traits: ["IO"]` on the `.package` line
+- `.product(name: "Microsoft Windows 32 Kernel Terminal", package: "microsoft-windows-32")`, which needs `traits: ["Terminal"]` on the `.package` line
 - `.product(name: "Microsoft Windows 32 Kernel Memory Map", package: "microsoft-windows-32")`
 - `.product(name: "Microsoft Windows 32 Kernel Process", package: "microsoft-windows-32")`
 - `.product(name: "Microsoft Windows 32 Kernel Socket", package: "microsoft-windows-32")`
-- `.product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32")`, which needs `traits: ["System"]` on the `.package` line
 - `.product(name: "Microsoft Windows 32 Kernel Thread", package: "microsoft-windows-32")`
 - `.product(name: "Microsoft Windows 32 Kernel Time", package: "microsoft-windows-32")`
 - `.product(name: "Microsoft Windows 32 Identity", package: "microsoft-windows-32")`
 - `.product(name: "Microsoft Windows 32 Interop", package: "microsoft-windows-32")`
-- `.product(name: "Microsoft Windows 32 Loader", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Loader", package: "microsoft-windows-32")`, which needs `traits: ["Loader"]` on the `.package` line
 - `.product(name: "Microsoft Windows 32 Memory", package: "microsoft-windows-32")`
-- `.product(name: "Microsoft Windows 32 Message", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Message", package: "microsoft-windows-32")`, which needs `traits: ["Message"]` on the `.package` line
 
 ## Products
 
@@ -82,158 +82,156 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### Microsoft_Windows_32
 
-- `Microsoft.Windows` (enum)
-- `Microsoft.Windows.32` (enum)
+- `Microsoft.Windows32` (enum)
 
 ### Microsoft_Windows_32_Kernel
 
-- `Microsoft.Windows.32.Kernel` (enum)
-- `Microsoft.Windows.32.Kernel.Close` (enum)
-- `Microsoft.Windows.32.Kernel.Close.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Descriptor` (struct)
-- `Microsoft.Windows.32.Kernel.Descriptor.Duplicate` (enum)
-- `Microsoft.Windows.32.Kernel.Descriptor.Duplicate.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Descriptor.RawValue` (typealias)
-- `Microsoft.Windows.32.Kernel.Descriptor.Validity` (enum)
-- `Microsoft.Windows.32.Kernel.Descriptor.Validity.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Descriptor.Validity.Error.Limit` (enum)
-- `Microsoft.Windows.32.Kernel.Device` (struct)
-- `Microsoft.Windows.32.Kernel.Directory` (enum)
-- `Microsoft.Windows.32.Kernel.Directory.Create` (enum)
-- `Microsoft.Windows.32.Kernel.Directory.Create.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Directory.Entry` (struct)
-- `Microsoft.Windows.32.Kernel.Directory.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Directory.Remove` (enum)
-- `Microsoft.Windows.32.Kernel.Directory.Remove.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Directory.Working` (enum)
-- `Microsoft.Windows.32.Kernel.Directory.Working.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File` (enum)
-- `Microsoft.Windows.32.Kernel.File.Clone` (enum)
-- `Microsoft.Windows.32.Kernel.File.Clone.Behavior` (enum)
-- `Microsoft.Windows.32.Kernel.File.Clone.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Clone.Error.Operation` (enum)
-- `Microsoft.Windows.32.Kernel.File.Clone.Error.Syscall` (enum)
-- `Microsoft.Windows.32.Kernel.File.Clone.Result` (enum)
-- `Microsoft.Windows.32.Kernel.File.Control` (enum)
-- `Microsoft.Windows.32.Kernel.File.Control.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Delete` (enum)
-- `Microsoft.Windows.32.Kernel.File.Delete.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Delta` (typealias)
-- `Microsoft.Windows.32.Kernel.File.Descriptor` (typealias)
-- `Microsoft.Windows.32.Kernel.File.Direct` (enum)
-- `Microsoft.Windows.32.Kernel.File.Direct.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Direct.Error.Operation` (enum)
-- `Microsoft.Windows.32.Kernel.File.Direct.Error.Operation.Cache` (enum)
-- `Microsoft.Windows.32.Kernel.File.Direct.Error.Operation.Sector` (enum)
-- `Microsoft.Windows.32.Kernel.File.Direct.Mode` (enum)
-- `Microsoft.Windows.32.Kernel.File.Direct.Mode.Policy` (enum)
-- `Microsoft.Windows.32.Kernel.File.Direct.Mode.Resolved` (enum)
-- `Microsoft.Windows.32.Kernel.File.Direct.Requirements` (enum)
-- `Microsoft.Windows.32.Kernel.File.Direct.Requirements.Alignment` (struct)
-- `Microsoft.Windows.32.Kernel.File.Direct.Requirements.Reason` (enum)
-- `Microsoft.Windows.32.Kernel.File.Flush` (enum)
-- `Microsoft.Windows.32.Kernel.File.Flush.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Handle` (struct)
-- `Microsoft.Windows.32.Kernel.File.Handle.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Handle.Operation` (enum)
-- `Microsoft.Windows.32.Kernel.File.Move` (enum)
-- `Microsoft.Windows.32.Kernel.File.Move.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Offset` (typealias)
-- `Microsoft.Windows.32.Kernel.File.Open` (struct)
-- `Microsoft.Windows.32.Kernel.File.Open.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Open.Options` (struct)
-- `Microsoft.Windows.32.Kernel.File.Permissions` (struct)
-- `Microsoft.Windows.32.Kernel.File.Seek` (enum)
-- `Microsoft.Windows.32.Kernel.File.Seek.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Seek.Origin` (enum)
-- `Microsoft.Windows.32.Kernel.File.Size` (typealias)
-- `Microsoft.Windows.32.Kernel.File.Space` (enum)
-- `Microsoft.Windows.32.Kernel.File.Stats` (struct)
-- `Microsoft.Windows.32.Kernel.File.Stats.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Stats.Kind` (enum)
-- `Microsoft.Windows.32.Kernel.File.Stats.Kind.Device` (enum)
-- `Microsoft.Windows.32.Kernel.File.Stats.Kind.Link` (enum)
-- `Microsoft.Windows.32.Kernel.File.System` (enum)
-- `Microsoft.Windows.32.Kernel.File.System.Stats` (enum)
-- `Microsoft.Windows.32.Kernel.File.System.Stats.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Times` (enum)
-- `Microsoft.Windows.32.Kernel.File.Times.Error` (enum)
-- `Microsoft.Windows.32.Kernel.File.Times.Error.IO` (enum)
-- `Microsoft.Windows.32.Kernel.File.Times.Error.Path` (enum)
-- `Microsoft.Windows.32.Kernel.File.Times.Error.Permission` (enum)
-- `Microsoft.Windows.32.Kernel.Group` (enum)
-- `Microsoft.Windows.32.Kernel.Group.ID` (typealias)
-- `Microsoft.Windows.32.Kernel.IO` (enum)
-- `Microsoft.Windows.32.Kernel.IO.Blocking` (enum)
-- `Microsoft.Windows.32.Kernel.IO.Blocking.Error` (enum)
-- `Microsoft.Windows.32.Kernel.IO.Error` (enum)
-- `Microsoft.Windows.32.Kernel.IO.Read` (enum)
-- `Microsoft.Windows.32.Kernel.IO.Read.Error` (enum)
-- `Microsoft.Windows.32.Kernel.IO.Write` (enum)
-- `Microsoft.Windows.32.Kernel.IO.Write.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Inode` (struct)
-- `Microsoft.Windows.32.Kernel.Link` (enum)
-- `Microsoft.Windows.32.Kernel.Link.Count` (typealias)
-- `Microsoft.Windows.32.Kernel.Link.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Link.Symbolic` (enum)
-- `Microsoft.Windows.32.Kernel.Link.Symbolic.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Lock` (enum)
-- `Microsoft.Windows.32.Kernel.Lock.Acquire` (enum)
-- `Microsoft.Windows.32.Kernel.Lock.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Lock.Immediate` (enum)
-- `Microsoft.Windows.32.Kernel.Lock.Kind` (enum)
-- `Microsoft.Windows.32.Kernel.Lock.Range` (enum)
-- `Microsoft.Windows.32.Kernel.Permission` (enum)
-- `Microsoft.Windows.32.Kernel.Permission.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Pipe` (enum)
-- `Microsoft.Windows.32.Kernel.Pipe.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Socket` (enum)
-- `Microsoft.Windows.32.Kernel.Socket.Backlog` (struct)
-- `Microsoft.Windows.32.Kernel.Socket.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Socket.Shutdown` (enum)
-- `Microsoft.Windows.32.Kernel.Socket.Shutdown.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Socket.Shutdown.How` (enum)
-- `Microsoft.Windows.32.Kernel.Storage` (enum)
-- `Microsoft.Windows.32.Kernel.Storage.Error` (enum)
-- `Microsoft.Windows.32.Kernel.User` (enum)
-- `Microsoft.Windows.32.Kernel.User.ID` (typealias)
+- `Microsoft.Windows32.Kernel` (enum)
+- `Microsoft.Windows32.Kernel.Close` (enum)
+- `Microsoft.Windows32.Kernel.Close.Error` (enum)
+- `Microsoft.Windows32.Kernel.Descriptor` (struct)
+- `Microsoft.Windows32.Kernel.Descriptor.Duplicate` (enum)
+- `Microsoft.Windows32.Kernel.Descriptor.Duplicate.Error` (enum)
+- `Microsoft.Windows32.Kernel.Descriptor.RawValue` (typealias)
+- `Microsoft.Windows32.Kernel.Descriptor.Validity` (enum)
+- `Microsoft.Windows32.Kernel.Descriptor.Validity.Error` (enum)
+- `Microsoft.Windows32.Kernel.Descriptor.Validity.Error.Limit` (enum)
+- `Microsoft.Windows32.Kernel.Device` (struct)
+- `Microsoft.Windows32.Kernel.Directory` (enum)
+- `Microsoft.Windows32.Kernel.Directory.Create` (enum)
+- `Microsoft.Windows32.Kernel.Directory.Create.Error` (enum)
+- `Microsoft.Windows32.Kernel.Directory.Entry` (struct)
+- `Microsoft.Windows32.Kernel.Directory.Error` (enum)
+- `Microsoft.Windows32.Kernel.Directory.Remove` (enum)
+- `Microsoft.Windows32.Kernel.Directory.Remove.Error` (enum)
+- `Microsoft.Windows32.Kernel.Directory.Working` (enum)
+- `Microsoft.Windows32.Kernel.Directory.Working.Error` (enum)
+- `Microsoft.Windows32.Kernel.File` (enum)
+- `Microsoft.Windows32.Kernel.File.Clone` (enum)
+- `Microsoft.Windows32.Kernel.File.Clone.Behavior` (enum)
+- `Microsoft.Windows32.Kernel.File.Clone.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Clone.Error.Operation` (enum)
+- `Microsoft.Windows32.Kernel.File.Clone.Error.Syscall` (enum)
+- `Microsoft.Windows32.Kernel.File.Clone.Result` (enum)
+- `Microsoft.Windows32.Kernel.File.Control` (enum)
+- `Microsoft.Windows32.Kernel.File.Control.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Delete` (enum)
+- `Microsoft.Windows32.Kernel.File.Delete.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Delta` (typealias)
+- `Microsoft.Windows32.Kernel.File.Descriptor` (typealias)
+- `Microsoft.Windows32.Kernel.File.Direct` (enum)
+- `Microsoft.Windows32.Kernel.File.Direct.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Direct.Error.Operation` (enum)
+- `Microsoft.Windows32.Kernel.File.Direct.Error.Operation.Cache` (enum)
+- `Microsoft.Windows32.Kernel.File.Direct.Error.Operation.Sector` (enum)
+- `Microsoft.Windows32.Kernel.File.Direct.Mode` (enum)
+- `Microsoft.Windows32.Kernel.File.Direct.Mode.Policy` (enum)
+- `Microsoft.Windows32.Kernel.File.Direct.Mode.Resolved` (enum)
+- `Microsoft.Windows32.Kernel.File.Direct.Requirements` (enum)
+- `Microsoft.Windows32.Kernel.File.Direct.Requirements.Alignment` (struct)
+- `Microsoft.Windows32.Kernel.File.Direct.Requirements.Reason` (enum)
+- `Microsoft.Windows32.Kernel.File.Flush` (enum)
+- `Microsoft.Windows32.Kernel.File.Flush.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Handle` (struct)
+- `Microsoft.Windows32.Kernel.File.Handle.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Handle.Operation` (enum)
+- `Microsoft.Windows32.Kernel.File.Move` (enum)
+- `Microsoft.Windows32.Kernel.File.Move.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Offset` (typealias)
+- `Microsoft.Windows32.Kernel.File.Open` (struct)
+- `Microsoft.Windows32.Kernel.File.Open.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Open.Options` (struct)
+- `Microsoft.Windows32.Kernel.File.Permissions` (struct)
+- `Microsoft.Windows32.Kernel.File.Seek` (enum)
+- `Microsoft.Windows32.Kernel.File.Seek.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Seek.Origin` (enum)
+- `Microsoft.Windows32.Kernel.File.Size` (typealias)
+- `Microsoft.Windows32.Kernel.File.Space` (enum)
+- `Microsoft.Windows32.Kernel.File.Stats` (struct)
+- `Microsoft.Windows32.Kernel.File.Stats.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Stats.Kind` (enum)
+- `Microsoft.Windows32.Kernel.File.Stats.Kind.Device` (enum)
+- `Microsoft.Windows32.Kernel.File.Stats.Kind.Link` (enum)
+- `Microsoft.Windows32.Kernel.File.System` (enum)
+- `Microsoft.Windows32.Kernel.File.System.Stats` (enum)
+- `Microsoft.Windows32.Kernel.File.System.Stats.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Times` (enum)
+- `Microsoft.Windows32.Kernel.File.Times.Error` (enum)
+- `Microsoft.Windows32.Kernel.File.Times.Error.IO` (enum)
+- `Microsoft.Windows32.Kernel.File.Times.Error.Path` (enum)
+- `Microsoft.Windows32.Kernel.File.Times.Error.Permission` (enum)
+- `Microsoft.Windows32.Kernel.Group` (enum)
+- `Microsoft.Windows32.Kernel.Group.ID` (typealias)
+- `Microsoft.Windows32.Kernel.IO` (enum)
+- `Microsoft.Windows32.Kernel.IO.Blocking` (enum)
+- `Microsoft.Windows32.Kernel.IO.Blocking.Error` (enum)
+- `Microsoft.Windows32.Kernel.IO.Error` (enum)
+- `Microsoft.Windows32.Kernel.IO.Read` (enum)
+- `Microsoft.Windows32.Kernel.IO.Read.Error` (enum)
+- `Microsoft.Windows32.Kernel.IO.Write` (enum)
+- `Microsoft.Windows32.Kernel.IO.Write.Error` (enum)
+- `Microsoft.Windows32.Kernel.Inode` (struct)
+- `Microsoft.Windows32.Kernel.Link` (enum)
+- `Microsoft.Windows32.Kernel.Link.Count` (typealias)
+- `Microsoft.Windows32.Kernel.Link.Error` (enum)
+- `Microsoft.Windows32.Kernel.Link.Symbolic` (enum)
+- `Microsoft.Windows32.Kernel.Link.Symbolic.Error` (enum)
+- `Microsoft.Windows32.Kernel.Lock` (enum)
+- `Microsoft.Windows32.Kernel.Lock.Acquire` (enum)
+- `Microsoft.Windows32.Kernel.Lock.Error` (enum)
+- `Microsoft.Windows32.Kernel.Lock.Immediate` (enum)
+- `Microsoft.Windows32.Kernel.Lock.Kind` (enum)
+- `Microsoft.Windows32.Kernel.Lock.Range` (enum)
+- `Microsoft.Windows32.Kernel.Permission` (enum)
+- `Microsoft.Windows32.Kernel.Permission.Error` (enum)
+- `Microsoft.Windows32.Kernel.Pipe` (enum)
+- `Microsoft.Windows32.Kernel.Pipe.Error` (enum)
+- `Microsoft.Windows32.Kernel.Socket` (enum)
+- `Microsoft.Windows32.Kernel.Socket.Backlog` (struct)
+- `Microsoft.Windows32.Kernel.Socket.Error` (enum)
+- `Microsoft.Windows32.Kernel.Socket.Shutdown` (enum)
+- `Microsoft.Windows32.Kernel.Socket.Shutdown.Error` (enum)
+- `Microsoft.Windows32.Kernel.Socket.Shutdown.How` (enum)
+- `Microsoft.Windows32.Kernel.Storage` (enum)
+- `Microsoft.Windows32.Kernel.Storage.Error` (enum)
+- `Microsoft.Windows32.Kernel.User` (enum)
+- `Microsoft.Windows32.Kernel.User.ID` (typealias)
 
 ### Microsoft_Windows_32_Kernel_Environment
 
-- `Microsoft.Windows.32.Kernel.Environment` (enum)
-- `Microsoft.Windows.32.Kernel.Environment.Folder` (enum)
-- `Microsoft.Windows.32.Kernel.Environment.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Environment.Error.Invalid` (enum)
+- `Microsoft.Windows32.Kernel.Environment` (enum)
+- `Microsoft.Windows32.Kernel.Environment.Error` (enum)
+- `Microsoft.Windows32.Kernel.Environment.Error.Invalid` (enum)
 
 ### Microsoft_Windows_32_Kernel_File
 
-- `Microsoft.Windows.32.File` (enum)
-- `Microsoft.Windows.32.Kernel.File.Open.Mode` (struct)
-- `Microsoft.Windows.32.Kernel.Pipe.Descriptors` (typealias)
+- `Microsoft.Windows32.File` (enum)
+- `Microsoft.Windows32.Kernel.File.Open.Mode` (struct)
+- `Microsoft.Windows32.Kernel.Pipe.Descriptors` (typealias)
 
 ### Microsoft_Windows_32_Kernel_Lock
 
-- `Microsoft.Windows.32.Kernel.Lock.Token` (struct)
+- `Microsoft.Windows32.Kernel.Lock.Token` (struct)
 
 ### Microsoft_Windows_32_Kernel_Process
 
-- `Microsoft.Windows.32.Kernel.Process` (enum)
-- `Microsoft.Windows.32.Kernel.Process.Error` (enum)
-- `Microsoft.Windows.32.Kernel.Process.ID` (struct)
-- `Microsoft.Windows.32.Kernel.Process.Spawn` (enum)
-- `Microsoft.Windows.32.Kernel.Process.Spawn.Actions` (struct)
-- `Microsoft.Windows.32.Kernel.Process.Spawn.Result` (struct)
+- `Microsoft.Windows32.Kernel.Process` (enum)
+- `Microsoft.Windows32.Kernel.Process.Error` (enum)
+- `Microsoft.Windows32.Kernel.Process.ID` (struct)
+- `Microsoft.Windows32.Kernel.Process.Spawn` (enum)
+- `Microsoft.Windows32.Kernel.Process.Spawn.Actions` (struct)
+- `Microsoft.Windows32.Kernel.Process.Spawn.Result` (struct)
 
 ### Microsoft_Windows_32_Kernel_System
 
-- `Microsoft.Windows.32.Kernel.Random` (enum)
+- `Microsoft.Windows32.Kernel.Random` (enum)
 
 ### Microsoft_Windows_32_Loader
 
-- `Microsoft.Windows.32.Loader` (typealias)
+- `Microsoft.Windows32.Loader` (typealias)
 
 ### Microsoft_Windows_32_Memory
 
-- `Microsoft.Windows.32.Memory` (enum)
-- `Microsoft.Windows.32.Memory.Allocation` (enum)
-- `Microsoft.Windows.32.Memory.Allocation.Statistics` (struct)
+- `Microsoft.Windows32.Memory` (enum)
+- `Microsoft.Windows32.Memory.Allocation` (enum)
+- `Microsoft.Windows32.Memory.Allocation.Statistics` (struct)
