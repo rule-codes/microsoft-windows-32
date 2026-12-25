@@ -321,6 +321,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .target(name: "Microsoft Windows 32 Kernel File"),
+                .product(name: "Cardinal", package: "cardinal"),
             ],
             linkerSettings: [
                 .linkedLibrary("Advapi32", .when(platforms: [.windows])),

@@ -1,4 +1,5 @@
 #if File && os(Windows)
+    public import Cardinal
     internal import WinSDK
 
     extension Microsoft.Windows32.Kernel.Process {
@@ -47,7 +48,7 @@
         }
 
         @discardableResult
-        public static func close(windowsOf process: UInt32) -> Int {
+        public static func close(windowsOf process: UInt32) -> Cardinal {
             var request = CloseRequest(process: process)
             unsafe withUnsafeMutablePointer(to: &request) { pointer in
                 _ = unsafe EnumWindows(
@@ -65,7 +66,7 @@
                     LPARAM(Int(bitPattern: pointer))
                 )
             }
-            return request.posted
+            return Cardinal(UInt(request.posted))
         }
     }
 
