@@ -1,0 +1,99 @@
+#if Directory && os(Windows)
+    internal import WinSDK
+
+    extension Microsoft.Windows32.Kernel.Directory.Changes {
+
+        @safe public final class Request {
+
+            public let descriptor: Microsoft.Windows32.Kernel.Descriptor
+
+            public let filter: Microsoft.Windows32.Kernel.Directory.Changes.Filter
+
+            public let subtree: Bool
+
+            private let buffer: UnsafeMutableRawBufferPointer
+
+            private let overlapped: UnsafeMutablePointer<OVERLAPPED>
+
+            private var pending = false
+
+            public init(
+                path: borrowing Path.Borrowed,
+                filter: Microsoft.Windows32.Kernel.Directory.Changes.Filter,
+                subtree: Bool = false
+            ) throws(Microsoft.Windows32.Kernel.Directory.Changes.Error) {
+                let handle = unsafe path.withUnsafePointer { pointer in
+                    unsafe CreateFileW(
+                        UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self),
+                        DWORD(FILE_LIST_DIRECTORY),
+                        DWORD(FILE_SHARE_READ) | DWORD(FILE_SHARE_WRITE) | DWORD(FILE_SHARE_DELETE),
+                        nil,
+                        DWORD(OPEN_EXISTING),
+                        DWORD(FILE_FLAG_BACKUP_SEMANTICS) | DWORD(FILE_FLAG_OVERLAPPED),
+                        nil
+                    )
+                }
+                guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
+                    throw .open(code: GetLastError())
+                }
+                self.descriptor = Microsoft.Windows32.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
+                self.filter = filter
+                self.subtree = subtree
+                unsafe self.buffer = UnsafeMutableRawBufferPointer.allocate(byteCount: 65_536, alignment: 8)
+                unsafe self.overlapped = UnsafeMutablePointer<OVERLAPPED>.allocate(capacity: 1)
+            }
+
+            deinit {
+                if pending {
+                    let handle = unsafe Microsoft.Windows32.Kernel.Descriptor.handle(from: descriptor._rawValue)
+                    _ = unsafe CancelIoEx(handle, overlapped)
+                    var count: DWORD = 0
+                    _ = unsafe GetOverlappedResult(handle, overlapped, &count, true)
+                }
+                unsafe overlapped.deallocate()
+                unsafe buffer.deallocate()
+            }
+        }
+    }
+
+    extension Microsoft.Windows32.Kernel.Directory.Changes.Request {
+
+        public func start() throws(Microsoft.Windows32.Kernel.Directory.Changes.Error) {
+            precondition(!pending, "One change request at a time")
+            unsafe overlapped.initialize(to: OVERLAPPED())
+            let started = unsafe ReadDirectoryChangesW(
+                Microsoft.Windows32.Kernel.Descriptor.handle(from: descriptor._rawValue),
+                buffer.baseAddress,
+                DWORD(buffer.count),
+                subtree,
+                DWORD(filter),
+                nil,
+                overlapped,
+                nil
+            )
+            guard started else { throw .request(code: GetLastError()) }
+            pending = true
+        }
+
+        public func batch(
+            length: UInt32
+        ) throws(Microsoft.Windows32.Kernel.Directory.Changes.Error) -> Microsoft.Windows32.Kernel.Directory.Changes.Batch {
+            pending = false
+            let count = Int(length)
+            guard count <= buffer.count else { throw .malformed }
+            let bytes = unsafe [UInt8](UnsafeRawBufferPointer(rebasing: buffer[..<count]))
+            return try Microsoft.Windows32.Kernel.Directory.Changes.Batch(decoding: bytes)
+        }
+
+        public func failed() {
+            pending = false
+        }
+    }
+
+    extension DWORD {
+
+        fileprivate init(_ filter: Microsoft.Windows32.Kernel.Directory.Changes.Filter) {
+            self = filter.rawValue
+        }
+    }
+#endif
