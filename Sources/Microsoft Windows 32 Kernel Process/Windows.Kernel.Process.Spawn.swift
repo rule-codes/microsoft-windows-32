@@ -73,8 +73,8 @@
                     environment: environment,
                     workingDirectory: workingDirectory,
                     actions: actions,
-                    options: options,
                     suspended: options.suspended,
+                    options: options,
                     preparation: { _ in }
                 )
             }
@@ -86,8 +86,8 @@
                 environment: UnsafeMutableRawPointer?,
                 workingDirectory: UnsafePointer<UInt16>?,
                 actions: borrowing Actions,
-                options: Options,
-                job: borrowing Microsoft.Windows32.Kernel.Process.Job
+                job: borrowing Microsoft.Windows32.Kernel.Process.Job,
+                options: Options
             ) throws(Microsoft.Windows32.Kernel.Process.Error) -> Result {
                 let resumes = !options.suspended
                 return try unsafe _spawn(
@@ -96,8 +96,8 @@
                     environment: environment,
                     workingDirectory: workingDirectory,
                     actions: actions,
-                    options: options,
-                    suspended: true
+                    suspended: true,
+                    options: options
                 ) { (result: borrowing Result) throws(Microsoft.Windows32.Kernel.Process.Error) in
                     try job.assign(result.processHandle)
                     if resumes {
@@ -113,8 +113,8 @@
                 environment: UnsafeMutableRawPointer?,
                 workingDirectory: UnsafePointer<WCHAR>?,
                 actions: borrowing Actions,
-                options: Options = Options(),
                 suspended: Bool,
+                options: Options = Options(),
                 preparation: (borrowing Result) throws(Microsoft.Windows32.Kernel.Process.Error) -> Void
             ) throws(Microsoft.Windows32.Kernel.Process.Error) -> Result {
                 var startupInfo = unsafe STARTUPINFOEXW()
