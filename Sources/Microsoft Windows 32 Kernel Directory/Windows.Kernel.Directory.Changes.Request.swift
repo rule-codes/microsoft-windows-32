@@ -80,7 +80,7 @@
         ) throws(Microsoft.Windows32.Kernel.Directory.Changes.Error) -> Microsoft.Windows32.Kernel.Directory.Changes.Batch {
             pending = false
             let count = Int(length)
-            guard count <= buffer.count else { throw .malformed }
+            guard unsafe count <= buffer.count else { throw .malformed }
             let bytes = unsafe [UInt8](UnsafeRawBufferPointer(rebasing: buffer[..<count]))
             return try Microsoft.Windows32.Kernel.Directory.Changes.Batch(decoding: bytes)
         }
