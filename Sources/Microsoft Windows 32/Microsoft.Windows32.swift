@@ -1,4 +1,4 @@
 extension Microsoft {
 
-    @frozen public enum Windows32: Sendable {}
+    public enum Windows32: Sendable {}
 }

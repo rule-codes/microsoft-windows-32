@@ -1,4 +1,4 @@
-#if Kernel && os(Windows)
+#if File
     import Testing
     import Microsoft_Windows_32_Kernel
     import Microsoft_Windows_32_Kernel_Process

@@ -235,6 +235,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .target(name: "Microsoft Windows 32 Kernel Clock"),
+                .product(name: "Clock", package: "clock", condition: .when(traits: ["Clock"])),
             ]
         ),
 
@@ -250,6 +251,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "String", package: "string", condition: .when(traits: ["Directory"])),
+                .product(name: "Path", package: "path", condition: .when(traits: ["Directory"])),
             ]
         ),
 
@@ -260,6 +262,7 @@ let package = Package(
                 .product(name: "Sequence", package: "sequence", condition: .when(traits: ["Environment"])),
                 .product(name: "String", package: "string", condition: .when(traits: ["Environment"])),
                 .product(name: "Path", package: "path", condition: .when(traits: ["Environment"])),
+                .product(name: "Error", package: "error", condition: .when(traits: ["Environment"])),
             ],
             linkerSettings: [
                 .linkedLibrary("Shell32", .when(platforms: [.windows])),
@@ -279,13 +282,16 @@ let package = Package(
                 .product(name: "Random", package: "random"),
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .product(name: "Byte", package: "byte"),
+                .product(name: "Error", package: "error"),
+                .target(name: "Microsoft Windows 32"),
             ]
         ),
 
         .target(
             name: "Microsoft Windows 32 Kernel IO",
             dependencies: [
-                .target(name: "Microsoft Windows 32 Kernel")
+                .target(name: "Microsoft Windows 32 Kernel"),
+                .product(name: "Error", package: "error", condition: .when(platforms: [.windows], traits: ["IO"])),
             ],
             linkerSettings: [
                 .linkedLibrary("ntdll", .when(platforms: [.windows]))
@@ -313,6 +319,8 @@ let package = Package(
                     condition: .when(traits: ["MemoryMap"])
                 ),
                 .product(name: "Space", package: "space", condition: .when(traits: ["MemoryMap"])),
+                .product(name: "Error", package: "error", condition: .when(platforms: [.windows], traits: ["MemoryMap"])),
+                .product(name: "Memory", package: "memory", condition: .when(traits: ["MemoryMap"])),
             ]
         ),
 
@@ -322,6 +330,7 @@ let package = Package(
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .target(name: "Microsoft Windows 32 Kernel File"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Path", package: "path", condition: .when(platforms: [.windows])),
             ],
             linkerSettings: [
                 .linkedLibrary("Advapi32", .when(platforms: [.windows])),
@@ -336,6 +345,7 @@ let package = Package(
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions", condition: .when(traits: ["StandardLibraryExtensions"])),
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .target(name: "Microsoft Windows 32 Kernel IO"),
+                .product(name: "Error", package: "error", condition: .when(platforms: [.windows], traits: ["StandardLibraryExtensions"])),
             ]
         ),
 
@@ -353,7 +363,9 @@ let package = Package(
         .target(
             name: "Microsoft Windows 32 Kernel Thread",
             dependencies: [
-                .target(name: "Microsoft Windows 32 Kernel")
+                .target(name: "Microsoft Windows 32 Kernel"),
+                .product(name: "Error", package: "error", condition: .when(platforms: [.windows])),
+                .product(name: "Memory", package: "memory", condition: .when(platforms: [.windows])),
             ]
         ),
 
@@ -455,7 +467,8 @@ let package = Package(
         .testTarget(
             name: "Microsoft Windows 32 Loader Tests",
             dependencies: [
-                .target(name: "Microsoft Windows 32 Loader")
+                .target(name: "Microsoft Windows 32 Loader"),
+                .product(name: "Loader", package: "loader", condition: .when(platforms: [.windows], traits: ["Loader"])),
             ]
         ),
         .testTarget(
