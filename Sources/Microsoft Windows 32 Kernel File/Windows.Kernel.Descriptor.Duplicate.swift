@@ -39,6 +39,15 @@
         }
     }
 
+    extension Microsoft.Windows32.Kernel.Descriptor.Duplicate {
+
+        public static func duplicate(
+            rawValue: UInt
+        ) throws(Error) -> Microsoft.Windows32.Kernel.Descriptor {
+            Microsoft.Windows32.Kernel.Descriptor(_rawValue: try duplicate(rawValue))
+        }
+    }
+
     extension Microsoft.Windows32.Kernel.Descriptor.Duplicate.Error {
 
         @usableFromInline
