@@ -153,7 +153,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Microsoft.Windows32.Kernel.File.Stats.Kind.Device` (enum)
 - `Microsoft.Windows32.Kernel.File.Stats.Kind.Link` (enum)
 - `Microsoft.Windows32.Kernel.File.System` (enum)
-- `Microsoft.Windows32.Kernel.File.System.Stats` (enum)
+- `Microsoft.Windows32.Kernel.File.System.Stats` (struct)
 - `Microsoft.Windows32.Kernel.File.System.Stats.Error` (enum)
 - `Microsoft.Windows32.Kernel.File.Times` (enum)
 - `Microsoft.Windows32.Kernel.File.Times.Error` (enum)
