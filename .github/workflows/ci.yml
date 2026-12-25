@@ -25,3 +25,6 @@ jobs:
     if: ${{ !github.event.repository.private }}
     name: ci / matrix
     uses: rule-codes/.github/.github/workflows/swift-ci.yml@main
+    # Every source of this package is inside #if os(Windows), so the Linux leg compiles nothing.
+    with:
+      windows: true
