@@ -11,9 +11,10 @@
             let wbuffer = unsafe UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
                 to: WCHAR.self
             )
+            SetLastError(DWORD(ERROR_SUCCESS))
             let result = unsafe GetEnvironmentVariableW(name, wbuffer, DWORD(buffer.count))
 
-            if result == 0 {
+            if result == 0, GetLastError() != DWORD(ERROR_SUCCESS) {
                 throw .current()
             }
 
@@ -41,10 +42,11 @@
                 let wbuffer = unsafe UnsafeMutableRawPointer(bufferPtr.nonEmptyBaseAddress).assumingMemoryBound(
                     to: WCHAR.self
                 )
+                SetLastError(DWORD(ERROR_SUCCESS))
                 return unsafe GetEnvironmentVariableW(name, wbuffer, DWORD(bufferPtr.count))
             }
 
-            if result == 0 {
+            if result == 0, GetLastError() != DWORD(ERROR_SUCCESS) {
                 return nil
             }
 

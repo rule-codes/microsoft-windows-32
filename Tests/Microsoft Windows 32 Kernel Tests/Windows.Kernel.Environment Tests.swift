@@ -165,6 +165,51 @@
 
     extension Microsoft.Windows32.Kernel.Environment.Test.EdgeCase {
         @Test
+        func `get reads a variable set to the empty text as empty`() throws {
+            let name = Array("TEST_EMPTY_VAR_\(GetCurrentProcessId())".utf16) + [0]
+            let value: [UInt16] = [0]
+
+            try name.withUnsafeBufferPointer { namePtr in
+                try value.withUnsafeBufferPointer { valuePtr in
+                    let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
+                        to: WCHAR.self
+                    )
+                    let wvalue = unsafe UnsafeRawPointer(valuePtr.baseAddress!).assumingMemoryBound(
+                        to: WCHAR.self
+                    )
+                    unsafe try Microsoft.Windows32.Kernel.Environment.set(name: wname, value: wvalue)
+                }
+            }
+
+            let result = name.withUnsafeBufferPointer { namePtr in
+                let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
+                    to: WCHAR.self
+                )
+                return unsafe Microsoft.Windows32.Kernel.Environment.get(name: wname)
+            }
+
+            var buffer = [UInt16](repeating: 0, count: 8)
+            let length = try name.withUnsafeBufferPointer { namePtr in
+                try buffer.withUnsafeMutableBufferPointer { bufferPtr in
+                    let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
+                        to: WCHAR.self
+                    )
+                    return unsafe try Microsoft.Windows32.Kernel.Environment.get(name: wname, into: bufferPtr)
+                }
+            }
+
+            #expect(result == [])
+            #expect(length == 0)
+
+            try name.withUnsafeBufferPointer { namePtr in
+                let wname = unsafe UnsafeRawPointer(namePtr.baseAddress!).assumingMemoryBound(
+                    to: WCHAR.self
+                )
+                unsafe try Microsoft.Windows32.Kernel.Environment.unset(name: wname)
+            }
+        }
+
+        @Test
         func `unset nonexistent variable succeeds`() throws {
             let varName = "NONEXISTENT_UNSET_\(GetCurrentProcessId())"
             let name = Array(varName.utf16) + [0]
