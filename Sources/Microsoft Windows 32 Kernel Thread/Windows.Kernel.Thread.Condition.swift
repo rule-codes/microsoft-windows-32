@@ -1,5 +1,8 @@
 #if Kernel && os(Windows)
     package import WinSDK
+    #if Clock
+        internal import Microsoft_Windows_32_Kernel_Clock
+    #endif
 
     extension Microsoft.Windows32.Kernel.Thread {
 
@@ -24,15 +27,21 @@
             }
         }
 
-        public func wait(mutex: Microsoft.Windows32.Kernel.Thread.Mutex, timeout: Swift.Duration) -> Bool {
-            unsafe mutex.withUnsafeMutablePointer { mutexPtr in
-                let (seconds, attoseconds) = timeout.components
-                let totalMs = seconds * 1000 + attoseconds / 1_000_000_000_000_000
-                let ms = DWORD(min(totalMs, Int64(DWORD.max - 1)))
-
-                return unsafe SleepConditionVariableSRW(&cond, mutexPtr, ms, 0)
+        #if Clock
+            public func wait(mutex: Microsoft.Windows32.Kernel.Thread.Mutex, timeout: Swift.Duration) -> Bool {
+                let end = Clock.Continuous.now.offset + timeout
+                var remaining = timeout
+                repeat {
+                    let (seconds, attoseconds) = min(max(remaining, .zero), .milliseconds(INFINITE - 1)).components
+                    let (whole, part) = attoseconds.quotientAndRemainder(dividingBy: 1_000_000_000_000_000)
+                    if wait(mutex: mutex, milliseconds: DWORD(seconds * 1000 + whole + (part > 0 ? 1 : 0))) {
+                        return true
+                    }
+                    remaining = end - Clock.Continuous.now.offset
+                } while remaining > .zero
+                return false
             }
-        }
+        #endif
 
         package func wait(mutex: Microsoft.Windows32.Kernel.Thread.Mutex, milliseconds: DWORD) -> Bool {
             unsafe mutex.withUnsafeMutablePointer { mutexPtr in
