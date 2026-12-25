@@ -112,7 +112,7 @@ let package = Package(
         .trait(name: "Message", description: "Microsoft Windows 32 Message: a thread's message queue and its loop", enabledTraits: ["Kernel"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/microsoft", branch: "main"),
+        .package(url: "https://github.com/rule-codes/microsoft-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["Lock", "Map", "Shared", "Cursor", "MemorySmall", "MemoryAllocatorArena", "MemoryInline"]),
         .package(
             url: "https://github.com/rule-codes/clock",
@@ -198,7 +198,7 @@ let package = Package(
         .target(
             name: "Microsoft Windows 32",
             dependencies: [
-                .product(name: "Microsoft", package: "microsoft")
+                .product(name: "Microsoft", package: "microsoft-publications")
             ]
         ),
         .target(
