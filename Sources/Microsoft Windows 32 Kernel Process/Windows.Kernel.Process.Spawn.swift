@@ -241,7 +241,7 @@
                 process: inout PROCESS_INFORMATION
             ) -> Bool {
                 let user: [WCHAR] = Array(credentials.user.utf16) + [0]
-                let domain: [WCHAR] = Array((credentials.domain ?? ".").utf16) + [0]
+                let accounts: [WCHAR] = Array(credentials.accounts.name.utf16) + [0]
                 var password: [WCHAR] = credentials.password.units + [0]
                 defer {
                     password.withUnsafeMutableBytes { bytes in
@@ -251,11 +251,11 @@
                     }
                 }
                 return user.withUnsafeBufferPointer { user in
-                    domain.withUnsafeBufferPointer { domain in
+                    accounts.withUnsafeBufferPointer { accounts in
                         password.withUnsafeBufferPointer { password in
                             unsafe CreateProcessWithLogonW(
                                 user.baseAddress,
-                                domain.baseAddress,
+                                accounts.baseAddress,
                                 password.baseAddress,
                                 DWORD(credentials.loadsProfile ? LOGON_WITH_PROFILE : 0),
                                 executable,

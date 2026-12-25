@@ -5,15 +5,15 @@
 
             public var user: Swift.String
 
-            public var domain: Swift.String?
+            public var accounts: Accounts
 
             public var password: Password
 
             public var loadsProfile: Bool
 
-            public init(user: Swift.String, domain: Swift.String? = nil, password: Password, loadsProfile: Bool = false) {
+            public init(user: Swift.String, accounts: Accounts = .local, password: Password, loadsProfile: Bool = false) {
                 self.user = user
-                self.domain = domain
+                self.accounts = accounts
                 self.password = password
                 self.loadsProfile = loadsProfile
             }
