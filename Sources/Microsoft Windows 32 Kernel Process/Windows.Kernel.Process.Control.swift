@@ -50,7 +50,7 @@
         @discardableResult
         public static func close(windowsOf process: UInt32) -> Cardinal {
             var request = CloseRequest(process: process)
-            unsafe withUnsafeMutablePointer(to: &request) { pointer in
+            withUnsafeMutablePointer(to: &request) { pointer in
                 _ = unsafe EnumWindows(
                     { window, parameter in
                         guard let request = unsafe UnsafeMutablePointer<CloseRequest>(bitPattern: Int(parameter)) else {
