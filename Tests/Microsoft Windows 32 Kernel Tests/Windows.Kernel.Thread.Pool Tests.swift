@@ -175,7 +175,7 @@
         }
 
         @Test
-        func `a timer of the pool fires no earlier than it is set, with a tolerance`() throws {
+        func `a timer of the pool fires with a tolerance, and its callback sets it again`() throws {
             let fired = try Signal()
             let count = Count()
             let timer = try Pool.Timer(on: .shared) { firing in
