@@ -64,7 +64,7 @@
         @inlinable
         public var parent: Self? {
             guard let separator = _lastSeparator(before: view.count) else { return nil }
-            if separator == 0 { return nil }
+            if separator == 0 { return view.count == 1 ? nil : prefix(1) }
             if separator == 2 && _isDrive {
                 if view.count == 3 { return nil }
                 return prefix(3)

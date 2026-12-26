@@ -50,6 +50,9 @@
                 #expect(p.parent?.parent?.parent == nil)
                 let mixed: Path = "C:/Users/a"
                 #expect(mixed.parent == "C:/Users")
+                let rooted: Path = #"\a"#
+                #expect(rooted.parent == #"\"#)
+                #expect(rooted.parent?.parent == nil)
             }
             @Test func components() {
                 let p: Path = #"C:\Users\\a/b\"#

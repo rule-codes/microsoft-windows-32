@@ -15,6 +15,8 @@
 
             private let overlapped: UnsafeMutablePointer<OVERLAPPED>
 
+            private let completed: Microsoft.Windows32.Kernel.Event
+
             private var pending = false
 
             public init(
@@ -37,6 +39,13 @@
                     throw .open(code: GetLastError())
                 }
                 self.descriptor = Microsoft.Windows32.Kernel.Descriptor(_raw: UInt(bitPattern: handle))
+                do throws(Microsoft.Windows32.Kernel.Event.Error) {
+                    self.completed = try Microsoft.Windows32.Kernel.Event(reset: .manual)
+                } catch {
+                    switch error {
+                    case .platform(let code): throw .open(code: code.win32 ?? 0)
+                    }
+                }
                 self.filter = filter
                 self.subtree = subtree
                 unsafe self.buffer = UnsafeMutableRawBufferPointer.allocate(byteCount: 65_536, alignment: 8)
@@ -61,6 +70,7 @@
         public func start() throws(Microsoft.Windows32.Kernel.Directory.Changes.Error) {
             precondition(!pending, "One change request at a time")
             unsafe overlapped.initialize(to: OVERLAPPED())
+            unsafe overlapped.pointee.hEvent = Microsoft.Windows32.Kernel.Descriptor.handle(from: completed.descriptor._rawValue)
             let started = unsafe ReadDirectoryChangesW(
                 Microsoft.Windows32.Kernel.Descriptor.handle(from: descriptor._rawValue),
                 buffer.baseAddress,
