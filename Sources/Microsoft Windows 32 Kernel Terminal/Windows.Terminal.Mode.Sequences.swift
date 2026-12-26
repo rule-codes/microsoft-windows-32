@@ -2,6 +2,7 @@
     internal import Error
     internal import Microsoft_Windows_32_Kernel_Console
     public import Terminal
+    public import Terminal_Error
     package import WinSDK
 
     extension Terminal.Mode {

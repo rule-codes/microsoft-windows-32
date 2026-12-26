@@ -5,6 +5,7 @@
     import Microsoft_Windows_32_Kernel_Console
     import Microsoft_Windows_32_Kernel_Terminal
     import Terminal
+    import Terminal_Error
 
     @Suite struct `Windows.Terminal.Mode.Sequences Tests` {
 

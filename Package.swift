@@ -311,6 +311,7 @@ let package = Package(
                 .target(name: "Microsoft Windows 32 Kernel File"),
                 .product(name: "Error", package: "error", condition: .when(traits: ["Terminal"])),
                 .product(name: "Terminal", package: "terminal", condition: .when(traits: ["Terminal"])),
+                .product(name: "Terminal Error", package: "terminal", condition: .when(traits: ["Terminal"])),
             ]
         ),
 
@@ -459,6 +460,7 @@ let package = Package(
                 .product(name: "Memory", package: "memory"),
                 .product(name: "IETF RFC 768", package: "ietf-rfc-768", condition: .when(platforms: [.windows])),
                 .product(name: "Terminal", package: "terminal", condition: .when(traits: ["Terminal"])),
+                .product(name: "Terminal Error", package: "terminal", condition: .when(traits: ["Terminal"])),
             ]
         ),
         .target(
