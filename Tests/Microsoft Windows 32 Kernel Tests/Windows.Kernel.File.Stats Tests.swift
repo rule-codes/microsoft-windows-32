@@ -18,6 +18,7 @@
     import Microsoft_Windows_32_Kernel_Thread
     import Microsoft_Windows_32_Kernel_Time
     import Path
+    import String
 
     extension Microsoft.Windows32.Kernel.File.Stats {
         enum Test {

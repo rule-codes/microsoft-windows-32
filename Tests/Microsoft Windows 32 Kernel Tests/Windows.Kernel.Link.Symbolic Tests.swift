@@ -23,6 +23,7 @@
     import Random
     import CPU
     import Memory
+    import String
 
     extension Microsoft.Windows32.Kernel.Link.Symbolic {
         enum Test {

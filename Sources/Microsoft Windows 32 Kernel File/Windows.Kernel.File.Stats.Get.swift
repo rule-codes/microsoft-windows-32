@@ -1,5 +1,6 @@
 #if File && os(Windows)
     public import WinSDK
+    public import String
 
     extension Microsoft.Windows32.Kernel.File.Stats {
 

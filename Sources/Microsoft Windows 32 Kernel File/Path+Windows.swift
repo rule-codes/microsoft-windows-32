@@ -1,4 +1,5 @@
 #if File && os(Windows)
+    public import String
 
     extension Path.`Protocol` where Self: ~Copyable {
 

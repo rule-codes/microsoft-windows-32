@@ -2,6 +2,7 @@
     internal import WinSDK
     public import Path
     import Error
+    public import String
 
     extension Microsoft.Windows32.Kernel.File.Attributes {
 

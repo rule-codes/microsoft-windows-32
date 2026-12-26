@@ -1,5 +1,6 @@
 #if File && os(Windows)
     internal import WinSDK
+    public import String
 
     extension Microsoft.Windows32.Kernel.Link.Symbolic {
 

@@ -6,6 +6,7 @@
 
     #if os(Windows)
         package import WinSDK
+        internal import String
 
         extension Microsoft.Windows32.File {
 
