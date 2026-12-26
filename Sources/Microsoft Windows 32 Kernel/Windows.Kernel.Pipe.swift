@@ -7,16 +7,6 @@
     extension Microsoft.Windows32.Kernel.Pipe {
     }
 
-    extension Microsoft.Windows32.Kernel.Pipe.Error: Equatable {
-        public static func == (lhs: Self, rhs: Self) -> Bool {
-            switch (lhs, rhs) {
-            case (.handle(let l), .handle(let r)): return l == r
-            case (.platform(let l), .platform(let r)): return l == r
-            default: return false
-            }
-        }
-    }
-
     extension Microsoft.Windows32.Kernel.Pipe.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {

@@ -1,21 +1,10 @@
 #if Kernel
     extension Microsoft.Windows32.Kernel.IO.Read {
 
-        public enum Error: Swift.Error {
+        public enum Error: Swift.Error, Swift.Hashable {
             case handle(Microsoft.Windows32.Kernel.Descriptor.Validity.Error)
             case blocking(Microsoft.Windows32.Kernel.IO.Blocking.Error)
             case platform(Error::Error)
-        }
-    }
-
-    extension Microsoft.Windows32.Kernel.IO.Read.Error: Equatable {
-        public static func == (lhs: Self, rhs: Self) -> Bool {
-            switch (lhs, rhs) {
-            case (.handle(let l), .handle(let r)): return l == r
-            case (.blocking(let l), .blocking(let r)): return l == r
-            case (.platform(let l), .platform(let r)): return l == r
-            default: return false
-            }
         }
     }
 
@@ -28,6 +17,4 @@
             }
         }
     }
-
-    extension Microsoft.Windows32.Kernel.IO.Read.Error: Swift.Hashable {}
 #endif

@@ -1,17 +1,9 @@
 #if Kernel
     extension Microsoft.Windows32.Kernel.Socket {
 
-        public enum Error: Swift.Error {
+        public enum Error: Swift.Error, Swift.Hashable {
 
             case platform(Error::Error)
-        }
-    }
-
-    extension Microsoft.Windows32.Kernel.Socket.Error: Equatable {
-        public static func == (lhs: Self, rhs: Self) -> Bool {
-            switch (lhs, rhs) {
-            case (.platform(let l), .platform(let r)): return l == r
-            }
         }
     }
 
@@ -22,6 +14,4 @@
             }
         }
     }
-
-    extension Microsoft.Windows32.Kernel.Socket.Error: Swift.Hashable {}
 #endif

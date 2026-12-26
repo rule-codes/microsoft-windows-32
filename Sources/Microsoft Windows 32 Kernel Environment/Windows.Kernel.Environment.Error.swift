@@ -3,7 +3,7 @@
 
     extension Microsoft.Windows32.Kernel.Environment {
 
-        public enum Error: Swift.Error {
+        public enum Error: Swift.Error, Swift.Hashable {
             case permission(Microsoft.Windows32.Kernel.Permission.Error)
             case invalid(Invalid)
             case platform(Error::Error)
@@ -27,17 +27,6 @@
         }
     #endif
 
-    extension Microsoft.Windows32.Kernel.Environment.Error: Equatable {
-        public static func == (lhs: Self, rhs: Self) -> Bool {
-            switch (lhs, rhs) {
-            case (.permission(let l), .permission(let r)): return l == r
-            case (.invalid(let l), .invalid(let r)): return l == r
-            case (.platform(let l), .platform(let r)): return l == r
-            default: return false
-            }
-        }
-    }
-
     extension Microsoft.Windows32.Kernel.Environment.Error: CustomStringConvertible {
         public var description: Swift.String {
             switch self {
@@ -56,6 +45,4 @@
             }
         }
     }
-
-    extension Microsoft.Windows32.Kernel.Environment.Error: Swift.Hashable {}
 #endif
