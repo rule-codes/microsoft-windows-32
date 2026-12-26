@@ -6,13 +6,13 @@
 
         package static func systemTime() -> FILETIME {
             var fileTime = FILETIME()
-            unsafe GetSystemTimeAsFileTime(&fileTime)
+            unsafe GetSystemTimePreciseAsFileTime(&fileTime)
             return fileTime
         }
 
         package static func systemTimeRaw() -> UInt64 {
             var fileTime = FILETIME()
-            unsafe GetSystemTimeAsFileTime(&fileTime)
+            unsafe GetSystemTimePreciseAsFileTime(&fileTime)
             return UInt64(fileTime.dwHighDateTime) << 32 | UInt64(fileTime.dwLowDateTime)
         }
 

@@ -49,6 +49,24 @@
         }
 
         @Test
+        func `realtime advances in steps finer than the system tick`() {
+            var smallest = Int64.max
+            var last = Time::Time.Instant.realtime()
+            for _ in 0..<20 {
+                var now = Time::Time.Instant.realtime()
+                while now.seconds == last.seconds && now.nanoseconds == last.nanoseconds {
+                    now = Time::Time.Instant.realtime()
+                }
+                let step =
+                    (now.seconds - last.seconds) * 1_000_000_000 + Int64(now.nanoseconds) - Int64(last.nanoseconds)
+                smallest = Swift.min(smallest, step)
+                last = now
+            }
+
+            #expect(smallest < 100_000)
+        }
+
+        @Test
         func `realtime returns reasonable value`() {
             let now = Time::Time.Instant.realtime()
 
