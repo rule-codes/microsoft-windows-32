@@ -223,6 +223,7 @@ let package = Package(
                     package: "memory"
                 ),
                 .product(name: "Clock", package: "clock"),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
             ]
         ),
 

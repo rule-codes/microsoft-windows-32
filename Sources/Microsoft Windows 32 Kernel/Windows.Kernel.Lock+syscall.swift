@@ -1,5 +1,6 @@
 #if Kernel
     import Error
+    internal import Standard_Library_Extensions
 
     #if os(Windows)
         internal import Space
@@ -58,10 +59,7 @@
             _ range: Microsoft.Windows32.Kernel.Lock.Range
         ) throws(Microsoft.Windows32.Kernel.Lock.Error) -> Bool {
             guard case .bytes(let start, let end) = range else { return true }
-            if end.underlying < start.underlying {
-                throw .invalidRange(start: start.underlying, end: end.underlying)
-            }
-            return end.underlying != start.underlying
+            return try start.underlying.precedes(end.underlying, else: Self.Error.invalidRange)
         }
 
         #if os(Windows)
