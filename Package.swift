@@ -372,6 +372,7 @@ let package = Package(
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "Error", package: "error", condition: .when(platforms: [.windows])),
                 .product(name: "Memory", package: "memory", condition: .when(platforms: [.windows])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(platforms: [.windows])),
                 .target(name: "Microsoft Windows 32 Kernel Clock"),
             ]
         ),
