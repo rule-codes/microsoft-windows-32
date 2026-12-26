@@ -42,7 +42,7 @@
             in environment: Environment = .init(),
             _ body: @escaping @Sendable (borrowing Callback) -> Void
         ) throws(Microsoft.Windows32.Kernel.Thread.Pool.Error) {
-            let held = Body(cleanup: environment.cleanup, body)
+            let held = Body(cleanup: environment.cleanup, runsLong: environment.runsLong, body)
             let context = unsafe UInt(bitPattern: Unmanaged.passRetained(held).toOpaque())
             let target = word
             var code: DWORD = 0
@@ -53,7 +53,7 @@
                             guard let context = unsafe context else { return }
                             let body = unsafe Unmanaged<Body>.fromOpaque(context).takeRetainedValue()
                             body.cleanup?.claim(UInt(bitPattern: context))
-                            body.run(Callback(instance: UInt(bitPattern: instance)))
+                            body.run(Callback(instance: UInt(bitPattern: instance), runsLong: body.runsLong))
                         },
                         UnsafeMutableRawPointer(bitPattern: context),
                         raw

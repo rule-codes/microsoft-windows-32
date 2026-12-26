@@ -9,9 +9,12 @@
 
             internal let stopping: Atomic<Bool>
 
-            internal init(_ body: @escaping @Sendable (borrowing Firing) -> Void) {
+            internal let runsLong: Bool
+
+            internal init(runsLong: Bool, _ body: @escaping @Sendable (borrowing Firing) -> Void) {
                 self.body = body
                 self.stopping = .init(false)
+                self.runsLong = runsLong
             }
         }
     }

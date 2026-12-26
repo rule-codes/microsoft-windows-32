@@ -206,5 +206,20 @@
             #expect(ran)
             #expect(count.completed == 1)
         }
+
+        @Test
+        func `a callback that asks twice to run long gets the same answer`() throws {
+            let done = try Signal()
+            let count = Count()
+            let pool = try Pool(limits: .init(least: 1, greatest: 4))
+            try pool.submit { callback in
+                let first = callback.mayRunLong()
+                if callback.mayRunLong() == first { count.visit() }
+                done.signal()
+            }
+            let ran = done.wait()
+            #expect(ran)
+            #expect(count.completed == 1)
+        }
     }
 #endif

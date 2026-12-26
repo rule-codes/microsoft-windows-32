@@ -15,7 +15,7 @@
                 in environment: Environment = .init(),
                 _ body: @escaping @Sendable (borrowing Firing) -> Void
             ) throws(Microsoft.Windows32.Kernel.Thread.Pool.Error) {
-                let state = State(body)
+                let state = State(runsLong: environment.runsLong, body)
                 let context = unsafe UInt(bitPattern: Unmanaged.passUnretained(state).toOpaque())
                 let target = pool.word
                 var code: DWORD = 0
@@ -28,7 +28,8 @@
                                 state.body(
                                     Firing(
                                         callback: Microsoft.Windows32.Kernel.Thread.Pool.Callback(
-                                            instance: UInt(bitPattern: instance)
+                                            instance: UInt(bitPattern: instance),
+                                            runsLong: state.runsLong
                                         ),
                                         word: UInt(bitPattern: timer),
                                         state: state

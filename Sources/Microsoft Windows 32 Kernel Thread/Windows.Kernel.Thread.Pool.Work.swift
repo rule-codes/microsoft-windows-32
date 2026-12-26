@@ -14,7 +14,7 @@
                 in environment: Environment = .init(),
                 _ body: @escaping @Sendable (borrowing Callback) -> Void
             ) throws(Microsoft.Windows32.Kernel.Thread.Pool.Error) {
-                let context = unsafe UInt(bitPattern: Unmanaged.passRetained(Body(body)).toOpaque())
+                let context = unsafe UInt(bitPattern: Unmanaged.passRetained(Body(runsLong: environment.runsLong, body)).toOpaque())
                 let target = pool.word
                 var code: DWORD = 0
                 let create: () -> UInt = {
@@ -23,7 +23,7 @@
                             { instance, context, _ in
                                 guard let context = unsafe context else { return }
                                 let body = unsafe Unmanaged<Body>.fromOpaque(context).takeUnretainedValue()
-                                body.run(Callback(instance: UInt(bitPattern: instance)))
+                                body.run(Callback(instance: UInt(bitPattern: instance), runsLong: body.runsLong))
                             },
                             UnsafeMutableRawPointer(bitPattern: context),
                             raw
