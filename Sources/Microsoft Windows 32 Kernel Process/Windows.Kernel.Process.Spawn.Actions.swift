@@ -7,9 +7,9 @@
 
         // UNFROZEN: more spawn actions may join.
         @safe public struct Actions: ~Copyable {
-            #if os(Windows)
+            internal var _attributeListRaw: UnsafeMutableRawPointer?
 
-                internal var _attributeListRaw: UnsafeMutableRawPointer?
+            #if os(Windows)
 
                 internal var _inheritHandlesRaw: UnsafeMutablePointer<HANDLE?>?
 
