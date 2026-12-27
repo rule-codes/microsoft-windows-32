@@ -16,6 +16,13 @@
             guard UInt(length) > 0 else {
                 throw .invalid(.length)
             }
+            guard let start = UInt64(exactly: offset.underlying) else {
+                throw .invalid(.offset)
+            }
+            let (end, overflow) = start.addingReportingOverflow(UInt64(UInt(length)))
+            guard !overflow else {
+                throw .invalid(.length)
+            }
 
             let isPrivate = flags.isPrivate
 
@@ -27,8 +34,8 @@
                 Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                 nil,
                 fileMappingProtect,
-                DWORD((offset.underlying + Int64(UInt(length))) >> 32),
-                DWORD((offset.underlying + Int64(UInt(length))) & 0xFFFF_FFFF),
+                DWORD(end >> 32),
+                DWORD(end & 0xFFFF_FFFF),
                 nil
             )
 
@@ -43,8 +50,8 @@
             let baseAddress = unsafe WinSDK.MapViewOfFile(
                 mappingHandle,
                 desiredAccess,
-                DWORD(offset.underlying >> 32),
-                DWORD(offset.underlying & 0xFFFF_FFFF),
+                DWORD(start >> 32),
+                DWORD(start & 0xFFFF_FFFF),
                 SIZE_T(UInt(length))
             )
 
@@ -86,7 +93,7 @@
 
             let allocationType = DWORD(MEM_COMMIT | MEM_RESERVE)
             let result = unsafe WinSDK.VirtualAlloc(
-                addr.map { unsafe UnsafeMutableRawPointer($0) },
+                addr.flatMap { unsafe $0.location },
                 SIZE_T(UInt(length)),
                 allocationType,
                 protection.windowsVirtualProtect
@@ -103,7 +110,7 @@
             addr: Memory.Address,
             length: Memory.Address.Count
         ) throws(Memory.Map.Error) {
-            guard unsafe WinSDK.UnmapViewOfFile(addr.pointer) else {
+            guard unsafe WinSDK.UnmapViewOfFile(addr.location) else {
                 throw .unmap(Error::Error.captureLastError())
             }
         }
@@ -112,7 +119,7 @@
             addr: Memory.Address,
             length: Memory.Address.Count
         ) throws(Memory.Map.Error) {
-            guard unsafe WinSDK.FlushViewOfFile(addr.pointer, SIZE_T(UInt(length))) else {
+            guard unsafe WinSDK.FlushViewOfFile(addr.location, SIZE_T(UInt(length))) else {
                 throw .sync(Error::Error.captureLastError())
             }
         }
@@ -125,7 +132,7 @@
             var oldProtect: DWORD = 0
             guard
                 unsafe WinSDK.VirtualProtect(
-                    UnsafeMutableRawPointer(addr),
+                    addr.location,
                     SIZE_T(UInt(length)),
                     protection.windowsVirtualProtect,
                     &oldProtect

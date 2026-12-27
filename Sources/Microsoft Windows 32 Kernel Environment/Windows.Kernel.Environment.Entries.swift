@@ -24,20 +24,18 @@
     }
 
     extension Microsoft.Windows32.Kernel.Environment.Entries {
-        public func makeIterator() -> Iterator {
-            unsafe Iterator(current: block)
-        }
-
         public mutating func next() -> Entry? {
-            var iterator = unsafe Iterator(current: current)
-            while let entry = iterator.next() {
-                unsafe current = unsafe iterator.position
-                if entry.raw.first == 0x003D {
-                    continue
+            while unsafe current.pointee != 0 {
+                var end = unsafe current
+                while unsafe end.pointee != 0 {
+                    unsafe end += 1
                 }
-                return entry
+                let entry = unsafe Entry(raw: Array(UnsafeBufferPointer(start: current, count: current.distance(to: end))))
+                unsafe current = unsafe end + 1
+                if entry.raw.first != 0x003D {
+                    return entry
+                }
             }
-            unsafe current = unsafe iterator.position
             return nil
         }
     }
@@ -45,11 +43,10 @@
     extension Microsoft.Windows32.Kernel.Environment {
 
         public static func all() -> [String: String]? {
-            guard let entries = Entries() else { return nil }
+            guard var entries = Entries() else { return nil }
 
             var result = [String: String]()
-            var iterator = entries.makeIterator()
-            while let entry = iterator.next() {
+            while let entry = entries.next() {
                 if let (name, value) = entry.parsed {
                     result[name] = value
                 }

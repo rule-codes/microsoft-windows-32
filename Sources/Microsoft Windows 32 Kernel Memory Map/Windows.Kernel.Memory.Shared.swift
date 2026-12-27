@@ -102,31 +102,6 @@
 
     extension Memory.Shared {
 
-        package static func map(
-            _ handle: HANDLE,
-
-            access: UInt32 = 0xF001F,
-            offset: UInt64 = 0,
-            size: Int = 0
-        ) throws(Memory.Shared.Error) -> UnsafeMutableRawPointer {
-            let offsetHigh = DWORD(offset >> 32)
-            let offsetLow = DWORD(offset & 0xFFFF_FFFF)
-
-            guard
-                let ptr = unsafe MapViewOfFile(
-                    handle,
-                    access,
-                    offsetHigh,
-                    offsetLow,
-                    SIZE_T(size)
-                )
-            else {
-                throw .open(Error::Error.captureLastError())
-            }
-
-            return unsafe ptr
-        }
-
         @unsafe
         @inlinable
         @discardableResult

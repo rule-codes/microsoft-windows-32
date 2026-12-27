@@ -247,4 +247,65 @@
         }
     }
 
+    extension Memory.Map.Test.EdgeCase {
+        @Test
+        func `a file mapping with a negative offset is refused`() {
+            #expect(throws: Memory.Map.Error.invalid(.offset)) {
+                _ = try Memory.Map.map(
+                    fd: Kernel.Descriptor.invalid,
+                    length: Memory.Address.Count(UInt(4096)),
+                    protection: .read,
+                    offset: Kernel.File.Offset(-1),
+                    flags: .shared
+                )
+            }
+        }
+
+        @Test
+        func `a file mapping whose end no number holds is refused`() {
+            #expect(throws: Memory.Map.Error.invalid(.length)) {
+                _ = try Memory.Map.map(
+                    fd: Kernel.Descriptor.invalid,
+                    length: Memory.Address.Count(UInt.max),
+                    protection: .read,
+                    offset: Kernel.File.Offset(65_536),
+                    flags: .shared
+                )
+            }
+        }
+
+        @Test
+        func `a file mapping longer than any file throws`() {
+            #expect(throws: Memory.Map.Error.self) {
+                _ = try Memory.Map.map(
+                    fd: Kernel.Descriptor.invalid,
+                    length: Memory.Address.Count(UInt.max),
+                    protection: .read,
+                    flags: .shared
+                )
+            }
+        }
+
+        @Test
+        func `the null address is refused by every call, not a crash`() {
+            let length = Memory.Address.Count(UInt(4096))
+            #expect(throws: Memory.Map.Error.self) { try Memory.Map.unmap(addr: .zero, length: length) }
+            #expect(throws: Memory.Map.Error.self) { try Memory.Map.sync(addr: .zero, length: length) }
+            #expect(throws: Memory.Map.Error.self) { try Memory.Map.sync(.zero, length: length) }
+            #expect(throws: Memory.Map.Error.self) { try Memory.Map.protect(addr: .zero, length: length, protection: .read) }
+            #expect(throws: Memory.Map.Error.self) { try Memory.Map.Anonymous.unmap(addr: .zero, length: length) }
+            #expect(throws: Memory.Map.Error.self) { try Memory.Allocation.free(addr: .zero) }
+        }
+
+        @Test
+        func `memory asked at the null address stands where the system chooses`() throws {
+            let size = Memory.Address.Count(UInt(4096))
+            let mapped = try Memory.Map.mapAnonymous(addr: .zero, length: size, protection: .readWrite)
+            #expect(mapped != .zero)
+            try Memory.Allocation.free(addr: mapped)
+            let allocated = try Memory.Allocation.allocate(addr: .zero, size: size, protection: .readWrite)
+            #expect(allocated != .zero)
+            try Memory.Allocation.free(addr: allocated)
+        }
+    }
 #endif

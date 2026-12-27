@@ -1,5 +1,7 @@
 #if Kernel && os(Windows)
     public import Cardinal
+    internal import Error
+    internal import WinSDK
 
     extension Microsoft.Windows32.Kernel.Thread.Pool {
 
@@ -9,11 +11,17 @@
 
             package let greatest: UInt32
 
-            public init(least: Cardinal, greatest: Cardinal) {
-                precondition(greatest >= .one, "a thread pool runs at least one thread")
-                precondition(least <= greatest, "a thread pool's least count of threads is above its greatest")
-                self.least = UInt32(UInt(least))
-                self.greatest = UInt32(UInt(greatest))
+            public init(least: Cardinal, greatest: Cardinal) throws(Microsoft.Windows32.Kernel.Thread.Pool.Error) {
+                guard
+                    let least = UInt32(exactly: UInt(least)),
+                    let greatest = UInt32(exactly: UInt(greatest)),
+                    greatest > 0,
+                    least <= greatest
+                else {
+                    throw .limit(Error::Error(code: .win32(DWORD(ERROR_INVALID_PARAMETER))))
+                }
+                self.least = least
+                self.greatest = greatest
             }
         }
     }

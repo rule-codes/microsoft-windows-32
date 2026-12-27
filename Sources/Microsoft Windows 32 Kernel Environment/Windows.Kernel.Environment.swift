@@ -29,22 +29,23 @@
             name: UnsafePointer<UInt16>
         ) -> [UInt16]? {
 
-            let requiredSize = unsafe GetEnvironmentVariableW(name, nil, 0)
-            if requiredSize == 0 {
-                return nil
-            }
+            var capacity = unsafe GetEnvironmentVariableW(name, nil, 0)
+            while capacity != 0 {
+                var buffer = [UInt16](repeating: 0, count: Int(capacity))
+                let result = buffer.withUnsafeMutableBufferPointer { bufferPtr in
+                    SetLastError(DWORD(ERROR_SUCCESS))
+                    return unsafe GetEnvironmentVariableW(name, bufferPtr.baseAddress, capacity)
+                }
 
-            var buffer = [UInt16](repeating: 0, count: Int(requiredSize))
-            let result = buffer.withUnsafeMutableBufferPointer { bufferPtr in
-                SetLastError(DWORD(ERROR_SUCCESS))
-                return unsafe GetEnvironmentVariableW(name, bufferPtr.baseAddress, DWORD(bufferPtr.count))
+                if result == 0, GetLastError() != DWORD(ERROR_SUCCESS) {
+                    return nil
+                }
+                if result < capacity {
+                    return Array(buffer.prefix(Int(result)))
+                }
+                capacity = result
             }
-
-            if result == 0, GetLastError() != DWORD(ERROR_SUCCESS) {
-                return nil
-            }
-
-            return Array(buffer.prefix(Int(result)))
+            return nil
         }
 
         @unsafe

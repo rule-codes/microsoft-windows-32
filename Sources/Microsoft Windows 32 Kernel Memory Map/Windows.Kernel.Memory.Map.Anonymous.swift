@@ -35,7 +35,7 @@
             addr: Memory.Address,
             length: Memory.Address.Count
         ) throws(Memory.Map.Error) {
-            guard unsafe WinSDK.VirtualFree(UnsafeMutableRawPointer(addr), 0, DWORD(MEM_RELEASE)) else {
+            guard unsafe WinSDK.VirtualFree(addr.location, 0, DWORD(MEM_RELEASE)) else {
                 throw .unmap(Error::Error.captureLastError())
             }
         }

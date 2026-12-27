@@ -1,5 +1,6 @@
 #if Directory && os(Windows)
     import Testing
+    import WinSDK
 
     import Microsoft_Windows_32_Kernel
     import Microsoft_Windows_32_Kernel_Directory
@@ -70,6 +71,54 @@
 
             #expect(item.key == 7)
             #expect(item.status != .ok)
+        }
+    }
+
+    extension `Windows.Kernel.Directory.Changes Tests` {
+        @Test
+        func `a request that waits is not started again, read or given up`() throws {
+            let path: Path = "."
+            let request = try Microsoft.Windows32.Kernel.Directory.Changes.Request(path: path.view, filter: .security)
+            #expect(throws: Microsoft.Windows32.Kernel.Directory.Changes.Error.request(code: DWORD(ERROR_IO_INCOMPLETE))) {
+                _ = try request.batch(length: 0)
+            }
+            try request.start()
+            #expect(throws: Microsoft.Windows32.Kernel.Directory.Changes.Error.request(code: DWORD(ERROR_BUSY))) {
+                try request.start()
+            }
+            #expect(throws: Microsoft.Windows32.Kernel.Directory.Changes.Error.request(code: DWORD(ERROR_IO_INCOMPLETE))) {
+                _ = try request.batch(length: 0)
+            }
+            request.failed()
+            #expect(throws: Microsoft.Windows32.Kernel.Directory.Changes.Error.request(code: DWORD(ERROR_BUSY))) {
+                try request.start()
+            }
+        }
+
+        @Test
+        func `an answered request gives its records once and starts again`() throws {
+            let working = Swift.String(decoding: try Microsoft.Windows32.Kernel.Directory.Working.get(), as: UTF16.self)
+            let name = "\(working)\\rule-codes-changes-\(GetCurrentProcessId())"
+            let root = try Path(validating: name)
+            let child = try Path(validating: name + "\\new")
+            try Microsoft.Windows32.Kernel.Directory.Create.create(root.view)
+            do {
+                let port = try Microsoft.Windows32.Kernel.IO.Completion.Port.create()
+                let request = try Microsoft.Windows32.Kernel.Directory.Changes.Request(path: root.view, filter: .directoryName)
+                try Microsoft.Windows32.Kernel.IO.Completion.Port.associate(port, handle: request.descriptor, key: 7)
+                try request.start()
+                try Microsoft.Windows32.Kernel.Directory.Create.create(child.view)
+
+                let item = try Microsoft.Windows32.Kernel.IO.Completion.Port.Dequeue.single(port, timeout: 10_000)
+                let batch = try request.batch(length: item.bytes)
+                #expect(batch == .records([.init(action: .added, name: Array("new".utf16))]))
+                #expect(throws: Microsoft.Windows32.Kernel.Directory.Changes.Error.request(code: DWORD(ERROR_IO_INCOMPLETE))) {
+                    _ = try request.batch(length: item.bytes)
+                }
+                try request.start()
+            }
+            try Microsoft.Windows32.Kernel.Directory.Remove.remove(child.view)
+            try Microsoft.Windows32.Kernel.Directory.Remove.remove(root.view)
         }
     }
 #endif

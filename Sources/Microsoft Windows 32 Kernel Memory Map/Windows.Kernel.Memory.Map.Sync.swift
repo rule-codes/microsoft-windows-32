@@ -9,7 +9,7 @@
             _ address: Memory.Address,
             length: Memory.Address.Count
         ) throws(Memory.Map.Error) {
-            guard unsafe FlushViewOfFile(address.pointer, SIZE_T(Int(clamping: length.underlying))) else {
+            guard unsafe FlushViewOfFile(address.location, SIZE_T(Int(clamping: length.underlying))) else {
                 throw .sync(Error::Error.captureLastError())
             }
         }

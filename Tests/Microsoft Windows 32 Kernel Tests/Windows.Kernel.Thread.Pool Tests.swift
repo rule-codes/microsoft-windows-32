@@ -5,6 +5,7 @@
     import Microsoft_Windows_32_Kernel
     import Microsoft_Windows_32_Kernel_Thread
     import Cardinal
+    import Error
     import Synchronization
 
     @Suite
@@ -220,6 +221,29 @@
             let ran = done.wait()
             #expect(ran)
             #expect(count.completed == 1)
+        }
+    }
+
+    extension `Windows.Kernel.Thread.Pool Tests` {
+        @Test(arguments: [
+            (least: Cardinal.zero, greatest: Cardinal.zero),
+            (least: 2, greatest: 1),
+            (least: 1, greatest: Cardinal(UInt(UInt32.max) + 1)),
+        ])
+        func `limits that no pool can hold are refused`(least: Cardinal, greatest: Cardinal) {
+            #expect(throws: Pool.Error.limit(Error::Error(code: .win32(DWORD(ERROR_INVALID_PARAMETER))))) {
+                _ = try Pool.Limits(least: least, greatest: greatest)
+            }
+        }
+
+        @Test
+        func `a timer takes the longest delay, tolerance and period`() throws {
+            let count = Count()
+            let longest = Swift.Duration(attoseconds: .max)
+            let timer = try Pool.Timer(on: .shared) { _ in count.visit() }
+            timer.schedule(after: longest, tolerance: longest, period: longest)
+            timer.cancel()
+            #expect(count.completed == 0)
         }
     }
 #endif

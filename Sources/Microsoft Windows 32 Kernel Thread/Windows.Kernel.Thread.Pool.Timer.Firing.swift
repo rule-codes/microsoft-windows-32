@@ -28,7 +28,7 @@
         }
 
         internal static func set(word: UInt, after delay: Swift.Duration, tolerance: Swift.Duration, period: Swift.Duration?) {
-            let (seconds, attoseconds) = max(delay, .zero).components
+            let (seconds, attoseconds) = min(max(delay, .zero), .seconds(Int64.max)).components
             let ticks = seconds.multipliedReportingOverflow(by: 10_000_000)
             let due = ticks.partialValue.addingReportingOverflow((attoseconds + 99_999_999_999) / 100_000_000_000)
             let relative = UInt64(bitPattern: -(ticks.overflow || due.overflow ? Int64.max : due.partialValue))
@@ -49,8 +49,7 @@
         }
 
         private static func milliseconds(_ duration: Swift.Duration) -> DWORD {
-            let (seconds, attoseconds) = max(duration, .zero).components
-            guard seconds < Int64(UInt32.max) / 1000 else { return DWORD(UInt32.max - 1) }
+            let (seconds, attoseconds) = min(max(duration, .zero), .milliseconds(DWORD.max - 1)).components
             return DWORD(seconds * 1000 + (attoseconds + 999_999_999_999_999) / 1_000_000_000_000_000)
         }
     }

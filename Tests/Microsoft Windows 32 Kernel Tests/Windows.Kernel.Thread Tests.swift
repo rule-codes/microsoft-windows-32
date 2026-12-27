@@ -16,7 +16,7 @@
     import Microsoft_Windows_32_Kernel_Process
     import Microsoft_Windows_32_Kernel_Socket
     import Microsoft_Windows_32_Kernel_System
-    import Microsoft_Windows_32_Kernel_Thread
+    @testable import Microsoft_Windows_32_Kernel_Thread
     import Microsoft_Windows_32_Kernel_Time
     import Error
     import Path
@@ -239,4 +239,53 @@
         }
     }
 
+    extension Microsoft.Windows32.Kernel.Thread.Test.EdgeCase {
+        @Test
+        func `a sleep longer than one call can take goes on in the next call`() {
+            let longest = Swift.Duration.milliseconds(DWORD.max - 1)
+
+            let first = Microsoft.Windows32.Kernel.Thread.pause(within: longest + .seconds(1))
+            #expect(first.milliseconds == DWORD.max - 1)
+            #expect(first.rest == .seconds(1))
+
+            let second = Microsoft.Windows32.Kernel.Thread.pause(within: first.rest)
+            #expect(second.milliseconds == 1000)
+            #expect(second.rest == .zero)
+        }
+
+        @Test
+        func `the longest duration is slept, not refused`() throws {
+            let next = Microsoft.Windows32.Kernel.Thread.pause(within: .seconds(Int64.max) * 2)
+            #expect(next.milliseconds == DWORD.max - 1)
+
+            let handle = try Microsoft.Windows32.Kernel.Thread.create {
+                Microsoft.Windows32.Kernel.Thread.sleep(.seconds(Int64.max) * 2)
+            }
+            #expect(!Microsoft.Windows32.Kernel.Thread.join(handle, timeout: 50))
+            Microsoft.Windows32.Kernel.Thread.close(handle)
+        }
+
+        @Test
+        func `the null handle is refused by every call, not a crash`() {
+            let null = Microsoft.Windows32.Kernel.Thread.Handle(rawValue: 0)
+
+            #expect(!null.isCurrent)
+            #expect(!Microsoft.Windows32.Kernel.Thread.join(null, timeout: 0))
+            Microsoft.Windows32.Kernel.Thread.close(null)
+            null.detach()
+            #expect(throws: Microsoft.Windows32.Kernel.Thread.Error.self) { try null.join() }
+            #expect(throws: Microsoft.Windows32.Kernel.Thread.Error.self) {
+                try Microsoft.Windows32.Kernel.Thread.Description.set("none", for: null)
+            }
+            #expect(throws: Microsoft.Windows32.Kernel.Thread.Error.self) {
+                _ = try Microsoft.Windows32.Kernel.Thread.Description.get(of: null)
+            }
+            #expect(throws: Microsoft.Windows32.Kernel.Thread.Error.self) {
+                try Microsoft.Windows32.Kernel.Thread.Priority.set(.normal, for: null)
+            }
+            #expect(throws: Microsoft.Windows32.Kernel.Thread.Error.self) {
+                _ = try Microsoft.Windows32.Kernel.Thread.Priority.get(of: null)
+            }
+        }
+    }
 #endif

@@ -69,7 +69,7 @@
     extension Microsoft.Windows32.Kernel.Directory.Changes.Request {
 
         public func start() throws(Microsoft.Windows32.Kernel.Directory.Changes.Error) {
-            precondition(!pending, "One change request at a time")
+            guard !pending else { throw .request(code: DWORD(ERROR_BUSY)) }
             unsafe overlapped.initialize(to: OVERLAPPED())
             unsafe overlapped.pointee.hEvent = Microsoft.Windows32.Kernel.Descriptor.handle(from: completed.descriptor._rawValue)
             let started = unsafe ReadDirectoryChangesW(
@@ -89,6 +89,7 @@
         public func batch(
             length: UInt32
         ) throws(Microsoft.Windows32.Kernel.Directory.Changes.Error) -> Microsoft.Windows32.Kernel.Directory.Changes.Batch {
+            guard pending, answered else { throw .request(code: DWORD(ERROR_IO_INCOMPLETE)) }
             pending = false
             let count = Int(length)
             guard unsafe count <= buffer.count else { throw .malformed }
@@ -97,7 +98,15 @@
         }
 
         public func failed() {
+            guard answered else { return }
             pending = false
+        }
+
+        private var answered: Bool {
+            guard pending else { return true }
+            var count: DWORD = 0
+            let handle = unsafe Microsoft.Windows32.Kernel.Descriptor.handle(from: descriptor._rawValue)
+            return unsafe GetOverlappedResult(handle, overlapped, &count, false) || GetLastError() != DWORD(ERROR_IO_INCOMPLETE)
         }
     }
 

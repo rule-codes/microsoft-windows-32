@@ -248,4 +248,58 @@
         }
     }
 
+    extension Microsoft.Windows32.Kernel.Environment.Test.EdgeCase {
+        @Test
+        func `a variable that grows while it is read gives its old or its new value`() throws {
+            let name = "TEST_GROWING_VAR_\(GetCurrentProcessId())"
+            let short = "a"
+            let long = Swift.String(repeating: "b", count: 4096)
+            try Microsoft.Windows32.Kernel.Environment.set(name, to: short)
+
+            let writer = try Microsoft.Windows32.Kernel.Thread.create {
+                for _ in 0..<20_000 {
+                    _ = name.withCString(encodedAs: UTF16.self) { key in
+                        long.withCString(encodedAs: UTF16.self) { unsafe SetEnvironmentVariableW(key, $0) }
+                    }
+                    _ = name.withCString(encodedAs: UTF16.self) { key in
+                        short.withCString(encodedAs: UTF16.self) { unsafe SetEnvironmentVariableW(key, $0) }
+                    }
+                }
+            }
+            var others = 0
+            while !Microsoft.Windows32.Kernel.Thread.join(writer, timeout: 0) {
+                guard let read = Microsoft.Windows32.Kernel.Environment.get(name) else {
+                    others += 1
+                    continue
+                }
+                let value = Swift.String(read.view)
+                if value != short, value != long { others += 1 }
+            }
+            Microsoft.Windows32.Kernel.Thread.close(writer)
+            try Microsoft.Windows32.Kernel.Environment.unset(name)
+
+            #expect(others == 0)
+        }
+
+        @Test
+        func `the walk over the variables ends, and gives no more after its end`() throws {
+            let name = "TEST_WALKED_VAR_\(GetCurrentProcessId())"
+            try Microsoft.Windows32.Kernel.Environment.set(name, to: "x=y")
+            defer { #expect(throws: Never.self) { try Microsoft.Windows32.Kernel.Environment.unset(name) } }
+
+            #expect(Microsoft.Windows32.Kernel.Environment.all()?[name] == "x=y")
+
+            guard var entries = Microsoft.Windows32.Kernel.Environment.entries() else {
+                Issue.record("the process has no environment block")
+                return
+            }
+            var found = 0
+            while let entry = entries.next() {
+                if entry.parsed?.name == name { found += 1 }
+            }
+            let after = entries.next() == nil
+            #expect(found == 1)
+            #expect(after)
+        }
+    }
 #endif

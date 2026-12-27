@@ -23,7 +23,7 @@
             }
 
             let result = unsafe VirtualAlloc(
-                addr.map { unsafe UnsafeMutableRawPointer($0) },
+                addr.flatMap { unsafe $0.location },
                 SIZE_T(size),
                 DWORD(MEM_COMMIT | MEM_RESERVE),
                 protection.windowsVirtualProtect
@@ -39,7 +39,7 @@
         public static func free(
             addr: Memory.Address
         ) throws(Memory.Map.Error) {
-            guard unsafe VirtualFree(UnsafeMutableRawPointer(addr), 0, DWORD(MEM_RELEASE)) else {
+            guard unsafe VirtualFree(addr.location, 0, DWORD(MEM_RELEASE)) else {
                 throw .unmap(Error::Error.captureLastError())
             }
         }

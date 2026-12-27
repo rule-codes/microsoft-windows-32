@@ -23,7 +23,7 @@
                 return "thread pool object create failed: \(error)"
 
             case .limit(let error):
-                return "thread pool minimum failed: \(error)"
+                return "thread pool limits failed: \(error)"
 
             case .submit(let error):
                 return "thread pool submit failed: \(error)"

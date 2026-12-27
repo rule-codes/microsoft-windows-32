@@ -29,10 +29,11 @@
 
         #if Clock
             public func wait(mutex: Microsoft.Windows32.Kernel.Thread.Mutex, timeout: Swift.Duration) -> Bool {
+                let timeout = min(max(timeout, .zero), .seconds(Int64.max))
                 let end = Clock.Continuous.now.offset + timeout
                 var remaining = timeout
                 repeat {
-                    let (seconds, attoseconds) = min(max(remaining, .zero), .milliseconds(INFINITE - 1)).components
+                    let (seconds, attoseconds) = min(remaining, .milliseconds(INFINITE - 1)).components
                     let (whole, part) = attoseconds.quotientAndRemainder(dividingBy: 1_000_000_000_000_000)
                     if wait(mutex: mutex, milliseconds: DWORD(seconds * 1000 + whole + (part > 0 ? 1 : 0))) {
                         return true

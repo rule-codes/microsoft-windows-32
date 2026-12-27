@@ -5,13 +5,19 @@
 
         @inlinable
         public static func sleep(_ duration: Swift.Duration) {
-            guard duration > .zero else {
-                Sleep(0)
-                return
-            }
-            let (seconds, attoseconds) = duration.components
-            let milliseconds = seconds * 1000 + attoseconds / 1_000_000_000_000_000
-            Sleep(DWORD(min(milliseconds, Int64(DWORD.max))))
+            var remaining = max(duration, .zero)
+            repeat {
+                let next = pause(within: remaining)
+                Sleep(next.milliseconds)
+                remaining = next.rest
+            } while remaining > .zero
+        }
+
+        @usableFromInline
+        internal static func pause(within remaining: Swift.Duration) -> (milliseconds: DWORD, rest: Swift.Duration) {
+            let step = min(remaining, .milliseconds(INFINITE - 1))
+            let (seconds, attoseconds) = step.components
+            return (DWORD(seconds * 1000 + attoseconds / 1_000_000_000_000_000), remaining - step)
         }
     }
 
