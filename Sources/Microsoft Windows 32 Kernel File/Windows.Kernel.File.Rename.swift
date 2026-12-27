@@ -40,7 +40,7 @@
                 DWORD(FILE_SHARE_READ) | DWORD(FILE_SHARE_WRITE) | DWORD(FILE_SHARE_DELETE),
                 nil,
                 DWORD(OPEN_EXISTING),
-                DWORD(FILE_FLAG_BACKUP_SEMANTICS),
+                DWORD(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT),
                 nil
             )
 
@@ -84,7 +84,10 @@
             )
 
             let info = unsafe buffer.assumingMemoryBound(to: FILE_RENAME_INFO.self)
-            unsafe info.pointee.Flags = existing == .replaced ? DWORD(FILE_RENAME_FLAG_REPLACE_IF_EXISTS) : 0
+            unsafe info.pointee.Flags =
+                existing == .replaced
+                ? DWORD(FILE_RENAME_FLAG_REPLACE_IF_EXISTS) | DWORD(FILE_RENAME_FLAG_POSIX_SEMANTICS)
+                : 0
             unsafe info.pointee.RootDirectory = nil
             unsafe info.pointee.FileNameLength = DWORD(nameByteCount - MemoryLayout<WCHAR>.size)
 

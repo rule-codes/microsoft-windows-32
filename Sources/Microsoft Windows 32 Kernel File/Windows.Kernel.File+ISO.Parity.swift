@@ -167,7 +167,26 @@
                 oldPtr throws(Microsoft.Windows32.Kernel.File.Move.Error) in
                 try unsafe newPath.withUnsafePointer {
                     newPtr throws(Microsoft.Windows32.Kernel.File.Move.Error) in
-                    unsafe try move(from: oldPtr, to: newPtr, options: .replaceExisting)
+                    unsafe try replace(from: oldPtr, to: newPtr)
+                }
+            }
+        }
+
+        @unsafe
+        private static func replace(
+            from oldPath: UnsafePointer<Path.Char>,
+            to newPath: UnsafePointer<Path.Char>
+        ) throws(Microsoft.Windows32.Kernel.File.Move.Error) {
+            do throws(Microsoft.Windows32.Kernel.File.Rename.Error) {
+                try unsafe Microsoft.Windows32.Kernel.File.Rename.atomic(from: oldPath, to: newPath, existing: .replaced)
+            } catch {
+                guard let code = error.code.win32 else { throw .platform(Error::Error(code: error.code)) }
+                switch code {
+                case UInt32(ERROR_INVALID_PARAMETER), UInt32(ERROR_NOT_SUPPORTED), UInt32(ERROR_INVALID_FUNCTION):
+                    unsafe try move(from: oldPath, to: newPath, options: .replaceExisting)
+
+                default:
+                    throw .current(from: code)
                 }
             }
         }
