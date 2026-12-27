@@ -123,40 +123,6 @@
 
     extension Microsoft.Windows32.Kernel.File {
 
-        package static func fileTimeFromUnix(_ time: Time::Time.Instant) -> FILETIME {
-
-            let epochDifference: UInt64 = 116_444_736_000_000_000
-
-            let windowsTime =
-                UInt64(time.seconds) * 10_000_000
-                + UInt64(time.nanoseconds) / 100
-                + epochDifference
-
-            return FILETIME(
-                dwLowDateTime: DWORD(windowsTime & 0xFFFF_FFFF),
-                dwHighDateTime: DWORD(windowsTime >> 32)
-            )
-        }
-
-        package static func unixFromFileTime(_ fileTime: FILETIME) -> Int64 {
-
-            let epochDifference: UInt64 = 116_444_736_000_000_000
-
-            let windowsTime =
-                (UInt64(fileTime.dwHighDateTime) << 32) | UInt64(fileTime.dwLowDateTime)
-
-            return Int64((windowsTime - epochDifference) / 10_000_000)
-        }
-
-        package static func currentFileTime() -> FILETIME {
-            var fileTime = FILETIME()
-            unsafe GetSystemTimeAsFileTime(&fileTime)
-            return fileTime
-        }
-    }
-
-    extension Microsoft.Windows32.Kernel.File {
-
         @frozen public struct BasicInfo: Sendable {
 
             package var creationTime: LARGE_INTEGER

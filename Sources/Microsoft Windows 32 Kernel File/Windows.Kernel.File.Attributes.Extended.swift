@@ -35,6 +35,13 @@
             guard exists else { throw .current() }
         }
 
+        private static func requireMemory(_ count: Int) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) {
+            guard let block = unsafe HeapAlloc(GetProcessHeap(), 0, SIZE_T(count)) else {
+                throw Error(code: .win32(UInt32(ERROR_NOT_ENOUGH_MEMORY)))
+            }
+            _ = unsafe HeapFree(GetProcessHeap(), 0, block)
+        }
+
         private static func open(
             _ stream: [WCHAR],
             access: DWORD,
@@ -115,7 +122,9 @@
             var size = LARGE_INTEGER()
             guard unsafe GetFileSizeEx(handle, &size) else { throw .current() }
 
-            var bytes = unsafe [UInt8](repeating: 0, count: Int(size.QuadPart))
+            let count = unsafe Int(size.QuadPart)
+            try requireMemory(count)
+            var bytes = [UInt8](repeating: 0, count: count)
             var filled = 0
             while filled < bytes.count {
                 var read: DWORD = 0
@@ -124,7 +133,7 @@
                     return unsafe ReadFile(
                         handle,
                         base + filled,
-                        DWORD(buffer.count - filled),
+                        DWORD(clamping: buffer.count - filled),
                         &read,
                         nil
                     )
@@ -133,7 +142,8 @@
                 if read == 0 { break }
                 filled += Int(read)
             }
-            return Array(bytes.prefix(filled))
+            bytes.removeLast(bytes.count - filled)
+            return bytes
         }
 
         public static func set(
@@ -160,7 +170,7 @@
                         unsafe WriteFile(
                             handle,
                             base + written,
-                            DWORD(bytes.count - written),
+                            DWORD(clamping: bytes.count - written),
                             &count,
                             nil
                         )

@@ -107,57 +107,17 @@
                 throw .current()
             }
 
-            let symbolicTag: UInt32 = 0xA000_000C
-            let junctionTag: UInt32 = 0xA000_0003
-            let available = Int(returned)
-            guard available >= 16 else {
-                throw .notSymbolicLink
-            }
-            let pathBuffer: Int
-            switch unsafe reparse.load(as: UInt32.self) {
-            case symbolicTag:
-                pathBuffer = 20
-
-            case junctionTag:
-                pathBuffer = 16
-
-            default:
+            guard let name = unsafe target(in: RawSpan(_unsafeStart: reparse, byteCount: Int(returned))) else {
                 throw .notSymbolicLink
             }
 
-            let substituteOffset = unsafe Int(reparse.load(fromByteOffset: 8, as: UInt16.self))
-            let substituteLength = unsafe Int(reparse.load(fromByteOffset: 10, as: UInt16.self))
-            let printOffset = unsafe Int(reparse.load(fromByteOffset: 12, as: UInt16.self))
-            let printLength = unsafe Int(reparse.load(fromByteOffset: 14, as: UInt16.self))
-
-            var start = pathBuffer + printOffset
-            var length = printLength
-            if printLength == 0 {
-                start = pathBuffer + substituteOffset
-                length = substituteLength
-                if length >= 8,
-                    start + 8 <= available,
-                    unsafe reparse.load(fromByteOffset: start, as: UInt16.self) == 0x5C,
-                    unsafe reparse.load(fromByteOffset: start + 2, as: UInt16.self) == 0x3F,
-                    unsafe reparse.load(fromByteOffset: start + 4, as: UInt16.self) == 0x3F,
-                    unsafe reparse.load(fromByteOffset: start + 6, as: UInt16.self) == 0x5C
-                {
-                    start += 8
-                    length -= 8
-                }
-            }
-
-            guard start + length <= available else {
-                throw .notSymbolicLink
-            }
-
-            let count = length / MemoryLayout<UInt16>.size
+            let count = name.count / MemoryLayout<UInt16>.size
             if count > buffer.count {
                 throw .bufferTooSmall
             }
             if count > 0, let base = buffer.baseAddress {
                 unsafe UnsafeMutableRawPointer(base).copyMemory(
-                    from: reparse + start,
+                    from: reparse + name.lowerBound,
                     byteCount: count * MemoryLayout<UInt16>.size
                 )
             }
@@ -166,6 +126,46 @@
             }
 
             return count
+        }
+
+        package static func target(in reparse: RawSpan) -> Range<Int>? {
+            let available = reparse.byteCount
+            guard available >= 16 else { return nil }
+            let pathBuffer: Int
+            switch unsafe reparse.unsafeLoadUnaligned(as: UInt32.self) {
+            case 0xA000_000C:
+                pathBuffer = 20
+
+            case 0xA000_0003:
+                pathBuffer = 16
+
+            default:
+                return nil
+            }
+
+            var start = pathBuffer + Int(unit(in: reparse, at: 12))
+            var length = Int(unit(in: reparse, at: 14))
+            if length == 0 {
+                start = pathBuffer + Int(unit(in: reparse, at: 8))
+                length = Int(unit(in: reparse, at: 10))
+                if length >= 8,
+                    start + 8 <= available,
+                    unit(in: reparse, at: start) == 0x5C,
+                    unit(in: reparse, at: start + 2) == 0x3F,
+                    unit(in: reparse, at: start + 4) == 0x3F,
+                    unit(in: reparse, at: start + 6) == 0x5C
+                {
+                    start += 8
+                    length -= 8
+                }
+            }
+
+            guard start + length <= available else { return nil }
+            return start..<start + length
+        }
+
+        private static func unit(in reparse: RawSpan, at offset: Int) -> UInt16 {
+            unsafe reparse.unsafeLoadUnaligned(fromByteOffset: offset, as: UInt16.self)
         }
     }
 

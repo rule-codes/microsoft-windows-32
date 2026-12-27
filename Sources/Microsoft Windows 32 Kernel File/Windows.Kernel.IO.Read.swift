@@ -21,7 +21,7 @@
             let success = unsafe ReadFile(
                 pointer,
                 baseAddress,
-                DWORD(buffer.count),
+                DWORD(clamping: buffer.count),
                 &bytesRead,
                 nil
             )
@@ -67,7 +67,7 @@
             let readSuccess = unsafe ReadFile(
                 pointer,
                 baseAddress,
-                DWORD(buffer.count),
+                DWORD(clamping: buffer.count),
                 &bytesRead,
                 nil
             )
@@ -150,7 +150,7 @@
                 throw .handle(.invalid)
             }
             var bytesRead: DWORD = 0
-            let success = unsafe ReadFile(pointer, baseAddress, DWORD(buffer.count), &bytesRead, nil)
+            let success = unsafe ReadFile(pointer, baseAddress, DWORD(clamping: buffer.count), &bytesRead, nil)
             if !success {
                 if GetLastError() == UInt32(ERROR_BROKEN_PIPE) {
                     return Cardinal(UInt(0))

@@ -52,6 +52,9 @@
             var destLength = 0
             var ptr = unsafe wDest
             while unsafe ptr.pointee != 0 {
+                guard destLength < 32_767 else {
+                    throw Self.Error(code: .win32(UInt32(ERROR_FILENAME_EXCED_RANGE)))
+                }
                 destLength += 1
                 unsafe ptr += 1
             }

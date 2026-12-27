@@ -102,6 +102,45 @@
         }
     }
 
+    extension Microsoft.Windows32.Kernel.IO.Read.Test.Integration {
+
+        @Test(.timeLimit(.minutes(2)))
+        func `a buffer of more than 4 GiB takes what there is`() throws {
+            let made = Room(committed: true)
+            guard let room = made else {
+                Issue.record("Could not take memory: \(GetLastError())")
+                return
+            }
+            var bytes = unsafe MutableRawSpan(_unsafeBytes: room.bytes)
+            let data: [UInt8] = [1, 2, 3, 4, 5]
+
+            let handle = "test_read_large_\(GetCurrentProcessId()).tmp".withCString(encodedAs: UTF16.self) {
+                unsafe CreateFileW(
+                    $0,
+                    DWORD(GENERIC_READ) | DWORD(GENERIC_WRITE),
+                    0,
+                    nil,
+                    DWORD(CREATE_ALWAYS),
+                    DWORD(FILE_FLAG_DELETE_ON_CLOSE),
+                    nil
+                )
+            }
+            try #require(unsafe handle != INVALID_HANDLE_VALUE)
+            let file = Kernel.Descriptor(_raw: UInt(bitPattern: handle))
+            _ = try Kernel.IO.Write.write(file, from: data.span.bytes)
+            let positioned = try Kernel.IO.Read.pread(file, into: &bytes, at: Kernel.File.Offset(2))
+            #expect(positioned == 3)
+            _ = try Kernel.File.Seek.seek(file, offset: 0, origin: .start)
+            let read = try Kernel.IO.Read.read(file, into: &bytes)
+            #expect(read == 5)
+
+            let pipe = try Kernel.Pipe.pipe()
+            _ = try Kernel.IO.Write.write(pipe.write, from: data.span.bytes)
+            let piped = try Kernel.IO.Read.pipe(pipe.read, into: &bytes)
+            #expect(piped == 5)
+        }
+    }
+
     extension Microsoft.Windows32.Kernel.IO.Read.Test.EdgeCase {
         @Test
         func `Kernel.Descriptor.invalid is invalid`() {
