@@ -192,6 +192,11 @@ let package = Package(
             url: "https://github.com/rule-codes/ietf-rfc-791",
             branch: "main"
         ),
+        .package(
+            url: "https://github.com/rule-codes/product",
+            branch: "main",
+            traits: ["Macro"]
+        ),
     ],
     targets: [
 
@@ -337,6 +342,7 @@ let package = Package(
                 .target(name: "Microsoft Windows 32 Kernel File"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Path", package: "path", condition: .when(platforms: [.windows])),
+                .product(name: "Product Macro", package: "product"),
             ],
             linkerSettings: [
                 .linkedLibrary("Advapi32", .when(platforms: [.windows])),

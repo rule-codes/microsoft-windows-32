@@ -1,31 +1,20 @@
 #if File
+    import Product_Macro
+
     extension Microsoft.Windows32.Kernel.Process.Spawn {
 
+        @Memberwise
         public struct Options: Sendable, Equatable, Hashable {
 
-            public var console: Console
+            public var console: Console = .inherited
 
-            public var window: Window
+            public var window: Window = .init()
 
-            public var newGroup: Bool
+            public var newGroup: Bool = false
 
-            public var suspended: Bool
+            public var suspended: Bool = false
 
             public var credentials: Credentials?
-
-            public init(
-                console: Console = .inherited,
-                window: Window = .init(),
-                newGroup: Bool = false,
-                suspended: Bool = false,
-                credentials: Credentials? = nil
-            ) {
-                self.console = console
-                self.window = window
-                self.newGroup = newGroup
-                self.suspended = suspended
-                self.credentials = credentials
-            }
         }
     }
 #endif
