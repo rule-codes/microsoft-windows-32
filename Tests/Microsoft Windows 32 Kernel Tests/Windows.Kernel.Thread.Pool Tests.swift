@@ -225,11 +225,13 @@
     }
 
     extension `Windows.Kernel.Thread.Pool Tests` {
-        @Test(arguments: [
-            (least: Cardinal.zero, greatest: Cardinal.zero),
-            (least: 2, greatest: 1),
-            (least: 1, greatest: Cardinal(UInt(UInt32.max) + 1)),
-        ])
+        @Test(
+            arguments: [
+                (0, 0),
+                (2, 1),
+                (1, Cardinal(UInt(UInt32.max) + 1)),
+            ] as [(Cardinal, Cardinal)]
+        )
         func `limits that no pool can hold are refused`(least: Cardinal, greatest: Cardinal) {
             #expect(throws: Pool.Error.limit(Error::Error(code: .win32(DWORD(ERROR_INVALID_PARAMETER))))) {
                 _ = try Pool.Limits(least: least, greatest: greatest)

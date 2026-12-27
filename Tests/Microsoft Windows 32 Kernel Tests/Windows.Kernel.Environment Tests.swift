@@ -268,12 +268,8 @@
             }
             var others = 0
             while !Microsoft.Windows32.Kernel.Thread.join(writer, timeout: 0) {
-                guard let read = Microsoft.Windows32.Kernel.Environment.get(name) else {
-                    others += 1
-                    continue
-                }
-                let value = Swift.String(read.view)
-                if value != short, value != long { others += 1 }
+                let units = name.withCString(encodedAs: UTF16.self) { unsafe Microsoft.Windows32.Kernel.Environment.get(name: $0) }
+                if units != Array(short.utf16), units != Array(long.utf16) { others += 1 }
             }
             Microsoft.Windows32.Kernel.Thread.close(writer)
             try Microsoft.Windows32.Kernel.Environment.unset(name)
