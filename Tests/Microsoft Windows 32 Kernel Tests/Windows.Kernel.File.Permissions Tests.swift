@@ -18,6 +18,7 @@
             #expect(Microsoft.Windows32.Kernel.File.Permissions.standard.description == "rw-r--r--")
             #expect(Microsoft.Windows32.Kernel.File.Permissions.executable.description == "rwxr-xr-x")
             #expect(Microsoft.Windows32.Kernel.File.Permissions.none.description == "---------")
+            #expect((Microsoft.Windows32.Kernel.File.Permissions.ownerAll | .groupAll | .otherAll).description == "rwxrwxrwx")
         }
 
     }

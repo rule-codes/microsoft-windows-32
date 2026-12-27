@@ -1,0 +1,23 @@
+[
+  {
+    "place": "Sources/Microsoft Windows 32 Kernel Thread/Windows.Kernel.Thread.Condition.swift Microsoft.Windows32.Kernel.Thread.Condition unchecked Sendable",
+    "digest": "dc405ed9dd39f673",
+    "claim": "synchronized",
+    "reason": "The only stored state is a CONDITION_VARIABLE, which Windows reads and writes atomically from any thread. Tried in order: it cannot be handed over with sending, for the waiting and the waking thread use it at the same time; an actor cannot park a thread; it cannot stand inside a lock, for a wake must reach it while a waiter sleeps on it; no atomic type parks a thread. An address held as a number in a let would satisfy the compiler, but costs one more allocation for each condition and hides the same sharing.",
+    "writer": 10038
+  },
+  {
+    "place": "Sources/Microsoft Windows 32 Kernel Thread/Windows.Kernel.Thread.Mutex.swift Microsoft.Windows32.Kernel.Thread.Mutex unchecked Sendable",
+    "digest": "0da24bd4c93c7a9a",
+    "claim": "synchronized",
+    "reason": "The only stored state is an SRWLOCK, which Windows reads and writes atomically from any thread. Tried in order: it cannot be handed over with sending, for every contending thread uses it at the same time; an actor cannot give a blocking lock; it is itself the lock, and Synchronization.Mutex cannot take its place, for SleepConditionVariableSRW needs the SRWLOCK itself; no atomic type parks a thread. An address held as a number in a let would satisfy the compiler, but costs one more allocation for each lock and hides the same sharing.",
+    "writer": 10038
+  },
+  {
+    "place": "Sources/Microsoft Windows 32 Kernel Thread/Windows.Kernel.Thread.Pool.Cleanup.swift Microsoft.Windows32.Kernel.Thread.Pool.Cleanup unchecked Sendable",
+    "digest": "27e9ba25b5b9b299",
+    "claim": "lock",
+    "reason": "closed, users and unrun are read and written only between mutex.lock() and mutex.unlock(); word, mutex and idle are let. Tried in order: the group is shared by every thread that adds work, so it cannot be handed over with sending; close() blocks until the running calls have returned, which an actor cannot do; the state cannot move into Synchronization.Mutex, for close() waits on idle with the lock that guards users, and that wait needs the SRWLOCK of this package's Mutex; three values that change together are no atomic.",
+    "writer": 10038
+  }
+]

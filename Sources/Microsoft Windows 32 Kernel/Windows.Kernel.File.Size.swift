@@ -26,7 +26,8 @@
 
         @inlinable
         public init?(pages: Cardinal, pageSize: UInt) {
-            let (bytes, overflow) = pages.rawValue.multipliedReportingOverflow(by: pageSize)
+            let count = pages.rawValue
+            let (bytes, overflow) = count.multipliedReportingOverflow(by: pageSize)
             guard !overflow else { return nil }
             self.init(exactly: bytes)
         }

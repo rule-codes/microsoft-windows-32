@@ -29,14 +29,17 @@
 
         private static func isPortable(_ units: Swift.Span<UInt16>, from first: Int) -> Bool {
             var component: [UInt16] = []
+            component.reserveCapacity(units.count)
             for index in units.indices where index >= first {
                 let unit = units[index]
                 switch unit {
                 case 0x2F:
                     return false
+
                 case 0x5C:
                     guard isPortable(component) else { return false }
                     component.removeAll(keepingCapacity: true)
+
                 default:
                     component.append(unit)
                 }

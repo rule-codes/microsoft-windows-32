@@ -76,5 +76,12 @@
             #expect(Microsoft.Windows32.Kernel.File.Times.Error.platform(platform).description == "file times error: \(platform)")
         }
 
+        @Test
+        func `describes which step failed`() {
+            #expect(Microsoft.Windows32.Kernel.File.Times.Error.path(.notFound).description == "file times path error: notFound")
+            #expect(Microsoft.Windows32.Kernel.File.Times.Error.permission(.forbidden).description == "file times permission error: forbidden")
+            #expect(Microsoft.Windows32.Kernel.File.Times.Error.io(.hardware).description == "file times I/O error: hardware")
+        }
+
     }
 #endif

@@ -49,9 +49,11 @@
     extension Microsoft.Windows32.Kernel.Lock.Token {
 
         public mutating func release() throws(Microsoft.Windows32.Kernel.Lock.Error) {
-            guard !isReleased else { return }
-            try Microsoft.Windows32.Kernel.Lock.unlock(descriptor, range: range)
-            isReleased = true
+            #if os(Windows)
+                guard !isReleased else { return }
+                try Microsoft.Windows32.Kernel.Lock.unlock(descriptor, range: range)
+                isReleased = true
+            #endif
         }
     }
 

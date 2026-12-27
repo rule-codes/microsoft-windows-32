@@ -92,5 +92,14 @@
             }
         }
 
+        #if !os(Windows)
+            @Test
+            func `off Windows a descriptor closes without a call`() {
+                #expect(throws: Never.self) {
+                    try Microsoft.Windows32.Kernel.Close.close(Microsoft.Windows32.Kernel.Descriptor(_rawValue: 5))
+                }
+            }
+        #endif
+
     }
 #endif

@@ -31,6 +31,8 @@
                 guard unsafe LockFileEx(handle, flags, 0, lengthLow, lengthHigh, &overlapped) else {
                     throw Microsoft.Windows32.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
+            #else
+                throw .unavailable
             #endif
         }
 
@@ -51,6 +53,8 @@
                 guard unsafe UnlockFileEx(handle, 0, lengthLow, lengthHigh, &overlapped) else {
                     throw Microsoft.Windows32.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
+            #else
+                throw .unavailable
             #endif
         }
 
@@ -115,6 +119,8 @@
                 guard unsafe LockFileEx(handle, flags, 0, lengthLow, lengthHigh, &overlapped) else {
                     throw Microsoft.Windows32.Kernel.Lock.Error(Error::Error.captureLastError())
                 }
+            #else
+                throw .unavailable
             #endif
         }
     }
