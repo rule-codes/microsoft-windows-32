@@ -135,7 +135,7 @@
                     alignment: try Memory.Alignment(Cardinal(UInt(alignment))),
                     protection: .readWrite
                 )
-                unsafe #expect(Int(bitPattern: address.pointer) % alignment == 0)
+                unsafe #expect(Int(bitPattern: UnsafeRawPointer(unchecked: address)) % alignment == 0)
                 try Memory.Allocation.free(addr: address)
             }
         }

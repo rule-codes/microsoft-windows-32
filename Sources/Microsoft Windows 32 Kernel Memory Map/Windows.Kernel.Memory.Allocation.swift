@@ -49,9 +49,15 @@
             alignment: Memory.Alignment,
             protection: Memory.Map.Protection
         ) throws(Memory.Map.Error) -> Memory.Address {
-            try _allocateAligned(
+            let magnitude: Int
+            do throws(Memory.Alignment.Error) {
+                magnitude = try alignment.magnitude()
+            } catch {
+                throw .invalid(.alignment)
+            }
+            return try _allocateAligned(
                 size: Int(clamping: size.underlying),
-                alignment: alignment.magnitude(as: Int.self),
+                alignment: magnitude,
                 protection: protection
             )
         }
