@@ -77,6 +77,15 @@
                 _ = try Microsoft.Windows32.Kernel.Directory.Working.get(into: &span)
             }
         }
+
+        @Test
+        func `an empty buffer is too small for the working directory`() {
+            var buffer: [UInt16] = []
+            #expect(throws: Kernel.Directory.Working.Error.self) {
+                var span = buffer.mutableSpan
+                _ = try Kernel.Directory.Working.get(into: &span)
+            }
+        }
     }
 
 #endif

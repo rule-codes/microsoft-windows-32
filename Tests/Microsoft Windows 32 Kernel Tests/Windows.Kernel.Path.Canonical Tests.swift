@@ -384,6 +384,14 @@
                 }
             }
         }
+
+        @Test
+        func `an empty buffer is too small for a resolved path`() {
+            let path = Array("C:\\Windows".utf16) + [0]
+            #expect(throws: Path.Canonical.Error.platform(Error::Error(code: .win32(DWORD(ERROR_INSUFFICIENT_BUFFER))))) {
+                _ = try unsafe Path.Canonical.resolve(unsafePath: path, into: UnsafeMutableBufferPointer(start: nil, count: 0))
+            }
+        }
     }
 
 #endif

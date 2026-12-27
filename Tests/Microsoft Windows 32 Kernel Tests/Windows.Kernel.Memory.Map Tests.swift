@@ -220,6 +220,31 @@
                 }
             }
         }
+
+        @Test
+        func `shared memory of a negative size is refused`() {
+            #expect(throws: Memory.Shared.Error.open(.win32(DWORD(ERROR_INVALID_PARAMETER)))) {
+                _ = try Memory.Shared.open(
+                    name: "rule-codes-negative-\(GetCurrentProcessId())",
+                    size: Kernel.File.Size(-1),
+                    access: .both,
+                    options: .create
+                )
+            }
+        }
+
+        @Test
+        func `exclusive shared memory is created once`() throws {
+            let name = "rule-codes-exclusive-\(GetCurrentProcessId())"
+            let held = try Memory.Shared.open(name: name, size: .kilobyte, access: .both, options: [.create, .exclusive])
+            #expect(throws: Memory.Shared.Error.open(.win32(DWORD(ERROR_ALREADY_EXISTS)))) {
+                _ = try Memory.Shared.open(name: name, size: .kilobyte, access: .both, options: [.create, .exclusive])
+            }
+            let opened = try Memory.Shared.open(name: name, access: .read)
+            let isOpen = opened.isValid
+            #expect(isOpen)
+            _ = consume held
+        }
     }
 
 #endif

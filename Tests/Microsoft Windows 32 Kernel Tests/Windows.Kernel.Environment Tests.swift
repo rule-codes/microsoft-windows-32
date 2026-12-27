@@ -238,6 +238,14 @@
                 }
             }
         }
+
+        @Test
+        func `an empty buffer is too small for a value`() {
+            let name = Array("PATH".utf16) + [0]
+            #expect(throws: Kernel.Environment.Error.platform(Error::Error(code: .win32(DWORD(ERROR_INSUFFICIENT_BUFFER))))) {
+                _ = try unsafe Kernel.Environment.get(name: name, into: UnsafeMutableBufferPointer(start: nil, count: 0))
+            }
+        }
     }
 
 #endif

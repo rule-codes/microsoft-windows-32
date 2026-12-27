@@ -164,6 +164,14 @@
             #expect(unsafe item.overlapped == nil)
             #expect(item.status == .ok)
         }
+
+        @Test
+        func `a descriptor without a handle is an error of Windows`() {
+            let none = Kernel.Descriptor(_rawValue: 0)
+            #expect(throws: Kernel.IO.Completion.Port.Error.dequeue(.win32(DWORD(ERROR_INVALID_HANDLE)))) {
+                _ = try Kernel.IO.Completion.Port.Dequeue.single(none, timeout: 0)
+            }
+        }
     }
 
 #endif
