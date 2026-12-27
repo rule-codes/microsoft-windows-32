@@ -8,7 +8,11 @@
             guard let units = name.withCString(encodedAs: UTF16.self, { unsafe get(name: $0) }) else {
                 return nil
             }
-            return String::String(units.span)
+            do throws(String::String.Error) {
+                return try String::String(units.span)
+            } catch {
+                return nil
+            }
         }
 
         public static func set(
