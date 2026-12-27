@@ -2,7 +2,6 @@
     internal import Error
     internal import Microsoft_Windows_32
     internal import Path
-    internal import Random
 
     #if os(Windows)
         package import WinSDK

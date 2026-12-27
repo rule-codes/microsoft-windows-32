@@ -224,7 +224,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### Microsoft_Windows_32_Kernel_System
 
-- `Microsoft.Windows32.Kernel.Random` (enum)
 
 ### Microsoft_Windows_32_Loader
 

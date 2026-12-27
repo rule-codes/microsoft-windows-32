@@ -139,10 +139,6 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/random",
-            branch: "main"
-        ),
-        .package(
             url: "https://github.com/rule-codes/path",
             branch: "main"
         ),
@@ -289,7 +285,6 @@ let package = Package(
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Pair", package: "pair"),
                 .product(name: "String", package: "string"),
-                .product(name: "Random", package: "random"),
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Error", package: "error"),
@@ -366,11 +361,9 @@ let package = Package(
         .target(
             name: "Microsoft Windows 32 Kernel System",
             dependencies: [
-                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions", condition: .when(traits: ["System"])),
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "CPU", package: "cpu", condition: .when(traits: ["System"])),
                 .product(name: "Memory", package: "memory", condition: .when(traits: ["System"])),
-                .product(name: "Random", package: "random", condition: .when(traits: ["System"])),
             ]
         ),
 
@@ -454,14 +447,9 @@ let package = Package(
                 .product(name: "String", package: "string"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Time", package: "time"),
-                .product(
-                    name: "Standard Library Extensions",
-                    package: "standard-library-extensions"
-                ),
                 .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
                 .product(name: "Path", package: "path"),
-                .product(name: "Random", package: "random", condition: .when(platforms: [.windows])),
                 .product(name: "CPU", package: "cpu", condition: .when(platforms: [.windows])),
                 .product(name: "Memory", package: "memory"),
                 .product(name: "IETF RFC 768", package: "ietf-rfc-768", condition: .when(platforms: [.windows], traits: ["IO", "StandardLibraryExtensions"])),

@@ -21,7 +21,6 @@
     import Error
     import Path
     import Clock
-    import Random
     import CPU
     import Memory
 
