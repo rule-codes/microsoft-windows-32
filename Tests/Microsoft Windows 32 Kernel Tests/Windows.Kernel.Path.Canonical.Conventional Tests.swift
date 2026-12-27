@@ -43,6 +43,8 @@
                 #"\\?\C:\dir\COM¹"#,
                 #"\\?\C:\dir\aux .txt"#,
                 #"\\?\UNC\\share"#,
+                #"\\?\UNC\server\share\con\file"#,
+                #"\\?\C:\dir.\file"#,
                 #"C:\already\conventional"#,
                 #"\\?\C:"#,
             ])
@@ -56,6 +58,10 @@
                 let tooLong = #"\\?\C:\"# + Swift.String(repeating: "a", count: 257)
                 #expect(Self.conventional(fits) == #"C:\"# + Swift.String(repeating: "a", count: 256))
                 #expect(Self.conventional(tooLong) == tooLong)
+                let shareFits = #"\\?\UNC\"# + Swift.String(repeating: "a", count: 257)
+                let shareTooLong = #"\\?\UNC\"# + Swift.String(repeating: "a", count: 258)
+                #expect(Self.conventional(shareFits) == #"\\"# + Swift.String(repeating: "a", count: 257))
+                #expect(Self.conventional(shareTooLong) == shareTooLong)
             }
         }
     }

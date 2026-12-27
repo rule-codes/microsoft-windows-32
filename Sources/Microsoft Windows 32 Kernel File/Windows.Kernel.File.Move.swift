@@ -1,6 +1,6 @@
 #if File && os(Windows)
     public import WinSDK
-    public import String
+    internal import String
 
     extension Microsoft.Windows32.Kernel.File.Move {
 

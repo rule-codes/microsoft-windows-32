@@ -22,7 +22,7 @@
             }
             pattern += "*"
             var findData = WIN32_FIND_DATAW()
-            let handle = unsafe pattern.withCString(encodedAs: UTF16.self) { wpath in
+            let handle = pattern.withCString(encodedAs: UTF16.self) { wpath in
                 unsafe FindFirstFileW(wpath, &findData)
             }
             guard let raw = unsafe handle, unsafe raw != INVALID_HANDLE_VALUE else {
