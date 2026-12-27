@@ -28,9 +28,11 @@
             while unsafe current.pointee != 0 {
                 var end = unsafe current
                 while unsafe end.pointee != 0 {
+                    // SAFETY: the block of GetEnvironmentStringsW carries no length; each entry ends at its NUL, before the block's final NUL.
                     unsafe end += 1
                 }
                 let entry = unsafe Entry(raw: Array(UnsafeBufferPointer(start: current, count: current.distance(to: end))))
+                // SAFETY: `end` is the NUL of this entry; the block's final NUL follows the last entry, so the next character is in the block.
                 unsafe current = unsafe end + 1
                 if entry.raw.first != 0x003D {
                     return entry
