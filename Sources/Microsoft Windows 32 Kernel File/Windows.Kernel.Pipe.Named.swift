@@ -138,10 +138,16 @@
             var totalAvailable: DWORD = 0
             var leftInMessage: DWORD = 0
 
+            var capacity = DWORD(clamping: buffer?.count ?? 0)
+            if capacity > 65_536 {
+                guard let waiting = unsafe peek(handle, into: nil) else { return nil }
+                capacity = min(capacity, waiting.available)
+            }
+
             let result = unsafe PeekNamedPipe(
                 Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                 buffer?.baseAddress,
-                DWORD(buffer?.count ?? 0),
+                capacity,
                 &bytesRead,
                 &totalAvailable,
                 &leftInMessage

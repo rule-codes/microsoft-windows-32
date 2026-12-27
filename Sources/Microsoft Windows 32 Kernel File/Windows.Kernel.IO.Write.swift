@@ -20,7 +20,7 @@
             let success = unsafe WriteFile(
                 pointer,
                 baseAddress,
-                DWORD(buffer.count),
+                DWORD(clamping: buffer.count),
                 &bytesWritten,
                 nil
             )
@@ -61,7 +61,7 @@
             let writeSuccess = unsafe WriteFile(
                 pointer,
                 baseAddress,
-                DWORD(buffer.count),
+                DWORD(clamping: buffer.count),
                 &bytesWritten,
                 nil
             )

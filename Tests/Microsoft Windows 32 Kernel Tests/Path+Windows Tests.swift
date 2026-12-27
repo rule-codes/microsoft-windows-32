@@ -85,6 +85,14 @@
                 #expect(throws: Never.self) { _ = try Microsoft.Windows32.Component("console.txt") }
             }
 
+            @Test func `an unchecked name takes text that is no name`() {
+                #expect(Microsoft.Windows32.Component(unchecked: "").string.isEmpty)
+                #expect(Microsoft.Windows32.Component(unchecked: "a\u{7F}b").string == "a\u{7F}b")
+                #expect(throws: Microsoft.Windows32.Component.Error.containsControlCharacters) {
+                    _ = try Microsoft.Windows32.Component("a\u{7F}b")
+                }
+            }
+
             @Test func `text gets backslashes, except in a verbatim path`() throws {
                 #expect(Path("C:/Users/a").string == #"C:\Users\a"#)
                 #expect(Path(#"\\?\C:/x"#).string == #"\\?\C:/x"#)

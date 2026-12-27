@@ -56,7 +56,11 @@
             do throws(Path.Error) {
                 self.init(_units: try Path.Small<256>(validating: string))
             } catch {
-                preconditionFailure("text already checked: \(error)")
+                switch error {
+                case .empty: throw .empty
+                case .containsControlCharacters: throw .containsControlCharacters
+                case .containsInteriorNUL: throw .containsInteriorNUL
+                }
             }
         }
 
@@ -75,11 +79,16 @@
 
         @inlinable
         public init(unchecked string: Swift::String) {
-            do throws(Path.Error) {
-                self.init(_units: try Path.Small<256>(validating: string))
-            } catch {
-                preconditionFailure("not a component: \(string) (\(error))")
-            }
+            let units = string.utf16
+            unsafe self.init(
+                _units: Path.Small<256>(count: Cardinal(UInt(units.count))) { base in
+                    var index = 0
+                    for unit in units {
+                        unsafe base[index] = unit
+                        index += 1
+                    }
+                }
+            )
         }
     }
 

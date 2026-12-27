@@ -116,8 +116,8 @@
                 }
                 defer { unsafe CloseHandle(handle) }
 
-                var access = FILETIME(_from: accessTime)
-                var write = FILETIME(_from: modificationTime)
+                var access = try FILETIME(_from: accessTime)
+                var write = try FILETIME(_from: modificationTime)
                 guard unsafe SetFileTime(handle, nil, &access, &write) else {
                     throw .platform(
                         Error::Error(code: Error::Error.captureLastError())
@@ -180,8 +180,8 @@
             modification modificationTime: Time::Time.Instant,
             on descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor
         ) throws(Microsoft.Windows32.Kernel.File.Times.Error) {
-            var access = FILETIME(_from: accessTime)
-            var write = FILETIME(_from: modificationTime)
+            var access = try FILETIME(_from: accessTime)
+            var write = try FILETIME(_from: modificationTime)
             let handle = unsafe UnsafeMutableRawPointer(bitPattern: descriptor._rawValue)
             guard unsafe SetFileTime(handle, nil, &access, &write) else {
                 throw .platform(
@@ -306,7 +306,11 @@
             at path: borrowing Path.Borrowed,
             _ body: (borrowing String::String.Borrowed) -> R
         ) throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) -> R {
-            unsafe try withTargetUnits(at: path) { pointer, count in
+            unsafe try withTargetUnits(at: path) { pointer, count throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) in
+                let units = unsafe UnsafeBufferPointer(start: pointer, count: count)
+                guard unsafe !units.contains(String::String.terminator) else {
+                    throw .platform(Error::Error(code: .win32(UInt32(ERROR_INVALID_REPARSE_DATA))))
+                }
                 let view = unsafe String::String.Borrowed(pointer, count: Cardinal(UInt(count)))
                 return body(view)
             }
@@ -322,7 +326,7 @@
 
         private static func withTargetUnits<R: ~Copyable>(
             at path: borrowing Path.Borrowed,
-            _ body: (UnsafePointer<Path.Char>, Int) -> R
+            _ body: (UnsafePointer<Path.Char>, Int) throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) -> R
         ) throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) -> R {
 
             let capacity = 32768
@@ -346,21 +350,22 @@
                 unsafe start = unsafe raw.advanced(by: 4)
                 count = length - 4
             }
-            return unsafe body(UnsafePointer(start), count)
+            return unsafe try body(UnsafePointer(start), count)
         }
     }
 
     extension FILETIME {
 
-        internal init(_from instant: Time::Time.Instant) {
-            let epochOffset: Int64 = 116_444_736_000_000_000
-            let intervals =
-                instant.seconds * 10_000_000
-                + Int64(instant.nanoseconds) / 100
-                + epochOffset
+        internal init(_from instant: Time::Time.Instant) throws(Microsoft.Windows32.Kernel.File.Times.Error) {
+            let seconds = instant.seconds.addingReportingOverflow(11_644_473_600)
+            let whole = seconds.partialValue.multipliedReportingOverflow(by: 10_000_000)
+            let intervals = whole.partialValue.addingReportingOverflow(Int64(instant.nanoseconds) / 100)
+            guard !seconds.overflow, !whole.overflow, !intervals.overflow, intervals.partialValue >= 0 else {
+                throw .platform(Error::Error(code: .win32(UInt32(ERROR_INVALID_PARAMETER))))
+            }
             self.init(
-                dwLowDateTime: DWORD(truncatingIfNeeded: intervals),
-                dwHighDateTime: DWORD(truncatingIfNeeded: intervals >> 32)
+                dwLowDateTime: DWORD(truncatingIfNeeded: intervals.partialValue),
+                dwHighDateTime: DWORD(truncatingIfNeeded: intervals.partialValue >> 32)
             )
         }
     }

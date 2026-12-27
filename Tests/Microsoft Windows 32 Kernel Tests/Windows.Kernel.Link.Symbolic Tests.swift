@@ -276,6 +276,77 @@
         }
     }
 
+    extension Microsoft.Windows32.Kernel.Link.Symbolic.Test.Unit {
+
+        @Test
+        func `a target at an odd place is found`() {
+            var reparse = [UInt8](repeating: 0, count: 64)
+            reparse[0] = 0x0C
+            reparse[3] = 0xA0
+            reparse[8] = 1
+            reparse[10] = 12
+            for (index, unit) in #"\??\C:"#.utf8.enumerated() {
+                reparse[21 + 2 * index] = unit
+            }
+            #expect(Kernel.Link.Symbolic.target(in: reparse.span.bytes) == 29..<33)
+        }
+
+        @Test
+        func `a target past the end is no target`() {
+            var reparse = [UInt8](repeating: 0xFF, count: 64)
+            reparse[0] = 0x03
+            reparse[1] = 0
+            reparse[2] = 0
+            reparse[3] = 0xA0
+            #expect(Kernel.Link.Symbolic.target(in: reparse.span.bytes) == nil)
+        }
+    }
+
+    extension Microsoft.Windows32.Kernel.Link.Symbolic.Test.Integration {
+
+        @Test(.timeLimit(.minutes(2)))
+        func `readTarget of a target with a NUL throws`() throws {
+            let name = "swift-windows-32-readtarget-nul-\(GetCurrentProcessId())-\(GetTickCount64())"
+            let isMade = name.withCString(encodedAs: UTF16.self) { unsafe CreateDirectoryW($0, nil) }
+            try #require(isMade)
+            defer { _ = name.withCString(encodedAs: UTF16.self) { unsafe RemoveDirectoryW($0) } }
+
+            let substitute = Array(#"\??\C:\a"#.utf16)
+            let shown: [UInt16] = [0x61, 0, 0x62]
+            let lengths = [0, substitute.count * 2, substitute.count * 2 + 2, shown.count * 2].map { UInt16($0) }
+            let content = lengths + substitute + [0] + shown + [0]
+            var reparse = [0x0003, 0xA000, UInt16(content.count * 2), 0] + content
+
+            let handle = name.withCString(encodedAs: UTF16.self) {
+                unsafe CreateFileW(
+                    $0,
+                    DWORD(GENERIC_WRITE),
+                    0,
+                    nil,
+                    DWORD(OPEN_EXISTING),
+                    DWORD(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT),
+                    nil
+                )
+            }
+            try #require(unsafe handle != INVALID_HANDLE_VALUE)
+            let control: DWORD = 0x0009_00A4
+            var returned: DWORD = 0
+            let size = DWORD(reparse.count * 2)
+            let isSet = unsafe DeviceIoControl(handle, control, &reparse, size, nil, 0, &returned, nil)
+            _ = unsafe CloseHandle(handle)
+            try #require(isSet)
+
+            let refused = Kernel.Link.Symbolic.Error.platform(Error::Error(code: .win32(UInt32(ERROR_INVALID_REPARSE_DATA))))
+            let path = try Path(validating: name)
+            do throws(Kernel.Link.Symbolic.Error) {
+                _ = try Kernel.Link.Symbolic.readTarget(at: path.view)
+                Issue.record("A target with a NUL was read")
+            } catch {
+                #expect(error == refused)
+            }
+        }
+    }
+
 #endif
 
 #if Kernel

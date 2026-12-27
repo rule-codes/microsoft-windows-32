@@ -1,0 +1,21 @@
+#if File && os(Windows)
+    import WinSDK
+
+    struct Room: ~Copyable {
+
+        static let count = 4_294_967_296 + 1
+
+        let bytes: UnsafeMutableRawBufferPointer
+
+        init?(committed: Bool) {
+            let kind = committed ? DWORD(MEM_RESERVE) | DWORD(MEM_COMMIT) : DWORD(MEM_RESERVE)
+            guard let base = unsafe VirtualAlloc(nil, SIZE_T(Self.count), kind, DWORD(PAGE_READWRITE)) else { return nil }
+            unsafe self.bytes = UnsafeMutableRawBufferPointer(start: base, count: Self.count)
+        }
+
+        deinit {
+            _ = unsafe VirtualFree(bytes.baseAddress, 0, DWORD(MEM_RELEASE))
+        }
+    }
+
+#endif

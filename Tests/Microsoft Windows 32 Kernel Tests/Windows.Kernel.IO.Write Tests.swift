@@ -17,6 +17,7 @@
     import Microsoft_Windows_32_Kernel_System
     import Microsoft_Windows_32_Kernel_Thread
     import Microsoft_Windows_32_Kernel_Time
+    import Cardinal
     import Error
 
     extension Microsoft.Windows32.Kernel.IO.Write {
@@ -93,6 +94,52 @@
             let bytesWritten = try Microsoft.Windows32.Kernel.IO.Write.write(descriptor, from: emptyData.span.bytes)
 
             #expect(bytesWritten == 0)
+        }
+    }
+
+    extension Microsoft.Windows32.Kernel.IO.Write.Test.Integration {
+
+        @Test(.timeLimit(.minutes(2)))
+        func `a buffer of more than 4 GiB is written in part`() throws {
+            let made = Room(committed: true)
+            guard let room = made else {
+                Issue.record("Could not take memory: \(GetLastError())")
+                return
+            }
+            let bytes = unsafe RawSpan(_unsafeBytes: UnsafeRawBufferPointer(room.bytes))
+            let handle = "NUL".withCString(encodedAs: UTF16.self) {
+                unsafe CreateFileW($0, DWORD(GENERIC_WRITE), 0, nil, DWORD(OPEN_EXISTING), 0, nil)
+            }
+            try #require(unsafe handle != INVALID_HANDLE_VALUE)
+            let written = try Kernel.IO.Write.write(Kernel.Descriptor(_raw: UInt(bitPattern: handle)), from: bytes)
+            #expect(written == Cardinal(UInt(UInt32.max)))
+        }
+
+        @Test(.timeLimit(.minutes(2)))
+        func `pwrite of more than 4 GiB that cannot be read throws`() throws {
+            let made = Room(committed: false)
+            guard let room = made else {
+                Issue.record("Could not reserve memory: \(GetLastError())")
+                return
+            }
+            let bytes = unsafe RawSpan(_unsafeBytes: UnsafeRawBufferPointer(room.bytes))
+            let handle = "test_pwrite_large_\(GetCurrentProcessId()).tmp".withCString(encodedAs: UTF16.self) {
+                unsafe CreateFileW(
+                    $0,
+                    DWORD(GENERIC_READ) | DWORD(GENERIC_WRITE),
+                    0,
+                    nil,
+                    DWORD(CREATE_ALWAYS),
+                    DWORD(FILE_FLAG_DELETE_ON_CLOSE),
+                    nil
+                )
+            }
+            try #require(unsafe handle != INVALID_HANDLE_VALUE)
+            let file = Kernel.Descriptor(_raw: UInt(bitPattern: handle))
+            do throws(Kernel.IO.Write.Error) {
+                _ = try Kernel.IO.Write.pwrite(file, from: bytes, at: Kernel.File.Offset(0))
+                Issue.record("Memory that cannot be read was written")
+            } catch {}
         }
     }
 

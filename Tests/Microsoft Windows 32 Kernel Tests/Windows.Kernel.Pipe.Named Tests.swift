@@ -142,6 +142,26 @@
         }
     }
 
+    extension Microsoft.Windows32.Kernel.Pipe.Named.Test.Integration {
+
+        @Test(.timeLimit(.minutes(2)))
+        func `peek into a buffer of more than 4 GiB takes what there is`() throws {
+            let made = Room(committed: true)
+            guard let room = made else {
+                Issue.record("Could not take memory: \(GetLastError())")
+                return
+            }
+            var bytes = unsafe MutableRawSpan(_unsafeBytes: room.bytes)
+            let data: [UInt8] = [1, 2, 3]
+            let pipe = try Kernel.Pipe.pipe()
+            _ = try Kernel.IO.Write.write(pipe.write, from: data.span.bytes)
+            let peeked = Kernel.Pipe.Named.peek(pipe.read, into: &bytes)
+            #expect(peeked?.read == 3)
+            #expect(peeked?.available == 3)
+            #expect(unsafe room.bytes[2] == 3)
+        }
+    }
+
     extension Microsoft.Windows32.Kernel.Pipe.Named.Test.EdgeCase {
         @Test
         func `OpenMode can be combined`() {
