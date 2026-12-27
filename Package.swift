@@ -448,7 +448,7 @@ let package = Package(
                 .target(name: "Microsoft Windows 32 Kernel Time"),
                 .target(name: "Microsoft Windows 32"),
                 .target(name: "Microsoft Windows 32 Memory"),
-                .product(name: "Byte", package: "byte"),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["StandardLibraryExtensions"])),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Memory Allocation", package: "memory"),
                 .product(name: "String", package: "string"),
@@ -464,7 +464,7 @@ let package = Package(
                 .product(name: "Random", package: "random", condition: .when(platforms: [.windows])),
                 .product(name: "CPU", package: "cpu", condition: .when(platforms: [.windows])),
                 .product(name: "Memory", package: "memory"),
-                .product(name: "IETF RFC 768", package: "ietf-rfc-768", condition: .when(platforms: [.windows])),
+                .product(name: "IETF RFC 768", package: "ietf-rfc-768", condition: .when(platforms: [.windows], traits: ["IO", "StandardLibraryExtensions"])),
                 .product(name: "Terminal", package: "terminal", condition: .when(traits: ["Terminal"])),
                 .product(name: "Terminal Error", package: "terminal", condition: .when(traits: ["Terminal"])),
             ]
