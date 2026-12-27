@@ -154,7 +154,8 @@
 
             #expect(Microsoft.Windows32.Kernel.Thread.join(handle))
             Microsoft.Windows32.Kernel.Thread.close(handle)
-            #expect(flag.value.load(ordering: .relaxed))
+            let ran = flag.value.load(ordering: .relaxed)
+            #expect(ran)
         }
 
         @Test
@@ -173,7 +174,8 @@
 
             #expect(Microsoft.Windows32.Kernel.Thread.join(handle))
             Microsoft.Windows32.Kernel.Thread.close(handle)
-            #expect(sum.value.load(ordering: .relaxed) == 4 << 20)
+            let total = sum.value.load(ordering: .relaxed)
+            #expect(total == 4 << 20)
         }
     }
 

@@ -1,6 +1,9 @@
 #if Kernel
     import Microsoft_Windows_32_Kernel
     import Testing
+    #if os(Windows)
+        import String
+    #endif
 
     @Suite struct `Windows.Kernel.Directory.Entry Tests` {
         @Test
