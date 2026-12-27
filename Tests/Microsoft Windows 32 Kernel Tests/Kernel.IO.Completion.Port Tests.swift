@@ -184,7 +184,7 @@
             #expect(count == postCount)
 
             for i in (0..<count) {
-                #expect(entries[i].bytes.transferred == Kernel.File.Size(i * 10))
+                #expect(entries[i].bytes.transferred == Kernel.File.Size(Int64(i * 10)))
                 #expect(entries[i].key == Kernel.IO.Completion.Port.Key(ULONG_PTR(i)))
             }
         }

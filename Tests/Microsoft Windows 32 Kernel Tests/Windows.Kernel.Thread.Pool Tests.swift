@@ -14,8 +14,8 @@
     private final class Signal: Sendable {
         private let event: Microsoft.Windows32.Kernel.Event
 
-        init() throws(Microsoft.Windows32.Kernel.Event.Error) {
-            self.event = try .init(reset: .manual)
+        init(_ event: consuming Microsoft.Windows32.Kernel.Event) {
+            self.event = event
         }
 
         func signal() {
@@ -86,7 +86,7 @@
         @Test
         func `no more callbacks run at once than the greatest count`() throws {
             let count = Count()
-            let full = try Signal()
+            let full = try Signal(.init(reset: .manual))
             let pool = try Pool(limits: .init(least: 3, greatest: 3))
             let work = try Pool.Work(on: pool) { _ in
                 if count.enter() == 3 { full.signal() }
@@ -123,8 +123,8 @@
         @Test
         func `a cancelled cleanup group runs no pending callback and frees what it held`() throws {
             let pool = try Pool(limits: .init(least: 1, greatest: 1))
-            let started = try Signal()
-            let release = try Signal()
+            let started = try Signal(.init(reset: .manual))
+            let release = try Signal(.init(reset: .manual))
             let cleanup = try Pool.Cleanup()
             let environment = Pool.Environment(cleanup: cleanup)
             let count = Count()
@@ -156,8 +156,8 @@
         @Test
         func `a cancelled item never runs`() throws {
             let pool = try Pool(limits: .init(least: 1, greatest: 1))
-            let started = try Signal()
-            let release = try Signal()
+            let started = try Signal(.init(reset: .manual))
+            let release = try Signal(.init(reset: .manual))
             let count = Count()
             let blocker = try Pool.Work(on: pool) { _ in
                 started.signal()
@@ -177,7 +177,7 @@
 
         @Test
         func `a timer of the pool fires with a tolerance, and its callback sets it again`() throws {
-            let fired = try Signal()
+            let fired = try Signal(.init(reset: .manual))
             let count = Count()
             let timer = try Pool.Timer(on: .shared) { firing in
                 count.visit()
@@ -196,7 +196,7 @@
 
         @Test
         func `a callback tells the pool that it may run long`() throws {
-            let done = try Signal()
+            let done = try Signal(.init(reset: .manual))
             let count = Count()
             let pool = try Pool(limits: .init(least: 1, greatest: 4))
             try pool.submit(in: .init(priority: .low, runsLong: true)) { callback in
@@ -210,7 +210,7 @@
 
         @Test
         func `a callback that asks twice to run long gets the same answer`() throws {
-            let done = try Signal()
+            let done = try Signal(.init(reset: .manual))
             let count = Count()
             let pool = try Pool(limits: .init(least: 1, greatest: 4))
             try pool.submit { callback in

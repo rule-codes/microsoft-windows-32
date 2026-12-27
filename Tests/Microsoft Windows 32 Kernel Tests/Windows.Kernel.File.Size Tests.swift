@@ -9,7 +9,6 @@
             #expect(Microsoft.Windows32.Kernel.File.Size.page(size: 4096) == Microsoft.Windows32.Kernel.File.Size(Int64(4096)))
             #expect(Microsoft.Windows32.Kernel.File.Size(pages: 2, pageSize: 4096) == Microsoft.Windows32.Kernel.File.Size(Int64(8192)))
             #expect(Microsoft.Windows32.Kernel.File.Size(exactly: UInt8(5)) == Microsoft.Windows32.Kernel.File.Size(Int64(5)))
-            #expect(Microsoft.Windows32.Kernel.File.Size(5 as Int) == Microsoft.Windows32.Kernel.File.Size(Int64(5)))
             let delta = Microsoft.Windows32.Kernel.File.Delta(Int64(9))
             #expect(Microsoft.Windows32.Kernel.File.Size(delta) == Microsoft.Windows32.Kernel.File.Size(Int64(9)))
             #expect(Int(Microsoft.Windows32.Kernel.File.Size.kilobyte) == 1024)

@@ -33,11 +33,6 @@
         }
 
         @inlinable
-        public init(_ value: Int) {
-            self.init(Int64(value))
-        }
-
-        @inlinable
         public init?(exactly value: some BinaryInteger) {
             guard let value = Int64(exactly: value) else { return nil }
             self.init(value)
