@@ -1,5 +1,6 @@
 #if StandardLibraryExtensions && IO && os(Windows)
     import WinSDK
+    import Error
     import Testing
 
     import Microsoft_Windows_32_Kernel
@@ -170,6 +171,81 @@
 
             let socket = try Socket.Overlapped.create(family: .inet, type: .stream, protocol: .tcp)
             try Socket.Overlapped.notify(socket, skip: [.skipPortOnSuccess, .skipEventOnHandle])
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `an overlapped buffer of 4 GiB is handed over, and the error is Winsock's`() throws {
+            try Socket.startup()
+            let reserved = try Reserved(count: 1 << 32)
+            let buffer = unsafe reserved.bytes
+            let overlapped = UnsafeMutablePointer<Port.Overlapped>.allocate(capacity: 1)
+            unsafe overlapped.initialize(to: Port.Overlapped())
+            defer { unsafe overlapped.deallocate() }
+            let address = UnsafeMutablePointer<Socket.Address.Storage>.allocate(capacity: 1)
+            unsafe address.initialize(to: Socket.Address.Storage())
+            defer { unsafe address.deallocate() }
+
+            let sent = #expect(throws: Socket.Error.self) {
+                _ = try unsafe Socket.Overlapped.send(.invalid, from: UnsafeRawBufferPointer(buffer), overlapped: overlapped)
+            }
+            #expect(sent?.code == .win32(DWORD(WSAENOTSOCK)))
+            let addressed = #expect(throws: Socket.Error.self) {
+                _ = try unsafe Socket.Overlapped.send(
+                    .invalid,
+                    from: UnsafeRawBufferPointer(buffer),
+                    to: .loopback(),
+                    overlapped: overlapped
+                )
+            }
+            #expect(addressed?.code == .win32(DWORD(WSAENOTSOCK)))
+            let received = #expect(throws: Socket.Error.self) {
+                _ = try unsafe Socket.Overlapped.receive(.invalid, into: buffer, overlapped: overlapped)
+            }
+            #expect(received?.code == .win32(DWORD(WSAENOTSOCK)))
+            let named = #expect(throws: Socket.Error.self) {
+                _ = try unsafe Socket.Overlapped.receive(.invalid, into: buffer, from: address, overlapped: overlapped)
+            }
+            #expect(named?.code == .win32(DWORD(WSAENOTSOCK)))
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `an accept buffer without room for the addresses is an error, and holds no address`() throws {
+            try Socket.startup()
+            let listener = try Socket.Overlapped.create(family: .inet, type: .stream, protocol: .tcp)
+            let functions = try Socket.Overlapped.Extension.load(listener)
+            let overlapped = UnsafeMutablePointer<Port.Overlapped>.allocate(capacity: 1)
+            unsafe overlapped.initialize(to: Port.Overlapped())
+            defer { unsafe overlapped.deallocate() }
+            let small = UnsafeMutableRawBufferPointer.allocate(
+                byteCount: Socket.Overlapped.Accept.reserved - 1,
+                alignment: 16
+            )
+            defer { unsafe small.deallocate() }
+
+            for unsafe buffer in unsafe [small, UnsafeMutableRawBufferPointer(start: nil, count: 0)] {
+                let refused = #expect(throws: Socket.Error.self) {
+                    _ = try unsafe functions.accept(listener, .invalid, into: buffer, overlapped: overlapped)
+                }
+                #expect(refused?.code == .win32(DWORD(WSAEFAULT)))
+                let addresses = unsafe functions.addresses(in: buffer)
+                #expect(addresses.local.family == .unspec && addresses.local.length == 0)
+                #expect(addresses.remote.family == .unspec && addresses.remote.length == 0)
+            }
+
+            let large = try Reserved(count: Socket.Overlapped.Accept.reserved + 1 << 32)
+            let buffer = unsafe large.bytes
+            #expect(throws: Socket.Error.self) {
+                _ = try unsafe functions.accept(.invalid, .invalid, into: buffer, overlapped: overlapped)
+            }
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `an error code with its highest bit set is reported as it is`() {
+            let error = #expect(throws: Socket.Error.self) {
+                SetLastError(0x8009_0301)
+                _ = try Socket.Overlapped.result(success: false, bytes: 0)
+            }
+            #expect(error?.code == .win32(0x8009_0301))
         }
     }
 

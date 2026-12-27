@@ -4,6 +4,7 @@
     import Microsoft_Windows_32_Kernel
     import Microsoft_Windows_32_Kernel_Socket
     import Testing
+    import WinSDK
 
     @Suite(.timeLimit(.minutes(1)))
     struct `Windows.Kernel.Socket.Datagram Tests` {
@@ -104,6 +105,39 @@
                 _ = try Socket.receive(accepted.descriptor, into: &output)
             }
             #expect(received == Self.bytes(1...3))
+        }
+
+        @Test
+        func `a span longer than Winsock counts is handed over, and the error is Winsock's`() throws {
+            try Socket.startup()
+            let reserved = try Reserved(count: Int(Int32.max) + 1)
+            let base = unsafe try #require(reserved.bytes.baseAddress).assumingMemoryBound(to: UInt8.self)
+            let count = unsafe reserved.bytes.count
+            let sent = #expect(throws: Socket.Error.self) {
+                let span = unsafe Swift.Span(_unsafeStart: UnsafePointer(base), count: count)
+                _ = try Socket.send(.invalid, from: span, to: .loopback())
+            }
+            #expect(sent?.code == .win32(DWORD(WSAENOTSOCK)))
+            let received = #expect(throws: Socket.Error.self) {
+                var span = unsafe MutableSpan(_unsafeStart: base, count: count)
+                _ = try Socket.receive(.invalid, into: &span)
+            }
+            #expect(received?.code == .win32(DWORD(WSAENOTSOCK)))
+        }
+
+        @Test
+        func `a datagram without any room is taken and counts as cut`() throws {
+            try Socket.startup()
+            let one = try Socket.create(family: .inet, type: .datagram)
+            try Socket.bind(one, address: .loopback())
+            let other = try Socket.create(family: .inet, type: .datagram)
+            try Socket.bind(other, address: .loopback())
+            let bytes = [Byte(bitPattern: 1), Byte(bitPattern: 2)]
+            _ = try Socket.send(one, from: bytes.span, to: Socket.localAddress(other))
+            var output = OutputSpan<Byte>()
+            let datagram = try Socket.datagram(other, into: &output)
+            #expect(datagram.isTruncated)
+            #expect(try datagram.address.ipv4 == Socket.localAddress(one).ipv4)
         }
     }
 #endif

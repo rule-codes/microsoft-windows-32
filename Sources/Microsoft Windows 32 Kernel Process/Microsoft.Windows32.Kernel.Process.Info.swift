@@ -39,7 +39,7 @@
         public static func wait(
             _ process: borrowing Microsoft.Windows32.Kernel.Descriptor
         ) throws(Error) {
-            guard let handle = unsafe UnsafeMutableRawPointer(bitPattern: process._rawValue) else {
+            guard process.isValid, let handle = unsafe UnsafeMutableRawPointer(bitPattern: process._rawValue) else {
                 throw .wait(.win32(UInt32(ERROR_INVALID_HANDLE)))
             }
             guard unsafe wait(handle: handle) == DWORD(WAIT_OBJECT_0) else {
@@ -54,7 +54,7 @@
         public static func code(
             of process: borrowing Microsoft.Windows32.Kernel.Descriptor
         ) throws(Microsoft.Windows32.Kernel.Process.Error) -> UInt32 {
-            guard let handle = unsafe UnsafeMutableRawPointer(bitPattern: process._rawValue) else {
+            guard process.isValid, let handle = unsafe UnsafeMutableRawPointer(bitPattern: process._rawValue) else {
                 throw .wait(.win32(UInt32(ERROR_INVALID_HANDLE)))
             }
             var exitCode: DWORD = 0

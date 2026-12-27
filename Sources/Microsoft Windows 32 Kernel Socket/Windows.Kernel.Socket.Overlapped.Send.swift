@@ -13,7 +13,7 @@
             flags: Microsoft.Windows32.Kernel.Socket.SendOptions = .none
         ) throws(Microsoft.Windows32.Kernel.Socket.Error) -> Result {
             var slice = unsafe WSABUF(
-                len: ULONG(buffer.count),
+                len: ULONG(clamping: buffer.count),
                 buf: UnsafeMutableRawPointer(mutating: buffer.baseAddress)?.assumingMemoryBound(to: CHAR.self)
             )
             var bytes: DWORD = 0
@@ -39,7 +39,7 @@
         ) throws(Microsoft.Windows32.Kernel.Socket.Error) -> Result {
             let handle = SOCKET(socket._rawValue)
             var slice = unsafe WSABUF(
-                len: ULONG(buffer.count),
+                len: ULONG(clamping: buffer.count),
                 buf: UnsafeMutableRawPointer(mutating: buffer.baseAddress)?.assumingMemoryBound(to: CHAR.self)
             )
             var bytes: DWORD = 0

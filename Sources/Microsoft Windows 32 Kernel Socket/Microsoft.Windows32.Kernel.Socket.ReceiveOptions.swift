@@ -56,7 +56,7 @@
             let result = unsafe WinSDK.recv(
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
-                Int32(length),
+                Int32(clamping: length),
                 flags.flags
             )
             guard result != SOCKET_ERROR else {
@@ -105,7 +105,7 @@
             let result = unsafe WinSDK.recvfrom(
                 SOCKET(socket),
                 buffer.assumingMemoryBound(to: CChar.self),
-                Int32(length),
+                Int32(clamping: length),
                 flags.flags,
                 srcAddr,
                 srcAddrLength

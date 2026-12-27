@@ -132,16 +132,16 @@
             overlapped: UnsafeMutablePointer<Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped>
         ) throws(Microsoft.Windows32.Kernel.Socket.Error) -> Microsoft.Windows32.Kernel.Socket.Overlapped.Result {
             let address = Microsoft.Windows32.Kernel.Socket.Overlapped.Accept.address
-            precondition(
-                buffer.count >= Microsoft.Windows32.Kernel.Socket.Overlapped.Accept.reserved,
-                "an accept buffer holds at least Accept.reserved bytes"
-            )
+            let room = buffer.count - Microsoft.Windows32.Kernel.Socket.Overlapped.Accept.reserved
+            guard room >= 0 else {
+                throw .platform(Error::Error(code: .win32(DWORD(WSAEFAULT))))
+            }
             var bytes: DWORD = 0
             let success = unsafe acceptEx(
                 SOCKET(listener._rawValue),
                 SOCKET(socket._rawValue),
                 buffer.baseAddress,
-                DWORD(buffer.count - Microsoft.Windows32.Kernel.Socket.Overlapped.Accept.reserved),
+                DWORD(clamping: room),
                 address,
                 address,
                 &bytes,
@@ -158,13 +158,18 @@
             remote: Microsoft.Windows32.Kernel.Socket.Address.Storage
         ) {
             let address = Microsoft.Windows32.Kernel.Socket.Overlapped.Accept.address
+            let room = buffer.count - Microsoft.Windows32.Kernel.Socket.Overlapped.Accept.reserved
+            guard room >= 0 else {
+                let none = unsafe Microsoft.Windows32.Kernel.Socket.Address.Storage(copying: nil, length: 0)
+                return (local: none, remote: none)
+            }
             var local: UnsafeMutablePointer<sockaddr>? = nil
             var localLength: Int32 = 0
             var remote: UnsafeMutablePointer<sockaddr>? = nil
             var remoteLength: Int32 = 0
             unsafe sockaddrs(
                 buffer.baseAddress,
-                DWORD(max(0, buffer.count - Microsoft.Windows32.Kernel.Socket.Overlapped.Accept.reserved)),
+                DWORD(clamping: room),
                 address,
                 address,
                 &local,

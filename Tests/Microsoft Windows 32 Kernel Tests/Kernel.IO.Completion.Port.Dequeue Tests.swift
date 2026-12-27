@@ -172,6 +172,17 @@
                 _ = try Kernel.IO.Completion.Port.Dequeue.single(none, timeout: 0)
             }
         }
+
+        @Test
+        func `more entries than Windows counts are handed over, and the error is Windows'`() throws {
+            let count = 1 << 32
+            let reserved = try Reserved(count: count * MemoryLayout<Kernel.IO.Completion.Port.Entry>.stride)
+            let entries = unsafe reserved.bytes.bindMemory(to: Kernel.IO.Completion.Port.Entry.self)
+            #expect(unsafe entries.count == count)
+            #expect(throws: Kernel.IO.Completion.Port.Error.self) {
+                _ = try unsafe Kernel.IO.Completion.Port.Dequeue.batch(Kernel.Descriptor(_rawValue: 0), entries: entries, timeout: 0)
+            }
+        }
     }
 
 #endif

@@ -23,7 +23,7 @@
             return try unsafe output.withUnsafeMutableBufferPointer { buffer, count throws(Error) in
                 let free = unsafe UnsafeMutableRawBufferPointer(UnsafeMutableBufferPointer(rebasing: buffer[count...]))
                 guard let base = free.baseAddress else { return .zero }
-                let received = try unsafe receive(raw, buffer: base, length: min(free.count, Int(Int32.max)))
+                let received = try unsafe receive(raw, buffer: base, length: free.count)
                 count += received
                 return Cardinal(UInt(received))
             }
@@ -40,7 +40,7 @@
                     try unsafe send(
                         raw,
                         buffer: buffer.baseAddress ?? UnsafeRawPointer(fallback),
-                        length: min(buffer.count, Int(Int32.max))
+                        length: buffer.count
                     )
                 }
                 return Cardinal(UInt(sent))
@@ -60,7 +60,7 @@
                         try unsafe sendTo(
                             raw,
                             buffer: buffer.baseAddress ?? UnsafeRawPointer(fallback),
-                            length: min(buffer.count, Int(Int32.max)),
+                            length: buffer.count,
                             destAddr: pointer,
                             destAddrLength: length
                         )
@@ -78,14 +78,20 @@
             let raw = socket._rawValue
             return try unsafe output.withUnsafeMutableBufferPointer { buffer, count throws(Error) in
                 let free = unsafe UnsafeMutableRawBufferPointer(UnsafeMutableBufferPointer(rebasing: buffer[count...]))
-                guard let base = free.baseAddress else {
-                    preconditionFailure("a datagram is received into free capacity")
-                }
                 let room = min(free.count, Int(Int32.max))
                 var address = Address.Storage()
+                var zero: UInt8 = 0
                 do throws(Error) {
-                    count += try unsafe address.withUnsafeMutableAddress { pointer, length throws(Error) in
-                        try unsafe receiveFrom(raw, buffer: base, length: room, srcAddr: pointer, srcAddrLength: length)
+                    count += try Swift.withUnsafeMutablePointer(to: &zero) { fallback throws(Error) in
+                        try unsafe address.withUnsafeMutableAddress { pointer, length throws(Error) in
+                            try unsafe receiveFrom(
+                                raw,
+                                buffer: free.baseAddress ?? UnsafeMutableRawPointer(fallback),
+                                length: room,
+                                srcAddr: pointer,
+                                srcAddrLength: length
+                            )
+                        }
                     }
                     return Datagram(address: address, isTruncated: false)
                 } catch  where error.code == .WSAEMSGSIZE {

@@ -80,7 +80,7 @@
             let result = unsafe GetQueuedCompletionStatusEx(
                 Microsoft.Windows32.Kernel.Descriptor.handle(from: port),
                 rawBase,
-                ULONG(entries.count),
+                ULONG(clamping: entries.count),
                 &removed,
                 DWORD(timeout),
                 false

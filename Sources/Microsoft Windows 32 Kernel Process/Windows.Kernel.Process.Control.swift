@@ -19,7 +19,7 @@
             _ process: borrowing Microsoft.Windows32.Kernel.Descriptor,
             code: UInt32
         ) throws(Error) {
-            guard let handle = unsafe HANDLE(bitPattern: process._rawValue) else {
+            guard process.isValid, let handle = unsafe HANDLE(bitPattern: process._rawValue) else {
                 throw .wait(.win32(UInt32(ERROR_INVALID_HANDLE)))
             }
             guard unsafe TerminateProcess(handle, code) else {
@@ -31,7 +31,7 @@
             _ process: borrowing Microsoft.Windows32.Kernel.Descriptor,
             milliseconds: UInt32
         ) throws(Error) -> Bool {
-            guard let handle = unsafe HANDLE(bitPattern: process._rawValue) else {
+            guard process.isValid, let handle = unsafe HANDLE(bitPattern: process._rawValue) else {
                 throw .wait(.win32(UInt32(ERROR_INVALID_HANDLE)))
             }
             switch unsafe WaitForSingleObject(handle, milliseconds) {

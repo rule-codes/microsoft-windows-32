@@ -7,7 +7,7 @@
         public static func exited(
             _ process: borrowing Microsoft.Windows32.Kernel.Descriptor
         ) async throws(Microsoft.Windows32.Kernel.Process.Error) -> Bool {
-            guard let handle = unsafe HANDLE(bitPattern: process._rawValue) else {
+            guard process.isValid, let handle = unsafe HANDLE(bitPattern: process._rawValue) else {
                 throw .wait(.win32(UInt32(ERROR_INVALID_HANDLE)))
             }
             let wait = ExitWait()

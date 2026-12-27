@@ -75,7 +75,7 @@
                 unsafe ReadFile(
                     Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                     buffer.baseAddress,
-                    DWORD(buffer.count),
+                    DWORD(clamping: buffer.count),
                     &count,
                     rawPtr
                 )
@@ -105,7 +105,7 @@
                 unsafe WriteFile(
                     Microsoft.Windows32.Kernel.Descriptor.handle(from: handle),
                     buffer.baseAddress,
-                    DWORD(buffer.count),
+                    DWORD(clamping: buffer.count),
                     &count,
                     rawPtr
                 )

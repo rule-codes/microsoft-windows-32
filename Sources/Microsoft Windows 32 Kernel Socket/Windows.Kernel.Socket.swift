@@ -68,7 +68,7 @@
 
     @usableFromInline
     internal func captureLastSocketError() -> Error::Error.Code {
-        .win32(DWORD(WSAGetLastError()))
+        .win32(DWORD(bitPattern: WSAGetLastError()))
     }
 
 #endif

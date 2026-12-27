@@ -69,7 +69,7 @@
             if code == Int32(ERROR_IO_PENDING) {
                 return .pending
             }
-            throw .platform(Error::Error(code: .win32(DWORD(code))))
+            throw .platform(Error::Error(code: .win32(DWORD(bitPattern: code))))
         }
     }
 

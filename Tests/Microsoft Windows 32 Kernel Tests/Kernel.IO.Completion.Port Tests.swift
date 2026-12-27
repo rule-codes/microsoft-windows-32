@@ -336,6 +336,25 @@
                 Kernel.IO.Completion.Port.close(port)
             }
         }
+
+        @Test
+        func `a buffer of 4 GiB is handed over, and the error is the handle's`() throws {
+            let reserved = try Reserved(count: 1 << 32)
+            let buffer = unsafe reserved.bytes
+            let overlapped = UnsafeMutablePointer<Kernel.IO.Completion.Port.Overlapped>.allocate(capacity: 1)
+            unsafe overlapped.initialize(to: Kernel.IO.Completion.Port.Overlapped())
+            defer { unsafe overlapped.deallocate() }
+            #expect(throws: Kernel.IO.Completion.Port.Error.read(.win32(DWORD(ERROR_INVALID_HANDLE)))) {
+                _ = try unsafe Kernel.IO.Completion.Port.read(Kernel.Descriptor(_rawValue: 0), into: buffer, overlapped: overlapped)
+            }
+            #expect(throws: Kernel.IO.Completion.Port.Error.write(.win32(DWORD(ERROR_INVALID_HANDLE)))) {
+                _ = try unsafe Kernel.IO.Completion.Port.write(
+                    Kernel.Descriptor(_rawValue: 0),
+                    from: UnsafeRawBufferPointer(buffer),
+                    overlapped: overlapped
+                )
+            }
+        }
     }
 
 #endif
