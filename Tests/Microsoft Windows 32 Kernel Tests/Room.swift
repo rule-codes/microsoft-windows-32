@@ -1,7 +1,7 @@
 #if File && os(Windows)
     import WinSDK
 
-    struct Room: ~Copyable {
+    @safe struct Room: ~Copyable {
 
         static let count = 4_294_967_296 + 1
 

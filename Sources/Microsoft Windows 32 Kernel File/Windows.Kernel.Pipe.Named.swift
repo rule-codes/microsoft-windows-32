@@ -138,7 +138,7 @@
             var totalAvailable: DWORD = 0
             var leftInMessage: DWORD = 0
 
-            var capacity = DWORD(clamping: buffer?.count ?? 0)
+            var capacity = unsafe DWORD(clamping: buffer?.count ?? 0)
             if capacity > 65_536 {
                 guard let waiting = unsafe peek(handle, into: nil) else { return nil }
                 capacity = min(capacity, waiting.available)
