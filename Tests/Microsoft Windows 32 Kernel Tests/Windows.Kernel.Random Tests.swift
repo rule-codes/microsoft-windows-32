@@ -135,4 +135,22 @@
         }
     }
 
+    #if File
+        extension Microsoft.Windows32.Kernel.Random.Test.Integration {
+
+            @Test(.timeLimit(.minutes(2)))
+            func `a buffer of more than 4 GiB is filled to its end`() throws {
+                let made = Room(committed: true, count: 4_294_967_296 + 32)
+                guard let room = made else {
+                    Issue.record("Could not take memory: \(GetLastError())")
+                    return
+                }
+                var bytes = unsafe MutableRawSpan(_unsafeBytes: room.bytes)
+                try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(&bytes)
+                #expect(unsafe room.bytes.prefix(32).contains { $0 != 0 })
+                #expect(unsafe room.bytes.suffix(32).contains { $0 != 0 })
+            }
+        }
+    #endif
+
 #endif

@@ -64,60 +64,10 @@
 
     extension Microsoft.Windows32.Kernel.Console {
 
-        @inlinable
-        package static func read(
-            _ handle: HANDLE,
-            into buffer: UnsafeMutableBufferPointer<UInt16>
-        ) -> Int? {
-            var charsRead: DWORD = 0
-            guard unsafe ReadConsoleW(handle, buffer.baseAddress, DWORD(buffer.count), &charsRead, nil)
-            else {
-                return nil
-            }
-            return Int(charsRead)
-        }
-
-        @inlinable
-        package static func write(
-            _ handle: HANDLE,
-            from buffer: UnsafeBufferPointer<UInt16>
-        ) -> Int? {
-            var charsWritten: DWORD = 0
-            guard unsafe WriteConsoleW(handle, buffer.baseAddress, DWORD(buffer.count), &charsWritten, nil)
-            else {
-                return nil
-            }
-            return Int(charsWritten)
-        }
-
-        @inlinable
-        package static func write(_ handle: HANDLE, string: String) -> Int? {
-            let utf16 = Array(string.utf16)
-            return utf16.withUnsafeBufferPointer { buffer in
-                let wcharBuffer = unsafe UnsafeBufferPointer<WCHAR>(
-                    start: UnsafeRawPointer(buffer.baseAddress)?.assumingMemoryBound(
-                        to: WCHAR.self
-                    ),
-                    count: buffer.count
-                )
-                return unsafe write(handle, from: wcharBuffer)
-            }
-        }
-    }
-
-    extension Microsoft.Windows32.Kernel.Console {
-
         package static func getScreenBufferInfo(_ handle: HANDLE?) -> ScreenBufferInfo? {
             var info = CONSOLE_SCREEN_BUFFER_INFO()
             guard unsafe GetConsoleScreenBufferInfo(handle, &info) else { return nil }
             return ScreenBufferInfo(info)
-        }
-
-        @inlinable
-        @discardableResult
-        package static func setCursorPosition(_ handle: HANDLE, x: Int, y: Int) -> Bool {
-            let coord = COORD(X: SHORT(x), Y: SHORT(y))
-            return unsafe SetConsoleCursorPosition(handle, coord)
         }
     }
 

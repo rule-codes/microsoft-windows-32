@@ -162,18 +162,5 @@
             }
         }
 
-        extension Time::Time.Instant {
-
-            internal init(_from ft: FILETIME) {
-                let intervals = (UInt64(ft.dwHighDateTime) << 32) | UInt64(ft.dwLowDateTime)
-
-                self.init(
-                    _unchecked: (),
-                    secondsSinceUnixEpoch: Int64(intervals / 10_000_000) - 11_644_473_600,
-                    nanosecondFraction: Int32(intervals % 10_000_000) * 100
-                )
-            }
-        }
-
     #endif
 #endif

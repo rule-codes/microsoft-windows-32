@@ -104,12 +104,8 @@
         @usableFromInline
         package static func milliseconds(_ timeout: Swift.Duration?) -> DWORD {
             guard let timeout else { return INFINITE }
-            let (seconds, attoseconds) = timeout.components
-            guard seconds >= 0 else { return 0 }
-            let total = seconds.multipliedReportingOverflow(by: 1000)
-            guard !total.overflow else { return INFINITE - 1 }
-            let milliseconds = total.partialValue + attoseconds / 1_000_000_000_000_000
-            return DWORD(min(milliseconds, Int64(INFINITE - 1)))
+            let (seconds, attoseconds) = min(max(timeout, .zero), .milliseconds(INFINITE - 1)).components
+            return DWORD(seconds * 1000 + attoseconds / 1_000_000_000_000_000)
         }
 
         @usableFromInline

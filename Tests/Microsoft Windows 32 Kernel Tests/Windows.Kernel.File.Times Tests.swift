@@ -114,6 +114,9 @@
 
         @Test
         func `every file time has an instant`() {
+            let first = Time::Time.Instant(_from: FILETIME(dwLowDateTime: 0, dwHighDateTime: 0))
+            #expect(first.seconds == -11_644_473_600)
+            #expect(first.nanoseconds == 0)
             let last = Time::Time.Instant(_from: FILETIME(dwLowDateTime: .max, dwHighDateTime: .max))
             #expect(last.seconds == 1_833_029_933_770)
             #expect(last.nanoseconds == 955_161_500)

@@ -7,10 +7,10 @@
 
         let bytes: UnsafeMutableRawBufferPointer
 
-        init?(committed: Bool) {
+        init?(committed: Bool, count: Int = Self.count) {
             let kind = committed ? DWORD(MEM_RESERVE) | DWORD(MEM_COMMIT) : DWORD(MEM_RESERVE)
-            guard let base = unsafe VirtualAlloc(nil, SIZE_T(Self.count), kind, DWORD(PAGE_READWRITE)) else { return nil }
-            unsafe self.bytes = UnsafeMutableRawBufferPointer(start: base, count: Self.count)
+            guard let base = unsafe VirtualAlloc(nil, SIZE_T(count), kind, DWORD(PAGE_READWRITE)) else { return nil }
+            unsafe self.bytes = UnsafeMutableRawBufferPointer(start: base, count: count)
         }
 
         deinit {

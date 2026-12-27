@@ -76,6 +76,43 @@
         }
     }
 
+    extension Microsoft.Windows32.Message.Test.Integration {
+
+        @Test(
+            .timeLimit(.minutes(1)),
+            arguments: [
+                Duration.milliseconds(-500), .seconds(-1), Duration(attoseconds: .min), .nanoseconds(1),
+            ]
+        )
+        func `a wait of less than a millisecond, or of less than nothing, times out`(timeout: Duration) throws {
+            _ = Message.Queue.peek()
+            while Message.Queue.take() != nil {}
+
+            #expect(try Message.Queue.wait(timeout: timeout, wake: .posted) == .timeout)
+        }
+
+        @Test(
+            .timeLimit(.minutes(1)),
+            arguments: [
+                Duration.seconds(9_223_372_036_854_775) + .milliseconds(900), .seconds(Int64.max),
+                Duration(attoseconds: .max),
+            ]
+        )
+        func `a wait with a very long timeout ends on a signal`(timeout: Duration) throws {
+            let event = try Microsoft.Windows32.Kernel.Event(reset: .automatic)
+            try event.signal()
+
+            #expect(try Message.Queue.wait(on: event, timeout: timeout, wake: .posted) == .signaled)
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `a timer message made by hand does not end the process`() async {
+            await #expect(processExitsWith: .success) {
+                Microsoft.Windows32.Message(kind: .init(rawValue: UInt32(WM_TIMER)), word: 1, long: 16).dispatch()
+            }
+        }
+    }
+
     extension Microsoft.Windows32.Message.Test.Unit {
         @Test
         func `a message rebuilt from its fields keeps them`() {

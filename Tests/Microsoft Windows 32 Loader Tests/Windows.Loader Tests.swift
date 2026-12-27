@@ -123,6 +123,19 @@
             }
         }
 
+        @Test(arguments: [UInt16.min, .max])
+        func `lookup of an ordinal that no export has fails`(ordinal: UInt16) throws {
+            let handle = unsafe try Microsoft.Windows32.Loader.Library.open(path: "kernel32.dll")
+            defer { unsafe try? Microsoft.Windows32.Loader.Library.close(handle) }
+
+            do {
+                _ = unsafe try Microsoft.Windows32.Loader.Symbol.lookup(ordinal: ordinal, in: handle)
+                Issue.record("Expected Loader.Error")
+            } catch {
+
+            }
+        }
+
         @Test
         func `lookup with default scope`() throws {
 

@@ -17,17 +17,22 @@
         private static func fill(
             _ buffer: UnsafeMutableRawBufferPointer
         ) throws(Random.Error) {
-            guard let baseAddress = buffer.baseAddress, buffer.count > 0 else { return }
+            guard let baseAddress = buffer.baseAddress else { return }
 
-            let status = unsafe BCryptGenRandom(
-                nil,
-                baseAddress.assumingMemoryBound(to: UInt8.self),
-                ULONG(buffer.count),
-                ULONG(BCRYPT_USE_SYSTEM_PREFERRED_RNG)
-            )
+            var filled = 0
+            while filled < buffer.count {
+                let step = ULONG(clamping: buffer.count - filled)
+                let status = unsafe BCryptGenRandom(
+                    nil,
+                    (baseAddress + filled).assumingMemoryBound(to: UInt8.self),
+                    step,
+                    ULONG(BCRYPT_USE_SYSTEM_PREFERRED_RNG)
+                )
 
-            if status != 0 {
-                throw .systemError(status)
+                if status != 0 {
+                    throw .systemError(status)
+                }
+                filled += Int(step)
             }
         }
 
