@@ -178,6 +178,22 @@
         ) throws(Error) {
             try setOption(socket, level: .socket, name: .keepAlive, setting: setting)
         }
+
+        public static func setLinger(
+            _ socket: borrowing Microsoft.Windows32.Kernel.Socket.Descriptor,
+            seconds: UInt16?
+        ) throws(Error) {
+            var value = linger()
+            value.l_onoff = seconds == nil ? 0 : 1
+            value.l_linger = seconds ?? 0
+            unsafe try setOption(
+                socket,
+                level: .socket,
+                name: .linger,
+                value: &value,
+                length: Int32(MemoryLayout<linger>.size)
+            )
+        }
     }
 
     extension Microsoft.Windows32.Kernel.Socket {
