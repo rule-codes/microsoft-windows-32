@@ -37,7 +37,7 @@
             case .next:
 
                 throw .symbol(
-                    Loader.Message(ascii: "RTLD_NEXT equivalent not available on Windows")
+                    Loader.Message("RTLD_NEXT equivalent not available on Windows")
                 )
             }
 

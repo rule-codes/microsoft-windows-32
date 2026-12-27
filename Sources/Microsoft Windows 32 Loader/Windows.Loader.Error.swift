@@ -32,7 +32,7 @@
         }
 
         guard length > 0, let buffer = unsafe buffer else {
-            return Loader.Message(ascii: "Win32 loader error (no message text available)")
+            return Loader.Message("Win32 loader error (no message text available)")
         }
 
         var count = Int(length)
