@@ -22,7 +22,7 @@
             }
             pattern += "*"
             var findData = WIN32_FIND_DATAW()
-            let handle = unsafe withWideString(pattern) { wpath in
+            let handle = unsafe pattern.withCString(encodedAs: UTF16.self) { wpath in
                 unsafe FindFirstFileW(wpath, &findData)
             }
             guard let raw = unsafe handle, unsafe raw != INVALID_HANDLE_VALUE else {
@@ -32,7 +32,7 @@
                 name: extractFileName(from: &findData),
                 attributes: findData.dwFileAttributes
             )
-            return unsafe First(Handle(_raw: raw), entry)
+            return First(Handle(_raw: UInt(bitPattern: raw)), entry)
         }
     }
 
@@ -40,29 +40,13 @@
 
         public mutating func next() -> Microsoft.Windows32.Kernel.File.Find.Entry? {
             var findData = WIN32_FIND_DATAW()
-            guard unsafe FindNextFileW(_raw, &findData) else {
+            guard unsafe FindNextFileW(HANDLE(bitPattern: _raw), &findData) else {
                 return nil
             }
             return .init(
                 name: extractFileName(from: &findData),
                 attributes: findData.dwFileAttributes
             )
-        }
-    }
-
-    private func withWideString<R>(
-        _ string: Swift.String,
-        _ body: (UnsafePointer<WCHAR>) -> R
-    ) -> R {
-        var utf16 = Array(string.utf16)
-        utf16.append(0)
-        return utf16.withUnsafeBufferPointer { buffer in
-            unsafe buffer.nonEmptyBaseAddress.withMemoryRebound(
-                to: WCHAR.self,
-                capacity: buffer.count
-            ) { wcharPtr in
-                unsafe body(wcharPtr)
-            }
         }
     }
 

@@ -12,38 +12,36 @@
                 units[3] == backslash
             else { return nil }
 
-            let start: Int
-            let firstComponent: Int
             if isLetter(units[4]), units[5] == 0x3A, units[6] == backslash {
-                start = 4
-                firstComponent = 7
-            } else if units.count > 8,
+                return units.count < 4 + 260 && isPortable(units, from: 7) ? 4 : nil
+            }
+            if units.count > 8,
                 uppercased(units[4]) == 0x55,
                 uppercased(units[5]) == 0x4E,
                 uppercased(units[6]) == 0x43,
                 units[7] == backslash,
                 units[8] != backslash
             {
-                start = 6
-                firstComponent = 8
-            } else {
-                return nil
+                return units.count < 6 + 260 && isPortable(units, from: 8) ? 6 : nil
             }
+            return nil
+        }
 
-            guard units.count - start < 260 else { return nil }
-
-            var componentStart = firstComponent
-            for index in firstComponent...units.count {
-                guard index == units.count || units[index] == backslash else {
-                    guard units[index] != 0x2F else { return nil }
-                    continue
+        private static func isPortable(_ units: Swift.Span<UInt16>, from first: Int) -> Bool {
+            var component: [UInt16] = []
+            for index in units.indices where index >= first {
+                let unit = units[index]
+                switch unit {
+                case 0x2F:
+                    return false
+                case 0x5C:
+                    guard isPortable(component) else { return false }
+                    component.removeAll(keepingCapacity: true)
+                default:
+                    component.append(unit)
                 }
-                if index > componentStart {
-                    guard isPortable(units.extracting(componentStart..<index)) else { return nil }
-                }
-                componentStart = index + 1
             }
-            return start
+            return isPortable(component)
         }
 
         private static func isLetter(_ unit: UInt16) -> Bool {
@@ -54,16 +52,11 @@
             (0x61...0x7A).contains(unit) ? unit - 0x20 : unit
         }
 
-        private static func isPortable(_ component: Swift.Span<UInt16>) -> Bool {
-            guard let lastIndex = component.indices.last else { return false }
-            let last = component[lastIndex]
+        private static func isPortable(_ component: [UInt16]) -> Bool {
+            guard let last = component.last else { return true }
             guard last != 0x2E, last != 0x20 else { return false }
-            var base: [UInt16] = []
-            for index in component.indices {
-                guard component[index] != 0x2E else { break }
-                base.append(uppercased(component[index]))
-            }
-            while base.last == 0x20 { base.removeLast() }
+            var base = component.prefix { $0 != 0x2E }.map(uppercased)
+            while base.last == 0x20 { _ = base.popLast() }
             return !reserved(base)
         }
 

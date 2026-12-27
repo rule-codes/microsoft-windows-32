@@ -16,13 +16,12 @@
                 granularity: Memory.Allocation.Granularity
             ) {
 
-                let (sum, overflow) = offset.underlying.addingReportingOverflow(length.underlying)
-                guard !overflow else {
-                    self = .bytes(start: offset, end: .max)
-                    return
-                }
-                let roundedEnd = Microsoft.Windows32.Kernel.File.Offset(granularity.underlying.align(up: sum))
-                self = .bytes(start: offset, end: roundedEnd)
+                let sum = offset.underlying.addingReportingOverflow(length.underlying)
+                let end = granularity.underlying.align(upReportingOverflow: sum.partialValue)
+                self = .bytes(
+                    start: offset,
+                    end: sum.overflow || end.overflow ? .max : Microsoft.Windows32.Kernel.File.Offset(end.partialValue)
+                )
             }
         }
     }

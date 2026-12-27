@@ -38,9 +38,9 @@
         }
 
         @Test
-        func `owning(handle:) round-trips the same raw HANDLE bit pattern`() {
+        func `owning(handle:) round-trips the same raw HANDLE bit pattern`() throws {
             let invalid = Kernel.Descriptor.invalid
-            let originalHandle = unsafe invalid.handle
+            let originalHandle = try unsafe #require(invalid.handle)
 
             let descriptor = unsafe Microsoft.Windows32.Kernel.Descriptor.owning(handle: originalHandle)
             let actualHandle = unsafe descriptor.handle

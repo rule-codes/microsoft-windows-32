@@ -10,16 +10,13 @@
                 Self(_rawValue: UInt(bitPattern: handle))
             }
 
-            package var handle: HANDLE {
+            package var handle: HANDLE? {
                 unsafe Self.handle(from: _rawValue)
             }
 
             @inlinable
-            package static func handle(from rawValue: UInt) -> HANDLE {
-                guard let handle = unsafe HANDLE(bitPattern: rawValue) else {
-                    preconditionFailure("Descriptor raw value 0 is not a valid HANDLE")
-                }
-                return unsafe handle
+            package static func handle(from rawValue: UInt) -> HANDLE? {
+                unsafe HANDLE(bitPattern: rawValue)
             }
         }
     #endif

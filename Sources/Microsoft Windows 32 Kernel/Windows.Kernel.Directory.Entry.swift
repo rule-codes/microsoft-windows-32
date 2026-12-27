@@ -20,8 +20,7 @@
                 inode: Microsoft.Windows32.Kernel.Inode? = nil,
                 type: Microsoft.Windows32.Kernel.File.Stats.Kind? = nil
             ) {
-                precondition(rawName.last == 0)
-                self.rawName = rawName
+                self.rawName = rawName.last == 0 ? rawName : rawName + [0]
                 self.inode = inode
                 self.type = type
             }
@@ -40,22 +39,13 @@
             public func withName<R, E: Swift.Error>(
                 _ body: (borrowing Path.Borrowed) throws(E) -> R
             ) throws(E) -> R {
-                let result: Swift.Result<R, E> = rawName.withUnsafeBufferPointer { buffer in
-                    let view = unsafe Path.Borrowed(buffer.nonEmptyBaseAddress, count: Cardinal(UInt(buffer.dropLast().count)))
-                    do throws(E) {
-                        return .success(try body(view))
-                    } catch {
-                        return .failure(error)
-                    }
-                }
-                return try result.get()
+                try body(name)
             }
 
             public var name: Path.Borrowed {
                 @_lifetime(borrow self)
                 borrowing get {
-                    let ptr = rawName.withUnsafeBufferPointer { unsafe $0.nonEmptyBaseAddress }
-                    let view = unsafe Path.Borrowed(ptr, count: Cardinal(UInt(rawName.dropLast().count)))
+                    let view = unsafe Path.Borrowed(rawName, count: Cardinal(UInt(rawName.dropLast().count)))
                     return unsafe _overrideLifetime(view, borrowing: self)
                 }
             }

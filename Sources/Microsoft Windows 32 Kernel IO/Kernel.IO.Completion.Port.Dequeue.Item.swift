@@ -3,8 +3,7 @@
 
         @safe
         @frozen
-        // SAFETY: immutable after init: every field is a let, and the OVERLAPPED pointer is the address the kernel gave back, which this type does not read or write.
-        public struct Item: @unchecked Sendable {
+        public struct Item {
 
             public let bytes: UInt32
 

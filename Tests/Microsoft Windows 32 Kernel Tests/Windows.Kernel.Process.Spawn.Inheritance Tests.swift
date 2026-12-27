@@ -1,4 +1,5 @@
 #if Kernel && os(Windows)
+    import Synchronization
     import WinSDK
     import Testing
 
@@ -66,20 +67,20 @@
             let elapsed = GetTickCount64() - started
             for bystander in bystanders { Inheritance.terminate(bystander) }
 
-            #expect(workers.allSatisfy { $0.completed == 5 })
+            #expect(workers.allSatisfy { $0.completed.load(ordering: .relaxed) == 5 })
             #expect(elapsed < 15_000)
         }
     }
 
     enum Inheritance {
 
-        final class Worker: @unchecked Sendable {
-            var completed = 0
+        final class Worker: Sendable {
+            let completed = Atomic(0)
 
             func run(captures: Int) {
                 for _ in 0..<captures {
                     guard Inheritance.capture() else { return }
-                    completed += 1
+                    completed.add(1, ordering: .relaxed)
                 }
             }
         }

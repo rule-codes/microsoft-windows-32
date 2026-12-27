@@ -44,6 +44,14 @@
 
     extension Microsoft.Windows32.Kernel.Lock.Range.Test.`Edge Case` {
         @Test
+        func `the length of a range over more than half the offsets fits`() {
+            let range = Microsoft.Windows32.Kernel.Lock.Range.bytes(start: .init(-1), end: .max)
+            let (_, _, low, high) = Microsoft.Windows32.Kernel.Lock.lockParameters(range: range)
+            #expect(low == 0)
+            #expect(high == 0x8000_0000)
+        }
+
+        @Test
         func `mapping range saturates an overflowing end`() {
             let offset = Microsoft.Windows32.Kernel.File.Offset.max
             let length = Microsoft.Windows32.Kernel.File.Size(1)
@@ -79,6 +87,8 @@
             #expect(range == .bytes(start: .init(0), end: .init(4096)))
             let capped = Microsoft.Windows32.Kernel.Lock.Range(forMappingAt: .max, length: .kilobyte, granularity: .init(_unchecked: .`4096`))
             #expect(capped == .bytes(start: .max, end: .max))
+            let rounded = Microsoft.Windows32.Kernel.Lock.Range(forMappingAt: .init(Int64.max - 1024), length: .init(1023), granularity: .init(_unchecked: .`4096`))
+            #expect(rounded == .bytes(start: .init(Int64.max - 1024), end: .max))
         }
 
     }

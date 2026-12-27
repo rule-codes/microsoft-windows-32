@@ -1,4 +1,5 @@
 #if Kernel && os(Windows)
+    import Synchronization
     import WinSDK
     import Testing
 
@@ -84,11 +85,11 @@
     extension Microsoft.Windows32.Kernel.Thread.Test.Unit {
         @Test
         func `create and join thread`() throws {
-            final class Flag: @unchecked Sendable { var value = false }
+            final class Flag: Sendable { let value = Atomic(false) }
             let flag = Flag()
 
             let handle = try Microsoft.Windows32.Kernel.Thread.create {
-                flag.value = true
+                flag.value.store(true, ordering: .relaxed)
             }
 
             let joined = Microsoft.Windows32.Kernel.Thread.join(handle)
@@ -142,23 +143,23 @@
     extension Microsoft.Windows32.Kernel.Thread.Test.Unit {
         @Test
         func `create with a stack size runs the body`() throws {
-            final class Flag: @unchecked Sendable { var value = false }
+            final class Flag: Sendable { let value = Atomic(false) }
             let flag = Flag()
 
             let handle = try Microsoft.Windows32.Kernel.Thread.create(
                 stack: Memory.Address.Count(UInt(1 << 20))
             ) {
-                flag.value = true
+                flag.value.store(true, ordering: .relaxed)
             }
 
             #expect(Microsoft.Windows32.Kernel.Thread.join(handle))
             Microsoft.Windows32.Kernel.Thread.close(handle)
-            #expect(flag.value)
+            #expect(flag.value.load(ordering: .relaxed))
         }
 
         @Test
         func `create with a stack size can use a deep stack`() throws {
-            final class Sum: @unchecked Sendable { var value = 0 }
+            final class Sum: Sendable { let value = Atomic(0) }
             let sum = Sum()
 
             let handle = try Microsoft.Windows32.Kernel.Thread.create(
@@ -166,13 +167,13 @@
             ) {
                 withUnsafeTemporaryAllocation(of: UInt8.self, capacity: 4 << 20) { buffer in
                     unsafe buffer.initialize(repeating: 1)
-                    sum.value = unsafe buffer.reduce(0) { $0 + Int($1) }
+                    sum.value.store(unsafe buffer.reduce(0) { $0 + Int($1) }, ordering: .relaxed)
                 }
             }
 
             #expect(Microsoft.Windows32.Kernel.Thread.join(handle))
             Microsoft.Windows32.Kernel.Thread.close(handle)
-            #expect(sum.value == 4 << 20)
+            #expect(sum.value.load(ordering: .relaxed) == 4 << 20)
         }
     }
 

@@ -155,8 +155,8 @@
             if count > buffer.count {
                 throw .bufferTooSmall
             }
-            if count > 0 {
-                unsafe UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).copyMemory(
+            if count > 0, let base = buffer.baseAddress {
+                unsafe UnsafeMutableRawPointer(base).copyMemory(
                     from: reparse + start,
                     byteCount: count * MemoryLayout<UInt16>.size
                 )

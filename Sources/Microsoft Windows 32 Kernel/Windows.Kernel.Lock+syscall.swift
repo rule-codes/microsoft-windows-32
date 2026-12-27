@@ -3,7 +3,6 @@
     internal import Standard_Library_Extensions
 
     #if os(Windows)
-        internal import Space
         internal import WinSDK
     #endif
 
@@ -73,7 +72,7 @@
 
                 case .bytes(let start, let end):
                     let offset = UInt64(bitPattern: start.underlying)
-                    let length = UInt64(bitPattern: (end - start).underlying)
+                    let length = UInt64(bitPattern: end.underlying &- start.underlying)
                     return (
                         DWORD(truncatingIfNeeded: offset),
                         DWORD(truncatingIfNeeded: offset >> 32),

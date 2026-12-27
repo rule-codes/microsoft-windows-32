@@ -24,6 +24,7 @@
                 (#"\\?\C:\a\b.txt"#, #"C:\a\b.txt"#),
                 (#"\\?\UNC\server\share\dir"#, #"\\server\share\dir"#),
                 (#"\\?\unc\server\share"#, #"\\server\share"#),
+                (#"\\?\C:\a\\b\"#, #"C:\a\\b\"#),
                 (#"\\?\C:\CONSOLE\COM10\LPT0"#, #"C:\CONSOLE\COM10\LPT0"#),
             ])
             func `strips the extended prefix when the path is expressible`(extended: Swift.String, expected: Swift.String) {

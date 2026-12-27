@@ -23,11 +23,8 @@
             into buffer: UnsafeMutableBufferPointer<UInt16>
         ) throws(Path.Canonical.Error) -> Cardinal {
             let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
-            let wbuffer = unsafe UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
-                to: WCHAR.self
-            )
 
-            let result = unsafe GetFullPathNameW(wpath, DWORD(buffer.count), wbuffer, nil)
+            let result = unsafe GetFullPathNameW(wpath, DWORD(clamping: buffer.count), buffer.baseAddress, nil)
 
             guard result > 0 else {
                 throw .current()

@@ -5,8 +5,7 @@
     extension Microsoft.Windows32.Kernel.IO.Completion.Port {
 
         @safe
-        // SAFETY: a value copy of the C OVERLAPPED; its pointer and handle fields are values for the kernel, not storage that copies of this type share.
-        @frozen public struct Overlapped: @unchecked Sendable {
+        @frozen public struct Overlapped {
 
             @usableFromInline
             internal var raw: OVERLAPPED

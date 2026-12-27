@@ -19,10 +19,7 @@
         private static func fill(
             _ buffer: UnsafeMutableBufferPointer<UInt16>
         ) throws(Microsoft.Windows32.Kernel.Directory.Working.Error) -> Cardinal {
-            let wbuffer = unsafe UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
-                to: WCHAR.self
-            )
-            let result = unsafe GetCurrentDirectoryW(DWORD(buffer.count), wbuffer)
+            let result = unsafe GetCurrentDirectoryW(DWORD(clamping: buffer.count), buffer.baseAddress)
 
             guard result != 0 else {
                 throw .current()

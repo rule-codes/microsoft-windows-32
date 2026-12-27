@@ -64,68 +64,39 @@
                 return try open(name: name, access: access)
             }
 
-            var wideName = Array(name.utf16)
-            wideName.append(0)
+            guard let size = UInt64(exactly: size.underlying) else {
+                throw .open(.win32(DWORD(ERROR_INVALID_PARAMETER)))
+            }
 
-            var handle: UnsafeMutableRawPointer?
-            var openError: Memory.Shared.Error?
-            wideName.withUnsafeBufferPointer { buffer in
-                do throws(Self.Error) {
-                    unsafe handle = unsafe try create(
-                        unsafeName: UnsafeRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
-                            to: WCHAR.self
-                        ),
-                        size: UInt64(size.underlying),
-                        protection: access.protection
-                    )
+            let created: Swift.Result<(handle: UInt, code: DWORD), Memory.Shared.Error> = name.withCString(encodedAs: UTF16.self) {
+                unsafeName in
+                do throws(Memory.Shared.Error) {
+                    let handle = unsafe try create(unsafeName: unsafeName, size: size, protection: access.protection)
+                    return .success((UInt(bitPattern: handle), GetLastError()))
                 } catch {
-                    openError = error
+                    return .failure(error)
                 }
             }
-
-            if let handle = unsafe handle {
-                let error = Error::Error.captureLastError()
-                if options.contains(.exclusive), GetLastError() == DWORD(ERROR_ALREADY_EXISTS) {
-                    _ = unsafe CloseHandle(handle)
-                    throw .open(error)
-                }
-                return Microsoft.Windows32.Kernel.Descriptor(_rawValue: UInt(bitPattern: handle))
+            let (handle, code) = try created.get()
+            let descriptor = Microsoft.Windows32.Kernel.Descriptor(_rawValue: handle)
+            if options.contains(.exclusive), code == DWORD(ERROR_ALREADY_EXISTS) {
+                throw .open(.win32(code))
             }
-            if let openError {
-                throw openError
-            }
-            preconditionFailure("withUnsafeBufferPointer must set handle or openError")
+            return descriptor
         }
 
         public static func open(
             name: Swift.String,
             access: Memory.Shared.Access
         ) throws(Memory.Shared.Error) -> Microsoft.Windows32.Kernel.Descriptor {
-            var wideName = Array(name.utf16)
-            wideName.append(0)
-
-            var handle: UnsafeMutableRawPointer?
-            var openError: Memory.Shared.Error?
-            wideName.withUnsafeBufferPointer { buffer in
-                do throws(Self.Error) {
-                    unsafe handle = unsafe try open(
-                        unsafeName: UnsafeRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
-                            to: WCHAR.self
-                        ),
-                        access: access.fileMapAccess
-                    )
+            let opened: Swift.Result<UInt, Memory.Shared.Error> = name.withCString(encodedAs: UTF16.self) { unsafeName in
+                do throws(Memory.Shared.Error) {
+                    return .success(UInt(bitPattern: unsafe try open(unsafeName: unsafeName, access: access.fileMapAccess)))
                 } catch {
-                    openError = error
+                    return .failure(error)
                 }
             }
-
-            if let handle = unsafe handle {
-                return Microsoft.Windows32.Kernel.Descriptor(_rawValue: UInt(bitPattern: handle))
-            }
-            if let openError {
-                throw openError
-            }
-            preconditionFailure("withUnsafeBufferPointer must set handle or openError")
+            return Microsoft.Windows32.Kernel.Descriptor(_rawValue: try opened.get())
         }
     }
 

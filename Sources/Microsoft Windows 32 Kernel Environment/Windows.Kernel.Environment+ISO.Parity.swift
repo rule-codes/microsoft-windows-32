@@ -5,16 +5,7 @@
     extension Microsoft.Windows32.Kernel.Environment {
 
         public static func get(_ name: Swift.String) -> String::String? {
-            var wname = Array(name.utf16)
-            wname.append(0)
-            guard
-                let units = wname.withUnsafeBufferPointer({ buf -> [UInt16]? in
-                    let wptr = unsafe UnsafeRawPointer(buf.nonEmptyBaseAddress).assumingMemoryBound(
-                        to: WCHAR.self
-                    )
-                    return unsafe get(name: wptr)
-                })
-            else {
+            guard let units = name.withCString(encodedAs: UTF16.self, { unsafe get(name: $0) }) else {
                 return nil
             }
             return String::String(units.span)
@@ -25,28 +16,15 @@
             to value: Swift.String,
             existing: Microsoft.Windows32.Kernel.Environment.Existing = .replaced
         ) throws(Microsoft.Windows32.Kernel.Environment.Error) {
-
-            var wname = Array(name.utf16)
-            wname.append(0)
-            var wvalue = Array(value.utf16)
-            wvalue.append(0)
             if existing == .kept {
-                let exists = wname.withUnsafeBufferPointer { buf in
-                    let wptr = unsafe UnsafeRawPointer(buf.nonEmptyBaseAddress).assumingMemoryBound(
-                        to: WCHAR.self
-                    )
-                    return unsafe GetEnvironmentVariableW(wptr, nil, 0) != 0
-                }
+                let exists = name.withCString(encodedAs: UTF16.self) { unsafe GetEnvironmentVariableW($0, nil, 0) != 0 }
                 if exists {
                     return
                 }
             }
-            let ok = wname.withUnsafeBufferPointer { nameBuf in
-                wvalue.withUnsafeBufferPointer { valueBuf in
-                    unsafe SetEnvironmentVariableW(
-                        UnsafeRawPointer(nameBuf.nonEmptyBaseAddress).assumingMemoryBound(to: WCHAR.self),
-                        UnsafeRawPointer(valueBuf.nonEmptyBaseAddress).assumingMemoryBound(to: WCHAR.self)
-                    )
+            let ok = name.withCString(encodedAs: UTF16.self) { wname in
+                value.withCString(encodedAs: UTF16.self) { wvalue in
+                    unsafe SetEnvironmentVariableW(wname, wvalue)
                 }
             }
             guard ok else {
@@ -55,12 +33,7 @@
         }
 
         public static func unset(_ name: Swift.String) throws(Microsoft.Windows32.Kernel.Environment.Error) {
-            var wname = Array(name.utf16)
-            wname.append(0)
-            let ok = wname.withUnsafeBufferPointer { buf in
-                let wptr = unsafe UnsafeRawPointer(buf.nonEmptyBaseAddress).assumingMemoryBound(to: WCHAR.self)
-                return unsafe SetEnvironmentVariableW(wptr, nil)
-            }
+            let ok = name.withCString(encodedAs: UTF16.self) { unsafe SetEnvironmentVariableW($0, nil) }
             if !ok {
                 if GetLastError() == DWORD(ERROR_ENVVAR_NOT_FOUND) {
                     return
@@ -79,8 +52,7 @@
         public var name: String::String.Borrowed {
             @_lifetime(borrow self)
             borrowing get {
-                let ptr = _name.withUnsafeBufferPointer { unsafe $0.nonEmptyBaseAddress }
-                let view = unsafe String::String.Borrowed(ptr, count: Cardinal(UInt(_name.dropLast().count)))
+                let view = unsafe String::String.Borrowed(_name, count: Cardinal(UInt(_name.dropLast().count)))
                 return unsafe _overrideLifetime(view, borrowing: self)
             }
         }
@@ -88,8 +60,7 @@
         public var value: String::String.Borrowed {
             @_lifetime(borrow self)
             borrowing get {
-                let ptr = _value.withUnsafeBufferPointer { unsafe $0.nonEmptyBaseAddress }
-                let view = unsafe String::String.Borrowed(ptr, count: Cardinal(UInt(_value.dropLast().count)))
+                let view = unsafe String::String.Borrowed(_value, count: Cardinal(UInt(_value.dropLast().count)))
                 return unsafe _overrideLifetime(view, borrowing: self)
             }
         }

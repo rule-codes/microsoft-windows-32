@@ -17,31 +17,34 @@
         public static let gigabyte: Self = Self(1024 * 1024 * 1024)
 
         @inlinable
-        public static func page(size pageSize: UInt) -> Self {
-            Self(Int64(pageSize))
+        public static func page(size pageSize: UInt) -> Self? {
+            Self(exactly: pageSize)
         }
     }
 
     extension Microsoft.Windows32.Kernel.File.Size {
 
         @inlinable
-        public init(pages: Cardinal, pageSize: UInt) {
-            self.init(Int64(Int(clamping: pages)) * Int64(pageSize))
+        public init?(pages: Cardinal, pageSize: UInt) {
+            let (bytes, overflow) = pages.rawValue.multipliedReportingOverflow(by: pageSize)
+            guard !overflow else { return nil }
+            self.init(exactly: bytes)
         }
 
         @inlinable
-        public init(_ value: some BinaryInteger) {
+        public init(_ value: Int) {
             self.init(Int64(value))
         }
 
         @inlinable
-        public init(_ value: UInt64) {
-            self.init(Int64(bitPattern: value))
+        public init?(exactly value: some BinaryInteger) {
+            guard let value = Int64(exactly: value) else { return nil }
+            self.init(value)
         }
 
         @inlinable
-        public init(_ delta: Microsoft.Windows32.Kernel.File.Delta) {
-            precondition(delta.underlying >= 0)
+        public init?(_ delta: Microsoft.Windows32.Kernel.File.Delta) {
+            guard delta.underlying >= 0 else { return nil }
             self.init(delta.underlying)
         }
     }
@@ -71,9 +74,9 @@
             return Self(underlying & ~mask)
         }
 
-        public func alignedUp(to alignment: Memory.Alignment) -> Self {
-            let mask: Int64 = alignment.mask()
-            return Self((underlying &+ mask) & ~mask)
+        public func alignedUp(to alignment: Memory.Alignment) -> Self? {
+            let (aligned, overflow) = alignment.align(upReportingOverflow: underlying)
+            return overflow ? nil : Self(aligned)
         }
     }
 

@@ -74,12 +74,7 @@
             patternLength += 1
             pattern[patternLength] = 0
 
-            return pattern.withUnsafeBufferPointer { patternBuffer in
-                let wpath = unsafe UnsafeRawPointer(patternBuffer.nonEmptyBaseAddress).assumingMemoryBound(
-                    to: WCHAR.self
-                )
-                return unsafe FindFirstFileW(wpath, &findData)
-            }
+            return unsafe FindFirstFileW(pattern, &findData)
         }
 
         public mutating func next() throws(Microsoft.Windows32.Kernel.Directory.Error) -> Microsoft.Windows32
@@ -119,14 +114,7 @@
         ) -> Microsoft.Windows32.Kernel.Directory.Entry {
 
             var nameChars = withUnsafeBytes(of: findData.cFileName) { buffer in
-                let ptr = unsafe buffer.nonEmptyBaseAddress.assumingMemoryBound(to: UInt16.self)
-                let capacity =
-                    MemoryLayout.size(ofValue: findData.cFileName) / MemoryLayout<UInt16>.size
-                var length = 0
-                while unsafe length < capacity && ptr[length] != 0 {
-                    length += 1
-                }
-                return unsafe Array(UnsafeBufferPointer(start: ptr, count: length))
+                unsafe Array(buffer.assumingMemoryBound(to: UInt16.self).prefix { $0 != 0 })
             }
             nameChars.append(0)
 

@@ -8,11 +8,8 @@
             name: UnsafePointer<UInt16>,
             into buffer: UnsafeMutableBufferPointer<UInt16>
         ) throws(Microsoft.Windows32.Kernel.Environment.Error) -> Cardinal {
-            let wbuffer = unsafe UnsafeMutableRawPointer(buffer.nonEmptyBaseAddress).assumingMemoryBound(
-                to: WCHAR.self
-            )
             SetLastError(DWORD(ERROR_SUCCESS))
-            let result = unsafe GetEnvironmentVariableW(name, wbuffer, DWORD(buffer.count))
+            let result = unsafe GetEnvironmentVariableW(name, buffer.baseAddress, DWORD(clamping: buffer.count))
 
             if result == 0, GetLastError() != DWORD(ERROR_SUCCESS) {
                 throw .current()
@@ -39,11 +36,8 @@
 
             var buffer = [UInt16](repeating: 0, count: Int(requiredSize))
             let result = buffer.withUnsafeMutableBufferPointer { bufferPtr in
-                let wbuffer = unsafe UnsafeMutableRawPointer(bufferPtr.nonEmptyBaseAddress).assumingMemoryBound(
-                    to: WCHAR.self
-                )
                 SetLastError(DWORD(ERROR_SUCCESS))
-                return unsafe GetEnvironmentVariableW(name, wbuffer, DWORD(bufferPtr.count))
+                return unsafe GetEnvironmentVariableW(name, bufferPtr.baseAddress, DWORD(bufferPtr.count))
             }
 
             if result == 0, GetLastError() != DWORD(ERROR_SUCCESS) {

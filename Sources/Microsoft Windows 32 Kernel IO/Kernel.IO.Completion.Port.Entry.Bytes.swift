@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows32.Kernel.IO.Completion.Port.Entry {
 
-        @frozen public struct Bytes: Sendable {
+        @frozen public struct Bytes {
             @usableFromInline
             let entry: Microsoft.Windows32.Kernel.IO.Completion.Port.Entry
 

@@ -4,8 +4,7 @@
     extension Microsoft.Windows32.Kernel.IO.Completion.Port.Cancel {
 
         @safe
-        // SAFETY: immutable after init: a handle number and the OVERLAPPED address that CancelIoEx takes; CancelIoEx may be called from any thread, and this type only hands the address to it.
-        @frozen public struct Pending: @unchecked Sendable {
+        @frozen public struct Pending {
             let handle: UInt
 
             let overlappedPtr: UnsafeMutablePointer<Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped>
