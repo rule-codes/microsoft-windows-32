@@ -1,5 +1,7 @@
 # microsoft-windows-32
 
+Not affiliated with or endorsed by Microsoft.
+
 Use this package when your Swift code runs on Windows and needs to call the Win32 kernel directly: files, directories, environment, processes and jobs, threads, sockets, I/O completion ports, memory mapping, file locks, the console and loading DLLs, each with typed errors and handles that close themselves.
 
 Class: standard.
@@ -19,7 +21,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32")`, which needs `traits: ["File"]` on the `.package` line
 - `.product(name: "Microsoft Windows 32 Kernel IO", package: "microsoft-windows-32")`, which needs `traits: ["IO"]` on the `.package` line
 - `.product(name: "Microsoft Windows 32 Kernel Terminal", package: "microsoft-windows-32")`, which needs `traits: ["Terminal"]` on the `.package` line
-- `.product(name: "Microsoft Windows 32 Kernel Memory Map", package: "microsoft-windows-32")`
+- `.product(name: "Microsoft Windows 32 Kernel Memory Map", package: "microsoft-windows-32")`, which needs `traits: ["MemoryMap"]` on the `.package` line
 - `.product(name: "Microsoft Windows 32 Kernel Process", package: "microsoft-windows-32")`
 - `.product(name: "Microsoft Windows 32 Kernel Socket", package: "microsoft-windows-32")`
 - `.product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32")`, which needs `traits: ["System"]` on the `.package` line
