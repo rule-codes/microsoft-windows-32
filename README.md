@@ -6,7 +6,7 @@ Use this package when your Swift code runs on Windows and needs to call the Win3
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -32,6 +32,20 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Microsoft Windows 32 Loader", package: "microsoft-windows-32")`, which needs `traits: ["Loader"]` on the `.package` line
 - `.product(name: "Microsoft Windows 32 Memory", package: "microsoft-windows-32")`
 - `.product(name: "Microsoft Windows 32 Message", package: "microsoft-windows-32")`, which needs `traits: ["Message"]` on the `.package` line
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -210,6 +224,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Microsoft.Windows32.File` (enum)
 - `Microsoft.Windows32.Kernel.File.Open.Mode` (struct)
 - `Microsoft.Windows32.Kernel.Pipe.Descriptors` (typealias)
+- `Microsoft.Windows32.Kernel.Pipe.End` (enum)
 
 ### Microsoft_Windows_32_Kernel_Lock
 
@@ -222,10 +237,14 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Microsoft.Windows32.Kernel.Process.ID` (struct)
 - `Microsoft.Windows32.Kernel.Process.Spawn` (enum)
 - `Microsoft.Windows32.Kernel.Process.Spawn.Actions` (struct)
+- `Microsoft.Windows32.Kernel.Process.Spawn.Console` (enum)
+- `Microsoft.Windows32.Kernel.Process.Spawn.Credentials` (struct)
+- `Microsoft.Windows32.Kernel.Process.Spawn.Credentials.Accounts` (enum)
+- `Microsoft.Windows32.Kernel.Process.Spawn.Options` (struct)
+- `Microsoft.Windows32.Kernel.Process.Spawn.Password` (struct)
 - `Microsoft.Windows32.Kernel.Process.Spawn.Result` (struct)
-
-### Microsoft_Windows_32_Kernel_System
-
+- `Microsoft.Windows32.Kernel.Process.Spawn.Window` (struct)
+- `Microsoft.Windows32.Kernel.Process.Spawn.Window.Show` (enum)
 
 ### Microsoft_Windows_32_Loader
 
