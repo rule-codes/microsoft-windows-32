@@ -55,7 +55,7 @@
     #if File && Directory && os(Windows)
         extension `Microsoft.Windows32.Verbatim Tests` {
 
-            private static func withDeepDirectory(_ body: (Swift.String) throws -> Void) throws {
+            private static func withDeepDirectory(unique name: Swift.String, _ body: (Swift.String) throws -> Void) throws {
                 var buffer = [WCHAR](repeating: 0, count: 261)
                 let length = unsafe GetTempPathW(261, &buffer)
                 try #require(length > 0 && length <= 260)
@@ -68,7 +68,7 @@
                         }
                     }
                 }
-                path += "long_\(GetCurrentProcessId())_\(GetTickCount64())"
+                path += "long_\(name)_\(GetCurrentProcessId())_\(GetTickCount64())"
                 while true {
                     try Microsoft.Windows32.Kernel.Directory.Create.create(path: Path(validating: path))
                     made.append(path)
@@ -80,7 +80,7 @@
 
             @Test
             func `a file below a long directory is created, written, read, renamed and deleted`() throws {
-                try Self.withDeepDirectory { directory in
+                try Self.withDeepDirectory(unique: "file") { directory in
                     let first = try Path(validating: directory + "\\first")
                     let second = try Path(validating: directory + "\\second")
                     defer {
@@ -121,7 +121,7 @@
 
             @Test
             func `a name of 300 characters is an invalid name`() throws {
-                try Self.withDeepDirectory { directory in
+                try Self.withDeepDirectory(unique: "name") { directory in
                     let path = try Path(validating: directory + "\\" + Swift.String(repeating: "n", count: 300))
                     do throws(Microsoft.Windows32.Kernel.File.Open.Error) {
                         _ = try Microsoft.Windows32.Kernel.File.Open.open(path: path, mode: .write, options: [.create])
