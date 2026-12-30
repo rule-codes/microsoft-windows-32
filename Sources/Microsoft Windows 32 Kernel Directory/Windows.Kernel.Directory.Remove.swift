@@ -27,7 +27,7 @@
             unsafePath: UnsafePointer<Path.Char>
         ) throws(Microsoft.Windows32.Kernel.Directory.Remove.Error) {
             let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
-            guard unsafe RemoveDirectoryW(wpath) else {
+            guard unsafe Microsoft.Windows32.Verbatim.withPath(wpath, { unsafe RemoveDirectoryW($0) }) else {
                 throw .current()
             }
         }

@@ -10,7 +10,7 @@
             try unsafe path.withUnsafePointer { ptr throws(Microsoft.Windows32.Kernel.File.System.Stats.Error) in
                 let wpath = unsafe UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
                 var available = ULARGE_INTEGER()
-                guard unsafe GetDiskFreeSpaceExW(wpath, &available, nil, nil) else {
+                guard unsafe Microsoft.Windows32.Verbatim.withPath(wpath, { unsafe GetDiskFreeSpaceExW($0, &available, nil, nil) }) else {
                     throw .platform(
                         Error::Error(code: Error::Error.captureLastError())
                     )

@@ -65,11 +65,10 @@
         }
 
         @unsafe
-        @inlinable
         public static func getAttributes(
             path: UnsafePointer<UInt16>
         ) -> UInt32 {
-            unsafe GetFileAttributesW(path)
+            unsafe Microsoft.Windows32.Verbatim.withPath(path) { unsafe GetFileAttributesW($0) }
         }
 
         package static func getSize(
@@ -100,24 +99,21 @@
 
     extension Microsoft.Windows32.Kernel.File {
 
-        @inlinable
         public static func exists(path: borrowing Path) -> Bool {
             unsafe path.view.withUnsafePointer { ptr in
                 let wpath = unsafe UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
-                return unsafe GetFileAttributesW(wpath) != INVALID_FILE_ATTRIBUTES
+                return unsafe Microsoft.Windows32.Verbatim.withPath(wpath) { unsafe GetFileAttributesW($0) } != INVALID_FILE_ATTRIBUTES
             }
         }
 
-        @inlinable
         package static func exists(path: UnsafePointer<WCHAR>) -> Bool {
-            unsafe GetFileAttributesW(path) != INVALID_FILE_ATTRIBUTES
+            unsafe Microsoft.Windows32.Verbatim.withPath(path) { unsafe GetFileAttributesW($0) } != INVALID_FILE_ATTRIBUTES
         }
 
-        @inlinable
         public static func getAttributes(path: borrowing Path) -> Attributes? {
             unsafe path.view.withUnsafePointer { ptr in
                 let wpath = unsafe UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
-                let result = unsafe GetFileAttributesW(wpath)
+                let result = unsafe Microsoft.Windows32.Verbatim.withPath(wpath) { unsafe GetFileAttributesW($0) }
                 guard result != INVALID_FILE_ATTRIBUTES else {
                     return nil
                 }

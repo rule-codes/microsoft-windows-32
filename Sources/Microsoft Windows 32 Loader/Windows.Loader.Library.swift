@@ -9,7 +9,9 @@
         @unsafe
         public static func open(path: borrowing Path) throws(Loader.Error) -> Loader.Library.Handle {
             let handle = unsafe path.view.withUnsafePointer { pointer in
-                unsafe LoadLibraryW(UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self))
+                unsafe Microsoft.Windows32.Verbatim.withPath(
+                    searched: UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self)
+                ) { unsafe LoadLibraryW($0) }
             }
 
             guard let handle = unsafe handle else {
@@ -25,7 +27,9 @@
             flags: DWORD
         ) throws(Loader.Error) -> Loader.Library.Handle {
             let handle = unsafe path.view.withUnsafePointer { pointer in
-                unsafe LoadLibraryExW(UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self), nil, flags)
+                unsafe Microsoft.Windows32.Verbatim.withPath(
+                    searched: UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self)
+                ) { unsafe LoadLibraryExW($0, nil, flags) }
             }
 
             guard let handle = unsafe handle else {

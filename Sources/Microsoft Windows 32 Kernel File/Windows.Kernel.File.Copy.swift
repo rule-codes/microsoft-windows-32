@@ -36,7 +36,12 @@
 
             let failIfExists = existing == .kept
 
-            guard unsafe CopyFileW(wSource, wDest, failIfExists) else {
+            let copied = unsafe Microsoft.Windows32.Verbatim.withPath(wSource) { from in
+                unsafe Microsoft.Windows32.Verbatim.withPath(wDest) { to in
+                    unsafe CopyFileW(from, to, failIfExists)
+                }
+            }
+            guard copied else {
                 throw Error(fromLastError: Error::Error.captureLastError())
             }
         }
@@ -51,7 +56,12 @@
                     dstPtr throws(Microsoft.Windows32.Kernel.File.Clone.Error.Syscall) in
                     let wSource = unsafe UnsafeRawPointer(srcPtr).assumingMemoryBound(to: WCHAR.self)
                     let wDest = unsafe UnsafeRawPointer(dstPtr).assumingMemoryBound(to: WCHAR.self)
-                    guard unsafe CopyFileW(wSource, wDest, true) else {
+                    let copied = unsafe Microsoft.Windows32.Verbatim.withPath(wSource) { from in
+                        unsafe Microsoft.Windows32.Verbatim.withPath(wDest) { to in
+                            unsafe CopyFileW(from, to, true)
+                        }
+                    }
+                    guard copied else {
                         throw .platform(
                             code: Error::Error.captureLastError(),
                             operation: .copyfile

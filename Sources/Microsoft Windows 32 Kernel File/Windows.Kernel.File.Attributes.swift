@@ -48,13 +48,12 @@
     extension Microsoft.Windows32.Kernel.File {
 
         @unsafe
-        @inlinable
         @discardableResult
         public static func setAttributes(
             path: UnsafePointer<UInt16>,
             attributes: Attributes
         ) -> Bool {
-            unsafe WinSDK.SetFileAttributesW(path, attributes.rawValue)
+            unsafe Microsoft.Windows32.Verbatim.withPath(path) { unsafe WinSDK.SetFileAttributesW($0, attributes.rawValue) }
         }
 
         @unsafe
@@ -62,7 +61,7 @@
             path: UnsafePointer<UInt16>,
             to attributes: Attributes
         ) throws(Microsoft.Windows32.Kernel.File.Attributes.Error) {
-            guard unsafe WinSDK.SetFileAttributesW(path, attributes.rawValue) else {
+            guard unsafe Microsoft.Windows32.Verbatim.withPath(path, { unsafe WinSDK.SetFileAttributesW($0, attributes.rawValue) }) else {
                 throw .platform(
                     Error::Error(code: Error::Error.captureLastError())
                 )
@@ -79,7 +78,7 @@
                 return false
             }
             current.insert(attributes)
-            return unsafe WinSDK.SetFileAttributesW(path, current.rawValue)
+            return unsafe Microsoft.Windows32.Verbatim.withPath(path) { unsafe WinSDK.SetFileAttributesW($0, current.rawValue) }
         }
 
         @unsafe
@@ -92,7 +91,7 @@
                 return false
             }
             current.subtract(attributes)
-            return unsafe WinSDK.SetFileAttributesW(path, current.rawValue)
+            return unsafe Microsoft.Windows32.Verbatim.withPath(path) { unsafe WinSDK.SetFileAttributesW($0, current.rawValue) }
         }
     }
 
@@ -102,7 +101,7 @@
         public static func getAttributes(
             path: UnsafePointer<UInt16>
         ) -> Attributes? {
-            let result = unsafe GetFileAttributesW(path)
+            let result = unsafe Microsoft.Windows32.Verbatim.withPath(path) { unsafe GetFileAttributesW($0) }
             guard result != INVALID_FILE_ATTRIBUTES else {
                 return nil
             }

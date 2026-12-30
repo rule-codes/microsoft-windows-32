@@ -23,7 +23,7 @@
             pattern += "*"
             var findData = WIN32_FIND_DATAW()
             let handle = pattern.withCString(encodedAs: UTF16.self) { wpath in
-                unsafe FindFirstFileW(wpath, &findData)
+                unsafe Microsoft.Windows32.Verbatim.withPath(wpath) { unsafe FindFirstFileW($0, &findData) }
             }
             guard let raw = unsafe handle, unsafe raw != INVALID_HANDLE_VALUE else {
                 throw Error(lastError: GetLastError())

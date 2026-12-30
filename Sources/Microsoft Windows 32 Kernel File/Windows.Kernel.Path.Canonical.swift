@@ -108,15 +108,17 @@
             _ body: (UnsafePointer<Path.Char>, Int) -> R
         ) throws(Path.Canonical.Error) -> R {
             let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
-            let handle = unsafe CreateFileW(
-                wpath,
-                0,
-                DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
-                nil,
-                DWORD(OPEN_EXISTING),
-                DWORD(FILE_FLAG_BACKUP_SEMANTICS),
-                nil
-            )
+            let handle = unsafe Microsoft.Windows32.Verbatim.withPath(wpath) { path in
+                unsafe CreateFileW(
+                    path,
+                    0,
+                    DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
+                    nil,
+                    DWORD(OPEN_EXISTING),
+                    DWORD(FILE_FLAG_BACKUP_SEMANTICS),
+                    nil
+                )
+            }
 
             guard unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .current()

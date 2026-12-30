@@ -53,7 +53,12 @@
             let wOldPath = unsafe UnsafeRawPointer(oldPath).assumingMemoryBound(to: WCHAR.self)
             let wNewPath = unsafe UnsafeRawPointer(newPath).assumingMemoryBound(to: WCHAR.self)
 
-            guard unsafe WinSDK.MoveFileExW(wOldPath, wNewPath, options.rawValue) else {
+            let moved = unsafe Microsoft.Windows32.Verbatim.withPath(wOldPath) { old in
+                unsafe Microsoft.Windows32.Verbatim.withPath(wNewPath) { new in
+                    unsafe WinSDK.MoveFileExW(old, new, options.rawValue)
+                }
+            }
+            guard moved else {
                 throw .current()
             }
         }

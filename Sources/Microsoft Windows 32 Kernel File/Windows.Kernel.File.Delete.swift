@@ -18,7 +18,7 @@
             unsafePath: UnsafePointer<Path.Char>
         ) throws(Microsoft.Windows32.Kernel.File.Delete.Error) {
             let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
-            guard unsafe DeleteFileW(wpath) else {
+            guard unsafe Microsoft.Windows32.Verbatim.withPath(wpath, { unsafe DeleteFileW($0) }) else {
                 throw .current()
             }
         }

@@ -74,15 +74,17 @@
             }
 
             package static func get(path: UnsafePointer<WCHAR>) throws(Error) -> Self {
-                let handle = unsafe CreateFileW(
-                    path,
-                    DWORD(FILE_READ_ATTRIBUTES),
-                    DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
-                    nil,
-                    DWORD(OPEN_EXISTING),
-                    DWORD(FILE_FLAG_BACKUP_SEMANTICS),
-                    nil
-                )
+                let handle = unsafe Microsoft.Windows32.Verbatim.withPath(path) { path in
+                    unsafe CreateFileW(
+                        path,
+                        DWORD(FILE_READ_ATTRIBUTES),
+                        DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
+                        nil,
+                        DWORD(OPEN_EXISTING),
+                        DWORD(FILE_FLAG_BACKUP_SEMANTICS),
+                        nil
+                    )
+                }
                 guard unsafe handle != INVALID_HANDLE_VALUE else {
                     throw Error(_windowsError: GetLastError())
                 }
@@ -102,15 +104,17 @@
             }
 
             package static func lget(path: UnsafePointer<WCHAR>) throws(Error) -> Self {
-                let handle = unsafe CreateFileW(
-                    path,
-                    DWORD(FILE_READ_ATTRIBUTES),
-                    DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
-                    nil,
-                    DWORD(OPEN_EXISTING),
-                    DWORD(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT),
-                    nil
-                )
+                let handle = unsafe Microsoft.Windows32.Verbatim.withPath(path) { path in
+                    unsafe CreateFileW(
+                        path,
+                        DWORD(FILE_READ_ATTRIBUTES),
+                        DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
+                        nil,
+                        DWORD(OPEN_EXISTING),
+                        DWORD(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT),
+                        nil
+                    )
+                }
                 guard unsafe handle != INVALID_HANDLE_VALUE else {
                     throw Error(_windowsError: GetLastError())
                 }

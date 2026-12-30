@@ -28,9 +28,9 @@
 
         private static func requireFile(_ path: borrowing Path.Borrowed) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) {
             let exists = unsafe path.withUnsafePointer { pointer in
-                unsafe GetFileAttributesW(
+                unsafe Microsoft.Windows32.Verbatim.withPath(
                     UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self)
-                ) != INVALID_FILE_ATTRIBUTES
+                ) { unsafe GetFileAttributesW($0) } != INVALID_FILE_ATTRIBUTES
             }
             guard exists else { throw .current() }
         }
@@ -48,15 +48,17 @@
             disposition: DWORD
         ) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) -> HANDLE {
             let handle = stream.withUnsafeBufferPointer { buffer in
-                unsafe CreateFileW(
-                    buffer.baseAddress,
-                    access,
-                    DWORD(FILE_SHARE_READ),
-                    nil,
-                    disposition,
-                    DWORD(FILE_ATTRIBUTE_NORMAL),
-                    nil
-                )
+                unsafe Microsoft.Windows32.Verbatim.withPath(optional: buffer.baseAddress) { path in
+                    unsafe CreateFileW(
+                        path,
+                        access,
+                        DWORD(FILE_SHARE_READ),
+                        nil,
+                        disposition,
+                        DWORD(FILE_ATTRIBUTE_NORMAL),
+                        nil
+                    )
+                }
             }
             guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 let error = Error.current()
@@ -75,12 +77,11 @@
         ) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) -> [Swift::String] {
             var data = WIN32_FIND_STREAM_DATA()
             let find = unsafe path.withUnsafePointer { pointer in
-                unsafe FindFirstStreamW(
-                    UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self),
-                    FindStreamInfoStandard,
-                    &data,
-                    0
-                )
+                unsafe Microsoft.Windows32.Verbatim.withPath(
+                    UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self)
+                ) { path in
+                    unsafe FindFirstStreamW(path, FindStreamInfoStandard, &data, 0)
+                }
             }
             guard let find = unsafe find, unsafe find != INVALID_HANDLE_VALUE else {
                 let error = Error.current()
@@ -187,7 +188,7 @@
         ) throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) {
             try requireFile(path)
             let deleted = stream(name, of: path).withUnsafeBufferPointer { buffer in
-                unsafe DeleteFileW(buffer.baseAddress)
+                unsafe Microsoft.Windows32.Verbatim.withPath(optional: buffer.baseAddress) { unsafe DeleteFileW($0) }
             }
             guard deleted else {
                 let error = Error.current()

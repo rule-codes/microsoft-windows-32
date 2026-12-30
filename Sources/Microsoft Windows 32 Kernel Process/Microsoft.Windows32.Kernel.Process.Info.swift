@@ -103,18 +103,20 @@
 
             var processInfo = unsafe PROCESS_INFORMATION()
 
-            let success = unsafe CreateProcessW(
-                applicationName,
-                commandLine,
-                nil,
-                nil,
-                handles == .inherited,
-                creationFlags,
-                environment,
-                currentDirectory,
-                &startupInfo,
-                &processInfo
-            )
+            let success = unsafe Microsoft.Windows32.Verbatim.withPath(optional: applicationName) { application in
+                unsafe CreateProcessW(
+                    application,
+                    commandLine,
+                    nil,
+                    nil,
+                    handles == .inherited,
+                    creationFlags,
+                    environment,
+                    currentDirectory,
+                    &startupInfo,
+                    &processInfo
+                )
+            }
 
             guard success else {
                 throw .create(Error::Error.captureLastError())

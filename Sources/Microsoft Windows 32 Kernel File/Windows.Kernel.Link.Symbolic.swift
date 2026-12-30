@@ -36,7 +36,7 @@
                 flags |= DWORD(SYMBOLIC_LINK_FLAG_DIRECTORY)
             }
 
-            guard unsafe CreateSymbolicLinkW(wLink, wTarget, flags) != 0 else {
+            guard unsafe Microsoft.Windows32.Verbatim.withPath(wLink, { unsafe CreateSymbolicLinkW($0, wTarget, flags) }) != 0 else {
                 throw .current()
             }
         }
@@ -68,15 +68,17 @@
         ) throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) -> Int {
             let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
 
-            let handle = unsafe CreateFileW(
-                wpath,
-                0,
-                DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
-                nil,
-                DWORD(OPEN_EXISTING),
-                DWORD(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT),
-                nil
-            )
+            let handle = unsafe Microsoft.Windows32.Verbatim.withPath(wpath) { path in
+                unsafe CreateFileW(
+                    path,
+                    0,
+                    DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
+                    nil,
+                    DWORD(OPEN_EXISTING),
+                    DWORD(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT),
+                    nil
+                )
+            }
 
             guard unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .current()

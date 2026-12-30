@@ -46,15 +46,17 @@
 
             let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
 
-            let handle = unsafe CreateFileW(
-                wpath,
-                desiredAccess,
-                shareMode,
-                nil,
-                creationDisposition,
-                flagsAndAttributes,
-                nil
-            )
+            let handle = unsafe Microsoft.Windows32.Verbatim.withPath(wpath) { path in
+                unsafe CreateFileW(
+                    path,
+                    desiredAccess,
+                    shareMode,
+                    nil,
+                    creationDisposition,
+                    flagsAndAttributes,
+                    nil
+                )
+            }
 
             guard unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .current()

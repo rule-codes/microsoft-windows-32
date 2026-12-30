@@ -26,15 +26,17 @@
                 subtree: Bool = false
             ) throws(Microsoft.Windows32.Kernel.Directory.Changes.Error) {
                 let handle = unsafe path.withUnsafePointer { pointer in
-                    unsafe CreateFileW(
-                        UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self),
-                        DWORD(FILE_LIST_DIRECTORY),
-                        DWORD(FILE_SHARE_READ) | DWORD(FILE_SHARE_WRITE) | DWORD(FILE_SHARE_DELETE),
-                        nil,
-                        DWORD(OPEN_EXISTING),
-                        DWORD(FILE_FLAG_BACKUP_SEMANTICS) | DWORD(FILE_FLAG_OVERLAPPED),
-                        nil
-                    )
+                    unsafe Microsoft.Windows32.Verbatim.withPath(UnsafeRawPointer(pointer).assumingMemoryBound(to: WCHAR.self)) { path in
+                        unsafe CreateFileW(
+                            path,
+                            DWORD(FILE_LIST_DIRECTORY),
+                            DWORD(FILE_SHARE_READ) | DWORD(FILE_SHARE_WRITE) | DWORD(FILE_SHARE_DELETE),
+                            nil,
+                            DWORD(OPEN_EXISTING),
+                            DWORD(FILE_FLAG_BACKUP_SEMANTICS) | DWORD(FILE_FLAG_OVERLAPPED),
+                            nil
+                        )
+                    }
                 }
                 guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                     throw .open(code: GetLastError())

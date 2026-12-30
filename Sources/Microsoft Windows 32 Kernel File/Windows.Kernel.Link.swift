@@ -25,7 +25,12 @@
             let wSource = unsafe UnsafeRawPointer(source).assumingMemoryBound(to: WCHAR.self)
             let wLink = unsafe UnsafeRawPointer(linkPath).assumingMemoryBound(to: WCHAR.self)
 
-            guard unsafe CreateHardLinkW(wLink, wSource, nil) else {
+            let linked = unsafe Microsoft.Windows32.Verbatim.withPath(wLink) { link in
+                unsafe Microsoft.Windows32.Verbatim.withPath(wSource) { source in
+                    unsafe CreateHardLinkW(link, source, nil)
+                }
+            }
+            guard linked else {
                 throw .current()
             }
         }

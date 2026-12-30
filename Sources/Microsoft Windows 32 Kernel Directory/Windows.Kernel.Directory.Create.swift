@@ -30,7 +30,7 @@
             permissions: Microsoft.Windows32.Kernel.File.Permissions = .standardDirectory
         ) throws(Microsoft.Windows32.Kernel.Directory.Create.Error) {
             let wpath = unsafe UnsafeRawPointer(unsafePath).assumingMemoryBound(to: WCHAR.self)
-            guard unsafe CreateDirectoryW(wpath, nil) else {
+            guard unsafe Microsoft.Windows32.Verbatim.withPath(wpath, { unsafe CreateDirectoryW($0, nil) }) else {
                 throw .current()
             }
         }

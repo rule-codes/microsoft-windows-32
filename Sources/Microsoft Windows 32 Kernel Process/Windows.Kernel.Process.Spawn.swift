@@ -175,30 +175,32 @@
                 let success: Bool = title.withUnsafeMutableBufferPointer { titleBuffer in
                     unsafe startupInfo.StartupInfo.lpTitle = titleBuffer.isEmpty ? nil : titleBuffer.baseAddress
                     return unsafe withUnsafeMutablePointer(to: &startupInfo.StartupInfo) { startup in
-                        if let credentials = options.credentials {
-                            return unsafe _logOn(
-                                credentials,
-                                executable: executable,
-                                commandLine: commandLine,
-                                flags: creationFlags,
-                                environment: environment,
-                                workingDirectory: workingDirectory,
-                                startup: startup,
-                                process: &processInfo
+                        return unsafe Microsoft.Windows32.Verbatim.withPath(optional: executable) { application in
+                            if let credentials = options.credentials {
+                                return unsafe _logOn(
+                                    credentials,
+                                    executable: application,
+                                    commandLine: commandLine,
+                                    flags: creationFlags,
+                                    environment: environment,
+                                    workingDirectory: workingDirectory,
+                                    startup: startup,
+                                    process: &processInfo
+                                )
+                            }
+                            return unsafe CreateProcessW(
+                                application,
+                                commandLine,
+                                nil,
+                                nil,
+                                inheritsHandles,
+                                creationFlags,
+                                environment,
+                                workingDirectory,
+                                startup,
+                                &processInfo
                             )
                         }
-                        return unsafe CreateProcessW(
-                            executable,
-                            commandLine,
-                            nil,
-                            nil,
-                            inheritsHandles,
-                            creationFlags,
-                            environment,
-                            workingDirectory,
-                            startup,
-                            &processInfo
-                        )
                     }
                 }
 

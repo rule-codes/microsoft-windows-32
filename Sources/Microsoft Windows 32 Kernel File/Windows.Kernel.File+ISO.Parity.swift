@@ -35,15 +35,17 @@
             if !followSymlinks {
                 flags |= DWORD(FILE_FLAG_OPEN_REPARSE_POINT)
             }
-            let handle = unsafe CreateFileW(
-                wpath,
-                DWORD(FILE_READ_ATTRIBUTES),
-                DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
-                nil,
-                DWORD(OPEN_EXISTING),
-                flags,
-                nil
-            )
+            let handle = unsafe Microsoft.Windows32.Verbatim.withPath(wpath) { path in
+                unsafe CreateFileW(
+                    path,
+                    DWORD(FILE_READ_ATTRIBUTES),
+                    DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
+                    nil,
+                    DWORD(OPEN_EXISTING),
+                    flags,
+                    nil
+                )
+            }
             guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                 throw .platform(
                     Error::Error(code: Error::Error.captureLastError())
@@ -100,15 +102,17 @@
                 if symbolicLink == .unfollowed {
                     flags |= DWORD(FILE_FLAG_OPEN_REPARSE_POINT)
                 }
-                let handle = unsafe CreateFileW(
-                    wpath,
-                    DWORD(FILE_WRITE_ATTRIBUTES),
-                    DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
-                    nil,
-                    DWORD(OPEN_EXISTING),
-                    flags,
-                    nil
-                )
+                let handle = unsafe Microsoft.Windows32.Verbatim.withPath(wpath) { path in
+                    unsafe CreateFileW(
+                        path,
+                        DWORD(FILE_WRITE_ATTRIBUTES),
+                        DWORD(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE),
+                        nil,
+                        DWORD(OPEN_EXISTING),
+                        flags,
+                        nil
+                    )
+                }
                 guard let handle = unsafe handle, unsafe handle != INVALID_HANDLE_VALUE else {
                     throw .platform(
                         Error::Error(code: Error::Error.captureLastError())
@@ -136,7 +140,7 @@
             try unsafe path.withUnsafePointer {
                 ptr throws(Microsoft.Windows32.Kernel.File.Attributes.Error) in
                 let wpath = unsafe UnsafeRawPointer(ptr).assumingMemoryBound(to: WCHAR.self)
-                let current = unsafe GetFileAttributesW(wpath)
+                let current = unsafe Microsoft.Windows32.Verbatim.withPath(wpath) { unsafe GetFileAttributesW($0) }
                 guard current != INVALID_FILE_ATTRIBUTES else {
                     throw .platform(
                         Error::Error(code: Error::Error.captureLastError())
@@ -148,7 +152,7 @@
                 } else {
                     updated &= ~DWORD(FILE_ATTRIBUTE_READONLY)
                 }
-                guard unsafe updated == current || WinSDK.SetFileAttributesW(wpath, updated) else {
+                guard unsafe updated == current || Microsoft.Windows32.Verbatim.withPath(wpath, { unsafe WinSDK.SetFileAttributesW($0, updated) }) else {
                     throw .platform(
                         Error::Error(code: Error::Error.captureLastError())
                     )
@@ -301,7 +305,7 @@
                     linkPtr throws(Microsoft.Windows32.Kernel.Link.Symbolic.Error) in
 
                     let wTarget = unsafe UnsafeRawPointer(targetPtr).assumingMemoryBound(to: WCHAR.self)
-                    let attributes = unsafe GetFileAttributesW(wTarget)
+                    let attributes = unsafe Microsoft.Windows32.Verbatim.withPath(wTarget) { unsafe GetFileAttributesW($0) }
                     let kind: Kind =
                         attributes != INVALID_FILE_ATTRIBUTES
                             && (attributes & DWORD(FILE_ATTRIBUTE_DIRECTORY)) != 0

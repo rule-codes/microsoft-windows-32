@@ -74,7 +74,9 @@
             patternLength += 1
             pattern[patternLength] = 0
 
-            return unsafe FindFirstFileW(pattern, &findData)
+            return pattern.withUnsafeBufferPointer { buffer in
+                unsafe Microsoft.Windows32.Verbatim.withPath(optional: buffer.baseAddress) { unsafe FindFirstFileW($0, &findData) }
+            }
         }
 
         public mutating func next() throws(Microsoft.Windows32.Kernel.Directory.Error) -> Microsoft.Windows32
