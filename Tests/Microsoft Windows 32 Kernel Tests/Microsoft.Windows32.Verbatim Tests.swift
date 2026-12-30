@@ -106,12 +106,16 @@
                         #expect(count == 3)
                         #expect(read == value)
                     }
-                    #expect(try Microsoft.Windows32.Kernel.File.Stats.get(path: first.view).size == 3)
+                    let stats = try Microsoft.Windows32.Kernel.File.Stats.get(path: first.view)
+                    #expect(stats.size == 3)
                     try Microsoft.Windows32.Kernel.File.Move.move(from: first.view, to: second.view)
-                    #expect(!Microsoft.Windows32.Kernel.File.exists(path: first))
-                    #expect(Microsoft.Windows32.Kernel.File.exists(path: second))
+                    let left = Microsoft.Windows32.Kernel.File.exists(path: first)
+                    let arrived = Microsoft.Windows32.Kernel.File.exists(path: second)
+                    #expect(!left)
+                    #expect(arrived)
                     try Microsoft.Windows32.Kernel.File.Delete.delete(path: second)
-                    #expect(!Microsoft.Windows32.Kernel.File.exists(path: second))
+                    let remains = Microsoft.Windows32.Kernel.File.exists(path: second)
+                    #expect(!remains)
                 }
             }
 
