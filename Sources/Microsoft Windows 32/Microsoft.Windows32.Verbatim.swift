@@ -1,5 +1,5 @@
 #if os(Windows)
-    public import WinSDK
+    package import WinSDK
 #endif
 
 extension Microsoft.Windows32 {
@@ -89,7 +89,7 @@ extension Microsoft.Windows32.Verbatim {
             optional path: UnsafePointer<WCHAR>?,
             _ body: (UnsafePointer<WCHAR>?) throws(E) -> R
         ) throws(E) -> R {
-            guard let path = unsafe path else { return try unsafe body(nil) }
+            guard let path = unsafe path else { return try body(nil) }
             return try unsafe withPath(path) { extended throws(E) -> R in
                 try unsafe body(extended)
             }
