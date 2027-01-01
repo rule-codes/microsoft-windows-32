@@ -1,5 +1,6 @@
 #if Kernel && os(Windows)
     import WinSDK
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @testable import Microsoft_Windows_32_Kernel
@@ -303,7 +304,7 @@
 
     extension Microsoft.Windows32.Kernel.Link.Symbolic.Test.Integration {
 
-        @Test(.timeLimit(.minutes(2)))
+        @Test(.hang)
         func `readTarget of a target with a NUL throws`() throws {
             let name = "swift-windows-32-readtarget-nul-\(GetCurrentProcessId())-\(GetTickCount64())"
             let isMade = name.withCString(encodedAs: UTF16.self) { unsafe CreateDirectoryW($0, nil) }

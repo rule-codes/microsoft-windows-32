@@ -3,10 +3,11 @@
     import Error
     import Microsoft_Windows_32_Kernel
     import Microsoft_Windows_32_Kernel_Socket
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import WinSDK
 
-    @Suite(.timeLimit(.minutes(1)))
+    @Suite(.hang)
     struct `Windows.Kernel.Socket.Datagram Tests` {
         typealias Socket = Microsoft.Windows32.Kernel.Socket
 

@@ -1,4 +1,5 @@
 #if Kernel && os(Windows)
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Microsoft_Windows_32_Kernel
     import Microsoft_Windows_32_Kernel_Clock
@@ -23,7 +24,7 @@
     }
 
     extension Microsoft.Windows32.Kernel.Event.Test.Unit {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a fresh event times out and a signaled event stays signaled`() throws(Microsoft.Windows32
             .Kernel
             .Event.Error)
@@ -38,7 +39,7 @@
             #expect(retained)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `signaling one event leaves another event waiting`() throws(Microsoft.Windows32.Kernel.Event
             .Error)
         {

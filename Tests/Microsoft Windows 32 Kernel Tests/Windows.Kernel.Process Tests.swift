@@ -1,5 +1,6 @@
 #if Kernel && os(Windows)
     import WinSDK
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @testable import Microsoft_Windows_32_Kernel
@@ -81,7 +82,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `Error.wait exists`() {
             let error = Microsoft.Windows32.Kernel.Process.Error.wait(.win32(0))
             if case .wait = error {

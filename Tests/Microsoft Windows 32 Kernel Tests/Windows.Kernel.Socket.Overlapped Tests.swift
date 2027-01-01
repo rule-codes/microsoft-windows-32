@@ -1,6 +1,7 @@
 #if StandardLibraryExtensions && IO && os(Windows)
     import WinSDK
     import Error
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     import Microsoft_Windows_32_Kernel
@@ -49,7 +50,7 @@
         typealias Port = Microsoft.Windows32.Kernel.IO.Completion.Port
         typealias Test = Microsoft.Windows32.Kernel.Socket.Overlapped.Test
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `accept, connect, send and receive complete through a port`() throws {
             try Socket.startup()
             defer { Socket.cleanup() }
@@ -114,7 +115,7 @@
             #expect(Array(received.prefix(4)) == message)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `datagram send and receive complete through a port with addresses`() throws {
             try Socket.startup()
             defer { Socket.cleanup() }
@@ -164,7 +165,7 @@
             #expect(unsafe address.pointee.length == source.length)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `skip the port on success`() throws {
             try Socket.startup()
             defer { Socket.cleanup() }
@@ -173,7 +174,7 @@
             try Socket.Overlapped.notify(socket, skip: [.skipPortOnSuccess, .skipEventOnHandle])
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `an overlapped buffer of 4 GiB is handed over, and the error is Winsock's`() throws {
             try Socket.startup()
             let reserved = try Reserved(count: 1 << 32)
@@ -208,7 +209,7 @@
             #expect(named?.code == .win32(DWORD(WSAENOTSOCK)))
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `an accept buffer without room for the addresses is an error, and holds no address`() throws {
             try Socket.startup()
             let listener = try Socket.Overlapped.create(family: .inet, type: .stream, protocol: .tcp)
@@ -239,7 +240,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `an error code with its highest bit set is reported as it is`() {
             let error = #expect(throws: Socket.Error.self) {
                 SetLastError(0x8009_0301)

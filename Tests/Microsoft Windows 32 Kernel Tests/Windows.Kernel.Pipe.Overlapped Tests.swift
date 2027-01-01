@@ -2,6 +2,7 @@
     import Microsoft_Windows_32_Kernel
     import Microsoft_Windows_32_Kernel_File
     import Microsoft_Windows_32_Kernel_Process
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import WinSDK
 
@@ -31,7 +32,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `waiting for an exit answers once the process has exited, and not when cancelled first`() async throws {
             let units = Array(#"C:\Windows\System32\cmd.exe /D /C exit 0"#.utf16) + [0]
             let command = UnsafeMutableBufferPointer<UInt16>.allocate(capacity: units.count)

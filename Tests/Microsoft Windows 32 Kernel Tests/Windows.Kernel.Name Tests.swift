@@ -77,7 +77,7 @@
                 }
             }
 
-            @Test
+            @Test(.bug("https://github.com/rule-codes/Issues/issues/434"))
             func `sleep completes`() {
                 let elapsed = ContinuousClock().measure {
                     Microsoft.Windows32.Kernel.Thread.sleep(.milliseconds(10))
@@ -85,7 +85,7 @@
                 #expect(elapsed >= .milliseconds(9))
             }
 
-            @Test
+            @Test(.bug("https://github.com/rule-codes/Issues/issues/434"))
             func `sleep zero completes immediately`() {
                 let start = GetTickCount64()
                 Microsoft.Windows32.Kernel.Thread.sleep(.zero)

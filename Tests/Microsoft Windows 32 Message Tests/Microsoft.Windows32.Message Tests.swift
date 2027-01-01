@@ -1,5 +1,6 @@
 #if Message && os(Windows)
     import WinSDK
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     import Microsoft_Windows_32_Message
@@ -42,7 +43,7 @@
             #expect(Message.Queue.take() == nil)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a wait ends on a posted message and times out on an empty queue`() throws {
             _ = Message.Queue.peek()
             while Message.Queue.take() != nil {}
@@ -56,7 +57,7 @@
             #expect(Message.Queue.take() == nil)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a wait on a signaled wakeup ends as signaled`() throws {
             let handle = try unsafe #require(unsafe CreateEventW(nil, true, true, nil))
             let wakeup = Microsoft.Windows32.Kernel.Descriptor(_rawValue: UInt(bitPattern: handle))
@@ -64,7 +65,7 @@
             #expect(result == .signaled)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `one signal of an automatic event ends one wait`() throws {
             _ = Message.Queue.peek()
             while Message.Queue.take() != nil {}
@@ -79,7 +80,7 @@
     extension Microsoft.Windows32.Message.Test.Integration {
 
         @Test(
-            .timeLimit(.minutes(1)),
+            .hang,
             arguments: [
                 Duration.milliseconds(-500), .seconds(-1), Duration(attoseconds: .min), .nanoseconds(1),
             ]
@@ -92,7 +93,7 @@
         }
 
         @Test(
-            .timeLimit(.minutes(1)),
+            .hang,
             arguments: [
                 Duration.seconds(9_223_372_036_854_775) + .milliseconds(900), .seconds(Int64.max),
                 Duration(attoseconds: .max),
@@ -105,7 +106,7 @@
             #expect(try Message.Queue.wait(on: event, timeout: timeout, wake: .posted) == .signaled)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a timer message made by hand does not end the process`() async {
             await #expect(processExitsWith: .success) {
                 Microsoft.Windows32.Message(kind: .init(rawValue: UInt32(WM_TIMER)), word: 1, long: 16).dispatch()

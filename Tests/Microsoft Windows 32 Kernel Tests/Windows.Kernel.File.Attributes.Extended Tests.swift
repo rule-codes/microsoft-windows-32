@@ -2,6 +2,7 @@
     import WinSDK
     import Error
     import Path
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     import Microsoft_Windows_32_Kernel
@@ -37,7 +38,7 @@
             try body(try Path(validating: name))
         }
 
-        @Test(.timeLimit(.minutes(2)))
+        @Test(.hang)
         func `a value is read back as it was written`() throws {
             try Self.withFile("small") { path in
                 let value: [UInt8] = [1, 2, 3]
@@ -46,7 +47,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(2)))
+        @Test(.hang)
         func `a value of more than 4 GiB is read whole`() throws {
             try Self.withFile("whole", stream: Int64(Room.count)) { path in
                 let value = try Microsoft.Windows32.Kernel.File.Attributes.Extended.get(name: "large", path: path.view)
@@ -54,7 +55,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(2)))
+        @Test(.hang)
         func `a value larger than memory throws`() throws {
             try Self.withFile("memory", stream: 1 << 43) { path in
                 do throws(Microsoft.Windows32.Kernel.File.Attributes.Extended.Error) {
@@ -66,7 +67,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(2)))
+        @Test(.hang)
         func `a value of more than 4 GiB that cannot be read throws`() throws {
             let made = Room(committed: false)
             guard let room = made else {

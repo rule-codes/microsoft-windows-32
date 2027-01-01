@@ -2,6 +2,7 @@
     import WinSDK
     import Error
     import Path
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     import Microsoft_Windows_32_Kernel
@@ -9,7 +10,7 @@
 
     @Suite struct `Windows.Kernel.File.Rename Tests` {
 
-        @Test(.timeLimit(.minutes(2)))
+        @Test(.hang)
         func `a move replaces a destination that is held open`() throws {
             let names = ["held_source", "held_destination"].map { "test_\($0)_\(GetCurrentProcessId()).tmp" }
             defer {
@@ -46,7 +47,7 @@
             #expect(left == INVALID_FILE_ATTRIBUTES)
         }
 
-        @Test(.timeLimit(.minutes(2)))
+        @Test(.hang)
         func `a destination longer than a Windows path throws`() throws {
             let name = "test_rename_long_\(GetCurrentProcessId()).tmp"
             let handle = name.withCString(encodedAs: UTF16.self) {

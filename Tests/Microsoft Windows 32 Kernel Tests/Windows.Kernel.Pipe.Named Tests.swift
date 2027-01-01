@@ -1,5 +1,6 @@
 #if Kernel && os(Windows)
     import WinSDK
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @testable import Microsoft_Windows_32_Kernel
@@ -143,7 +144,7 @@
 
     extension Microsoft.Windows32.Kernel.Pipe.Named.Test.Integration {
 
-        @Test(.timeLimit(.minutes(2)))
+        @Test(.hang)
         func `peek into a buffer of more than 4 GiB takes what there is`() throws {
             let made = Room(committed: true)
             guard let room = made else {

@@ -1,5 +1,6 @@
 #if StandardLibraryExtensions && IO && os(Windows)
     import WinSDK
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Error
     import IETF_RFC_768
@@ -29,7 +30,7 @@
             #expect(overlapped.status == .platform(Error::Error(code: .win32(995))))
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a cancelled receive on a socket ends with operation aborted through a batch dequeue`() throws {
             try Socket.startup()
             defer { Socket.cleanup() }

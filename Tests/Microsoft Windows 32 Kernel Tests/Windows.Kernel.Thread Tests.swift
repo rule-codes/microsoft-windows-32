@@ -252,7 +252,7 @@
             #expect(second.rest == .zero)
         }
 
-        @Test
+        @Test(.bug("https://github.com/rule-codes/Issues/issues/434"))
         func `the longest duration is slept, not refused`() throws {
             let next = Microsoft.Windows32.Kernel.Thread.pause(within: .seconds(Int64.max) * 2)
             #expect(next.milliseconds == DWORD.max - 1)

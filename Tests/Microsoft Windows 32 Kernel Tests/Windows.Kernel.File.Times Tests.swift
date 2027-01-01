@@ -1,5 +1,6 @@
 #if Kernel && os(Windows)
     import WinSDK
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @testable import Microsoft_Windows_32_Kernel
@@ -27,7 +28,7 @@
     }
 
     extension Microsoft.Windows32.Kernel.File.Times.Test.Unit {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `set modification writes the given time and keeps the others`() throws {
             let tempPath = "test_times_set_\(GetCurrentProcessId()).tmp"
             defer { _ = tempPath.withCString(encodedAs: UTF16.self) { unsafe DeleteFileW($0) } }
@@ -86,7 +87,7 @@
             try body(Kernel.Descriptor(_raw: UInt(bitPattern: handle)))
         }
 
-        @Test(.timeLimit(.minutes(2)))
+        @Test(.hang)
         func `a time before 1970 is written and read back`() throws {
             let access = try Time::Time.Instant(secondsSinceUnixEpoch: -1, nanosecondFraction: 500_000_000)
             let modification = try Time::Time.Instant(secondsSinceUnixEpoch: -11_644_473_600, nanosecondFraction: 100)
@@ -98,7 +99,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(2)), arguments: [Int64.min, -11_644_473_601, 910_692_730_086, Int64.max])
+        @Test(.hang, arguments: [Int64.min, -11_644_473_601, 910_692_730_086, Int64.max])
         func `a time that Windows cannot hold throws`(seconds: Int64) throws {
             let instant = Time::Time.Instant(secondsSinceUnixEpoch: seconds)
             let refused = Kernel.File.Times.Error.platform(Error::Error(code: .win32(UInt32(ERROR_INVALID_PARAMETER))))

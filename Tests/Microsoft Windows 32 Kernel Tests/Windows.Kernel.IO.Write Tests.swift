@@ -1,5 +1,6 @@
 #if Kernel && os(Windows)
     import WinSDK
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @testable import Microsoft_Windows_32_Kernel
@@ -99,7 +100,7 @@
 
     extension Microsoft.Windows32.Kernel.IO.Write.Test.Integration {
 
-        @Test(.timeLimit(.minutes(2)))
+        @Test(.hang)
         func `a buffer of more than 4 GiB is written in part`() throws {
             let made = Room(committed: true)
             guard let room = made else {
@@ -115,7 +116,7 @@
             #expect(written == Cardinal(UInt(UInt32.max)))
         }
 
-        @Test(.timeLimit(.minutes(2)))
+        @Test(.hang)
         func `pwrite of more than 4 GiB that cannot be read throws`() throws {
             let made = Room(committed: false)
             guard let room = made else {

@@ -455,6 +455,7 @@ let package = Package(
                 .product(name: "IETF RFC 768", package: "ietf-rfc-768", condition: .when(platforms: [.windows], traits: ["IO", "StandardLibraryExtensions"])),
                 .product(name: "Terminal", package: "terminal", condition: .when(traits: ["Terminal"])),
                 .product(name: "Terminal Error", package: "terminal", condition: .when(traits: ["Terminal"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .target(
@@ -480,7 +481,8 @@ let package = Package(
         .testTarget(
             name: "Microsoft Windows 32 Message Tests",
             dependencies: [
-                .target(name: "Microsoft Windows 32 Message")
+                .target(name: "Microsoft Windows 32 Message"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],
