@@ -8,7 +8,7 @@
     import Microsoft_Windows_32_Kernel
     import Microsoft_Windows_32_Kernel_File
 
-    @Suite(.serialized) struct `Windows.Kernel.File.Attributes.Extended Tests` {
+    @Suite struct `Windows.Kernel.File.Attributes.Extended Tests` {
 
         private static func withFile(
             _ label: Swift.String,

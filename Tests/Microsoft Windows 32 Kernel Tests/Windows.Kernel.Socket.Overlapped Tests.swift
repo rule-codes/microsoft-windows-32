@@ -10,7 +10,7 @@
 
     extension Microsoft.Windows32.Kernel.Socket.Overlapped {
         enum Test {
-            @Suite(.serialized) struct Integration {}
+            @Suite struct Integration {}
         }
     }
 

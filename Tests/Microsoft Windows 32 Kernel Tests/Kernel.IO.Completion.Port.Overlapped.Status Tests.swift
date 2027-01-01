@@ -10,7 +10,7 @@
     import Microsoft_Windows_32_Kernel_Socket
 
     extension Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped.Test {
-        @Suite(.serialized) struct Status {}
+        @Suite struct Status {}
     }
 
     extension Microsoft.Windows32.Kernel.IO.Completion.Port.Overlapped.Test.Status {
