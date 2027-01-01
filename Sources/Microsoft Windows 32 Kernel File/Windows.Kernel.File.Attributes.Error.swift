@@ -1,7 +1,7 @@
 #if File && os(Windows)
     extension Microsoft.Windows32.Kernel.File.Attributes {
 
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Sendable, Hashable {
 
             case path(Path)
 
