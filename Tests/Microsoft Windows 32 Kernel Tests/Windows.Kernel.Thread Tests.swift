@@ -226,6 +226,26 @@
         }
 
         @Test
+        func `a description result of the Win32 facility is its Win32 code`() {
+            let refused = HRESULT(bitPattern: 0x8007_0006)
+
+            #expect(
+                Microsoft.Windows32.Kernel.Thread.Description.failure(refused)
+                    == .description(Error::Error(code: .win32(6)))
+            )
+        }
+
+        @Test
+        func `a description result of another facility is not a Win32 code`() {
+            let unspecified = HRESULT(bitPattern: 0x8000_4005)
+
+            #expect(
+                Microsoft.Windows32.Kernel.Thread.Description.failure(unspecified)
+                    == .descriptionResult(unspecified)
+            )
+        }
+
+        @Test
         func `description of a closed handle throws a typed error`() throws {
             let handle = try Microsoft.Windows32.Kernel.Thread.create {}
             _ = Microsoft.Windows32.Kernel.Thread.join(handle)

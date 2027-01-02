@@ -1,6 +1,7 @@
 #if Kernel && os(Windows)
 
     public import Error
+    public import WinSDK
 
     extension Microsoft.Windows32.Kernel.Thread {
 
@@ -14,6 +15,8 @@
             case join(Error::Error)
 
             case description(Error::Error)
+
+            case descriptionResult(HRESULT)
 
             case priority(Error::Error)
         }
@@ -33,6 +36,9 @@
 
             case .description(let error):
                 return "thread description failed: \(error)"
+
+            case .descriptionResult(let result):
+                return "thread description failed: HRESULT 0x\(Swift.String(UInt32(bitPattern: result), radix: 16))"
 
             case .priority(let error):
                 return "thread priority failed: \(error)"

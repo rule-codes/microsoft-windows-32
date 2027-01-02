@@ -18,7 +18,7 @@
                 unsafe SetThreadDescription(handle._handle, wide)
             }
             guard result >= 0 else {
-                throw .description(Error::Error(code: code(result)))
+                throw failure(result)
             }
         }
 
@@ -29,7 +29,7 @@
             var buffer: PWSTR? = nil
             let result = unsafe GetThreadDescription(handle._handle, &buffer)
             guard result >= 0 else {
-                throw .description(Error::Error(code: code(result)))
+                throw failure(result)
             }
             guard let buffer = unsafe buffer else { return "" }
             defer { _ = unsafe LocalFree(buffer) }
@@ -37,12 +37,10 @@
         }
 
         @usableFromInline
-        static func code(_ result: HRESULT) -> Error::Error.Code {
+        static func failure(_ result: HRESULT) -> Microsoft.Windows32.Kernel.Thread.Error {
             let value = UInt32(bitPattern: result)
-            if value & 0xFFFF_0000 == 0x8007_0000 {
-                return .win32(value & 0xFFFF)
-            }
-            return .win32(value)
+            guard value & 0xFFFF_0000 == 0x8007_0000 else { return .descriptionResult(result) }
+            return .description(Error::Error(code: .win32(value & 0xFFFF)))
         }
     }
 
