@@ -89,4 +89,6 @@
         }
     }
 
+    extension Microsoft.Windows32.Kernel.File.Copy.Error: Swift.Hashable {}
+
 #endif
