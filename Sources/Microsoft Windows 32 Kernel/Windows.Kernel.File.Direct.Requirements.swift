@@ -4,7 +4,7 @@
 
     extension Microsoft.Windows32.Kernel.File.Direct {
 
-        @frozen public enum Requirements: Sendable, Equatable {
+        @frozen public enum Requirements: Equatable {
 
             case known(Alignment)
 
