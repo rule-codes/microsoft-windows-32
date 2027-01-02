@@ -10,7 +10,7 @@
                 var length: DWORD = 0
                 _ = unsafe GetLogicalProcessorInformationEx(RelationProcessorCore, nil, &length)
                 guard length > 0 else {
-                    return Count(_unchecked: Cardinal(1 as UInt))
+                    return Count(_unchecked: Cardinal.one)
                 }
 
                 var buffer = [UInt8](repeating: 0, count: Int(length))
@@ -40,7 +40,7 @@
                 }
 
                 guard cores > 0 else {
-                    return Count(_unchecked: Cardinal(1 as UInt))
+                    return Count(_unchecked: Cardinal.one)
                 }
                 return Count(_unchecked: Cardinal(cores))
             }

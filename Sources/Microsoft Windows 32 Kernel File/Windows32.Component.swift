@@ -130,7 +130,7 @@
             _ component: borrowing Self,
             into buffer: inout Buffer
         ) where Buffer.Element == Byte {
-            buffer.append(contentsOf: component.string.utf8.map(Byte.init(bitPattern:)))
+            buffer.append(bitPatterns: component.string.utf8)
         }
     }
 

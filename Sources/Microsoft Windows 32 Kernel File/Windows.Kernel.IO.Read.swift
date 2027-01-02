@@ -144,7 +144,7 @@
             bytes buffer: UnsafeMutableRawBufferPointer
         ) throws(Error) -> Cardinal {
             guard let baseAddress = buffer.baseAddress else {
-                return Cardinal(UInt(0))
+                return Cardinal.zero
             }
             guard let pointer = unsafe UnsafeMutableRawPointer(bitPattern: rawValue) else {
                 throw .handle(.invalid)
@@ -153,7 +153,7 @@
             let success = unsafe ReadFile(pointer, baseAddress, DWORD(clamping: buffer.count), &bytesRead, nil)
             if !success {
                 if GetLastError() == UInt32(ERROR_BROKEN_PIPE) {
-                    return Cardinal(UInt(0))
+                    return Cardinal.zero
                 }
                 throw .current()
             }

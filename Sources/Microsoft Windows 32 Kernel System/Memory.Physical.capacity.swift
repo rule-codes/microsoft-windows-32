@@ -10,7 +10,7 @@
                 var status = MEMORYSTATUSEX()
                 status.dwLength = DWORD(MemoryLayout<MEMORYSTATUSEX>.size)
                 guard unsafe GlobalMemoryStatusEx(&status) else {
-                    return Memory.Capacity(_unchecked: Cardinal(0 as UInt))
+                    return Memory.Capacity(_unchecked: Cardinal.zero)
                 }
                 guard let bytes = UInt(exactly: status.ullTotalPhys) else {
                     preconditionFailure("Memory capacity is not representable as UInt")
