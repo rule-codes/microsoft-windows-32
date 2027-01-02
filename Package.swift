@@ -98,6 +98,7 @@ let package = Package(
 
     ],
     traits: [
+        .trait(name: "Coder", description: "A file name component as coder's Textual, which states its text for every format"),
         .trait(name: "Kernel", description: "Microsoft Windows 32 Kernel: handles, errors, files, consoles and threads"),
         .trait(name: "Directory", description: "Microsoft Windows 32 Kernel Directory: directories and the working directory", enabledTraits: ["Kernel"]),
         .trait(name: "Clock", description: "Microsoft Windows 32 Kernel Clock, Lock and Time, and the timed wait of a thread's condition", enabledTraits: ["Kernel"]),
@@ -112,6 +113,7 @@ let package = Package(
         .trait(name: "Message", description: "Microsoft Windows 32 Message: a thread's message queue and its loop", enabledTraits: ["Kernel"]),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/coder", branch: "main"),
         .package(url: "https://github.com/rule-codes/microsoft-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["Lock", "Map", "Shared", "Cursor", "MemorySmall", "MemoryAllocatorArena", "MemoryInline"]),
         .package(
@@ -280,6 +282,7 @@ let package = Package(
         .target(
             name: "Microsoft Windows 32 Kernel File",
             dependencies: [
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .product(name: "Path", package: "path"),
                 .product(name: "Binary", package: "binary"),
@@ -424,6 +427,7 @@ let package = Package(
         .testTarget(
             name: "Microsoft Windows 32 Kernel Tests",
             dependencies: [
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
                 .target(name: "Microsoft Windows 32 Kernel"),
                 .target(name: "Microsoft Windows 32 Kernel Clock"),
                 .target(name: "Microsoft Windows 32 Kernel Lock"),
